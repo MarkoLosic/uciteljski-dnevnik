@@ -1,3 +1,4 @@
+import { slavicPlural } from '../plural';
 import type { Category } from '../../types/post';
 import { worksheetAboutSr } from '../worksheetAbout/sr';
 import { worksheetCategoriesSr } from '../worksheetCategories/sr';
@@ -372,13 +373,25 @@ export const sr = {
       // Tematske stranice (src/games/categories.ts, tekst u src/i18n/worksheetCategories/).
       categories: worksheetCategoriesSr,
       categoriesTitle: 'Teme i razredi',
-      sheetCount: (n: number) => {
-        const d = n % 10;
-        const dd = n % 100;
-        if (d === 1 && dd !== 11) return `${n} list`;
-        if (d >= 2 && d <= 4 && (dd < 12 || dd > 14)) return `${n} lista`;
-        return `${n} listova`;
+      sheetCount: (n: number) => `${n} ${slavicPlural(n, 'list', 'lista', 'listova')}`,
+      // Katalog radnih listova (WorksheetsPage): broj listova, filter po oblastima i broj u grupi.
+      catalogCount: (n: number) => `${n} ${slavicPlural(n, 'list', 'lista', 'listova')} za štampu`,
+      filter: {
+        label: 'Oblasti radnih listova',
+        all: 'Sve',
+        groups: {
+          books: 'Priručnici i vježbanke',
+          tests: 'Testovi (3 nivoa)',
+          coloring: 'Bojanke',
+          writing: 'Pisanje i slova',
+          motor: 'Grafomotorika',
+          math: 'Matematika',
+          logic: 'Logika i pažnja',
+          time: 'Vrijeme i sat',
+        },
       },
+      groupCount: (group: WorksheetGroup, n: number) =>
+        `${n} ${group === 'tests' ? slavicPlural(n, 'test', 'testa', 'testova') : group === 'coloring' ? slavicPlural(n, 'bojanka', 'bojanke', 'bojanki') : group === 'books' ? slavicPlural(n, 'izdanje', 'izdanja', 'izdanja') : slavicPlural(n, 'list', 'lista', 'listova')}`,
       // Proširen tekst ispod lista (src/i18n/worksheetGuides/); prazno = samo „O ovom listu“.
       guides: worksheetGuidesSr,
       guideLabels: {

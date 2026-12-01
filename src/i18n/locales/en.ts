@@ -1,3 +1,4 @@
+import type { WorksheetGroup } from '../../games/ids';
 import type { Dictionary } from './sr';
 import { worksheetAboutEn } from '../worksheetAbout/en';
 import { worksheetCategoriesEn } from '../worksheetCategories/en';
@@ -369,6 +370,26 @@ export const en: Dictionary = {
       categories: worksheetCategoriesEn,
       categoriesTitle: 'Topics and grades',
       sheetCount: (n: number) => (n === 1 ? '1 worksheet' : `${n} worksheets`),
+      // Katalog radnih listova (WorksheetsPage): broj listova, filter po oblastima i broj u grupi.
+      catalogCount: (n: number) => (n === 1 ? '1 printable sheet' : `${n} printable sheets`),
+      filter: {
+        label: 'Worksheet topics',
+        all: 'All',
+        groups: {
+          books: 'Handbooks & Workbooks',
+          tests: 'Tests (3 levels)',
+          coloring: 'Coloring',
+          writing: 'Letters & Writing',
+          motor: 'Motor Skills',
+          math: 'Math & Numbers',
+          logic: 'Logic & Focus',
+          time: 'Time & Clock',
+        },
+      },
+      groupCount: (group: WorksheetGroup, n: number) => {
+        const word = group === 'tests' ? 'test' : group === 'coloring' ? 'coloring page' : group === 'books' ? 'book' : 'worksheet';
+        return `${n} ${word}${n === 1 ? '' : 's'}`;
+      },
       // Proširen tekst ispod lista (src/i18n/worksheetGuides/); prazno = samo „O ovom listu“.
       guides: {},
       guideLabels: {
