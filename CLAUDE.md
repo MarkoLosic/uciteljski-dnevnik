@@ -115,7 +115,9 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── dictionaries.ts    # puni Record<Locale, Dictionary> za Node build (vite.config.ts)
     │   ├── clientDictionaries.ts # dinamičko učitavanje samo aktivnog jezika u browseru
     │   ├── locales/           # sr.ts (izvor tipa Dictionary), en.ts, hr.ts, bs.ts, de.ts
-    │   └── worksheetAbout/    # „O ovom listu“ po jeziku (sr.ts; ostali jezici kad se prevede)
+    │   ├── worksheetAbout/    # „O ovom listu“ po jeziku (sr.ts; ostali jezici kad se prevede)
+    │   ├── worksheetGuides/   # proširen tekst za najvažnije listove (sr, bs, hr) — vidi 10.5
+    │   └── worksheetCategories/ # uvodni tekst tematskih stranica listova, svih 5 jezika — vidi 10.5
     ├── types/
     │   ├── post.ts            # Post, PostMeta, Category
     │   └── country.ts         # COUNTRY_FACTS, CountryFrontmatter, CountryMeta
@@ -137,7 +139,8 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── BackToTop.tsx      # plutajuće dugme „Nazad na vrh“ (posle 600px skrola)
     │   ├── QrCode.tsx         # SVG QR kod (crno na bijelom), koristi ga zaglavlje radnog lista
     │   ├── CountryCode.tsx    # dvoslovna oznaka zemlje (umesto emoji zastave)
-    │   └── ResultsTable.tsx   # tabela PISA / TIMSS / PIRLS + prosek OECD-a
+    │   ├── ResultsTable.tsx   # tabela PISA / TIMSS / PIRLS + prosek OECD-a
+    │   └── WorksheetCard.tsx  # kartica radnog lista (katalog i tematske stranice)
     ├── pages/
     │   ├── Home.tsx           # početna
     │   ├── BlogList.tsx       # lista članaka
@@ -146,6 +149,8 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── Games.tsx          # lista igara za predškolce
     │   ├── GamePlay.tsx       # jedna igra + ekran „Bravo!“
     │   ├── Worksheet.tsx      # radni list za štampu (A4)
+    │   ├── WorksheetsPage.tsx # katalog radnih listova
+    │   ├── WorksheetCategoryPage.tsx # tematska stranica: uvod + kartice listova (npr. „Radni listovi za 1. razred“)
     │   ├── World.tsx          # Škole u svetu: kartice zemalja + tabela za poređenje
     │   ├── Country.tsx        # jedna zemlja: činjenice, tekst, izvori
     │   ├── Lektire.tsx        # lektire 1–5. razred (RS i FBiH) + preporuke i savjeti (sekcija 10.9)
@@ -154,6 +159,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   └── NotFound.tsx       # 404
     ├── games/                 # igre za predškolce (sekcija 10.5)
     │   ├── ids.ts             # GAME_IDS, veštine, boje, oblici (deli se sa rečnicima)
+    │   ├── categories.ts      # WORKSHEET_CATEGORIES (teme i razredi) + slugovi po jeziku (deli se sa vite.config.ts)
     │   ├── thumbnails.ts      # WORKSHEET_THUMBNAILS — sličice listova (kartice + og:image, deli se sa vite.config.ts)
     │   ├── registry.ts        # GameId → komponenta, ikona, boja kartice, veštine
     │   ├── shared.tsx         # toyHex, shuffle, ShapeIcon, RoundDots, useShake, useDragDrop
@@ -473,6 +479,7 @@ Koristi `react-router-dom`:
 | `/igre` | `<Games />` | Igre za predškolce (sekcija 10.5) |
 | `/igre/:gameId` | `<GamePlay />` | Jedna igra; nepoznat `gameId` → `<NotFound />` |
 | `/igre/radni-listovi/:sheetId` | `<Worksheet />` | Radni list za štampu (`WORKSHEET_IDS`; ćirilica samo sr i bs) |
+| `/radni-listovi/<tema>` | `<WorksheetCategoryPage />` | Tematska stranica (`WORKSHEET_CATEGORY_SLUGS`, npr. `bojanke-zivotinje`, `1-razred`; en `grade-1`, de `klasse-1`) |
 | `/skole-u-svetu` | `<World />` | Razredna nastava u svetu (sekcija 10.7) |
 | `/skole-u-svetu/:countryId` | `<Country />` | Jedna zemlja |
 | `/lektire` | `<Lektire />` | Lektire 1–5. razred (samo sr i bs: `/lektire`, `/bs/lektire`) |
@@ -691,6 +698,8 @@ Redosled sekcija (lično predstavljanje pa blog):
 - Bez zvuka, reklama i praćenja. Animacije poštuju `prefers-reduced-motion`.
 - Radni listovi (`WORKSHEET_IDS`, 21): list sa istim id kao igra je njena papirna verzija (`trace`, `dots`, `maze`, `shapes`, `colors`, `count`, `pattern`, `sizes`; `GamePlay` linkuje na njih preko `hasWorksheet`); `trace`/`dots`/`maze` dele data sa igrom (`PATHS`, `FIGURES`, `MAZES`). `numbers`, `latin`, `cyrillic` su listovi za pisanje (`WritingRow`: crni uzorak, sive kopije za precrtavanje, linije). Ostali listovi su jedan SVG širine 600 i visine ≤ 660 (`Page`), sa fiksnim (ne nasumičnim) rasporedom da se isto štampaju. Na stranici igara su grupisani po `WORKSHEET_GROUPS` (naslovi u `t.games.worksheet.groups`). `WORKSHEET_LOCALES` ograničava list na jezike (ćirilica: sr, bs); abeceda za `latin` je u `t.games.worksheet.alphabet` (en/de imaju svoju), a list `colors` koristi `t.games.colorNames`. Novi list: id u `WORKSHEET_IDS` i u jednu grupu, komponenta u `worksheets` (`worksheets.tsx`), `title`/`text` u svih pet rečnika.
 - Grupa `time` (Spoznaja vremena: `timeSequence`, `timeDayParts`, `timeRoutine`, `timeClock`, `timeWeek`, `timeYear`) i smislene bojanke (`coloringHandWash`, `coloringTraffic`, `coloringFood`, `coloringRecycle`, `coloringFeelings`) crtaju se u kodu (`worksheets.tsx`); isto važi za vežbe uz te lekcije (`timeClockRead`, `timeClockMath`, `timeDaysOrder`, `timeCalendar`) i matematiku sa mnogo zadataka (`mathAdd10`…`mathDivide` po 2 × 48 zadataka iz generatora sa fiksnim semenom — `DRILL_SETS`, da se štampa uvek isto; `mathHouses`, `mathPyramids`, `mathNumberLine`, `mathWordProblems` sa tekstom zadataka u `labels.wordProblems`). Pitanja u `labels.calendarTasks` važe za kalendar od 30 dana koji počinje u sredu (`CALENDAR_START`); natpisi na njima (dani, meseci, delovi dana, osećanja…) su u `t.games.worksheet.labels` i stižu kroz `SheetContext.labels` — imena dana i mjeseci su u rečnicima (ne iz `Intl`), da svaki jezik ima tačno svoje oblike (npr. hr: siječanj).
+- **Proširen tekst lista** (`src/i18n/worksheetGuides/<jezik>.ts`, kroz `t.games.worksheet.guides`): za najvažnije listove `learn` (šta dijete uči), `classroom` (kako na času), `talk` (pitanja za razgovor), `links` (predmet i razred), `related` (id-jevi srodnih listova — stranica sama ispisuje njihove naslove kao linkove, pa se imena listova ne pišu rukom u tekst) i opciono `imageAlt` (opis prave ilustracije; bez njega alt = naslov + uzrast). Zajedno sa „O ovom listu“ 150–300 riječi. Piše se **samo o onome što je stvarno na listu**. Prikazuje se ispod listova (da h1 ostane prvi naslov), ne štampa se, i ide u statični HTML. Svi listovi imaju proširen tekst na sr i bs (127) i hr (124; vježbanka i oba priručnika za pisanje ne postoje na hr); en/de imaju `guides: {}`. **Novi list → dodaj i njegov proširen tekst** u sr, bs i hr. List dostupan samo na nekim jezicima (npr. `homeWorkbookMath2`) ne smije se pominjati u tekstu jezika na kojem ne postoji.
+- **Tematske stranice** (`src/games/categories.ts`): `WORKSHEET_CATEGORIES` (životinje, godišnja doba, predškolci, 1., 2. i 3. razred; list može biti u više tema), slugovi po jeziku u `WORKSHEET_CATEGORY_SLUGS` (sa crticom, pa se ne poklapaju sa camelCase id-jevima listova; u `App.tsx` statične rute imaju prednost nad `:sheetId`). Naslov, meta opis i uvodni pasusi su u `src/i18n/worksheetCategories/<jezik>.ts` (svih 5 jezika). Uvod ne smije pominjati list kojeg na tom jeziku nema. Nova tema: id + spisak u `WORKSHEET_CATEGORIES`, slug u svih 5 jezika, tekst u svih 5 fajlova — sitemap, hreflang, statični HTML, JSON-LD (`CollectionPage`) i breadcrumb nastaju sami iz `pageGroups()`.
 - Grupa `books` („Priručnici i vježbanke“) je prva na stranici radnih listova i drži izdanja od više strana (vježbanka i priručnik); nova takva izdanja idu u nju, a ne u tematske grupe.
 - **Paketi** (`packs.tsx`, `WORKSHEET_PACKS`): izdanje složeno od prve strane postojećih listova, jedan list = jedan dan. `Worksheet.tsx` daje svakoj takvoj strani zaglavlje njenog lista (naslov, uputstvo, eyebrow „Dan N“), pa staje na A4 isto kao sam list. Vlastite strane paketa: prva (plan) ide na početak, ostale (diploma) na kraj. U paket idu samo listovi od jedne strane koji postoje na svim jezicima paketa. „Paket za zimski raspust“ (`winterBreakPack`) = plan + 12 dana + diploma; tekst je u `t.games.worksheet.labels.winterPack`.
 - **Bojanka „Divlje životinje“** (`coloringWildAnimals`, `wildAnimals.tsx`, grupa `books`): naslovna strana, 12 životinja (svaka: scena + životinja + ime u slovima za bojenje + zanimljivost ispod) i strana za crtanje. Crteži su naši (SVG u kodu) — **ne precrtavati tuđe bojanke**. Bez vodenog žiga (autor ga ne želi); u donjem desnom uglu svake slike je mali potpis. Imena i zanimljivosti su u `t.games.worksheet.labels.wildAnimals`. Nova životinja: id u `WILD_ANIMALS`, komponenta u `ANIMALS`, scena u `SCENES`, tekst u svih pet rječnika.

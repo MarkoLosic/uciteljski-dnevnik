@@ -1,5 +1,7 @@
 import type { Category } from '../../types/post';
 import { worksheetAboutSr } from '../worksheetAbout/sr';
+import { worksheetCategoriesSr } from '../worksheetCategories/sr';
+import { worksheetGuidesSr } from '../worksheetGuides/sr';
 import type { GameId, GameText, Shape, Skill, Thing, ToyColor, WorksheetGroup, WorksheetId } from '../../games/ids';
 
 // KORISNIK: tekstovi o tebi i tekst interfejsa na srpskom. Ostali jezici su u susednim fajlovima
@@ -367,6 +369,31 @@ export const sr = {
       ageLabel: 'Uzrast',
       // „O ovom listu“ za roditelje i učitelje (src/i18n/worksheetAbout/); prazno = prikazuje se samo uputstvo.
       about: worksheetAboutSr,
+      // Tematske stranice (src/games/categories.ts, tekst u src/i18n/worksheetCategories/).
+      categories: worksheetCategoriesSr,
+      categoriesTitle: 'Teme i razredi',
+      sheetCount: (n: number) => {
+        const d = n % 10;
+        const dd = n % 100;
+        if (d === 1 && dd !== 11) return `${n} list`;
+        if (d >= 2 && d <= 4 && (dd < 12 || dd > 14)) return `${n} lista`;
+        return `${n} listova`;
+      },
+      // Proširen tekst ispod lista (src/i18n/worksheetGuides/); prazno = samo „O ovom listu“.
+      guides: worksheetGuidesSr,
+      guideLabels: {
+        title: 'Za učitelje i roditelje',
+        learn: 'Šta dijete uči',
+        classroom: 'Kako iskoristiti list na času',
+        talk: 'Pitanja za razgovor',
+        links: 'Veza sa predmetom i razredom',
+      },
+      card: {
+        open: 'Otvori za štampu',
+        tests: 'Test · 3 nivoa',
+        coloring: 'Bojanka · A4',
+        books: 'Priručnik · A4',
+      },
       sectionEyebrow: 'Za štampu · A4 format',
       sectionTitle: 'Bojanke slova i slika, ćirilica, latinica i radni listovi',
       sectionText: 'Kompletna zbirka od 127 radnih listova, diferenciranih testova i tematskih bojanki spremnih za štampu na A4 formatu: testovi znanja za tri nivoa postignuća učenika (osnovni, srednji i napredni), tematske bojanke, slova azbuke i abecede, grafomotorika i matematika.',
@@ -850,11 +877,11 @@ export const sr = {
         },
         coloringJungle: {
           title: 'Bojanka: Tropska prašuma i papagaj',
-          text: 'Egzotična prašuma: tukan sa velikim kljunom na grani, šareni papagaj ara, tropski cvetovi orhideja, lijane i veseli leptirić.',
+          text: 'Egzotična prašuma: tukan sa velikim kljunom na grani, šareni papagaj ara, tropski cvjetovi orhideja, lijane i veseli leptirić.',
         },
         coloringRobot: {
           title: 'Bojanka: Prijateljski robot i svemirski drugari',
-          text: 'Budućnost i tehnologija: slatki retro robot sa antenicom i ekranom na grudima, leteći mali dron pomagač, zvezdice i planeta Saturn sa prstenom.',
+          text: 'Budućnost i tehnologija: slatki retro robot sa antenicom i ekranom na grudima, leteći mali dron pomagač, zvjezdice i planeta Saturn sa prstenom.',
         },
         coloringGarden: {
           title: 'Bojanka: Veseli vrt i povrtnjak',
@@ -862,11 +889,11 @@ export const sr = {
         },
         coloringPirates: {
           title: 'Bojanka: Gusarski brod i ostrvo sa blagom',
-          text: 'Morska pustolovina: veliki jedrenjak sa razapetim jedrima na talasima, pusto peščano ostrvo sa palmom, leteći galebovi i otvorena škrinja puna blaga.',
+          text: 'Morska pustolovina: veliki jedrenjak sa razapetim jedrima na talasima, pusto pješčano ostrvo sa palmom, leteći galebovi i otvorena škrinja puna blaga.',
         },
         coloringFair: {
           title: 'Bojanka: Zabavni park i vrteška',
-          text: 'Praznik radosti i igre: veliki panoramski točak sa kabinama za posetioce, šareni ringišpil sa konjićima, štand sa šećernom vunom i balonima.',
+          text: 'Praznik radosti i igre: veliki panoramski točak sa kabinama za posjetioce, šareni ringišpil sa konjićima, štand sa šećernom vunom i balonima.',
         },
         timeSequence: {
           title: 'Šta je bilo prvo? Redoslijed događaja',

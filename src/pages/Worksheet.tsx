@@ -12,6 +12,7 @@ import { WORKSHEET_PACKS } from '../games/packs';
 import { worksheetOgImage } from '../games/thumbnails';
 import { usePageMeta } from '../lib/usePageMeta';
 import { pageMeta } from '../lib/seo';
+import { categoriesOf } from '../games/categories';
 
 export default function Worksheet() {
   const { sheetId } = useParams();
@@ -21,10 +22,14 @@ export default function Worksheet() {
 }
 
 function WorksheetPage({ id }: { id: WorksheetId }) {
-  const { t, paths } = useLocale();
+  const { locale, t, paths } = useLocale();
   const ws = t.games.worksheet;
   const { title, text } = ws.sheets[id];
   const about = ws.about[id];
+  const guide = ws.guides[id];
+  const allowed = worksheetsFor(locale);
+  const related = guide?.related.filter((rid) => rid !== id && allowed.includes(rid)) ?? [];
+  const categories = categoriesOf(id);
   const ctx = { alphabet: ws.alphabet, colorNames: t.games.colorNames, labels: ws.labels, ws };
   const own = worksheets[id](ctx).map((content) => ({ content, title, text, eyebrow: ws.eyebrow }));
   const pack = WORKSHEET_PACKS[id];
@@ -114,6 +119,69 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
             </footer>
           </article>
       ))}
+
+      {/* Za učitelje i roditelje: ispod listova, da h1 (naslov na listu) ostane prvi naslov stranice. */}
+      {(guide || categories.length > 0) && (
+        <section className="card mt-8 p-5 sm:p-7 print:hidden" aria-labelledby="za-ucitelje">
+          {guide && (
+            <>
+              <h2 id="za-ucitelje" className="section-title">
+                {ws.guideLabels.title}
+              </h2>
+              <div className="mt-4 space-y-5 text-[15.5px] leading-relaxed">
+                <div>
+                  <h3 className="font-head text-[17px] font-bold">{ws.guideLabels.learn}</h3>
+                  <p className="mt-1.5">{guide.learn}</p>
+                </div>
+                <div>
+                  <h3 className="font-head text-[17px] font-bold">{ws.guideLabels.classroom}</h3>
+                  <p className="mt-1.5">{guide.classroom}</p>
+                </div>
+                <div>
+                  <h3 className="font-head text-[17px] font-bold">{ws.guideLabels.talk}</h3>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-5 marker:text-accent">
+                    {guide.talk.map((q) => (
+                      <li key={q}>{q}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="font-head text-[17px] font-bold">{ws.guideLabels.links}</h3>
+                  <p className="mt-1.5">{guide.links}</p>
+                  {related.length > 0 && (
+                    <ul className="mt-2 space-y-1">
+                      {related.map((rid) => (
+                        <li key={rid}>
+                          <Link to={paths.worksheet(rid)} className="focus-ring rounded text-accent underline underline-offset-2">
+                            {ws.sheets[rid].title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+          {categories.length > 0 && (
+            <nav aria-label={ws.categoriesTitle} className={guide ? 'mt-6 border-t border-line pt-5' : ''}>
+              <p className="eyebrow">{ws.categoriesTitle}</p>
+              <ul className="mt-2.5 flex flex-wrap gap-2">
+                {categories.map((c) => (
+                  <li key={c}>
+                    <Link
+                      to={paths.worksheetCategory(c)}
+                      className="focus-ring inline-flex rounded-full border border-line bg-surface-2 px-3 py-1 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
+                    >
+                      {ws.categories[c].title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </section>
+      )}
     </div>
   );
 }

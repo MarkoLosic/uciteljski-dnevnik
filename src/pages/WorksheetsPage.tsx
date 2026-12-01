@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import { BookOpen, Clock, Gamepad2, GraduationCap, Palette, Printer } from 'lucide-react';
 import Icon from '../components/Icon';
 import { useLocale } from '../i18n/LocaleContext';
-import { WORKSHEET_GROUPS, worksheetsFor, type WorksheetGroup } from '../games/ids';
+import { WORKSHEET_GROUP_ORDER, WORKSHEET_GROUPS, worksheetsFor, type WorksheetGroup } from '../games/ids';
 import { usePageMeta } from '../lib/usePageMeta';
 import { pageMeta } from '../lib/seo';
-import { WORKSHEET_THUMBNAILS } from '../games/thumbnails';
+import WorksheetCard from '../components/WorksheetCard';
+import { WORKSHEET_CATEGORY_IDS } from '../games/categories';
 
-const GROUP_ORDER: WorksheetGroup[] = ['books', 'tests', 'coloring', 'time', 'writing', 'motor', 'math', 'logic'];
+const GROUP_ORDER = WORKSHEET_GROUP_ORDER;
 
 const GROUP_SHORT_LABELS: Record<string, Record<WorksheetGroup, string>> = {
   sr: {
@@ -98,6 +99,25 @@ export default function WorksheetsPage() {
         </div>
       </header>
 
+      {/* Tematske stranice: posebne adrese sa uvodom, da ih pretraživači nađu (src/games/categories.ts). */}
+      <nav aria-labelledby="teme-listova" className="mt-8 sm:mt-10">
+        <h2 id="teme-listova" className="eyebrow">
+          {g.worksheet.categoriesTitle}
+        </h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {WORKSHEET_CATEGORY_IDS.map((category) => (
+            <li key={category}>
+              <Link
+                to={paths.worksheetCategory(category)}
+                className="focus-ring inline-flex items-center rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+              >
+                {g.worksheet.categories[category].title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       {/* Filter kategorija: Horizontalno skrolovanje na telefonu, raspodela na većim ekranima */}
       <nav aria-label="Kategorije bojanki i radnih listova" className="mt-8 sm:mt-10 flex gap-2 border-b border-line pb-3 sm:pb-4 overflow-x-auto no-scrollbar sm:flex-wrap">
         <button
@@ -157,57 +177,11 @@ export default function WorksheetsPage() {
                 </span>
               </div>
               <ul className="grid gap-3.5 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {ids.map((id) => {
-                  const thumb = WORKSHEET_THUMBNAILS[id];
-                  const sheetInfo = g.worksheet.sheets[id];
-                  const cleanTitle = sheetInfo.title.replace(/^Bojanka:\s*/i, '');
-                  return (
-                    <li key={id}>
-                      <Link
-                        to={paths.worksheet(id)}
-                        className="card focus-ring group flex h-full flex-col justify-between p-3.5 sm:p-4 transition-transform hover:-translate-y-1"
-                      >
-                        <div className="flex items-start gap-3">
-                          {thumb ? (
-                            <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-xl border border-line bg-white shadow-xs group-hover:scale-105 transition-transform flex items-center justify-center p-1">
-                              <img src={thumb} alt="" className="h-full w-full object-contain" />
-                            </div>
-                          ) : (
-                            <span className="icon-tile shrink-0">
-                              {group === 'tests' ? (
-                                <GraduationCap aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
-                              ) : group === 'coloring' ? (
-                                <Palette aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
-                              ) : group === 'time' ? (
-                                <Clock aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
-                              ) : (
-                                <Printer aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
-                              )}
-                            </span>
-                          )}
-                          <div className="min-w-0 flex-1">
-                            <span className="inline-block rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-muted">
-                              {group === 'tests' ? 'Test · 3 nivoa' : group === 'coloring' ? 'Bojanka · A4' : group === 'books' ? 'Priručnik · A4' : `${g.worksheet.eyebrow} · A4`}
-                            </span>
-                            <h3 className="mt-1 text-[15px] sm:text-[16px] font-semibold tracking-tight leading-snug line-clamp-2 group-hover:text-accent transition-colors">
-                              {cleanTitle}
-                            </h3>
-                          </div>
-                        </div>
-                        <p className="mt-2.5 sm:mt-3 text-xs text-muted line-clamp-2">
-                          {sheetInfo.text}
-                        </p>
-                        <div className="mt-3 sm:mt-3.5 flex items-center justify-between border-t border-line/50 pt-2.5 text-xs font-semibold text-accent">
-                          <span className="inline-flex items-center gap-1.5">
-                            <Printer aria-hidden="true" className="h-3.5 w-3.5" />
-                            Otvori za štampu
-                          </span>
-                          <Icon name="arrow" size={12} />
-                        </div>
-                      </Link>
-                    </li>
-                  );
-                })}
+                {ids.map((id) => (
+                  <li key={id}>
+                    <WorksheetCard id={id} />
+                  </li>
+                ))}
               </ul>
             </section>
           );

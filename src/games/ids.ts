@@ -302,6 +302,12 @@ export const WORKSHEET_GROUPS = {
 
 export type WorksheetGroup = keyof typeof WORKSHEET_GROUPS;
 
+export const WORKSHEET_GROUP_ORDER: WorksheetGroup[] = ['books', 'tests', 'coloring', 'time', 'writing', 'motor', 'math', 'logic'];
+
+export function worksheetGroupOf(id: WorksheetId): WorksheetGroup {
+  return WORKSHEET_GROUP_ORDER.find((g) => (WORKSHEET_GROUPS[g] as readonly string[]).includes(id)) ?? 'math';
+}
+
 export function isWorksheetId(value: unknown): value is WorksheetId {
   return typeof value === 'string' && (WORKSHEET_IDS as readonly string[]).includes(value);
 }

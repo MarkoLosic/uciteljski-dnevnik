@@ -1,5 +1,6 @@
 import type { Dictionary } from './sr';
 import { worksheetAboutEn } from '../worksheetAbout/en';
+import { worksheetCategoriesEn } from '../worksheetCategories/en';
 
 export const en: Dictionary = {
   site: {
@@ -364,6 +365,25 @@ export const en: Dictionary = {
       ageLabel: 'Age',
       // „O ovom listu“ za roditelje i učitelje (src/i18n/worksheetAbout/); prazno = prikazuje se samo uputstvo.
       about: worksheetAboutEn,
+      // Tematske stranice (src/games/categories.ts, tekst u src/i18n/worksheetCategories/).
+      categories: worksheetCategoriesEn,
+      categoriesTitle: 'Topics and grades',
+      sheetCount: (n: number) => (n === 1 ? '1 worksheet' : `${n} worksheets`),
+      // Proširen tekst ispod lista (src/i18n/worksheetGuides/); prazno = samo „O ovom listu“.
+      guides: {},
+      guideLabels: {
+        title: 'For teachers and parents',
+        learn: 'What the child learns',
+        classroom: 'How to use it in class',
+        talk: 'Questions to talk about',
+        links: 'Subject and grade links',
+      },
+      card: {
+        open: 'Open to print',
+        tests: 'Test · 3 levels',
+        coloring: 'Coloring · A4',
+        books: 'Workbook · A4',
+      },
       sectionEyebrow: 'Printables · A4 format',
       sectionTitle: 'Coloring books, letters, Cyrillic, Latin & worksheets',
       sectionText: 'Complete collection of 118 worksheets, differentiated tests and themed coloring pages ready to print on A4: achievement tests for 3 levels (basic, intermediate, advanced), themed coloring books, alphabet pages, fine motor skills and math.',

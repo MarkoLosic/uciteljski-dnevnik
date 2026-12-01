@@ -1,5 +1,6 @@
 import type { Dictionary } from './sr';
 import { worksheetAboutDe } from '../worksheetAbout/de';
+import { worksheetCategoriesDe } from '../worksheetCategories/de';
 
 export const de: Dictionary = {
   site: {
@@ -364,6 +365,25 @@ export const de: Dictionary = {
       ageLabel: 'Alter',
       // „O ovom listu“ za roditelje i učitelje (src/i18n/worksheetAbout/); prazno = prikazuje se samo uputstvo.
       about: worksheetAboutDe,
+      // Tematske stranice (src/games/categories.ts, tekst u src/i18n/worksheetCategories/).
+      categories: worksheetCategoriesDe,
+      categoriesTitle: 'Themen und Klassen',
+      sheetCount: (n: number) => (n === 1 ? '1 Arbeitsblatt' : `${n} Arbeitsblätter`),
+      // Proširen tekst ispod lista (src/i18n/worksheetGuides/); prazno = samo „O ovom listu“.
+      guides: {},
+      guideLabels: {
+        title: 'Für Lehrkräfte und Eltern',
+        learn: 'Was das Kind lernt',
+        classroom: 'So nutzen Sie das Blatt im Unterricht',
+        talk: 'Fragen für das Gespräch',
+        links: 'Bezug zu Fach und Klasse',
+      },
+      card: {
+        open: 'Zum Drucken öffnen',
+        tests: 'Test · 3 Stufen',
+        coloring: 'Ausmalbild · A4',
+        books: 'Übungsheft · A4',
+      },
       sectionEyebrow: 'Zum Ausdrucken · A4-Format',
       sectionTitle: 'Ausmalbilder, Buchstaben, Kyrillisch, Lateinisch & Arbeitsblätter',
       sectionText: 'Komplette Sammlung von 118 Arbeitsblättern, differenzierten Leistungstests und Malbüchern im A4-Format: Tests für 3 Lernstufen (Basis, Mittel, Fortgeschritten), thematische Ausmalbilder, Buchstaben und Rechnen.',

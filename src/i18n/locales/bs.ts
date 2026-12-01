@@ -1,5 +1,7 @@
 import type { Dictionary } from './sr';
 import { worksheetAboutBs } from '../worksheetAbout/bs';
+import { worksheetCategoriesBs } from '../worksheetCategories/bs';
+import { worksheetGuidesBs } from '../worksheetGuides/bs';
 
 export const bs: Dictionary = {
   site: {
@@ -364,6 +366,31 @@ export const bs: Dictionary = {
       ageLabel: 'Uzrast',
       // „O ovom listu“ za roditelje i učitelje (src/i18n/worksheetAbout/); prazno = prikazuje se samo uputstvo.
       about: worksheetAboutBs,
+      // Tematske stranice (src/games/categories.ts, tekst u src/i18n/worksheetCategories/).
+      categories: worksheetCategoriesBs,
+      categoriesTitle: 'Teme i razredi',
+      sheetCount: (n: number) => {
+        const d = n % 10;
+        const dd = n % 100;
+        if (d === 1 && dd !== 11) return `${n} list`;
+        if (d >= 2 && d <= 4 && (dd < 12 || dd > 14)) return `${n} lista`;
+        return `${n} listova`;
+      },
+      // Proširen tekst ispod lista (src/i18n/worksheetGuides/); prazno = samo „O ovom listu“.
+      guides: worksheetGuidesBs,
+      guideLabels: {
+        title: 'Za učitelje i roditelje',
+        learn: 'Šta dijete uči',
+        classroom: 'Kako iskoristiti list na času',
+        talk: 'Pitanja za razgovor',
+        links: 'Veza s predmetom i razredom',
+      },
+      card: {
+        open: 'Otvori za štampu',
+        tests: 'Test · 3 nivoa',
+        coloring: 'Bojanka · A4',
+        books: 'Priručnik · A4',
+      },
       sectionEyebrow: 'Za štampu · A4 format',
       sectionTitle: 'Bojanke slova i slika, ćirilica, latinica i radni listovi',
       sectionText: 'Kompletna zbirka od 127 radnih listova, diferenciranih testova i tematskih bojanki spremnih za štampu na A4 formatu: testovi znanja za tri nivoa postignuća učenika (osnovni, srednji i napredni), tematske bojanke, slova abecede i azbuke, grafomotorika i matematika.',

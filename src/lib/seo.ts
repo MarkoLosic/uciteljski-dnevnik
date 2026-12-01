@@ -1,6 +1,7 @@
 import { siteConfig } from '../config/site';
 import type { Dictionary } from '../i18n/dictionaries';
 import type { GameId, WorksheetId } from '../games/ids';
+import type { WorksheetCategory } from '../games/categories';
 import type { CountryFrontmatter } from '../types/country';
 
 // Deli se između stranica (usePageMeta) i vite.config.ts (statični HTML po ruti, RSS),
@@ -35,6 +36,10 @@ export const pageMeta = {
   worksheets: (t: Dictionary): PageMetaText => ({
     title: t.games.worksheet.sectionTitle,
     description: t.games.worksheet.sectionText,
+  }),
+  worksheetCategory: (t: Dictionary, category: WorksheetCategory): PageMetaText => ({
+    title: t.games.worksheet.categories[category].title,
+    description: t.games.worksheet.categories[category].description,
   }),
   worksheet: (t: Dictionary, id: WorksheetId): PageMetaText => ({
     title: `${t.games.worksheet.eyebrow}: ${t.games.worksheet.sheets[id].title}`,

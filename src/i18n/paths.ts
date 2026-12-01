@@ -3,6 +3,7 @@ import { getPostBySlug } from '../lib/posts';
 import { getCountry } from '../lib/countries';
 import { isGameId, isWorksheetId, worksheetsFor } from '../games/ids';
 import { LEKTIRE_SLUG, hasLektire } from '../lektire/types';
+import { WORKSHEET_CATEGORY_SLUGS, categoryFromSlug, type WorksheetCategory } from '../games/categories';
 
 export function localeBase(locale: Locale): string {
   return locale === DEFAULT_LOCALE ? '' : `/${locale}`;
@@ -19,6 +20,8 @@ export function pathsFor(locale: Locale) {
     game: (id: string) => `${base}/${localeInfo[locale].gamesSlug}/${id}`,
     worksheets: `${base}/${localeInfo[locale].worksheetSlug}`,
     worksheet: (id: string) => `${base}/${localeInfo[locale].worksheetSlug}/${id}`,
+    worksheetCategory: (category: WorksheetCategory) =>
+      `${base}/${localeInfo[locale].worksheetSlug}/${WORKSHEET_CATEGORY_SLUGS[locale][category]}`,
     world: `${base}/${localeInfo[locale].worldSlug}`,
     country: (id: string) => `${base}/${localeInfo[locale].worldSlug}/${id}`,
     lektire: `${base}/${LEKTIRE_SLUG}`,
@@ -45,6 +48,8 @@ export function switchLocalePath(pathname: string, from: Locale, to: Locale): st
   const worksheetSlug = localeInfo[from].worksheetSlug;
   if (rest === `/${worksheetSlug}` || rest === '/bojanke') return target.worksheets;
   const directSheetMatch = new RegExp(`^/(?:${worksheetSlug}|bojanke)/([^/]+)$`).exec(rest);
+  const category = directSheetMatch ? categoryFromSlug(from, directSheetMatch[1]) : null;
+  if (category) return target.worksheetCategory(category);
   if (directSheetMatch) {
     const id = directSheetMatch[1];
     return isWorksheetId(id) && worksheetsFor(to).includes(id) ? target.worksheet(id) : target.worksheets;
@@ -94,6 +99,8 @@ export function alternatePathForLocale(pathname: string, from: Locale, to: Local
   const worksheetSlug = localeInfo[from].worksheetSlug;
   if (rest === `/${worksheetSlug}` || rest === '/bojanke') return target.worksheets;
   const directSheetMatch = new RegExp(`^/(?:${worksheetSlug}|bojanke)/([^/]+)$`).exec(rest);
+  const category = directSheetMatch ? categoryFromSlug(from, directSheetMatch[1]) : null;
+  if (category) return target.worksheetCategory(category);
   if (directSheetMatch) {
     const id = directSheetMatch[1];
     return isWorksheetId(id) && worksheetsFor(to).includes(id) ? target.worksheet(id) : null;

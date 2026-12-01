@@ -13,14 +13,22 @@ import { documentTitle, pageMeta, type PageMetaText } from './src/lib/seo';
 import {
   GAME_IDS,
   isWorksheetId,
+  WORKSHEET_GROUP_ORDER,
   WORKSHEET_GROUPS,
   WORKSHEET_IDS,
   WORKSHEET_LOCALES,
+  worksheetGroupOf,
   worksheetsFor,
   type GameId,
-  type WorksheetGroup,
   type WorksheetId,
 } from './src/games/ids';
+import {
+  WORKSHEET_CATEGORIES,
+  WORKSHEET_CATEGORY_IDS,
+  WORKSHEET_CATEGORY_SLUGS,
+  categoriesOf,
+  type WorksheetCategory,
+} from './src/games/categories';
 import type { PostFrontmatter } from './src/types/post';
 import { COUNTRY_FACTS, PISA_OECD_AVERAGE, type CountryFrontmatter } from './src/types/country';
 import { createElement } from 'react';
@@ -140,6 +148,7 @@ interface Page {
   country?: SourceCountry;
   gameId?: GameId;
   worksheetId?: WorksheetId;
+  worksheetCategory?: WorksheetCategory;
   image?: { src: string; alt: string }; // og:image i Google Image Sitemap (jpg/png)
 }
 
@@ -150,22 +159,16 @@ const gamesPath = (locale: Locale) => `${base(locale)}/${localeInfo[locale].game
 const worksheetsPath = (locale: Locale) => `${base(locale)}/${localeInfo[locale].worksheetSlug}`;
 const worldPath = (locale: Locale) => `${base(locale)}/${localeInfo[locale].worldSlug}`;
 
-const WORKSHEET_GROUP_ORDER: WorksheetGroup[] = [
-  'books',
-  'tests',
-  'coloring',
-  'time',
-  'writing',
-  'motor',
-  'math',
-  'logic',
-];
+const worksheetCategoryPath = (locale: Locale, category: WorksheetCategory) =>
+  `${worksheetsPath(locale)}/${WORKSHEET_CATEGORY_SLUGS[locale][category]}`;
 
-function worksheetGroupOf(id: WorksheetId): WorksheetGroup {
-  for (const g of WORKSHEET_GROUP_ORDER) {
-    if ((WORKSHEET_GROUPS[g] as readonly string[]).includes(id)) return g;
-  }
-  return 'math';
+// Alt tekst sličice lista: opis iz worksheetGuides ili naslov + uzrast.
+function worksheetImageAlt(locale: Locale, id: WorksheetId): string {
+  const ws = dictionaries[locale].games.worksheet;
+  const alt = ws.guides[id]?.imageAlt;
+  if (alt) return alt;
+  const age = ws.about[id]?.age;
+  return `${ws.sheets[id].title}${age ? ` (${age})` : ''} — ${ws.link}`;
 }
 
 // Ista stranica na svim jezicima čini jednu grupu; iz nje nastaju hreflang veze.
@@ -201,6 +204,14 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
       kind: 'worksheets',
       lastmod: siteConfig.copyrightUpdated,
     })),
+    ...WORKSHEET_CATEGORY_IDS.map((category) =>
+      everywhere((l) => ({
+        path: worksheetCategoryPath(l, category),
+        meta: pageMeta.worksheetCategory(t(l), category),
+        worksheetCategory: category,
+        lastmod: siteConfig.copyrightUpdated,
+      })),
+    ),
     ...WORKSHEET_IDS.map((id) =>
       everywhere(
         (l) => {
@@ -210,7 +221,7 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
             meta,
             worksheetId: id,
             lastmod: siteConfig.copyrightUpdated,
-            image: { src: worksheetOgImage(id), alt: meta.title ?? t(l).games.worksheet.sheets[id].title },
+            image: { src: worksheetOgImage(id), alt: worksheetImageAlt(l, id) },
           };
         },
         WORKSHEET_LOCALES[id],
@@ -387,6 +398,13 @@ interface RenderContext {
   worldSummaries: Partial<Record<Locale, string>>;
 }
 
+function categoryLinks(locale: Locale, categories: readonly WorksheetCategory[]): string {
+  const ws = dictionaries[locale].games.worksheet;
+  return categories
+    .map((c) => `<li><a href="${worksheetCategoryPath(locale, c)}">${escapeXml(ws.categories[c].title)}</a> — ${escapeXml(ws.categories[c].description)}</li>`)
+    .join('');
+}
+
 // Kompletan tekst i interni linkovi u #root za pretraživače i AI alate bez JS-a (Bing, ChatGPT, Perplexity, Claude).
 // React ga pri pokretanju zamijeni (createRoot), pa svaka stranica ima čist semantički HTML i sve <a href> veze.
 function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
@@ -526,7 +544,23 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
         .join('');
       return `<h2>${escapeXml(ws.groups[group])}</h2><ul>${list}</ul>`;
     }).join('');
-    return `<div class="${wrap}"><header class="mb-9 border-b border-line pb-8"><h1 class="${h1}">${escapeXml(ws.sectionTitle)}</h1><p class="${lead}">${escapeXml(ws.sectionText)}</p><p><a href="${gamesPath(locale)}">${escapeXml(t.nav.games)}</a> · <a href="/pripreme">${escapeXml(t.nav.pripreme)}</a></p></header><article class="prose">${sections}</article></div>`;
+    return `<div class="${wrap}"><header class="mb-9 border-b border-line pb-8"><h1 class="${h1}">${escapeXml(ws.sectionTitle)}</h1><p class="${lead}">${escapeXml(ws.sectionText)}</p><p><a href="${gamesPath(locale)}">${escapeXml(t.nav.games)}</a> · <a href="/pripreme">${escapeXml(t.nav.pripreme)}</a></p></header><nav aria-label="${escapeXml(ws.categoriesTitle)}"><h2>${escapeXml(ws.categoriesTitle)}</h2><ul>${categoryLinks(locale, WORKSHEET_CATEGORY_IDS)}</ul></nav><article class="prose">${sections}</article></div>`;
+  }
+
+  if (page.worksheetCategory) {
+    const category = page.worksheetCategory;
+    const ws = t.games.worksheet;
+    const text = ws.categories[category];
+    const allowed = new Set(worksheetsFor(locale));
+    const ids = WORKSHEET_CATEGORIES[category].filter((id) => allowed.has(id));
+    const list = ids
+      .map((id) => {
+        const about = ws.about[id];
+        return `<li><a href="${worksheetsPath(locale)}/${id}"><strong>${escapeXml(ws.sheets[id].title)}</strong></a>${about?.age ? ` (${escapeXml(about.age)})` : ''} — ${escapeXml(about?.text ?? ws.sheets[id].text)}</li>`;
+      })
+      .join('');
+    const others = WORKSHEET_CATEGORY_IDS.filter((c) => c !== category);
+    return `<div class="${wrap}"><p><a href="${worksheetsPath(locale)}">← ${escapeXml(ws.backToWorksheets)}</a></p><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(ws.sectionEyebrow)} · ${escapeXml(ws.sheetCount(ids.length))}</p><h1 class="${h1}">${escapeXml(text.title)}</h1>${text.intro.map((p) => `<p class="${lead}">${escapeXml(p)}</p>`).join('')}</header><article class="prose"><ul>${list}</ul><nav aria-label="${escapeXml(ws.categoriesTitle)}"><h2>${escapeXml(ws.categoriesTitle)}</h2><ul>${categoryLinks(locale, others)}</ul></nav></article></div>`;
   }
 
   if (page.worksheetId) {
@@ -543,7 +577,19 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
             .map((sid) => `<li><a href="${worksheetsPath(locale)}/${sid}">${escapeXml(ws.sheets[sid].title)}</a></li>`)
             .join('')}</ul>`
         : '';
-    return `<div class="${wrap}"><p><a href="${worksheetsPath(locale)}">← ${escapeXml(ws.backToWorksheets)}</a></p><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(ws.eyebrow)} · ${escapeXml(ws.groups[group])}${about?.age ? ` · ${escapeXml(ws.ageLabel)}: ${escapeXml(about.age)}` : ''}</p><h1 class="${h1}">${escapeXml(sheet.title)}</h1><p class="${lead}">${escapeXml(sheet.text)}</p></header><article class="prose">${about ? `<section><h2>${escapeXml(ws.aboutTitle)}</h2><p>${escapeXml(about.text)}</p></section>` : ''}<p><img src="${escapeXml(worksheetOgImage(id))}" alt="${escapeXml(sheet.title)}" loading="lazy" /></p><p>${escapeXml(ws.tip)}</p>${siblingsHtml}</article></div>`;
+    const guide = ws.guides[id];
+    const gl = ws.guideLabels;
+    const related = guide?.related.filter((rid) => rid !== id && allowed.has(rid)) ?? [];
+    const guideHtml = guide
+      ? `<section><h2>${escapeXml(gl.title)}</h2><h3>${escapeXml(gl.learn)}</h3><p>${escapeXml(guide.learn)}</p><h3>${escapeXml(gl.classroom)}</h3><p>${escapeXml(guide.classroom)}</p><h3>${escapeXml(gl.talk)}</h3><ul>${guide.talk.map((q) => `<li>${escapeXml(q)}</li>`).join('')}</ul><h3>${escapeXml(gl.links)}</h3><p>${escapeXml(guide.links)}</p>${
+          related.length > 0
+            ? `<ul>${related.map((rid) => `<li><a href="${worksheetsPath(locale)}/${rid}">${escapeXml(ws.sheets[rid].title)}</a></li>`).join('')}</ul>`
+            : ''
+        }</section>`
+      : '';
+    const cats = categoriesOf(id);
+    const catsHtml = cats.length > 0 ? `<nav aria-label="${escapeXml(ws.categoriesTitle)}"><h2>${escapeXml(ws.categoriesTitle)}</h2><ul>${categoryLinks(locale, cats)}</ul></nav>` : '';
+    return `<div class="${wrap}"><p><a href="${worksheetsPath(locale)}">← ${escapeXml(ws.backToWorksheets)}</a></p><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(ws.eyebrow)} · ${escapeXml(ws.groups[group])}${about?.age ? ` · ${escapeXml(ws.ageLabel)}: ${escapeXml(about.age)}` : ''}</p><h1 class="${h1}">${escapeXml(sheet.title)}</h1><p class="${lead}">${escapeXml(sheet.text)}</p></header><article class="prose">${about ? `<section><h2>${escapeXml(ws.aboutTitle)}</h2><p>${escapeXml(about.text)}</p></section>` : ''}<p><img src="${escapeXml(worksheetOgImage(id))}" alt="${escapeXml(worksheetImageAlt(locale, id))}" loading="lazy" /></p><p>${escapeXml(ws.tip)}</p>${guideHtml}${catsHtml}${siblingsHtml}</article></div>`;
   }
 
   if (page.kind === 'games') {
@@ -635,6 +681,8 @@ function breadcrumbLd(locale: Locale, page: Page): unknown | null {
     crumbs.push([t.nav.blog, `${base(locale)}/blog`], [page.article.title, page.path]);
   } else if (page.country) {
     crumbs.push([t.nav.world, worldPath(locale)], [page.country.name, page.path]);
+  } else if (page.worksheetCategory) {
+    crumbs.push([t.nav.worksheets, worksheetsPath(locale)], [t.games.worksheet.categories[page.worksheetCategory].title, page.path]);
   } else if (page.worksheetId) {
     crumbs.push([t.nav.worksheets, worksheetsPath(locale)], [t.games.worksheet.sheets[page.worksheetId].title, page.path]);
   } else if (page.gameId) {
@@ -732,6 +780,27 @@ function structuredData(locale: Locale, page: Page, url: string, ctx: RenderCont
       about: { '@type': 'Country', name: c.name },
       author: person(locale),
       citation: c.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
+    });
+    return items;
+  }
+
+  if (page.worksheetCategory) {
+    const allowed = new Set(worksheetsFor(locale));
+    const ids = WORKSHEET_CATEGORIES[page.worksheetCategory].filter((id) => allowed.has(id));
+    items.push({
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: page.meta.title ?? siteConfig.name,
+      description: page.meta.description,
+      url,
+      inLanguage,
+      isAccessibleForFree: true,
+      author: person(locale),
+      hasPart: ids.map((id) => ({
+        '@type': 'LearningResource',
+        name: t.games.worksheet.sheets[id].title,
+        url: `${siteConfig.url}${worksheetsPath(locale)}/${id}`,
+      })),
     });
     return items;
   }
@@ -950,6 +1019,10 @@ function buildLlmsFiles(posts: SourcePost[], countries: SourceCountry[], jedinic
     `## A4 radni listovi, bojanke, vježbanke i diferencirani testovi (${WORKSHEET_IDS.length} izdanja)`,
     '',
     `- [Svi A4 radni listovi i bojanke za štampu](${siteConfig.url}/radni-listovi): Besplatni materijali za predškolce i učenike od 1. do 5. razreda.`,
+    ...WORKSHEET_CATEGORY_IDS.map((c) => {
+      const cat = dictionaries.sr.games.worksheet.categories[c];
+      return `- [${cat.title}](${siteConfig.url}${worksheetCategoryPath('sr', c)}): ${cat.description}`;
+    }),
     `- [Vježbam kod kuće — matematika za 2. razred (vježbanka od 16 strana)](${siteConfig.url}/radni-listovi/homeWorkbookMath2)`,
     `- [Kako nastaje priča — priručnik kreativnog pisanja za 3–5. razred](${siteConfig.url}/radni-listovi/writingHandbookLatin)`,
     ...testLines,

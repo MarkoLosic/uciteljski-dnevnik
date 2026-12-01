@@ -8,6 +8,7 @@ import { LOCALES, localeInfo } from './i18n/config';
 import { LocaleProvider } from './i18n/LocaleContext';
 import { localeBase } from './i18n/paths';
 import { LEKTIRE_SLUG, hasLektire } from './lektire/types';
+import { WORKSHEET_CATEGORY_IDS, WORKSHEET_CATEGORY_SLUGS } from './games/categories';
 
 // Članak (react-markdown), O meni, igre/radni listovi i Škole u svetu su zasebni chunk-ovi — ne usporavaju početnu i listu.
 const BlogPost = lazy(() => import('./pages/BlogPost'));
@@ -16,6 +17,7 @@ const Games = lazy(() => import('./pages/Games'));
 const GamePlay = lazy(() => import('./pages/GamePlay'));
 const WorksheetsPage = lazy(() => import('./pages/WorksheetsPage'));
 const Worksheet = lazy(() => import('./pages/Worksheet'));
+const WorksheetCategoryPage = lazy(() => import('./pages/WorksheetCategoryPage'));
 const World = lazy(() => import('./pages/World'));
 const Country = lazy(() => import('./pages/Country'));
 const Lektire = lazy(() => import('./pages/Lektire'));
@@ -42,6 +44,14 @@ export default function App() {
           <Route path="blog/:slug" element={<BlogPost />} />
           <Route path={localeInfo[locale].aboutSlug} element={<About />} />
           <Route path={localeInfo[locale].worksheetSlug} element={<WorksheetsPage />} />
+          {/* Statične rute tema imaju prednost nad :sheetId (slugovi sa crticom, id-jevi listova camelCase). */}
+          {WORKSHEET_CATEGORY_IDS.map((category) => (
+            <Route
+              key={category}
+              path={`${localeInfo[locale].worksheetSlug}/${WORKSHEET_CATEGORY_SLUGS[locale][category]}`}
+              element={<WorksheetCategoryPage category={category} />}
+            />
+          ))}
           <Route path={`${localeInfo[locale].worksheetSlug}/:sheetId`} element={<Worksheet />} />
           <Route path="bojanke" element={<WorksheetsPage />} />
           <Route path="bojanke/:sheetId" element={<Worksheet />} />
