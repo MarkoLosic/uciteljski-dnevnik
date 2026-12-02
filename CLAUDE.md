@@ -575,6 +575,7 @@ Globalno `:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px
 
 - Struktura: `<Header />` + `<main><ErrorBoundary key={pathname}><Suspense><Outlet /></Suspense></ErrorBoundary></main>` + `<Footer />`.
 - Greška pri iscrtavanju (ili neuspelo učitavanje chunk-a posle deploy-a) prikazuje `t.error` sa dugmetom „Osveži stranicu“ umesto belog ekrana.
+- Neuspjelo učitavanje chunk-a (tab otvoren prije novog deploy-a traži fajl sa starim hash-om) prvo hvata `vite:preloadError` u `main.tsx` i jednom sam osvježi stranicu (zaštita od petlje: `sessionStorage`, 10 s); tek ako ni to ne pomogne, vidi se `t.error`.
 - `<main>` ima `min-h-screen` da footer bude na dnu.
 - Sadrži `<ScrollToTop />` i `<BackToTop />` (tekst `t.backToTop`).
 
