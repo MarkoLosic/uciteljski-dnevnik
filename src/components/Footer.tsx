@@ -14,6 +14,7 @@ export default function Footer() {
   const { social } = siteConfig;
   const external = [
     { label: 'LinkedIn', href: social.linkedin },
+    { label: 'GitHub', href: social.github },
   ].filter((link) => link.href);
 
   return (

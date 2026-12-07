@@ -22,7 +22,7 @@ export function validateFrontmatter(data: unknown, filename: string): PostFrontm
   };
 
   if (typeof data !== 'object' || data === null) fail('frontmatter nedostaje');
-  const { title, date, excerpt, category } = data as Record<string, unknown>;
+  const { title, date, updated, excerpt, category } = data as Record<string, unknown>;
 
   if (typeof title !== 'string') fail('"title" nedostaje ili nije tekst');
   const t = title as string;
@@ -35,13 +35,23 @@ export function validateFrontmatter(data: unknown, filename: string): PostFrontm
   if (Number.isNaN(new Date(d).getTime())) fail(`"date" nije ispravan datum (${d})`);
   if (d > todayIso()) fail(`"date" je u budućnosti (${d})`);
 
+  let u: string | undefined;
+  if (updated !== undefined) {
+    if (updated instanceof Date) fail('"updated" mora biti pod navodnicima, npr. updated: "2026-12-07"');
+    if (typeof updated !== 'string' || !ISO_DATE.test(updated)) fail('"updated" mora biti u formatu YYYY-MM-DD');
+    u = updated as string;
+    if (Number.isNaN(new Date(u).getTime())) fail(`"updated" nije ispravan datum (${u})`);
+    if (u < d) fail(`"updated" (${u}) je prije datuma objave (${d})`);
+    if (u > todayIso()) fail(`"updated" je u budućnosti (${u})`);
+  }
+
   if (typeof excerpt !== 'string') fail('"excerpt" nedostaje ili nije tekst');
   const e = excerpt as string;
   if (e.length < 80 || e.length > 200) fail(`"excerpt" mora imati 80–200 karaktera (ima ${e.length})`);
 
   if (!isCategory(category)) fail(`"category" mora biti jedna od: ${CATEGORIES.join(', ')}`);
 
-  return { title: t, date: d, excerpt: e, category: category as Category };
+  return { title: t, date: d, ...(u ? { updated: u } : {}), excerpt: e, category: category as Category };
 }
 
 // ~200 reči u minuti; računa se pri buildu da tekst članka ne bi morao biti u glavnom paketu.

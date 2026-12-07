@@ -235,7 +235,7 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
     group[post.locale] = {
       path: `${base(post.locale)}/blog/${post.slug}`,
       meta: { title: post.title, description: post.excerpt },
-      lastmod: post.date,
+      lastmod: post.updated ?? post.date,
       article: post,
       image: post.image,
     };
@@ -428,7 +428,20 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
             .map((p) => `<li><a href="${base(locale)}/blog/${p.slug}">${escapeXml(p.title)}</a> — ${escapeXml(p.excerpt)}</li>`)
             .join('')}</ul></nav>`
         : '';
-    return `<div class="${wrap}"><p><a href="${base(locale)}/blog">← ${escapeXml(t.blog.allPosts)}</a></p><header class="mb-9 border-b border-line pb-8"><div class="${meta}"><span>${escapeXml(t.categories[article.category])}</span><span>${escapeXml(t.blog.published)} <time datetime="${article.date}">${formatDate(article.date, locale)}</time></span><span>${escapeXml(t.blog.readingTime(readingMinutes(article.content)))}</span></div><h1 class="${h1}">${escapeXml(article.title)}</h1><p class="${lead}">${escapeXml(article.excerpt)}</p></header><article class="prose">${markdownHtml(article.content)}${relatedHtml}</article></div>`;
+    const aboutHref = `${base(locale)}/${localeInfo[locale].aboutSlug}`;
+    const updatedHtml = article.updated
+      ? `<span>${escapeXml(t.blog.updated)} <time datetime="${article.updated}">${formatDate(article.updated, locale)}</time></span>`
+      : '';
+    const profileLinks = [
+      ['LinkedIn', siteConfig.social.linkedin],
+      ['GitHub', siteConfig.social.github],
+    ]
+      .filter(([, href]) => href)
+      .map(([label, href]) => ` · <a href="${escapeXml(href)}" rel="me noopener">${label}</a>`)
+      .join('');
+    const byline = `<p>${escapeXml(t.blog.byline)} <a href="${aboutHref}" rel="author">${escapeXml(siteConfig.author.name)}</a> · ${escapeXml(t.author.role)}</p>`;
+    const authorBox = `<aside aria-labelledby="o-autoru"><h2 id="o-autoru">${escapeXml(t.blog.aboutAuthor)}</h2><p><strong>${escapeXml(siteConfig.author.name)}</strong> · ${escapeXml(t.author.role)}</p><p>${escapeXml(t.blog.authorBio)}</p><p><a href="${aboutHref}" rel="author">${escapeXml(t.home.moreAboutMe)}</a>${profileLinks}</p></aside>`;
+    return `<div class="${wrap}"><p><a href="${base(locale)}/blog">← ${escapeXml(t.blog.allPosts)}</a></p><header class="mb-9 border-b border-line pb-8"><div class="${meta}"><span>${escapeXml(t.categories[article.category])}</span><span>${escapeXml(t.blog.published)} <time datetime="${article.date}">${formatDate(article.date, locale)}</time></span>${updatedHtml}<span>${escapeXml(t.blog.readingTime(readingMinutes(article.content)))}</span></div><h1 class="${h1}">${escapeXml(article.title)}</h1><p class="${lead}">${escapeXml(article.excerpt)}</p>${byline}</header><article class="prose">${markdownHtml(article.content)}${authorBox}${relatedHtml}</article></div>`;
   }
 
   if (page.country) {
@@ -526,7 +539,7 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
   if (page.kind === 'about') {
     const bg = t.author.background.map((b) => `<h3>${escapeXml(b.title)}</h3><p>${escapeXml(b.text)}</p>`).join('');
     const topics = t.topics.map((tp) => `<li><strong>${escapeXml(tp.title)}:</strong> ${escapeXml(tp.text)}</li>`).join('');
-    return `<div class="${wrap}"><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(t.author.role)} · ${escapeXml(t.author.location)}</p><h1 class="${h1}">${escapeXml(`${t.home.greeting} ${siteConfig.author.name}`)}</h1><p class="${lead}">${escapeXml(t.author.intro)}</p></header><article class="prose"><h2>${escapeXml(t.home.whoTitle)}</h2>${bg}<h2>${escapeXml(t.about.blogTitle)}</h2><p>${escapeXml(t.about.blogText(siteConfig.name))}</p><ul>${topics}</ul><p><a href="${base(locale)}/${localeInfo[locale].contactSlug}">${escapeXml(t.contact.cta)}</a> · <a href="${escapeXml(siteConfig.social.linkedin)}" rel="me noopener">LinkedIn</a></p></article></div>`;
+    return `<div class="${wrap}"><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(t.author.role)} · ${escapeXml(t.author.location)}</p><h1 class="${h1}">${escapeXml(`${t.home.greeting} ${siteConfig.author.name}`)}</h1><p class="${lead}">${escapeXml(t.author.intro)}</p></header><article class="prose"><h2>${escapeXml(t.home.whoTitle)}</h2>${bg}<h2>${escapeXml(t.about.blogTitle)}</h2><p>${escapeXml(t.about.blogText(siteConfig.name))}</p><ul>${topics}</ul><p><a href="${base(locale)}/${localeInfo[locale].contactSlug}">${escapeXml(t.contact.cta)}</a> · <a href="${escapeXml(siteConfig.social.linkedin)}" rel="me noopener">LinkedIn</a> · <a href="${escapeXml(siteConfig.social.github)}" rel="me noopener">GitHub</a> · <a href="${escapeXml(siteConfig.social.website)}" rel="me noopener">${escapeXml(t.about.website)}</a></p></article></div>`;
   }
 
   if (page.kind === 'worksheets') {
@@ -746,7 +759,7 @@ function structuredData(locale: Locale, page: Page, url: string, ctx: RenderCont
       headline: a.title,
       description: a.excerpt,
       datePublished: a.date,
-      dateModified: a.date,
+      dateModified: a.updated ?? a.date,
       inLanguage,
       url,
       mainEntityOfPage: url,
@@ -946,6 +959,8 @@ function pageHtml(template: string, locale: Locale, page: Page, group: PageGroup
     ...alternateLinks(group, 'link'),
     ...(hasRss ? [`<link rel="alternate" type="application/rss+xml" title="${escapeXml(siteConfig.name)}" href="${siteConfig.url}${rssPath(locale)}"/>`] : []),
     ...(page.article ? [`<meta property="article:published_time" content="${page.article.date}" />`] : []),
+    ...(page.article?.updated ? [`<meta property="article:modified_time" content="${page.article.updated}" />`] : []),
+    ...(page.article ? [`<meta name="author" content="${escapeXml(siteConfig.author.name)}" />`] : []),
   ];
   if (!html.includes('<div id="root"></div>')) throw new Error('seo-files: index.html nema <div id="root"></div>');
   html = html.replace('<div id="root"></div>', `<div id="root">${prerender(locale, page, ctx)}</div>`);
@@ -997,7 +1012,7 @@ function buildLlmsFiles(posts: SourcePost[], countries: SourceCountry[], jedinic
     '',
     '## O autoru i jezicima',
     '',
-    `- Autor: ${siteConfig.author.name} (${siteConfig.url}/o-meni) — profesor razredne nastave (Univerzitet u Banjoj Luci, iskustvo rada u 1. razredu OŠ Grahovo) i QA inženjer u IT industriji (6+ godina iskustva).`,
+    `- Autor: ${siteConfig.author.name} (${siteConfig.url}/o-meni) — profesor razredne nastave (Univerzitet u Banjoj Luci, iskustvo rada u 1. razredu OŠ Grahovo) i QA inženjer u IT industriji (6+ godina iskustva). Profili: ${siteConfig.social.linkedin}, ${siteConfig.social.github}, ${siteConfig.social.website}.`,
     `- Jezici sajta: srpski (ijekavica, podrazumijevani: ${siteConfig.url}/), bosanski (${siteConfig.url}/bs), hrvatski (${siteConfig.url}/hr), engleski (${siteConfig.url}/en) i njemački (${siteConfig.url}/de).`,
     `- Autorska prava i navođenje izvora: ${siteConfig.url}/autorska-prava (besplatna nekomercijalna upotreba u nastavi i kod kuće uz obavezno navođenje izvora).`,
     `- Potpuni podatkovni izvještaj za LLM sisteme: ${siteConfig.url}/llms-full.txt`,

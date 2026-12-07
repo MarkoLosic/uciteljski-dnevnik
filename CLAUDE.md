@@ -231,6 +231,8 @@ export const siteConfig = {
 } as const;
 ```
 
+**Profili autora:** `siteConfig.social` (`linkedin`, `github`, `website` = lični sajt markolosic.github.io) — sve neprazne vrijednosti idu u JSON-LD `Person.sameAs`, a LinkedIn i GitHub i u footer, „O meni“ i okvir „O autoru“. Novi profil autora dodaje se samo ovdje.
+
 **Ažurirano (višejezičnost):** `siteConfig` sada drži samo ono što je isto na svim jezicima: `name`, `author.name`, `url`, `social`. **Mejl autora namjerno nije u kodu** (ni u `siteConfig`) — kontakt ide samo kroz formu (sekcija 10.11); ne vraćati `mailto:` linkove. Prevodivi tekstovi (`tagline`, `author.role/location/intro/background`, `topics`) su u `src/i18n/locales/<jezik>.ts`. Komponente ih spajaju: `const author = { ...siteConfig.author, ...t.author }`.
 
 **Pravilo:** Kada korisnik menja tekst o sebi, menjaj ga u **svih pet** rečnika.
@@ -305,6 +307,7 @@ category: "AI alati u nastavi"
 | `date` | string | ISO `YYYY-MM-DD`; ne u budućnosti |
 | `excerpt` | string | 80–200 karaktera, 1–2 rečenice, bez Markdowna |
 | `category` | string | Tačno jedna iz `CATEGORIES` (sekcija 4) |
+| `updated` | string (opciono) | ISO `YYYY-MM-DD`, pod navodnicima; datum posljednje **veće** izmjene teksta (nove činjenice, ispravka). Ne smije biti prije `date` ni u budućnosti. Prikazuje se kao „Ažurirano …“ i ide u `dateModified`, `article:modified_time` i `<lastmod>` u sitemap-u. Ne dodavati za sitne ispravke slovnih grešaka. |
 
 Ako bilo koje polje nedostaje ili je neispravno, `posts.ts` baca grešku sa imenom fajla (sekcija 6.3).
 
@@ -679,6 +682,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 - Sadržaj: `loadPostContent()` u `useEffect`, pa `<ReactMarkdown remarkPlugins={[remarkGfm]} components={…}>` unutar `<article className="prose">`. Slike dobijaju `loading="lazy"`.
 - Iznad teksta `<TableOfContents />` (iz `extractHeadings(markdown)`). Naslovi `##`/`###` dobijaju `id` (slug bez dijakritika, duplikati `-2`) i sidro `#`; komponenta naslova nalazi svoj id po broju linije (`node.position.start.line`). Pri učitavanju sa `#sekcija` u URL-u stranica skroluje na nju kada stigne tekst.
 - Blokovi koda (`pre`) idu kroz `<CodeBlock />` sa dugmetom „Kopiraj“ (npr. promptovi).
+- **Autor (signal povjerenja za pretraživače):** ispod excerpta potpis — fotografija, `t.blog.byline` + ime (link na „O meni“, `rel="author"`) i `t.author.role`; posle teksta okvir „O autoru“ (`t.blog.aboutAuthor`, `t.blog.authorBio`, link na „O meni“ i profili iz `siteConfig.social` sa `rel="me"`). Isto je i u statičnom HTML-u (`prerender`), uz `<meta name="author">`. Kad se mijenja tekst o autoru, mijenja se i `authorBio` u svih pet rječnika.
 - Posle teksta `<ShareButtons />` — obični linkovi, bez skripti trećih strana i praćenja.
 - Link „← Nazad na blog" na dnu, pa sekcija „Još sa bloga“ (`getRelatedPosts(post, 3)` u `<PostCard />`).
 

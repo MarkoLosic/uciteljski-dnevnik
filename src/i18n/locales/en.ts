@@ -236,6 +236,11 @@ export const en: Dictionary = {
     allPosts: 'All articles',
     readMore: 'Read more',
     published: 'Published',
+    updated: 'Updated',
+    byline: 'By',
+    aboutAuthor: 'About the author',
+    authorBio:
+      'A qualified primary school teacher (University of Banja Luka) and a QA engineer with more than six years in IT. Marko writes about the classroom, education research and technology in teaching, and always cites the sources the articles rely on.',
     backToBlog: 'Back to the blog',
     emptyTitle: 'No articles yet',
     emptyMessage: 'The first articles are on their way. Check back soon!',
@@ -267,6 +272,7 @@ export const en: Dictionary = {
     contactEyebrow: 'Contact',
     contactTitle: 'Get in touch',
     contactText: 'Questions, suggestions, an idea for a topic or just a hello — I’m happy to reply.',
+    website: 'Personal website',
     location: 'Location',
   },
   games: {

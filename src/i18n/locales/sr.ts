@@ -240,6 +240,11 @@ export const sr = {
     allPosts: 'Svi članci',
     readMore: 'Pročitaj više',
     published: 'Objavljeno',
+    updated: 'Ažurirano',
+    byline: 'Autor',
+    aboutAuthor: 'O autoru',
+    authorBio:
+      'Profesor razredne nastave po struci (Univerzitet u Banjoj Luci) i QA inženjer sa više od šest godina iskustva u IT-u. Piše o učionici, istraživanjima u obrazovanju i tehnologiji u nastavi i uvijek navodi izvore na koje se oslanja.',
     backToBlog: 'Nazad na blog',
     emptyTitle: 'Još nema članaka',
     emptyMessage: 'Prvi članci su u pripremi. Navratite uskoro!',
@@ -271,6 +276,7 @@ export const sr = {
     contactEyebrow: 'Kontakt',
     contactTitle: 'Javite se',
     contactText: 'Pitanja, predlozi, ideja za temu ili samo pozdrav — rado odgovaram.',
+    website: 'Lični sajt',
     location: 'Lokacija',
   },
   games: {

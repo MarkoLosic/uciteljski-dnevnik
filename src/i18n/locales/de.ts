@@ -236,6 +236,11 @@ export const de: Dictionary = {
     allPosts: 'Alle Artikel',
     readMore: 'Weiterlesen',
     published: 'Veröffentlicht am',
+    updated: 'Aktualisiert am',
+    byline: 'Von',
+    aboutAuthor: 'Über den Autor',
+    authorBio:
+      'Ausgebildeter Grundschullehrer (Universität Banja Luka) und QA-Ingenieur mit mehr als sechs Jahren Erfahrung in der IT. Marko Lošić schreibt über den Unterricht, Bildungsforschung und Technologie in der Schule und nennt stets die Quellen, auf die sich die Artikel stützen.',
     backToBlog: 'Zurück zum Blog',
     emptyTitle: 'Noch keine Artikel',
     emptyMessage: 'Die ersten Artikel sind in Arbeit. Schauen Sie bald wieder vorbei!',
@@ -267,6 +272,7 @@ export const de: Dictionary = {
     contactEyebrow: 'Kontakt',
     contactTitle: 'Schreiben Sie mir',
     contactText: 'Fragen, Vorschläge, eine Themenidee oder einfach ein Hallo — ich antworte gern.',
+    website: 'Persönliche Website',
     location: 'Ort',
   },
   games: {

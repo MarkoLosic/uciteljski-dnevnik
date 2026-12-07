@@ -24,6 +24,7 @@ export interface PostMeta {
   locale: Locale; // iz imena foldera: content/posts/<jezik>/
   title: string;
   date: string; // ISO format: "YYYY-MM-DD"
+  updated?: string; // datum posljednje veće izmjene (opciono, ≥ date)
   excerpt: string;
   category: Category;
   readingMinutes: number; // procena iz broja reči (vite.config.ts)
@@ -33,6 +34,7 @@ export interface PostMeta {
 export interface PostFrontmatter {
   title: string;
   date: string;
+  updated?: string;
   excerpt: string;
   category: Category;
 }

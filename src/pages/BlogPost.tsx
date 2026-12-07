@@ -7,7 +7,7 @@ import { formatDate } from '../lib/formatDate';
 import CategoryBadge from '../components/CategoryBadge';
 import CodeBlock from '../components/CodeBlock';
 import EmptyState from '../components/EmptyState';
-import Icon from '../components/Icon';
+import Icon, { type IconName } from '../components/Icon';
 import PostCard from '../components/PostCard';
 import ShareButtons from '../components/ShareButtons';
 import TableOfContents from '../components/TableOfContents';
@@ -17,6 +17,15 @@ import { useLocale } from '../i18n/LocaleContext';
 import { usePageMeta } from '../lib/usePageMeta';
 
 type HeadingTag = 'h2' | 'h3';
+
+const AUTHOR_PHOTO = '/slike/marko-losic.jpg';
+
+const AUTHOR_PROFILES = (
+  [
+    { label: 'LinkedIn', href: siteConfig.social.linkedin, icon: 'linkedin' },
+    { label: 'GitHub', href: siteConfig.social.github, icon: 'github' },
+  ] satisfies { label: string; href: string; icon: IconName }[]
+).filter(({ href }) => href.length > 0);
 
 function buildComponents(headings: Heading[], anchorLabel: (title: string) => string): Components {
   const byLine = new Map(headings.map((h) => [h.line, h]));
@@ -110,6 +119,16 @@ export default function BlogPost() {
             <span>
               {t.blog.published} <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
             </span>
+            {post.updated && (
+              <>
+                <span aria-hidden="true" className="max-sm:hidden">
+                  ·
+                </span>
+                <span>
+                  {t.blog.updated} <time dateTime={post.updated}>{formatDate(post.updated, locale)}</time>
+                </span>
+              </>
+            )}
             <span aria-hidden="true" className="max-sm:hidden">
               ·
             </span>
@@ -119,6 +138,23 @@ export default function BlogPost() {
             {post.title}
           </h1>
           <p className="text-[clamp(16.5px,1.6vw,19px)] text-muted">{post.excerpt}</p>
+          <div className="mt-6 flex items-center gap-3">
+            <img
+              src={AUTHOR_PHOTO}
+              alt=""
+              width={44}
+              height={44}
+              className="h-11 w-11 flex-none rounded-full border border-line object-cover"
+            />
+            <p className="text-[14.5px] leading-snug">
+              <span className="text-muted">{t.blog.byline} </span>
+              <Link to={paths.about} rel="author" className="focus-ring rounded font-semibold hover:text-accent">
+                {siteConfig.author.name}
+              </Link>
+              <br />
+              <span className="text-muted">{t.author.role}</span>
+            </p>
+          </div>
         </header>
 
         <TableOfContents headings={headings} />
@@ -130,6 +166,42 @@ export default function BlogPost() {
             </ReactMarkdown>
           )}
         </article>
+
+        <aside aria-labelledby="o-autoru" className="card mt-12 flex gap-5 max-sm:flex-col">
+          <img
+            src={AUTHOR_PHOTO}
+            alt={siteConfig.author.name}
+            width={80}
+            height={80}
+            loading="lazy"
+            className="h-20 w-20 flex-none rounded-full border border-line object-cover"
+          />
+          <div>
+            <h2 id="o-autoru" className="eyebrow">
+              {t.blog.aboutAuthor}
+            </h2>
+            <p className="font-head text-[20px] font-bold">{siteConfig.author.name}</p>
+            <p className="mb-3 text-[14.5px] text-muted">{t.author.role}</p>
+            <p className="text-[15.5px] text-muted">{t.blog.authorBio}</p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14.5px] font-medium">
+              <Link to={paths.about} rel="author" className="focus-ring inline-flex items-center gap-1.5 rounded text-accent">
+                {t.home.moreAboutMe}
+                <Icon name="arrow" size={16} />
+              </Link>
+              {AUTHOR_PROFILES.map(({ label, href, icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  rel="me noopener"
+                  className="focus-ring inline-flex items-center gap-1.5 rounded text-muted hover:text-accent"
+                >
+                  <Icon name={icon} size={16} />
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </aside>
 
         <ShareButtons title={post.title} url={`${siteConfig.url}${paths.post(post.slug)}`} />
 

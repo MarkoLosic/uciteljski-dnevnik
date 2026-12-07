@@ -238,6 +238,11 @@ export const hr: Dictionary = {
     allPosts: 'Svi članci',
     readMore: 'Pročitaj više',
     published: 'Objavljeno',
+    updated: 'Ažurirano',
+    byline: 'Autor',
+    aboutAuthor: 'O autoru',
+    authorBio:
+      'Učitelj razredne nastave po struci (Sveučilište u Banjoj Luci) i QA inženjer s više od šest godina iskustva u IT-u. Piše o učionici, istraživanjima u obrazovanju i tehnologiji u nastavi te uvijek navodi izvore na koje se oslanja.',
     backToBlog: 'Natrag na blog',
     emptyTitle: 'Još nema članaka',
     emptyMessage: 'Prvi članci su u pripremi. Navratite uskoro!',
@@ -269,6 +274,7 @@ export const hr: Dictionary = {
     contactEyebrow: 'Kontakt',
     contactTitle: 'Javite se',
     contactText: 'Pitanja, prijedlozi, ideja za temu ili samo pozdrav — rado odgovaram.',
+    website: 'Osobna stranica',
     location: 'Lokacija',
   },
   games: {

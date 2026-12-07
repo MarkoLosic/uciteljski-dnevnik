@@ -25,11 +25,14 @@ export default function About() {
   const socialLinks = (
     [
       { label: 'LinkedIn', href: social.linkedin, icon: 'linkedin' },
+      { label: 'GitHub', href: social.github, icon: 'github' },
     ] satisfies { label: string; href: string; icon: IconName }[]
   ).filter(({ href }) => href.length > 0);
 
   const contactItems: { label: string; text: string; href: string }[] = [
     { label: 'LinkedIn', text: 'linkedin.com/in/markološić', href: social.linkedin },
+    { label: 'GitHub', text: 'github.com/markolosic', href: social.github },
+    { label: t.about.website, text: 'markolosic.github.io', href: social.website },
     { label: t.about.location, text: author.location, href: '' },
   ].filter(({ label, href }) => label === t.about.location || href.length > 0);
 
