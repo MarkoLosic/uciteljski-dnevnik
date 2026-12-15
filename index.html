@@ -16,6 +16,10 @@
           t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         }
         document.documentElement.dataset.theme = t;
+        // Animacije početne strane (src/components/Motion.tsx) samo bez „smanji pokrete“.
+        if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          document.documentElement.classList.add('has-motion');
+        }
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

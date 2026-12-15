@@ -6,9 +6,11 @@ import ScrollToTop from './ScrollToTop';
 import BackToTop from './BackToTop';
 import ErrorBoundary from './ErrorBoundary';
 import { useLocale } from '../i18n/LocaleContext';
+import { useSmoothScroll } from '../lib/motion';
 
 export default function Layout() {
   const { pathname } = useLocation();
+  useSmoothScroll();
 
   return (
     <>

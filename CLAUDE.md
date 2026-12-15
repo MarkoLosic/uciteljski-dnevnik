@@ -140,7 +140,8 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── QrCode.tsx         # SVG QR kod (crno na bijelom), koristi ga zaglavlje radnog lista
     │   ├── CountryCode.tsx    # dvoslovna oznaka zemlje (umesto emoji zastave)
     │   ├── ResultsTable.tsx   # tabela PISA / TIMSS / PIRLS + prosek OECD-a
-    │   └── WorksheetCard.tsx  # kartica radnog lista (katalog i tematske stranice)
+    │   ├── WorksheetCard.tsx  # kartica radnog lista (katalog i tematske stranice)
+    │   └── Motion.tsx         # animacije: MaskWords, Reveal, WordLight, CountUp, Statue, StackCards, FooterMark (sekcija 8.9)
     ├── pages/
     │   ├── Home.tsx           # početna
     │   ├── BlogList.tsx       # lista članaka
@@ -182,6 +183,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── frontmatter.ts     # validateFrontmatter, readingMinutes (deli se sa vite.config.ts)
     │   ├── seo.ts             # documentTitle, pageMeta.* — naslov/opis stranica (deli se sa vite.config.ts)
     │   ├── usePageMeta.ts     # naslov, opis, Open Graph i canonical po stranici
+    │   ├── motion.ts          # motionEnabled, useInView, useScrollFrame (jedan listener skrola za sve animacije)
     │   ├── headings.ts        # extractHeadings, slugifyHeading — id-jevi naslova za sadržaj i sidra
     │   ├── qr.ts              # encodeQr — QR kod bez biblioteke (bajt mod, nivo M, verzije 1–10)
     │   ├── clipboard.ts       # copyText (Clipboard API + rezervna varijanta)
@@ -566,6 +568,16 @@ Testirati na: 375px, 768px, 1024px, 1440px. (Headless Chrome ne ide ispod ~500px
 
 Klasa `.prose` je **sopstvena** (u `index.css`, prati `blog.css` sa originala) — `@tailwindcss/typography` se ne koristi (uklonjen). U `BlogPost.tsx`: `<article className="prose">`. Pokriva naslove, liste (marker u akcentu), citate, kod, slike, tabele, liste zadataka.
 
+### 8.9. Animacije (uzor: techx.rs)
+
+- Bez biblioteka (ne GSAP): CSS prelazi + `IntersectionObserver` + jedan zajednički `requestAnimationFrame` listener skrola (`useScrollFrame` u `src/lib/motion.ts`). Komponente su u `src/components/Motion.tsx`, stilovi u `index.css` (blok „Pokret“).
+- Inline skripta u `index.html` dodaje `html.has-motion` samo ako nije uključeno „smanji pokrete“. **Skrivena početna stanja pišu se samo pod `html.has-motion`** — bez JS-a i uz smanjene pokrete sve je odmah vidljivo, a hookovi ne rade ništa.
+- Efekti: `MaskWords` (riječi naslova izlaze iz maske; `trigger="mount"` za hero, inače pri ulasku u ekran), `Reveal` (izranja 40px), `WordLight` (riječi izjave se pale dok se skroluje), `CountUp` (broj na početku teksta broji od nule; čitač ekrana čita konačnu vrijednost), `Statue` (kamena skulptura iz `public/slike/statue/`: izroni iz tame pri ulasku u ekran + paralaksa pri skrolu), `StackCards` (sticky kartice: nova se ispravlja iz nagiba, prethodna se smanjuje i tamni), `FooterMark` (veliki potpis u podnožju, slovo po slovo + svjetlo). Hero ima paralaksu naslova i sjaj (`hero-halo`), a meni u zaglavlju „rolanje“ teksta (`nav-roll`).
+- **Glatki skrol** (`useSmoothScroll` u `motion.ts`, poziva ga `Layout`; zamjena za Lenis): točkić/touchpad pomjera cilj, stranica ga sustiže vremenski vezanim lerp-om (`scrollTo` sa `behavior: 'instant'`). Ne dira dodir, tastaturu, traku, Ctrl + točkić (zum) ni elemente koji sami skroluju (meni, tabele); čim stranicu pomjeri nešto drugo (npr. `scrollTo` iz koda), petlja staje i prepušta mu.
+- **Skulpture** (`public/slike/statue/<ime>-{800,1400}.webp`; sova u heroju, „stubovi“ uz izjavu, po jedna u svakoj kartici stubova): autorove AI slike (2048×1360, kamen na crnom), kojima je crna pozadina pretvorena u providnu, pa rade u obje teme bez `mix-blend-mode`. Maska = pozadina povezana sa ivicom slike (flood fill), pa tamne sjene unutar predmeta ostaju neprovidne: `magick in.jpg \( +clone -colorspace gray -threshold 2.5% -morphology Open Disk:4 -morphology Close Disk:4 -bordercolor black -border 1 -fill red -draw "color 0,0 floodfill" -shave 1x1 -fill black -opaque red -fill white +opaque black -morphology Erode Disk:2 -blur 0x2.4 \) -alpha off -compose copy_opacity -composite out.png`, pa `-resize 800x`/`1400x` u WebP (`-quality 82 -define webp:alpha-quality=90`). Nova skulptura: ime u `StatueName` (`Motion.tsx`). Ne koristiti tuđe slike (npr. sa techx.rs).
+- Easing je `--ease-expo` (≈ GSAP expo.out). Stilovi se pri skrolu pišu direktno u `style`, bez React state-a.
+- Animacije su za sada na početnoj, u zaglavlju i podnožju; ostale stranice mogu koristiti iste komponente.
+
 ### 8.7. Fokus stanja (a11y)
 
 Globalno `:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }`; utility `focus-ring` daje isto na elementima koji to eksplicitno traže.
@@ -657,6 +669,8 @@ interface EmptyStateProps {
 ## 10. Stranice — detaljne specifikacije
 
 ### 10.1. `Home.tsx`
+
+**Ažurirano (dizajn po uzoru na techx.rs, sekcija 8.9):** hero preko cijelog ekrana (bedž, veliki naslov `heroTitleBefore` + `heroTitleHighlight` riječ po riječ, oznake `heroTags` u zagradama, dugmad, „[ Skroluj ↓ ]“ = `scrollHint`) → traka sa 4 brojke (`stats`, `CountUp`) → izjava `statementBefore` + `statementHighlight` (`WordLight`) uz `heroLead` → stubovi (`pillars`) kao `StackCards`, svaki sa svojom skulpturom (`pillarStatues`, isti redoslijed kao `t.home.pillars`) → razredi → koraci → blog (sve sa `Reveal`/`MaskWords`). Opis ispod je stari raspored.
 
 Redosled sekcija (lično predstavljanje pa blog):
 - Hero: „Zdravo, ja sam {author.name}" (h1), ispod `author.role`, pa `author.intro`, dugmad „Pročitaj blog" → `/blog` i „Više o meni" → `/o-meni`, fotografija autora u „blob" okviru (`public/slike/marko-losic.jpg`).

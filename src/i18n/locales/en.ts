@@ -96,6 +96,10 @@ export const en: Dictionary = {
     blogEyebrow: '04 — From Teaching Practice',
     blogTitle: 'Latest articles for teachers',
     heroBadge: 'Primary Teaching Hub · Grades 1 to 5',
+    heroTags: ['Grades 1–5', 'RS and FBiH', 'Banja Luka, BiH'],
+    scrollHint: 'Scroll',
+    statementBefore: 'Less paperwork, more time for children. ',
+    statementHighlight: 'Everything for the school day in one place.',
     heroTitleBefore: 'A place built to help teachers in ',
     heroTitleHighlight: 'everyday school work',
     heroLead:

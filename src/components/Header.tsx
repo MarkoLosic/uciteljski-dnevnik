@@ -93,23 +93,23 @@ export default function Header() {
                 {external ? (
                   <a
                     href={to}
-                    className="focus-ring block rounded-full px-3 py-1.5 whitespace-nowrap text-[13.5px] font-medium text-muted transition-colors hover:bg-surface-2 hover:text-ink"
+                    className="nav-roll focus-ring rounded-full px-3 py-1.5 whitespace-nowrap text-[13.5px] font-medium text-muted transition-colors hover:bg-surface-2 hover:text-ink"
                   >
-                    {label}
+                    <NavRollText label={label} />
                   </a>
                 ) : (
                   <NavLink
                     to={to}
                     end={to === paths.home}
                     className={({ isActive }) =>
-                      `focus-ring block rounded-full px-3 py-1.5 whitespace-nowrap text-[13.5px] font-medium transition-colors ${
+                      `nav-roll focus-ring rounded-full px-3 py-1.5 whitespace-nowrap text-[13.5px] font-medium transition-colors ${
                         isActive
                           ? 'bg-surface-2 text-ink shadow-[inset_0_0_0_1px_var(--border)]'
                           : 'text-muted hover:bg-surface-2 hover:text-ink'
                       }`
                     }
                   >
-                    {label}
+                    <NavRollText label={label} />
                   </NavLink>
                 )}
               </li>
@@ -221,6 +221,25 @@ export default function Header() {
           </nav>
         </div>
       )}
+    </>
+  );
+}
+
+/** Pri prelasku mišem tekst se „zarola“ nagore i pojavi se kopija u akcentnoj boji (stil u index.css). */
+function NavRollText({ label }: { label: string }) {
+  return (
+    <>
+      <span className="invisible" aria-hidden="true">
+        {label}
+      </span>
+      <span className="nav-roll-clip">
+        <span className="nav-roll-track">
+          <span>{label}</span>
+          <span className="text-accent" aria-hidden="true">
+            {label}
+          </span>
+        </span>
+      </span>
     </>
   );
 }

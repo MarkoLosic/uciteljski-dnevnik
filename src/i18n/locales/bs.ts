@@ -98,6 +98,10 @@ export const bs: Dictionary = {
     blogEyebrow: '04 — Iz učiteljske prakse',
     blogTitle: 'Najnoviji članci za učitelje',
     heroBadge: 'Portal za učitelje i razrednu nastavu · 1–5. razred osnovne škole',
+    heroTags: ['1–5. razred', 'RS i FBiH', 'Banja Luka, BiH'],
+    scrollHint: 'Skrolaj',
+    statementBefore: 'Manje papirologije, više vremena za djecu. ',
+    statementHighlight: 'Sve za školski dan na jednom mjestu.',
     heroTitleBefore: 'Mjesto koje učiteljima olakšava ',
     heroTitleHighlight: 'svakodnevni rad u školi',
     heroLead:

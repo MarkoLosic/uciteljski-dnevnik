@@ -96,6 +96,10 @@ export const de: Dictionary = {
     blogEyebrow: '04 — Aus der Unterrichtspraxis',
     blogTitle: 'aktuelle Artikel für Lehrkräfte',
     heroBadge: 'Portal für Grundschullehrkräfte · 1. bis 5. Klasse',
+    heroTags: ['Klassen 1–5', 'RS und FBiH', 'Banja Luka, BiH'],
+    scrollHint: 'Scrollen',
+    statementBefore: 'Weniger Papierkram, mehr Zeit für die Kinder. ',
+    statementHighlight: 'Alles für den Schultag an einem Ort.',
     heroTitleBefore: 'Ein Ort, der Lehrkräften die ',
     heroTitleHighlight: 'tägliche Arbeit in der Schule erleichtert',
     heroLead:
