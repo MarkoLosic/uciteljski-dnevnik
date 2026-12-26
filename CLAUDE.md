@@ -87,7 +87,9 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
 ├── tsconfig.json              # app (src/), referencira tsconfig.node.json
 ├── tsconfig.node.json         # vite.config.ts + deljeni validator
 ├── vite.config.ts             # pluginovi markdown-posts (vidi 6) i seo-files (sitemap.xml, robots.txt, RSS, HTML po ruti — vidi 12)
+├── lastmod.json               # otisak sadržaja + datum po stranici, za <lastmod> (pravi ga build, komituje se — vidi 12)
 ├── plugins/
+│   ├── lastmod.ts             # računanje otiska i evidencija datuma
 │   └── pripremeStranice.ts    # statične stranice priprema: /pripreme/<slug>, po razredu i predmetu (vidi 10.8)
 ├── scripts/
 │   ├── provjeri-zadatke.mjs   # validacija zadataka u banci priprema
@@ -164,6 +166,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── thumbnails.ts      # WORKSHEET_THUMBNAILS — sličice listova (kartice + og:image, deli se sa vite.config.ts)
     │   ├── registry.ts        # GameId → komponenta, ikona, boja kartice, veštine
     │   ├── shared.tsx         # toyHex, shuffle, ShapeIcon, RoundDots, useShake, useDragDrop
+    │   ├── figures.ts         # PATHS, FIGURES, MAZES — dijele ih igra i njen radni list (bez koda za browser)
     │   ├── things.ts          # sličice (lucide) za pamćenje, brojanje, veličine
     │   ├── worksheets.tsx     # 21 radni list: igre na papiru, predpisanje, pisanje, brojevi, logika
     │   ├── wildAnimals.tsx    # bojanka „Divlje životinje“ (14 strana, naši SVG crteži)
@@ -807,9 +810,10 @@ Redosled sekcija (lično predstavljanje pa blog):
 - Naslov i opis stranica su u `src/lib/seo.ts` (`pageMeta.home(t)`, `pageMeta.game(t, id)`…) i koriste ih i stranice i `vite.config.ts`. Nova stranica → dodaj `pageMeta.*` i grupu u `pageGroups()`.
 - Radni listovi su na `paths.worksheet(id)` (`/radni-listovi/<id>`, en `/en/worksheets/<id>`…); stare adrese `/igre/radni-listovi/*` i `/bojanke/*` trajno (301) preusmjerava `vercel.json`. `/pripreme/admin.html` ima `noindex` (meta + `X-Robots-Tag`).
 - Plugin `seo-files` u `vite.config.ts` pri `npm run build` iz `pageGroups()` (jezici, slugovi, igre, radni listovi, članci, zemlje) pravi:
-  - `sitemap.xml` (Sitemap Index koji ukazuje na `sitemap-stranice.xml`, `sitemap-radni-listovi.xml` sa `<image:image>` oznakama za Google Slike i `sitemap-pripreme.xml` sa `<lastmod>` datumom), `robots.txt`, te `llms.txt` i `llms-full.txt` (GEO indeks sajta za AI pretraživače);
+  - `sitemap.xml` (Sitemap Index koji ukazuje na `sitemap-stranice.xml`, `sitemap-radni-listovi.xml` sa `<image:image>` oznakama za Google Slike i `sitemap-pripreme.xml`), `robots.txt`, te `llms.txt` i `llms-full.txt` (GEO indeks sajta za AI pretraživače);
   - RSS po jeziku: `/rss.xml`, `/en/rss.xml`… (samo jezici sa člancima);
   - **statični HTML po ruti** (`dist/<putanja>/index.html`): kopija `index.html` sa pravim `lang`, `<title>`, description, `og:*`, canonical, `hreflang` linkovima i RSS linkom; za članak `og:type=article`, `article:published_time` i `og:image` = prva slika iz teksta, a za svaki radni list `og:image` iz `worksheetOgImage(id)`. Vercel prvo služi statične fajlove, pa tek onda SPA rewrite — zato pregledi linkova (Viber, Facebook, WhatsApp) vide naslov, opis i sličicu baš te stranice. Ako se promeni `index.html`, regexi u `pageHtml()` moraju i dalje da nađu tagove (inače build pada).
+- **`<lastmod>` se mijenja samo kad se promijeni sadržaj stranice.** Članak (`updated ?? date`), zemlja i lektire (`checked`) i „Autorska prava“ (`copyrightUpdated`) koriste datum iz sadržaja. Sve ostale stranice, radni listovi i pripreme koriste `lastmod.json`: `npm run build` izračuna otisak sadržaja (tekst stranice; za list i sam crtež i slike; za pripremu njeni podaci i zadaci) i upiše današnji datum samo tamo gdje se otisak promijenio. **Posle izmjene sadržaja pokreni build i komituj `lastmod.json`.** Na Vercelu (`CI`/`VERCEL`) fajl se samo čita: izmijenjena stranica bez zapisa ide u sitemap bez `<lastmod>`, uz upozorenje u logu. Ne koristiti `mtime`, git istoriju ni datum builda (Vercel klonira repo iznova i plitko). `worksheets.tsx` i fajlovi koje uvozi izvršavaju se i u Node-u, pa ne smiju uvoziti ništa sa `import.meta.glob` (npr. `LocaleContext`).
 - Domen: `https://www.učiteljskidnevnik.online`, u kodu uvijek kao punycode `https://www.xn--uiteljskidnevnik-s7b.online` (sitemap, canonical i og:* moraju biti ASCII). Bez `www` i `http` preusmjerava Vercel; stara adresa `uciteljski-dnevnik-roan.vercel.app` trajno (301) preusmjerava na domen (`vercel.json`, uslov `has: host`). Ako se domen promeni, menja se u `siteConfig.url`, `index.html` i `pripreme/index.html` (`og:url`, `og:image`, `canonical`) i u preusmjeravanju u `vercel.json`. Dok je `siteConfig.url` placeholder (`example.`), sitemap se ne pravi.
 - Slika za deljenje linkova: `public/slike/og-slika.jpg` (1200×630), postavljena u `index.html`.
 - **Tekst u statičnom HTML-u:** `prerender()` u `vite.config.ts` upisuje u `#root` kompletan sadržaj i interne linkove za sve vrste stranica (početna, lista bloga, pojedinačni članak, katalog i pojedinačni radni listovi sa sekcijom „O ovom listu“, igre, „O meni“, „Lektire“, „Autorska prava“, „Škole u svijetu“ sa uporednim tabelama i zaključcima, te kompletne činjenice, PISA/TIMSS/PIRLS rezultate i izvore svake zemlje). To omogućava pretraživačima i AI alatima koji ne izvršavaju JS (Bing, ChatGPT, Perplexity, Claude) da pročitaju cijeli sajt i prate sve interne veze; React ga pri pokretanju zamijeni (`createRoot`, ne `hydrateRoot`).

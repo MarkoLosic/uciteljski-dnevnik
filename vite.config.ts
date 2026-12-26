@@ -31,7 +31,7 @@ import {
 } from './src/games/categories';
 import type { PostFrontmatter } from './src/types/post';
 import { COUNTRY_FACTS, PISA_OECD_AVERAGE, type CountryFrontmatter } from './src/types/country';
-import { createElement } from 'react';
+import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -39,6 +39,9 @@ import { formatDate } from './src/lib/formatDate';
 import { worksheetOgImage } from './src/games/thumbnails';
 import { LEKTIRE } from './src/lektire';
 import { LEKTIRE_LOCALES, LEKTIRE_RAZREDI, LEKTIRE_SISTEMI, LEKTIRE_SLUG, type Djelo } from './src/lektire/types';
+import { worksheets } from './src/games/worksheets';
+import { WORKSHEET_PACKS } from './src/games/packs';
+import { crtezZaOtisak, tekstIzHtml, ucitajLastmod } from './plugins/lastmod';
 import { napraviStranicePriprema, ucitajPripreme, type Priprema, type StranicaPripreme } from './plugins/pripremeStranice';
 
 // gray-matter zavisi od Node-ovog Buffer-a, pa frontmatter parsiramo ovde (u Node-u),
@@ -142,7 +145,7 @@ type PageKind = 'home' | 'blog' | 'about' | 'lektire' | 'copyright' | 'contact' 
 interface Page {
   path: string;
   meta: PageMetaText;
-  lastmod?: string;
+  lastmod?: string; // datum iz samog sadržaja; bez njega ga računa seo-files iz otiska (lastmod.json)
   kind?: PageKind;
   article?: SourcePost;
   country?: SourceCountry;
@@ -177,17 +180,10 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
   const everywhere = (page: (locale: Locale) => Page, locales: readonly Locale[] = LOCALES): PageGroup =>
     Object.fromEntries(locales.map((locale) => [locale, page(locale)]));
   const t = (locale: Locale) => dictionaries[locale];
-  const latestPostDate = (locale: Locale) => posts.find((p) => p.locale === locale)?.date;
-  const latestCountryDate = (locale: Locale) =>
-    countries
-      .filter((c) => c.locale === locale)
-      .map((c) => c.checked)
-      .sort()
-      .at(-1);
 
   const groups: PageGroup[] = [
-    everywhere((l) => ({ path: base(l) || '/', meta: pageMeta.home(t(l)), kind: 'home', lastmod: latestPostDate(l) })),
-    everywhere((l) => ({ path: `${base(l)}/blog`, meta: pageMeta.blog(t(l)), kind: 'blog', lastmod: latestPostDate(l) })),
+    everywhere((l) => ({ path: base(l) || '/', meta: pageMeta.home(t(l)), kind: 'home' })),
+    everywhere((l) => ({ path: `${base(l)}/blog`, meta: pageMeta.blog(t(l)), kind: 'blog' })),
     everywhere((l) => ({ path: `${base(l)}/${localeInfo[l].aboutSlug}`, meta: pageMeta.about(t(l)), kind: 'about' })),
     everywhere((l) => ({
       path: `${base(l)}/${localeInfo[l].copyrightSlug}`,
@@ -202,14 +198,12 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
       path: worksheetsPath(l),
       meta: pageMeta.worksheets(t(l)),
       kind: 'worksheets',
-      lastmod: siteConfig.copyrightUpdated,
     })),
     ...WORKSHEET_CATEGORY_IDS.map((category) =>
       everywhere((l) => ({
         path: worksheetCategoryPath(l, category),
         meta: pageMeta.worksheetCategory(t(l), category),
         worksheetCategory: category,
-        lastmod: siteConfig.copyrightUpdated,
       })),
     ),
     ...WORKSHEET_IDS.map((id) =>
@@ -220,7 +214,6 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
             path: `${worksheetsPath(l)}/${id}`,
             meta,
             worksheetId: id,
-            lastmod: siteConfig.copyrightUpdated,
             image: { src: worksheetOgImage(id), alt: worksheetImageAlt(l, id) },
           };
         },
@@ -250,7 +243,7 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
   // Škole u svetu: samo jezici koji imaju bar jednu zemlju.
   const worldLocales = LOCALES.filter((l) => countries.some((c) => c.locale === l));
   if (worldLocales.length > 0) {
-    groups.push(everywhere((l) => ({ path: worldPath(l), meta: pageMeta.world(t(l)), kind: 'world', lastmod: latestCountryDate(l) }), worldLocales));
+    groups.push(everywhere((l) => ({ path: worldPath(l), meta: pageMeta.world(t(l)), kind: 'world' }), worldLocales));
   }
   const byCountry = new Map<string, PageGroup>();
   for (const country of countries) {
@@ -315,22 +308,25 @@ function urlSetXml(groups: PageGroup[]): string {
   ].join('\n');
 }
 
-function extraSitemapXml(paths: string[], lastmod: string): string {
+function extraSitemapXml(pages: { path: string; lastmod?: string }[]): string {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...paths.map((p) => `  <url>\n    <loc>${siteConfig.url}${p}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`),
+    ...pages.map(
+      (p) => `  <url>\n    <loc>${siteConfig.url}${p.path}</loc>\n${p.lastmod ? `    <lastmod>${p.lastmod}</lastmod>\n` : ''}  </url>`,
+    ),
     '</urlset>',
     '',
   ].join('\n');
 }
 
-function sitemapIndexXml(files: { name: string; lastmod: string }[]): string {
+function sitemapIndexXml(files: { name: string; lastmod?: string }[]): string {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...files.map(
-      ({ name, lastmod }) => `  <sitemap>\n    <loc>${siteConfig.url}/${name}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>`,
+      ({ name, lastmod }) =>
+        `  <sitemap>\n    <loc>${siteConfig.url}/${name}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}  </sitemap>`,
     ),
     '</sitemapindex>',
     '',
@@ -1089,6 +1085,22 @@ function buildLlmsFiles(posts: SourcePost[], countries: SourceCountry[], jedinic
   return { short, full };
 }
 
+// Šta čini sadržaj stranice (za lastmod). Kod radnog lista to su njegovi tekstovi i sam crtež, bez linkova na srodne
+// listove; kod ostalih stranica cijeli tekst iz prerender().
+function pageContent(locale: Locale, page: Page, ctx: RenderContext): unknown {
+  const id = page.worksheetId;
+  if (!id) return [page.meta, tekstIzHtml(prerender(locale, page, ctx))];
+  const t = dictionaries[locale];
+  const ws = t.games.worksheet;
+  const sheetCtx = { alphabet: ws.alphabet, colorNames: t.games.colorNames, labels: ws.labels, ws };
+  const sheets = [...worksheets[id](sheetCtx), ...(WORKSHEET_PACKS[id] ?? []).map((sid) => worksheets[sid](sheetCtx)[0])];
+  const html = sheets.map((sheet) => renderToStaticMarkup(createElement(Fragment, null, sheet))).join('');
+  return [ws.sheets[id], ws.about[id], ws.guides[id], crtezZaOtisak(html, path.resolve(__dirname, 'public'))];
+}
+
+const latest = (dates: (string | undefined)[]): string | undefined =>
+  dates.filter((d): d is string => Boolean(d)).sort().at(-1);
+
 // robots.txt, sitemap indeks i pod-mape, llms.txt, RSS po jeziku i statični HTML po ruti.
 function seoFiles(): Plugin {
   const placeholder = siteConfig.url.includes('example.');
@@ -1141,25 +1153,38 @@ function seoFiles(): Plugin {
       } else {
         const pageOnlyGroups = groups.filter((g) => !Object.values(g).some((p) => p?.worksheetId));
         const worksheetGroups = groups.filter((g) => Object.values(g).some((p) => p?.worksheetId));
-        const latestPageMod =
-          posts[0]?.date ?? siteConfig.copyrightUpdated;
-        const pripremeMod = fs.existsSync(path.join(pripremeSrc, 'podaci.js'))
-          ? fs.statSync(path.join(pripremeSrc, 'podaci.js')).mtime.toISOString().slice(0, 10)
-          : siteConfig.copyrightUpdated;
+        const upis = !process.env.CI && !process.env.VERCEL;
+        const evidencija = ucitajLastmod(path.resolve(__dirname, 'lastmod.json'), upis);
+        const ctx: RenderContext = { posts, countries, worldSummaries };
+        for (const [locale, page] of groups.flatMap(groupEntries)) {
+          page.lastmod ??= evidencija.datum(page.path, pageContent(locale, page, ctx));
+        }
+        const pripremePages = pripreme.map((p) => ({ path: p.path, lastmod: evidencija.datum(p.path, p.sadrzaj) }));
+        const izmijenjene = evidencija.zavrsi();
+        if (izmijenjene.length > 0) {
+          this.warn(
+            `lastmod.json: izmijenjen sadržaj ${izmijenjene.length} stranica (npr. ${izmijenjene.slice(0, 3).join(', ')}). ` +
+              (upis
+                ? 'Datumi su upisani — komituj lastmod.json.'
+                : 'Te stranice su u sitemap-u bez <lastmod>; pokreni `npm run build` lokalno i komituj lastmod.json.'),
+          );
+        }
+        const latestOf = (list: PageGroup[]) => latest(list.flatMap(groupEntries).map(([, page]) => page.lastmod));
 
-        const childSitemaps: { name: string; lastmod: string }[] = [
-          { name: 'sitemap-stranice.xml', lastmod: latestPageMod },
-          { name: 'sitemap-radni-listovi.xml', lastmod: siteConfig.copyrightUpdated },
+        const childSitemaps: { name: string; lastmod?: string }[] = [
+          { name: 'sitemap-stranice.xml', lastmod: latestOf(pageOnlyGroups) },
+          { name: 'sitemap-radni-listovi.xml', lastmod: latestOf(worksheetGroups) },
         ];
         this.emitFile({ type: 'asset', fileName: 'sitemap-stranice.xml', source: urlSetXml(pageOnlyGroups) });
         this.emitFile({ type: 'asset', fileName: 'sitemap-radni-listovi.xml', source: urlSetXml(worksheetGroups) });
 
         if (pripreme.length > 0) {
+          const pripremeMod = latest(pripremePages.map((p) => p.lastmod));
           childSitemaps.push({ name: 'sitemap-pripreme.xml', lastmod: pripremeMod });
           this.emitFile({
             type: 'asset',
             fileName: 'sitemap-pripreme.xml',
-            source: extraSitemapXml(['/pripreme', ...pripreme.map((p) => p.path)], pripremeMod),
+            source: extraSitemapXml([{ path: '/pripreme', lastmod: pripremeMod }, ...pripremePages]),
           });
         }
 

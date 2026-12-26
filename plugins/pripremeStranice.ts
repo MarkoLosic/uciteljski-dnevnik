@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { siteConfig } from '../src/config/site';
+import { tekstIzHtml } from './lastmod';
 
 export interface Priprema {
   id: number;
@@ -45,6 +46,7 @@ interface Banka {
 export interface StranicaPripreme {
   path: string;
   html: string;
+  sadrzaj: unknown; // ono od čega zavisi lastmod
 }
 
 const PREDMETI: Record<string, { slug: string; kratko: string }> = {
@@ -142,6 +144,7 @@ interface Stranica {
   opis: string;
   mrvice: [string, string][]; // [naziv, putanja]; posljednja = trenutna stranica
   sadrzaj: string;
+  zaLastmod?: unknown; // bez ovoga: tekst iz sadrzaj
   ld?: unknown;
 }
 
@@ -443,6 +446,8 @@ ${ostale}`;
       [j.naziv, pripremaPutanja(j)],
     ],
     sadrzaj,
+    // Bez linkova na susjedne časove i prateće listove: njihova izmjena nije izmjena ove pripreme.
+    zaLastmod: [j, zadaci && NIVOI.map(([k]) => zadaci[k].lista)],
     ld: {
       '@context': 'https://schema.org',
       '@type': 'LearningResource',
@@ -588,5 +593,9 @@ export function napraviStranicePriprema(dir: string): StranicaPripreme[] {
       }
     }
   }
-  return stranice.map((s) => ({ path: s.putanja, html: stranicaHtml(okvir, s) }));
+  return stranice.map((s) => ({
+    path: s.putanja,
+    html: stranicaHtml(okvir, s),
+    sadrzaj: s.zaLastmod ?? tekstIzHtml(s.sadrzaj),
+  }));
 }

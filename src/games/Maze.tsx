@@ -1,14 +1,8 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { Carrot, Rabbit } from 'lucide-react';
 import { useLocale } from '../i18n/LocaleContext';
+import { MAZES } from './figures';
 import { RoundDots, toyHex, type GameProps } from './shared';
-
-// S = zec, E = šargarepa, # = živa ograda, . = staza
-export const MAZES = [
-  ['S...#', '###.#', '#...#', '#.###', '#...E'],
-  ['S.#...', '.##.#.', '....#.', '#.###.', '#.....', '###.#E'],
-  ['S.....#', '#####.#', '...#..#', '.#.#.##', '.#.....', '.#####E'],
-];
 
 interface Cell {
   r: number;

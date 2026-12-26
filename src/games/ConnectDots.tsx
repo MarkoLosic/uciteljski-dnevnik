@@ -1,13 +1,7 @@
 import { useState, type KeyboardEvent } from 'react';
 import { useLocale } from '../i18n/LocaleContext';
-import { RoundDots, toyHex, useShake, type GameProps } from './shared';
-
-// Svaki oblik je zatvoren poligon; tačke se spajaju redom 1 → N, pa nazad na 1.
-export const FIGURES: { points: [number, number][]; color: string }[] = [
-  { points: [[200, 30], [320, 150], [200, 270], [80, 150]], color: toyHex.orange },
-  { points: [[200, 35], [325, 135], [325, 265], [75, 265], [75, 135]], color: toyHex.red },
-  { points: [[55, 150], [150, 70], [265, 120], [345, 55], [345, 245], [265, 180], [150, 230]], color: toyHex.blue },
-];
+import { FIGURES } from './figures';
+import { RoundDots, useShake, type GameProps } from './shared';
 
 export default function ConnectDots({ onWin }: GameProps) {
   const { t } = useLocale();

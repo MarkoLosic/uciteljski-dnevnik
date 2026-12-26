@@ -68,9 +68,7 @@ import {
 import type { Shape, ToyColor, WorksheetId } from './ids';
 import type { Dictionary } from '../i18n/dictionaries';
 import { shapePaths, toyHex } from './shared';
-import { PATHS } from './Trace';
-import { FIGURES } from './ConnectDots';
-import { MAZES } from './Maze';
+import { FIGURES, MAZES, PATHS } from './figures';
 import { homeWorkbookMath2Pages } from './workbook';
 import { writingHandbookPages } from './writingHandbook';
 import { winterBreakPackPages } from './packs';
