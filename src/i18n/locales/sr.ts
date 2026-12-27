@@ -1,5 +1,6 @@
 import { slavicPlural } from '../plural';
 import type { Category } from '../../types/post';
+import { subjectSheets } from '../subjectSheets';
 import { worksheetAboutSr } from '../worksheetAbout/sr';
 import { worksheetCategoriesSr } from '../worksheetCategories/sr';
 import { worksheetGuidesSr } from '../worksheetGuides/sr';
@@ -44,7 +45,7 @@ export const sr = {
     pripremeBadge: '1–5. razred',
     worksheets: 'Bojanke i listovi',
     worksheetsShort: 'Bojanke',
-    worksheetsBadge: '127 listova',
+    worksheetsBadge: '177 listova',
     games: 'Edukativne igre',
     gamesShort: 'Igre', // na telefonu, gdje nema mjesta za pun naziv
     gamesBadge: '12 igara',
@@ -399,6 +400,10 @@ export const sr = {
           math: 'Matematika',
           logic: 'Logika i pažnja',
           time: 'Vrijeme i sat',
+          language: 'Srpski jezik',
+          art: 'Likovna kultura',
+          music: 'Muzička kultura',
+          world: 'Svijet oko nas',
         },
       },
       groupCount: (group: WorksheetGroup, n: number) =>
@@ -420,7 +425,7 @@ export const sr = {
       },
       sectionEyebrow: 'Za štampu · A4 format',
       sectionTitle: 'Bojanke slova i slika, ćirilica, latinica i radni listovi',
-      sectionText: 'Kompletna zbirka od 127 radnih listova, diferenciranih testova i tematskih bojanki spremnih za štampu na A4 formatu: testovi znanja za tri nivoa postignuća učenika (osnovni, srednji i napredni), tematske bojanke, slova azbuke i abecede, grafomotorika i matematika.',
+      sectionText: 'Kompletna zbirka od 177 radnih listova, diferenciranih testova i tematskih bojanki spremnih za štampu na A4 formatu: testovi znanja za tri nivoa postignuća učenika (osnovni, srednji i napredni), tematske bojanke, slova azbuke i abecede, grafomotorika, matematika, srpski jezik, likovna i muzička kultura i svijet oko nas.',
       alphabet: ['A a', 'B b', 'C c', 'Č č', 'Ć ć', 'D d', 'Dž dž', 'Đ đ', 'E e', 'F f', 'G g', 'H h', 'I i', 'J j', 'K k', 'L l', 'Lj lj', 'M m', 'N n', 'Nj nj', 'O o', 'P p', 'R r', 'S s', 'Š š', 'T t', 'U u', 'V v', 'Z z', 'Ž ž'],
       groups: {
         books: 'Priručnici i vježbanke za štampu (više strana, sa planom i rješenjima)',
@@ -431,6 +436,10 @@ export const sr = {
         math: 'Brojevi i računanje',
         logic: 'Logika i pažnja',
         time: 'Spoznaja vremena — sat, dijelovi dana, dani, mjeseci i godišnja doba',
+        language: 'Srpski jezik — gramatika, pravopis, čitanje i sastavi',
+        art: 'Likovna kultura — boje, linije, šare i portret',
+        music: 'Muzička kultura — note, ritam i instrumenti',
+        world: 'Svijet oko nas — tijelo, biljke, životinje, voda i ogledi',
       } satisfies Record<WorksheetGroup, string>,
       labels: {
         dayParts: {
@@ -775,6 +784,7 @@ export const sr = {
           title: 'Diferencirani test: Čitanje sa razumijevanjem (3 nivoa znanja)',
           text: 'Diferencirani test razumijevanja pročitanog teksta: I nivo (glavni likovi i mjesto radnje), II nivo (hronološki redoslijed događaja i uzroci), III nivo (glavna poruka basne i lični stav).',
         },
+        ...subjectSheets,
         testMultiplicationDivision: {
           title: 'Diferencirani test: Množenje i dijeljenje (3 nivoa znanja)',
           text: 'Diferencirana provjera operacija: I nivo (osnovna tablica do 5), II nivo (tablica do 10, redoslijed operacija i poređenje), III nivo (jednačine sa nepoznatim činiocem i tekstualni zadatak).',

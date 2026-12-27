@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Clock, Gamepad2, GraduationCap, Palette, Printer } from 'lucide-react';
+import { BookOpen, Brush, Clock, Gamepad2, GraduationCap, Languages, Leaf, Music, Palette, Printer } from 'lucide-react';
 import Icon from '../components/Icon';
 import { useLocale } from '../i18n/LocaleContext';
 import { WORKSHEET_GROUP_ORDER, WORKSHEET_GROUPS, worksheetsFor, type WorksheetGroup } from '../games/ids';
@@ -99,6 +99,10 @@ export default function WorksheetsPage() {
               {group === 'tests' && <GraduationCap aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
               {group === 'coloring' && <Palette aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
               {group === 'time' && <Clock aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
+              {group === 'language' && <Languages aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
+              {group === 'world' && <Leaf aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
+              {group === 'art' && <Brush aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
+              {group === 'music' && <Music aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
               {filter.groups[group]} ({count})
             </button>
           );
@@ -119,6 +123,10 @@ export default function WorksheetsPage() {
                   {group === 'tests' && <GraduationCap aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />}
                   {group === 'coloring' && <Palette aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />}
                   {group === 'time' && <Clock aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />}
+                  {group === 'language' && <Languages aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />}
+                  {group === 'world' && <Leaf aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />}
+                  {group === 'art' && <Brush aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />}
+                  {group === 'music' && <Music aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />}
                   {g.worksheet.groups[group]}
                 </h2>
                 <span className="font-mono text-xs font-semibold text-muted">

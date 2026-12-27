@@ -1,6 +1,7 @@
 import type { WorksheetGroup } from '../../games/ids';
 import { slavicPlural } from '../plural';
 import type { Dictionary } from './sr';
+import { subjectSheets } from '../subjectSheets';
 import { worksheetAboutHr } from '../worksheetAbout/hr';
 import { worksheetCategoriesHr } from '../worksheetCategories/hr';
 import { worksheetGuidesHr } from '../worksheetGuides/hr';
@@ -396,6 +397,10 @@ export const hr: Dictionary = {
           math: 'Matematika',
           logic: 'Logika i pažnja',
           time: 'Vrijeme i sat',
+          language: 'Jezik',
+          art: 'Likovna kultura',
+          music: 'Glazbena kultura',
+          world: 'Priroda i društvo',
         },
       },
       groupCount: (group: WorksheetGroup, n: number) =>
@@ -428,6 +433,10 @@ export const hr: Dictionary = {
         math: 'Brojevi i računanje',
         logic: 'Logika i pažnja',
         time: 'Snalaženje u vremenu — sat, dijelovi dana, dani, mjeseci i godišnja doba',
+        language: 'Jezik',
+        art: 'Likovna kultura',
+        music: 'Glazbena kultura',
+        world: 'Priroda i društvo',
       },
       labels: {
         dayParts: {
@@ -772,6 +781,7 @@ export const hr: Dictionary = {
           title: 'Diferencirani ispit: Čitanje s razumijevanjem (3 razine znanja)',
           text: 'Diferencirana provjera razumijevanja pročitanog teksta: I razina (glavni likovi i mjesto radnje), II razina (kronološki redoslijed događaja i uzroci), III razina (glavna poruka basne i osobni stav).',
         },
+        ...subjectSheets,
         testMultiplicationDivision: {
           title: 'Diferencirani ispit: Množenje i dijeljenje (3 razine znanja)',
           text: 'Diferencirana provjera računskih operacija: I razina (tablica do 5), II razina (tablica do 10, redoslijed operacija i uspoređivanje), III razina (jednadžbe s nepoznatim faktorom i tekstualni zadatak).',

@@ -4,49 +4,46 @@
 // imao bogatu Viber/WhatsApp/Facebook karticu (`og:image`) i ulaz u Google Images pretragu.
 import fs from 'node:fs';
 import path from 'node:path';
-import vm from 'node:vm';
+import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+import { build } from 'esbuild';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 
-function loadTsModule(relPath, mocks = {}) {
-  const fullPath = path.join(root, relPath);
-  const source = fs.readFileSync(fullPath, 'utf8');
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2022,
-    },
-  });
-  const exportsObj = {};
-  const moduleObj = { exports: exportsObj };
-  const sandbox = {
-    exports: exportsObj,
-    module: moduleObj,
-    require: (spec) => {
-      if (spec in mocks) return mocks[spec];
-      throw new Error(`Neočekivan import "${spec}" u ${relPath}`);
-    },
-    console,
-  };
-  vm.runInNewContext(outputText, sandbox, { filename: fullPath });
-  return moduleObj.exports;
-}
-
-const idsMod = loadTsModule('src/games/ids.ts');
-const thumbsMod = loadTsModule('src/games/thumbnails.ts');
-const aboutMod = loadTsModule('src/i18n/worksheetAbout/sr.ts');
-const srMod = loadTsModule('src/i18n/locales/sr.ts', {
-  '../worksheetAbout/sr': aboutMod,
+// Rječnici i listovi su TypeScript/TSX sa svojim importima, pa ih esbuild (dolazi uz Vite) spoji u jedan modul.
+const { outputFiles } = await build({
+  stdin: {
+    contents: `
+      import { createElement, Fragment } from 'react';
+      import { renderToStaticMarkup } from 'react-dom/server';
+      import { artSheets } from './src/games/subjects/art';
+      import { languageSheets } from './src/games/subjects/language';
+      import { mathSheets } from './src/games/subjects/math';
+      import { musicSheets } from './src/games/subjects/music';
+      import { worldSheets } from './src/games/subjects/world';
+      export { WORKSHEET_IDS, WORKSHEET_GROUPS } from './src/games/ids';
+      export { WORKSHEET_THUMBNAILS } from './src/games/thumbnails';
+      export { sr } from './src/i18n/locales/sr';
+      const subjects = { ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets };
+      export const subjectSvg = (id) =>
+        id in subjects ? renderToStaticMarkup(createElement(Fragment, null, subjects[id]()[0])) : null;
+    `,
+    resolveDir: root,
+    loader: 'tsx',
+  },
+  bundle: true,
+  write: false,
+  platform: 'node',
+  format: 'cjs',
+  jsx: 'automatic',
 });
-
-const { WORKSHEET_IDS, WORKSHEET_GROUPS } = idsMod;
-const { WORKSHEET_THUMBNAILS } = thumbsMod;
-const { worksheetAboutSr } = aboutMod;
-const sheets = srMod.sr.games.worksheet.sheets;
+const bundled = { exports: {} };
+new Function('module', 'exports', 'require', outputFiles[0].text)(bundled, bundled.exports, createRequire(import.meta.url));
+const { WORKSHEET_IDS, WORKSHEET_GROUPS, WORKSHEET_THUMBNAILS, sr, subjectSvg } = bundled.exports;
+const worksheetAboutSr = sr.games.worksheet.about;
+const sheets = sr.games.worksheet.sheets;
 
 const GROUP_META = {
   books: { label: 'PRIRUČNIK I VJEŽBANKA · A4', accent: '#8b9bff', soft: '#1e2442' },
@@ -56,6 +53,10 @@ const GROUP_META = {
   writing: { label: 'ČITANJE I PISANJE · A4 LIST', accent: '#a78bfa', soft: '#261d42' },
   motor: { label: 'GRAFOMOTORIKA · A4 LIST', accent: '#fb7185', soft: '#381622' },
   math: { label: 'MATEMATIKA · A4 RADNI LIST', accent: '#34d399', soft: '#0f2d25' },
+  language: { label: 'SRPSKI JEZIK · A4 RADNI LIST', accent: '#a78bfa', soft: '#261d42' },
+  art: { label: 'LIKOVNA KULTURA · A4 LIST', accent: '#f59e0b', soft: '#33240d' },
+  music: { label: 'MUZIČKA KULTURA · A4 LIST', accent: '#fb7185', soft: '#381622' },
+  world: { label: 'SVIJET OKO NAS · A4 LIST', accent: '#38bdf8', soft: '#0f293a' },
   logic: { label: 'LOGIKA I PAŽNJA · A4 LIST', accent: '#facc15', soft: '#332b0e' },
 };
 
@@ -113,6 +114,17 @@ function sheetPreviewGraphic(id, group, svgThumbPath) {
       <rect x="28" y="96" width="344" height="364" rx="12" fill="#ffffff" stroke="#111827" stroke-width="2.5" />
       <svg x="38" y="106" width="324" height="344" viewBox="${viewBox}">
         ${inner}
+      </svg>
+    `;
+  }
+
+  // Listovi po predmetima: na kartici je sam list, a ne opšti crtež grupe.
+  const sheetSvg = subjectSvg(id);
+  if (sheetSvg) {
+    const [, height] = /viewBox="0 0 600 ([\d.]+)"/.exec(sheetSvg);
+    return `
+      <svg x="28" y="100" width="344" height="388" viewBox="0 0 600 ${height}">
+        ${sheetSvg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}
       </svg>
     `;
   }
@@ -390,9 +402,11 @@ for (const id of WORKSHEET_IDS) {
   const svgPath = path.join(tmpDir, `${id}.svg`);
   const jpgRel = `/slike/og-listovi/${id}.jpg`;
   const jpgPath = path.join(root, 'public', jpgRel);
+  ogMap[id] = jpgRel;
+  // Postojeće kartice se ne diraju; `npm run generisi:og -- --sve` ih pravi iznova.
+  if (fs.existsSync(jpgPath) && !process.argv.includes('--sve')) continue;
   fs.writeFileSync(svgPath, buildOgCardSvg(id), 'utf8');
   pairs.push([svgPath, jpgPath]);
-  ogMap[id] = jpgRel;
 }
 
 if (pairs.length > 0) {

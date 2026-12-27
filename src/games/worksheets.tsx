@@ -68,6 +68,12 @@ import {
 import type { Shape, ToyColor, WorksheetId } from './ids';
 import type { Dictionary } from '../i18n/dictionaries';
 import { shapePaths, toyHex } from './shared';
+import { Divider, FONT, GUIDE, INK, Label, MUTED, Page, Pic, TRACE_GRAY, W, polar, randInt, seeded, type Rnd } from './sheetParts';
+import { artSheets } from './subjects/art';
+import { languageSheets } from './subjects/language';
+import { mathSheets } from './subjects/math';
+import { musicSheets } from './subjects/music';
+import { worldSheets } from './subjects/world';
 import { FIGURES, MAZES, PATHS } from './figures';
 import { homeWorkbookMath2Pages } from './workbook';
 import { writingHandbookPages } from './writingHandbook';
@@ -95,14 +101,8 @@ import {
   weatherPages,
 } from './imageColoringBooks';
 
-// Papir je uvijek bijel, pa su boje fiksne (ne prate temu sajta) i dovoljno svijetle da se štampaju i crno-bijelo.
-const INK = '#111827';
-const GUIDE = '#e5e7eb';
 const HEDGE = '#bbf7d0';
 const HEDGE_EDGE = '#16a34a';
-
-const TRACE_GRAY = '#d1d5db';
-const FONT = 'Inter, system-ui, sans-serif';
 
 const figureClass = 'block h-[70mm] w-full';
 
@@ -262,31 +262,7 @@ const letterPages = (letters: readonly string[]) =>
     </div>
   ));
 
-// Listovi ispod crtaju cijelu stranu u jednom SVG-u širine 600; visina ≤ 660 staje na A4 ispod zaglavlja.
-const W = 600;
-const MUTED = '#6b7280';
 const DASH = { fill: 'none', stroke: MUTED, strokeWidth: 2.5, strokeDasharray: '6 7', strokeLinecap: 'round' } as const;
-
-function Page({ height, children }: { height: number; children: ReactNode }) {
-  return (
-    <svg viewBox={`0 0 ${W} ${height}`} className="block w-full" aria-hidden="true">
-      {children}
-    </svg>
-  );
-}
-
-interface PicProps {
-  Icon: LucideIcon;
-  x: number;
-  y: number;
-  size: number;
-  filled?: boolean;
-}
-
-// Sličica centrirana na (x, y); `filled` je pun crni obris (sjenka).
-function Pic({ Icon, x, y, size, filled = false }: PicProps) {
-  return <Icon x={x - size / 2} y={y - size / 2} width={size} height={size} color={INK} fill={filled ? INK : 'none'} strokeWidth={2} />;
-}
 
 type ShapePathProps = { shape: Shape; x: number; y: number; size: number } & Omit<SVGProps<SVGPathElement>, 'x' | 'y'>;
 
@@ -310,16 +286,6 @@ function TokenView({ token, x, y, size }: { token: Token; x: number; y: number; 
   if ('Icon' in token) return <Pic Icon={token.Icon} x={x} y={y} size={s} filled={token.filled} />;
   return <ShapePath shape={token.shape} x={x} y={y} size={s} fill={token.filled ? INK : 'none'} stroke={INK} strokeWidth={2.5} />;
 }
-
-function Label({ x, y, size, children, anchor = 'middle' }: { x: number; y: number; size: number; children: ReactNode; anchor?: 'start' | 'middle' }) {
-  return (
-    <text x={x} y={y} textAnchor={anchor} dominantBaseline="central" fontSize={size} fontWeight="700" fontFamily={FONT} fill={INK}>
-      {children}
-    </text>
-  );
-}
-
-const Divider = ({ y }: { y: number }) => <line x1="0" x2={W} y1={y} y2={y} stroke={GUIDE} strokeWidth="1.5" />;
 
 const LINE_PAIRS: [LucideIcon, LucideIcon][] = [
   [Dog, Bone],
@@ -3183,12 +3149,6 @@ function Box({ x, y, w, h, r = 18 }: { x: number; y: number; w: number; h: numbe
   return <rect x={x} y={y} width={w} height={h} rx={r} fill="#fff" stroke={INK} strokeWidth="2.5" />;
 }
 
-// Tačka na krugu; ugao u stepenima, 0 = gore, raste u smeru kazaljke.
-function polar(cx: number, cy: number, radius: number, deg: number): [number, number] {
-  const a = (deg * Math.PI) / 180;
-  return [cx + radius * Math.sin(a), cy - radius * Math.cos(a)];
-}
-
 function StepNumber({ x, y, n }: { x: number; y: number; n: number }) {
   return (
     <g>
@@ -3865,20 +3825,6 @@ function FeelingsSheet({ labels }: { labels: SheetLabels }) {
 // ============================================================================
 // MATEMATIKA (mnogo zadataka) I VEŽBE UZ LEKCIJE O VREMENU
 // ============================================================================
-
-// Isti zadaci pri svakom otvaranju i štampi: brojevi dolaze iz generatora sa fiksnim semenom.
-function seeded(seed: number) {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-type Rnd = () => number;
-const randInt = (rnd: Rnd, min: number, max: number) => min + Math.floor(rnd() * (max - min + 1));
 
 type Op = '+' | '−' | '·' | ':';
 
@@ -4793,4 +4739,9 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
   testNatureSociety: () => [<DifferentiatedNatureTestSheet key="testNatureSociety" />],
   testReadingComprehension: () => [<DifferentiatedReadingTestSheet key="testReadingComprehension" />],
   testMultiplicationDivision: () => [<DifferentiatedMultiplicationTestSheet key="testMultiplicationDivision" />],
+  ...mathSheets,
+  ...languageSheets,
+  ...artSheets,
+  ...musicSheets,
+  ...worldSheets,
 };

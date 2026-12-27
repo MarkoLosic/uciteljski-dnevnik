@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Clock, GraduationCap, Palette, Printer } from 'lucide-react';
+import { Brush, Clock, GraduationCap, Languages, Leaf, Music, Palette, Printer } from 'lucide-react';
 import Icon from './Icon';
 import { useLocale } from '../i18n/LocaleContext';
 import { worksheetGroupOf, type WorksheetId } from '../games/ids';
@@ -38,6 +38,14 @@ export default function WorksheetCard({ id }: WorksheetCardProps) {
               <Palette aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
             ) : group === 'time' ? (
               <Clock aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
+            ) : group === 'language' ? (
+              <Languages aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
+            ) : group === 'world' ? (
+              <Leaf aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
+            ) : group === 'art' ? (
+              <Brush aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
+            ) : group === 'music' ? (
+              <Music aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6 text-accent" />
             ) : (
               <Printer aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
             )}

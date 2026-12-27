@@ -527,4 +527,205 @@ export const worksheetAboutBs: WorksheetAbout = {
     age: '5–8 godina',
     text: 'Precrtavanje crteža na mrežu, kvadratić po kvadratić. Razvija prostornu orijentaciju, pažnju i preciznost.',
   },
+  // Listovi po predmetima
+  mathTensOnes: {
+    age: '1–2. razred',
+    text: 'Dijete vidi da se dvocifren broj sastoji od desetica i jedinica: broji štapiće i kockice, rastavlja i sastavlja brojeve i poredi ih. Dobra osnova prije računanja do 100.',
+  },
+  mathColorResult: {
+    age: '1–2. razred',
+    text: 'Devedeset kratkih računa do 20 krije sliku. Dijete računa, pronalazi boju u legendi i boji polje, a slika mu na kraju sama pokaže da li je računalo tačno.',
+  },
+  mathMagicSquares: {
+    age: '2–4. razred',
+    text: 'Šest magičnih kvadrata sa sve manje datih brojeva. Dijete sabira i oduzima, ali mora i da odluči odakle da krene, pa je list dobar za dodatnu nastavu i za djecu koja vole zagonetke.',
+  },
+  mathPerimeterArea: {
+    age: '3–5. razred',
+    text: 'Obim i površina se često miješaju. Na mreži dijete broji stranice oko figure i kvadratiće u njoj, pa vidi razliku prije nego što nauči formule.',
+  },
+  mathMeasuring: {
+    age: '2–3. razred',
+    text: 'Čitanje dužine sa lenjira, i kad predmet ne počinje od nule, zatim pretvaranje metara, decimetara, centimetara i milimetara i crtanje duži.',
+  },
+  mathBarChart: {
+    age: '2–4. razred',
+    text: 'Prvi susret sa podacima: dijete čita stupčasti grafikon, odgovara na pitanja i samo crta grafikon prema tabeli. Primjeri su iz odjeljenja, pa se lako ponove sa pravim podacima.',
+  },
+  mathColumn: {
+    age: '3–4. razred',
+    text: 'Sabiranje i oduzimanje trocifrenih brojeva u stupcu, sa prelazom i bez njega. Polja za cifre pomažu da jedinice ostanu ispod jedinica, a zadaci sa skrivenim ciframa traže razmišljanje.',
+  },
+  mathNumberPatterns: {
+    age: '2–4. razred',
+    text: 'Osam nizova koji rastu, opadaju, udvostručuju se ili mijenjaju korak. Dijete ne traži samo sljedeći broj, nego i pravilo koje može da objasni.',
+  },
+  mathRemainders: {
+    age: '3–4. razred',
+    text: 'Od zaokruživanja tačkica do računa: dijete vidi odakle dolazi ostatak, vježba dijeljenje i rješava dva zadatka u kojima ostatak ima različito značenje.',
+  },
+  mathCoordinates: {
+    age: '3–5. razred',
+    text: 'Dijete čita i zapisuje položaj pomoću dva broja: prvo desno, pa gore. Uvod u koordinatni sistem kroz sličice i crtež koji nastaje spajanjem tačaka.',
+  },
+  langSyllables: {
+    age: '1–2. razred',
+    text: 'Rastavljanje riječi na slogove uz pljeskanje i bojenje kružića, a zatim sastavljanje riječi od izmiješanih slogova. Jedna strana je latinicom, a druga ćirilicom.',
+  },
+  langWordTypes: {
+    age: '2–4. razred',
+    text: 'Osamnaest riječi treba obojiti i razvrstati u imenice, glagole i pridjeve, a zatim upotrijebiti u rečenici. List se štampa latinicom i ćirilicom.',
+  },
+  langSentenceOrder: {
+    age: '1–3. razred',
+    text: 'Pet izmiješanih rečenica za slaganje i jedna kratka rečenica za proširivanje. Dijete vježba red riječi, veliko slovo i tačku, na latinici i ćirilici.',
+  },
+  langCapitalMarks: {
+    age: '2–3. razred',
+    text: 'Vježba pravopisa: veliko slovo na početku rečenice, u imenima ljudi, mjesta, rijeka i planina, i znak na kraju. List ima stranu latinicom i stranu ćirilicom.',
+  },
+  langOpposites: {
+    age: '2–4. razred',
+    text: 'Antonimi i sinonimi kroz spajanje, biranje riječi i mijenjanje rečenica. Bogati rječnik i pomaže djetetu da u sastavu ne ponavlja istu riječ. Latinica i ćirilica.',
+  },
+  langGenderNumber: {
+    age: '2–4. razred',
+    text: 'Osam imenica za određivanje roda i množine i šest za vraćanje u jedninu, među njima i one nepravilne, kao „djeca“ i „ljudi“. Strana latinicom i strana ćirilicom.',
+  },
+  langIjeJe: {
+    age: '2–5. razred',
+    text: 'Jedna od najtežih pravopisnih tema za djecu koja pišu ijekavicom. List vodi od slušanja riječi, preko srodnih riječi, do pronalaženja grešaka. Latinica i ćirilica.',
+  },
+  langReading: {
+    age: '2–3. razred',
+    text: 'Kratka topla priča o izgubljenoj rukavici, sa pitanjima koja traže i pronalaženje podatka i zaključivanje. Tekst je na latinici i ćirilici, pa može poslužiti za vježbu oba pisma.',
+  },
+  langStoryPlan: {
+    age: '2–4. razred',
+    text: 'Predložak za prve sastave: tri dijela sa pitanjima, mjestom za crtež i listom za provjeru. Pomaže djetetu koje kaže „ne znam šta da pišem“. Latinica i ćirilica.',
+  },
+  langCrossword: {
+    age: '1–3. razred',
+    text: 'Dvije male ukrštenice: prva sa sličicama, druga sa opisima. U osjenčenoj koloni se krije riječ, pa dijete samo provjerava da li je pisalo tačno. Latinica i ćirilica.',
+  },
+  artColorWheel: {
+    age: '1–4. razred',
+    text: 'Kroz krug boja dijete otkriva kako od crvene, žute i plave nastaju narandžasta, zelena i ljubičasta, a zatim jednu boju posvjetljuje i potamnjuje. Najbolje radi sa temperama ili vodenim bojama.',
+  },
+  artWarmCool: {
+    age: '1–4. razred',
+    text: 'Dva ista crteža, a potpuno različito raspoloženje. Dijete na jednostavan način vidi koliko boja utiče na sliku i kako se osjećamo dok je gledamo.',
+  },
+  artLineKinds: {
+    age: '1–3. razred',
+    text: 'Ravna, isprekidana, cik-cak, talasasta i spiralna linija: dijete ih prati, crta i koristi kao ukras. Razvija preciznost ruke i osjećaj za ritam u crtežu.',
+  },
+  artSelfPortrait: {
+    age: '1–5. razred',
+    text: 'Okvir za portret sa pomoćnim linijama za oči, nos i usta. Dijete uči da posmatra svoje lice i da nacrta ono što vidi, a ne ono što misli da zna.',
+  },
+  artMandala: {
+    age: '2–5. razred',
+    text: 'Mandala sa krugovima, laticama i tačkama za mirno bojenje. Dobra je za početak dana, za opuštanje poslije kontrolnog ili kao vježba ponavljanja boja.',
+  },
+  artKilim: {
+    age: '2–5. razred',
+    text: 'Tri šare sa ćilima, rombovi, cik-cak i stepenice, koje dijete nastavlja brojeći kvadratiće. Spaja likovnu kulturu, matematiku i tradiciju našeg kraja.',
+  },
+  artFinishDrawing: {
+    age: '1–5. razred',
+    text: 'Šest okvira sa krugom, linijom ili tačkama koje čekaju ideju. Nema tačnog rješenja, pa je list odličan za maštu, zagrijavanje i djecu koja kažu da ne znaju da crtaju.',
+  },
+  artLightDark: {
+    age: '3–5. razred',
+    text: 'Prvi koraci u sjenčenju: skala od bijelog do najtamnijeg, četiri vrste šrafure i tri tijela osvijetljena lampom. Treba samo obična olovka.',
+  },
+  artTextures: {
+    age: '2–5. razred',
+    text: 'Šest uzoraka površina za precrtavanje i tri polja za otiske pravih predmeta. Dijete uči da linijom pokaže da je nešto hrapavo, meko ili glatko.',
+  },
+  artMask: {
+    age: '2–5. razred',
+    text: 'Polovina maske na kvadratnoj mreži koju dijete dovršava kao u ogledalu, boji i kojoj daje ime i moć. Dobra je za maskenbal i dramske igre.',
+  },
+  musicNotes: {
+    age: '3–5. razred',
+    text: 'Osam tonova od nižeg do višeg C, slovima i solmizacijom. Dijete prvo gleda, zatim čita, a na kraju samo upisuje note u linijski sistem.',
+  },
+  musicTrebleClef: {
+    age: '2–5. razred',
+    text: 'Veliki ključ za praćenje prstom i olovkom, brojanje linija i dva reda za pisanje. Lijepa vježba za ruku i prvi korak u notnom pismu.',
+  },
+  musicNoteValues: {
+    age: '3–5. razred',
+    text: 'Trajanje nota objašnjeno brojanjem doba. Dijete sabira note kao brojeve i dopunjava takt do četiri dobe, pa muzika pomaže matematici i obrnuto.',
+  },
+  musicRhythm: {
+    age: '1–4. razred',
+    text: 'Četiri kratka ritma za čitanje i pljeskanje i prazan red za sopstveni ritam. Ne traži znanje nota ni instrumente, pa može i kao mala pauza na svakom času.',
+  },
+  musicInstruments: {
+    age: '1–4. razred',
+    text: 'Devet instrumenata za razvrstavanje na žičane, duvačke, udaraljke i instrumente sa dirkama. Dijete razmišlja kako nastaje zvuk, a ne samo kako se instrument zove.',
+  },
+  musicLoudSoft: {
+    age: '1–4. razred',
+    text: 'Od zvukova iz svakodnevnog života do muzičkih znakova za jačinu. Dijete sluša, poredi i izvodi postepeno pojačavanje i stišavanje.',
+  },
+  musicHighLow: {
+    age: '2–4. razred',
+    text: 'Dijete uči da nota koja stoji više zvuči više, strelicama prati melodiju i poredi glasove životinja. Povezuje ono što čuje sa onim što vidi na linijama.',
+  },
+  musicKeyboard: {
+    age: '1–5. razred',
+    text: 'Klavijatura sa imenima tonova i melodija zapisana slovima u krugovima. Dijete može odmah da svira na klaviru, sintisajzeru, metalofonu ili u aplikaciji, bez znanja nota.',
+  },
+  musicListening: {
+    age: '1–5. razred',
+    text: 'List za svako slušanje, bez obzira na kompoziciju. Dijete bilježi tempo, jačinu, raspoloženje i instrumente, crta dok sluša i obrazlaže svoju ocjenu.',
+  },
+  musicWords: {
+    age: '2–5. razred',
+    text: 'Mreža sa skrivenim riječima o muzici, vodoravno i uspravno, i tri rečenice koje traže da dijete zna i značenje, a ne samo da pronađe riječ.',
+  },
+  worldSenses: {
+    age: '1–2. razred',
+    text: 'Dijete povezuje dijelove tijela sa čulima, razmišlja kojim čulima upoznaje jabuku, zvono ili mačku i na kraju samo sluša i miriše zatvorenih očiju.',
+  },
+  worldBody: {
+    age: '1–3. razred',
+    text: 'Crtež dječaka sa osam linija za upisivanje, zadatak o tome čemu služe dijelovi tijela i mjesto za tri zdrave navike.',
+  },
+  worldPlantParts: {
+    age: '1–4. razred',
+    text: 'Crtež biljke od korijena do cvijeta, spajanje dijela sa zadatkom i pitanje koje iznenadi: jedemo korijen, list, plod i sjeme.',
+  },
+  worldPlantGrowth: {
+    age: '1–4. razred',
+    text: 'Pravi mali ogled: zrno pasulja na vlažnoj vati. Dijete dvije sedmice mjeri, crta i zapisuje, pa na kraju iz svojih bilješki izvodi zaključak.',
+  },
+  worldAnimalYoung: {
+    age: '1–2. razred',
+    text: 'Sedam životinja i njihovi mladunci, zatim razvrstavanje deset životinja na domaće i divlje i kratko pisanje o tome šta nam domaće životinje daju.',
+  },
+  worldLivingNature: {
+    age: '1–3. razred',
+    text: 'Dvanaest sličica za razvrstavanje, osobine živih bića među kojima ima i zamki i zadatak za posmatranje u dvorištu ili kroz prozor.',
+  },
+  worldWaterCycle: {
+    age: '2–4. razred',
+    text: 'Crtež na kojem voda isparava, pravi oblake, pada i rijekom se vraća u more. Dijete upisuje korake, razlikuje tri stanja vode i razmišlja kako da je štedi.',
+  },
+  worldWeatherDiary: {
+    age: '1–4. razred',
+    text: 'Tabela za jednu sedmicu: crtež vremena, temperatura i odjeća. Na kraju dijete iz svojih podataka zaključuje i daje prognozu za sutra.',
+  },
+  worldCompass: {
+    age: '2–4. razred',
+    text: 'Kompas i jednostavan plan sa školom, parkom i jezerom. Dijete određuje šta je sjeverno, a šta istočno, i prati upute od polja do polja.',
+  },
+  worldFloatSink: {
+    age: '1–4. razred',
+    text: 'Jednostavan ogled sa predmetima iz učionice i kuće. Dijete pogađa, provjerava i poredi pretpostavku sa rezultatom, baš kao pravi istraživač.',
+  },
 };

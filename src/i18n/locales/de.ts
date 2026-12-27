@@ -1,5 +1,6 @@
 import type { WorksheetGroup } from '../../games/ids';
 import type { Dictionary } from './sr';
+import { subjectSheets } from '../subjectSheets';
 import { worksheetAboutDe } from '../worksheetAbout/de';
 import { worksheetCategoriesDe } from '../worksheetCategories/de';
 
@@ -394,6 +395,10 @@ export const de: Dictionary = {
           math: 'Mathematik',
           logic: 'Logik & Fokus',
           time: 'Zeit & Uhr',
+          language: 'Sprache',
+          art: 'Kunst',
+          music: 'Musik',
+          world: 'Sachunterricht',
         },
       },
       groupCount: (group: WorksheetGroup, n: number) => {
@@ -430,6 +435,10 @@ export const de: Dictionary = {
         math: 'Zahlen und Rechnen',
         logic: 'Logik und Konzentration',
         time: 'Zeit verstehen — Uhr, Tageszeiten, Wochentage, Monate und Jahreszeiten',
+        language: 'Sprache',
+        art: 'Kunst',
+        music: 'Musik',
+        world: 'Sachunterricht',
       },
       labels: {
         dayParts: {
@@ -774,6 +783,7 @@ export const de: Dictionary = {
           title: 'Differenzierter Test: Leseverständnis (3 Stufen)',
           text: 'Differenzierter Lesetest: Stufe I (Hauptfiguren und Handlungsort), Stufe II (chronologische Reihenfolge), Stufe III (Botschaft der Fabel und eigene Meinung).',
         },
+        ...subjectSheets,
         testMultiplicationDivision: {
           title: 'Differenzierter Test: Multiplikation & Division (3 Stufen)',
           text: 'Differenzierter Rechentest: Stufe I (Einmaleins bis 5), Stufe II (Einmaleins bis 10 und Punkt-vor-Strich), Stufe III (Gleichungen und Textaufgabe).',

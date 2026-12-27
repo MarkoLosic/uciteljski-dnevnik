@@ -1,5 +1,6 @@
 import type { WorksheetGroup } from '../../games/ids';
 import type { Dictionary } from './sr';
+import { subjectSheets } from '../subjectSheets';
 import { worksheetAboutEn } from '../worksheetAbout/en';
 import { worksheetCategoriesEn } from '../worksheetCategories/en';
 
@@ -394,6 +395,10 @@ export const en: Dictionary = {
           math: 'Math & Numbers',
           logic: 'Logic & Focus',
           time: 'Time & Clock',
+          language: 'Language',
+          art: 'Art',
+          music: 'Music',
+          world: 'World around us',
         },
       },
       groupCount: (group: WorksheetGroup, n: number) => {
@@ -428,6 +433,10 @@ export const en: Dictionary = {
         math: 'Numbers and counting',
         logic: 'Logic and attention',
         time: 'Telling time — clock, parts of the day, days, months and seasons',
+        language: 'Language',
+        art: 'Art',
+        music: 'Music',
+        world: 'World around us',
       },
       labels: {
         dayParts: {
@@ -772,6 +781,7 @@ export const en: Dictionary = {
           title: 'Differentiated test: Reading comprehension (3 levels)',
           text: 'Differentiated reading test: Level I (main characters and setting), Level II (chronological sequence of events), Level III (main moral of the story and personal reflection).',
         },
+        ...subjectSheets,
         testMultiplicationDivision: {
           title: 'Differentiated test: Multiplication & division (3 levels)',
           text: 'Differentiated operations test: Level I (basic tables up to 5), Level II (tables up to 10, order of operations and comparisons), Level III (equations with unknown factors and word problem).',
