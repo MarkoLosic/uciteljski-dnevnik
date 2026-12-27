@@ -2,13 +2,14 @@
 import type { WorksheetId } from '../ids';
 import { WORKSHEET_PACKS } from '../packs';
 import { basicAnswers } from './basic';
+import { grades45Answers } from './grades45';
 import { subjectAnswers } from './subjects';
 import { testAnswers } from './tests';
 import type { AnswerGroup, AnswerSheet, SheetTexts } from './types';
 
 export type { AnswerGroup, SheetTexts };
 
-const ANSWERS: Partial<Record<WorksheetId, AnswerSheet>> = { ...basicAnswers, ...testAnswers, ...subjectAnswers };
+const ANSWERS: Partial<Record<WorksheetId, AnswerSheet>> = { ...basicAnswers, ...testAnswers, ...subjectAnswers, ...grades45Answers };
 
 export const groupTitle = (ws: SheetTexts, { task, title }: AnswerGroup): string | null => title ?? (task ? ws.answers.task(task) : null);
 

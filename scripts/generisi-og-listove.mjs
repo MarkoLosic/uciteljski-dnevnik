@@ -19,6 +19,7 @@ const { outputFiles } = await build({
       import { createElement, Fragment } from 'react';
       import { renderToStaticMarkup } from 'react-dom/server';
       import { artSheets } from './src/games/subjects/art';
+      import { grades45Sheets } from './src/games/subjects/grades45';
       import { languageSheets } from './src/games/subjects/language';
       import { mathSheets } from './src/games/subjects/math';
       import { musicSheets } from './src/games/subjects/music';
@@ -26,7 +27,7 @@ const { outputFiles } = await build({
       export { WORKSHEET_IDS, WORKSHEET_GROUPS } from './src/games/ids';
       export { WORKSHEET_THUMBNAILS } from './src/games/thumbnails';
       export { sr } from './src/i18n/locales/sr';
-      const subjects = { ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets };
+      const subjects = { ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets, ...grades45Sheets };
       export const subjectSvg = (id) =>
         id in subjects ? renderToStaticMarkup(createElement(Fragment, null, subjects[id]()[0])) : null;
     `,

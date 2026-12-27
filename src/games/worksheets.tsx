@@ -71,6 +71,7 @@ import { shapePaths, toyHex } from './shared';
 import { Divider, FONT, GUIDE, INK, Label, MUTED, Page, Pic, TRACE_GRAY, W, polar, randInt, seeded, type Rnd } from './sheetParts';
 import { artSheets } from './subjects/art';
 import { languageSheets } from './subjects/language';
+import { grades45Sheets } from './subjects/grades45';
 import { mathSheets } from './subjects/math';
 import { musicSheets } from './subjects/music';
 import { worldSheets } from './subjects/world';
@@ -4758,4 +4759,5 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
   ...artSheets,
   ...musicSheets,
   ...worldSheets,
+  ...grades45Sheets,
 };

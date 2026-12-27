@@ -16,7 +16,7 @@ import { WORKSHEET_PACKS } from '../games/packs';
 import { worksheetOgImage } from '../games/thumbnails';
 import { usePageMeta } from '../lib/usePageMeta';
 import { pageMeta } from '../lib/seo';
-import { categoriesOf } from '../games/categories';
+import { categoriesOf, categoryText } from '../games/categories';
 
 export default function Worksheet() {
   const { sheetId } = useParams();
@@ -33,7 +33,7 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
   const guide = ws.guides[id];
   const allowed = worksheetsFor(locale);
   const related = guide?.related.filter((rid) => rid !== id && allowed.includes(rid)) ?? [];
-  const categories = categoriesOf(id);
+  const categories = categoriesOf(id, locale);
   const ctx = { alphabet: ws.alphabet, colorNames: t.games.colorNames, labels: ws.labels, ws };
   const own = worksheets[id](ctx).map((content) => ({ content, title, text, eyebrow: ws.eyebrow }));
   const pack = WORKSHEET_PACKS[id];
@@ -193,7 +193,7 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
                       to={paths.worksheetCategory(c)}
                       className="focus-ring inline-flex rounded-full border border-line bg-surface-2 px-3 py-1 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
                     >
-                      {ws.categories[c].title}
+                      {categoryText(ws.categories, c).title}
                     </Link>
                   </li>
                 ))}

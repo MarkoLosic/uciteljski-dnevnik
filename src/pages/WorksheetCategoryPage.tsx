@@ -3,7 +3,7 @@ import Icon from '../components/Icon';
 import WorksheetCard from '../components/WorksheetCard';
 import { useLocale } from '../i18n/LocaleContext';
 import { worksheetsFor } from '../games/ids';
-import { WORKSHEET_CATEGORIES, WORKSHEET_CATEGORY_IDS, type WorksheetCategory } from '../games/categories';
+import { WORKSHEET_CATEGORIES, categoriesFor, categoryText, type WorksheetCategory } from '../games/categories';
 import { usePageMeta } from '../lib/usePageMeta';
 import { pageMeta } from '../lib/seo';
 
@@ -15,10 +15,10 @@ interface WorksheetCategoryPageProps {
 export default function WorksheetCategoryPage({ category }: WorksheetCategoryPageProps) {
   const { locale, t, paths } = useLocale();
   const ws = t.games.worksheet;
-  const text = ws.categories[category];
+  const text = categoryText(ws.categories, category);
   const allowed = new Set(worksheetsFor(locale));
   const ids = WORKSHEET_CATEGORIES[category].filter((id) => allowed.has(id));
-  const others = WORKSHEET_CATEGORY_IDS.filter((c) => c !== category);
+  const others = categoriesFor(locale).filter((c) => c !== category);
 
   usePageMeta(pageMeta.worksheetCategory(t, category));
 
@@ -64,7 +64,7 @@ export default function WorksheetCategoryPage({ category }: WorksheetCategoryPag
                 to={paths.worksheetCategory(c)}
                 className="focus-ring inline-flex items-center rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm font-semibold transition-colors hover:border-accent hover:text-accent"
               >
-                {ws.categories[c].title}
+                {categoryText(ws.categories, c).title}
               </Link>
             </li>
           ))}

@@ -3,7 +3,7 @@ import { getPostBySlug } from '../lib/posts';
 import { getCountry } from '../lib/countries';
 import { isGameId, isWorksheetId, worksheetsFor } from '../games/ids';
 import { LEKTIRE_SLUG, hasLektire } from '../lektire/types';
-import { WORKSHEET_CATEGORY_SLUGS, categoryFromSlug, type WorksheetCategory } from '../games/categories';
+import { WORKSHEET_CATEGORY_SLUGS, categoriesFor, categoryFromSlug, type WorksheetCategory } from '../games/categories';
 
 export function localeBase(locale: Locale): string {
   return locale === DEFAULT_LOCALE ? '' : `/${locale}`;
@@ -49,7 +49,7 @@ export function switchLocalePath(pathname: string, from: Locale, to: Locale): st
   if (rest === `/${worksheetSlug}` || rest === '/bojanke') return target.worksheets;
   const directSheetMatch = new RegExp(`^/(?:${worksheetSlug}|bojanke)/([^/]+)$`).exec(rest);
   const category = directSheetMatch ? categoryFromSlug(from, directSheetMatch[1]) : null;
-  if (category) return target.worksheetCategory(category);
+  if (category) return categoriesFor(to).includes(category) ? target.worksheetCategory(category) : target.worksheets;
   if (directSheetMatch) {
     const id = directSheetMatch[1];
     return isWorksheetId(id) && worksheetsFor(to).includes(id) ? target.worksheet(id) : target.worksheets;
@@ -100,7 +100,7 @@ export function alternatePathForLocale(pathname: string, from: Locale, to: Local
   if (rest === `/${worksheetSlug}` || rest === '/bojanke') return target.worksheets;
   const directSheetMatch = new RegExp(`^/(?:${worksheetSlug}|bojanke)/([^/]+)$`).exec(rest);
   const category = directSheetMatch ? categoryFromSlug(from, directSheetMatch[1]) : null;
-  if (category) return target.worksheetCategory(category);
+  if (category) return categoriesFor(to).includes(category) ? target.worksheetCategory(category) : null;
   if (directSheetMatch) {
     const id = directSheetMatch[1];
     return isWorksheetId(id) && worksheetsFor(to).includes(id) ? target.worksheet(id) : null;

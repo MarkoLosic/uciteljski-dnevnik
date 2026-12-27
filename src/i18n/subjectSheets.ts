@@ -201,4 +201,56 @@ export const subjectSheets = {
     title: 'Ogled: pliva ili tone',
     text: 'Prvo pretpostavi, zatim isprobaj u vodi i zapiši šta si otkrio.',
   },
+  mathBigNumbers: {
+    title: 'Veliki brojevi do milion',
+    text: 'Upiši cifre na pravo mjesto, uporedi brojeve i zaokruži ih na najbližu hiljadu.',
+  },
+  mathLongMultiply: {
+    title: 'Pismeno množenje i dijeljenje',
+    text: 'Računaj na kvadratićima: jedna cifra u jedan kvadratić, uredno jedna ispod druge.',
+  },
+  mathEquations: {
+    title: 'Izrazi i jednačine',
+    text: 'Izračunaj izraze, pronađi nepoznati broj i svako rješenje provjeri.',
+  },
+  mathDivisibility: {
+    title: 'Djeljivost i prosti brojevi',
+    text: 'Pronađi proste brojeve, primijeni pravila djeljivosti i odredi NZD i NZS.',
+  },
+  mathFractionOps: {
+    title: 'Računanje sa razlomcima',
+    text: 'Proširi, skrati i pretvori razlomke, pa ih saberi i oduzmi.',
+  },
+  mathDecimals: {
+    title: 'Decimalni brojevi',
+    text: 'Zapiši, pročitaj, poredaj i izračunaj decimalne brojeve.',
+  },
+  mathVolume: {
+    title: 'Kvadar i kocka',
+    text: 'Prebroj kockice, izračunaj površinu i zapreminu i pronađi mrežu kocke.',
+  },
+  langSentenceParts: {
+    title: 'Članovi rečenice',
+    text: 'Pronađi subjekat, predikat, objekat, atribut i odredbe pomoću pitanja.',
+  },
+  langCases: {
+    title: 'Padeži imenica',
+    text: 'Promijeni imenice po padežima i odredi padež u rečenici.',
+  },
+  langVerbTenses: {
+    title: 'Glagolska vremena',
+    text: 'Razvrstaj glagole, promijeni vrijeme u rečenici i odredi lice i broj.',
+  },
+  worldRivers: {
+    title: 'Rijeke Bosne i Hercegovine',
+    text: 'Razvrstaj rijeke po slivovima, spoji ih sa gradovima i imenuj dijelove rijeke.',
+  },
+  worldSolarSystem: {
+    title: 'Sunčev sistem',
+    text: 'Poredaj planete, objasni dan i noć i dopuni rečenice o Zemlji.',
+  },
+  worldFoodChain: {
+    title: 'Lanci ishrane',
+    text: 'Složi lance ishrane, razvrstaj živa bića i razmisli šta ih povezuje.',
+  },
 };

@@ -44,7 +44,14 @@ const m = mod.exports;
 
 const problems = [];
 const GLYPHS = { '½': '1/2', '¼': '1/4', '¾': '3/4', '⅔': '2/3', '⅓': '1/3', '⅖': '2/5', '⅘': '4/5', '⅙': '1/6', '⅚': '5/6', '⅜': '3/8', '⅞': '7/8' };
-const text = (html) => html.replace(/[½¼¾⅔⅓⅖⅘⅙⅚⅜⅞]/g, (g) => GLYPHS[g]).replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+// „24 708“ (neprelomivi razmak) → 24708, „2,5“ → 2.5
+const plain = (s) => s.replace(/(\d)\u00a0(?=\d{3})/g, '$1').replace(/(\d),(\d)/g, '$1.$2');
+// „x + 5 = 8;  x = 3“ → rješenje uvršteno u jednačinu, a „1 i 3/4“ → 1 + 3/4
+const withSolution = (s) => {
+  const x = s.match(/;\s+x = (\d+)/)?.[1];
+  return (x ? s.replace(/\bx\b/g, x) : s).replace(/(\d+) i (\d+\/\d+)/g, '$1 + $2');
+};
+const text = (html) => plain(html).replace(/[½¼¾⅔⅓⅖⅘⅙⅚⅜⅞]/g, (g) => GLYPHS[g]).replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
 const NUM = String.raw`\d+(?:[.,]\d+)*`;
 const UNIT = String.raw`(?:\s?(?:KM|cm²|cm|m²|m|h|°|knjiga)(?![\p{L}²]))?`;
@@ -81,7 +88,7 @@ for (const locale of m.LOCALES) {
       continue;
     }
     withAnswers.add(id);
-    const items = groups.flatMap((g) => g.items);
+    const items = groups.flatMap((g) => g.items).map(plain).map(withSolution);
     const where = `${locale}/${id}`;
     if (items.some((s) => !s || /undefined|NaN|null|\[object/.test(s))) problems.push(`${where}: prazno ili neispravno rješenje`);
     if (groups.some((g) => g.items.length === 0)) problems.push(`${where}: zadatak bez rješenja`);
@@ -122,7 +129,7 @@ for (const locale of m.LOCALES) {
     }
     // Brojevi u računu moraju biti na listu ili nastati u nekom od koraka. Izuzeci: listovi na kojima su
     // brojevi sličice ili dužine, i oni čija se rješenja računaju iz podataka lista.
-    if (!['adding', 'timeClockMath', 'mathWordProblems', 'mathHouses', 'mathColumn', 'mathBarChart', 'mathMeasuring', 'mathGeometry'].includes(id)) {
+    if (!['adding', 'timeClockMath', 'mathWordProblems', 'mathHouses', 'mathColumn', 'mathBarChart', 'mathMeasuring', 'mathGeometry', 'mathVolume', 'mathDecimals'].includes(id)) {
       for (const relation of relations) {
         for (const n of numeric(relation.split(/[=<>]/)[0]).match(/\d+(?:\.\d+)?/g) ?? []) {
           if (!numbersOnSheet.has(n) && !results.has(n)) problems.push(`${where}: broja ${n} iz „${relation}“ nema na listu`);

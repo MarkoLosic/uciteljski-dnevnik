@@ -62,4 +62,24 @@ export const worksheetCategoriesBs: WorksheetCategoryTexts = {
       'Listovi su besplatni za upotrebu u učionici i kod kuće. Mogu poslužiti za ponavljanje prije kontrolnog, za dodatnu i dopunsku nastavu ili kao zadaća.',
     ],
   },
+  grade4: {
+    title: 'Radni listovi za 4. razred',
+    description:
+      'Radni listovi za četvrti razred: brojevi do milion, pismeno množenje i dijeljenje, jednačine, članovi rečenice, rijeke BiH i test na 3 nivoa.',
+    intro: [
+      'U četvrtom razredu brojevi rastu do milion, a račun se više ne može držati u glavi. Ovdje su radni listovi za mjesnu vrijednost cifre, pismeno množenje i dijeljenje, izraze i jednačine, obim, površinu i zapreminu. Uz račune su ostavljeni kvadratići, da dijete uredno potpiše cifre i lakše pronađe grešku.',
+      'Iz jezika su tu članovi rečenice, glagolska vremena, vrste riječi i pisanje ije i je, a svaki od tih listova ima stranu latinicom i stranu ćirilicom. Za prirodu i društvo možete odštampati rijeke Bosne i Hercegovine, lance ishrane, strane svijeta i kruženje vode, a za likovno i muzičko listove o bojama, ornamentu, notama i ritmu.',
+      'Listovi sa zadacima imaju i rješenja, koja se štampaju odvojeno od lista. Za provjeru znanja poslužiće diferencirani test za 4. razred sa tri nivoa, na kojem svako dijete kreće od osnovnog i ide dokle može.',
+    ],
+  },
+  grade5: {
+    title: 'Radni listovi za 5. razred',
+    description:
+      'Radni listovi za peti razred: djeljivost, razlomci, decimalni brojevi, zapremina, padeži, glagolska vremena, Sunčev sistem i test na 3 nivoa.',
+    intro: [
+      'Peti razred je posljednja godina sa učiteljem i priprema za predmetnu nastavu. U matematici se uče djeljivost, računanje sa razlomcima i decimalni brojevi, pa su ovdje listovi koji svaku od tih tema vode korak po korak: od pravila i crteža do zadatka iz svakodnevnog života.',
+      'Iz jezika možete odštampati padeže, glagolska vremena i članove rečenice, latinicom i ćirilicom, i priručnik „Kako nastaje priča“ za pismene sastave. Za prirodu i društvo tu su Sunčev sistem, lanci ishrane i rijeke Bosne i Hercegovine, a za likovno i muzičko sjenčenje, ornament i trajanje nota.',
+      'Listovi su dobri i za ponavljanje pred šesti razred. Listovi sa zadacima imaju rješenja za učitelje i roditelje, a diferencirani test za 5. razred na tri nivoa pokazuje šta je usvojeno, a šta treba još vježbati.',
+    ],
+  },
 };

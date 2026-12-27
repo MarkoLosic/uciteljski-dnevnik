@@ -11,7 +11,7 @@ import { pageMeta } from '../lib/seo';
 import EmptyState from '../components/EmptyState';
 import WorksheetCard from '../components/WorksheetCard';
 import { GROUP_ICONS } from '../components/worksheetGroupIcons';
-import { WORKSHEET_CATEGORY_IDS } from '../games/categories';
+import { categoriesFor, categoryText } from '../games/categories';
 
 // Filter je u adresi, da se izbor može podijeliti i da „nazad“ sa lista vrati isti spisak.
 const PARAMS = { query: 'trazi', level: 'razred', group: 'oblast' } as const;
@@ -113,13 +113,13 @@ export default function WorksheetsPage() {
           {ws.categoriesTitle}
         </h2>
         <ul className="mt-3 flex flex-wrap gap-2">
-          {WORKSHEET_CATEGORY_IDS.map((category) => (
+          {categoriesFor(locale).map((category) => (
             <li key={category}>
               <Link
                 to={paths.worksheetCategory(category)}
                 className="focus-ring inline-flex items-center rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
               >
-                {ws.categories[category].title}
+                {categoryText(ws.categories, category).title}
               </Link>
             </li>
           ))}

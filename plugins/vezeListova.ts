@@ -71,6 +71,15 @@ const PRAVILA: Record<string, Pravilo[]> = {
     [[3], /jedinice za dužinu/, ['mathMeasuring']],
     [[3, 4, 5], /^obim|obima trougla|pojam površine|površina pravougaonika|površine pravougaonika|površine složenih/, ['mathPerimeterArea']],
     [[5], /osna simetrija/, ['artMask']],
+    [[4], /1 000 000|mjesna vrijednost|zaokruživanje brojeva/, ['mathBigNumbers']],
+    [[5], /^skup prirodnih/, ['mathBigNumbers']],
+    [[4], /(množenje|dijeljenje) višecifren|^usmeno množenje/, ['mathLongMultiply']],
+    [[5], /^množenje i dijeljenje u skupu/, ['mathLongMultiply']],
+    [[4, 5], /^jednačine (i nejednačine|sa sve)|^nejednačine|^redoslijed računskih/, ['mathEquations']],
+    [[5], /djeljivost|prosti i složeni|zajednički (djelilac|sadržalac)/, ['mathDivisibility']],
+    [[5], /nepravog razlomka|skraćivanje razlomaka|oduzimanje razlomaka|sa razlomcima/, ['mathFractionOps']],
+    [[5], /decimaln/, ['mathDecimals']],
+    [[4, 5], /kvadar i kocka|zapremina|površina kvadra/, ['mathVolume']],
   ],
   'Maternji jezik i književnost': [
     [
@@ -107,6 +116,10 @@ const PRAVILA: Record<string, Pravilo[]> = {
     [[2], /prepričavanje/, ['langReading']],
     [[3, 4, 5], /doživljaja|pismena (vježba|zadaća)|sa promjenom/, poPismu([['writingHandbookCyrillic', 'writingHandbookLatin']])],
     [[2, 3], /sistematizacij/, ['testLanguageGrammar', 'testReadingComprehension']],
+    [[4, 5], /subjekat|objekat|priloške odredbe|atribut|proširena/, ['langSentenceParts']],
+    [[5], /padeži imenica|deklinacija|sedam padeža/, ['langCases']],
+    [[4], /^glagoli/, ['langVerbTenses']],
+    [[5], /^glagolski oblici/, ['langVerbTenses']],
   ],
   'Moja okolina / Priroda i društvo': [
     [[1], /đak prvak/, ['coloringClassroom']],
@@ -153,6 +166,9 @@ const PRAVILA: Record<string, Pravilo[]> = {
     [[5], /globus/, ['mathCoordinates']],
     [[4], /osobine živih bića/, ['worldPlantGrowth', 'worldPlantParts']],
     [[1, 2, 3], /sistematizacija/, ['testNatureSociety']],
+    [[4], /sliva|geografskoj karti/, ['worldRivers']],
+    [[5], /sunčev sistem|kretanje zemlje/, ['worldSolarSystem']],
+    [[4, 5], /lanci ishrane|životna zajednica/, ['worldFoodChain']],
   ],
   'Likovna kultura': [
     [[1, 2, 3], /linij/, ['artLineKinds']],

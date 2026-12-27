@@ -728,4 +728,56 @@ export const worksheetAboutBs: WorksheetAbout = {
     age: '1–4. razred',
     text: 'Jednostavan ogled sa predmetima iz učionice i kuće. Dijete pogađa, provjerava i poredi pretpostavku sa rezultatom, baš kao pravi istraživač.',
   },
+  mathBigNumbers: {
+    age: '4–5. razred',
+    text: 'Mjesna vrijednost cifre u brojevima do milion: tabela, zapisivanje brojeva, upoređivanje, prethodnik i sljedbenik i zaokruživanje.',
+  },
+  mathLongMultiply: {
+    age: '4–5. razred',
+    text: 'Šest zadataka množenja i tri dijeljenja, sa kvadratićima za uredno potpisivanje, i tekstualni zadatak u dva koraka.',
+  },
+  mathEquations: {
+    age: '4–5. razred',
+    text: 'Redoslijed računskih operacija, šest jednačina sa mjestom za provjeru, dvije nejednačine i zadatak u kojem se jednačina prvo zapisuje.',
+  },
+  mathDivisibility: {
+    age: '5. razred',
+    text: 'Eratostenovo sito do 50, pravila djeljivosti sa 2, 3, 5, 9 i 10, NZD i NZS i rastavljanje na proste činioce.',
+  },
+  mathFractionOps: {
+    age: '5. razred',
+    text: 'Proširivanje i skraćivanje, mješoviti brojevi i sabiranje i oduzimanje razlomaka jednakih i različitih nazivnika, uz zadatak o torti.',
+  },
+  mathDecimals: {
+    age: '5. razred',
+    text: 'Veza razlomaka i decimalnih brojeva, čitanje sa brojevne prave, poređenje, zaokruživanje, račun i zadatak iz prodavnice.',
+  },
+  mathVolume: {
+    age: '4–5. razred',
+    text: 'Zapremina se prvo broji kockicama, a zatim računa. Tu su i strane, ivice i tjemena, površina kvadra i mreže kocke.',
+  },
+  langSentenceParts: {
+    age: '4–5. razred',
+    text: 'Dijete pitanjima otkriva članove rečenice, a zatim samo proširuje kratku rečenicu. List se štampa latinicom i ćirilicom.',
+  },
+  langCases: {
+    age: '5. razred',
+    text: 'Tabela sa svih sedam padeža za dvije imenice, određivanje padeža i upotreba pravog oblika. Latinica i ćirilica.',
+  },
+  langVerbTenses: {
+    age: '4–5. razred',
+    text: 'Prošlo, sadašnje i buduće vrijeme, lice i broj glagola i infinitiv na -ti i -ći. Strana latinicom i strana ćirilicom.',
+  },
+  worldRivers: {
+    age: '4–5. razred',
+    text: 'Crnomorski i jadranski sliv, gradovi na rijekama i pojmovi izvor, pritoka i ušće. Najbolje se radi uz geografsku kartu.',
+  },
+  worldSolarSystem: {
+    age: '5. razred',
+    text: 'Osam planeta po udaljenosti od Sunca, dan i noć, Zemljino kretanje i Mjesec, uz crtež na kojem se sjenči noćna strana.',
+  },
+  worldFoodChain: {
+    age: '4–5. razred',
+    text: 'Tri lanca ishrane, podjela na proizvođače, biljojede, mesojede i svaštojede i životne zajednice u kojima žive.',
+  },
 };

@@ -211,11 +211,109 @@ export const WORKSHEET_CATEGORIES = {
     'worldWaterCycle',
     'worldCompass',
   ],
+  grade4: [
+    'testGrade4',
+    'mathBigNumbers',
+    'mathLongMultiply',
+    'mathEquations',
+    'mathVolume',
+    'langSentenceParts',
+    'langVerbTenses',
+    'langIjeJe',
+    'langWordTypes',
+    'langGenderNumber',
+    'langOpposites',
+    'langStoryPlan',
+    'testReadingComprehension',
+    'writingHandbookLatin',
+    'writingHandbookCyrillic',
+    'worldRivers',
+    'worldFoodChain',
+    'mathColumn',
+    'mathRemainders',
+    'mathFractions',
+    'mathPerimeterArea',
+    'mathCoordinates',
+    'mathBarChart',
+    'mathNumberPatterns',
+    'mathMagicSquares',
+    'mathRomanNumerals',
+    'worldCompass',
+    'worldWaterCycle',
+    'worldWeatherDiary',
+    'worldPlantParts',
+    'worldPlantGrowth',
+    'worldFloatSink',
+    'artColorWheel',
+    'artWarmCool',
+    'artLightDark',
+    'artTextures',
+    'artKilim',
+    'artMandala',
+    'artMask',
+    'artSelfPortrait',
+    'artFinishDrawing',
+    'musicNotes',
+    'musicNoteValues',
+    'musicTrebleClef',
+    'musicRhythm',
+    'musicHighLow',
+    'musicInstruments',
+    'musicLoudSoft',
+    'musicKeyboard',
+    'musicListening',
+    'musicWords',
+  ],
+  grade5: [
+    'testGrade5',
+    'mathBigNumbers',
+    'mathLongMultiply',
+    'mathEquations',
+    'mathDivisibility',
+    'mathFractionOps',
+    'mathDecimals',
+    'mathVolume',
+    'mathFractions',
+    'mathPerimeterArea',
+    'mathCoordinates',
+    'langSentenceParts',
+    'langCases',
+    'langVerbTenses',
+    'langIjeJe',
+    'writingHandbookLatin',
+    'writingHandbookCyrillic',
+    'worldRivers',
+    'worldSolarSystem',
+    'worldFoodChain',
+    'artLightDark',
+    'artTextures',
+    'artKilim',
+    'artMandala',
+    'artMask',
+    'artSelfPortrait',
+    'artFinishDrawing',
+    'musicNotes',
+    'musicNoteValues',
+    'musicTrebleClef',
+    'musicKeyboard',
+    'musicListening',
+    'musicWords',
+  ],
 } as const satisfies Record<string, readonly WorksheetId[]>;
 
 export type WorksheetCategory = keyof typeof WORKSHEET_CATEGORIES;
 
 export const WORKSHEET_CATEGORY_IDS = Object.keys(WORKSHEET_CATEGORIES) as WorksheetCategory[];
+
+// Teme koje postoje samo na nekim jezicima: listovi za 4. i 5. razred su uglavnom na ijekavici, a na ostalim
+// jezicima bi ih na stranici bilo svega nekoliko.
+const CATEGORY_LOCALES: Partial<Record<WorksheetCategory, readonly Locale[]>> = {
+  grade4: ['sr', 'bs'],
+  grade5: ['sr', 'bs'],
+};
+
+export const categoriesFor = (locale: Locale): WorksheetCategory[] =>
+  WORKSHEET_CATEGORY_IDS.filter((c) => CATEGORY_LOCALES[c]?.includes(locale) ?? true);
 
 // Slug ide iza slug-a radnih listova: /radni-listovi/bojanke-zivotinje, /en/worksheets/animal-coloring-pages.
 // Id-jevi listova su camelCase, pa se slugovi sa crticom ne mogu poklopiti sa njima.
@@ -226,6 +324,8 @@ const SLAVIC_SLUGS: Record<WorksheetCategory, string> = {
   grade1: '1-razred',
   grade2: '2-razred',
   grade3: '3-razred',
+  grade4: '4-razred',
+  grade5: '5-razred',
 };
 
 export const WORKSHEET_CATEGORY_SLUGS: Record<Locale, Record<WorksheetCategory, string>> = {
@@ -239,6 +339,8 @@ export const WORKSHEET_CATEGORY_SLUGS: Record<Locale, Record<WorksheetCategory, 
     grade1: 'grade-1',
     grade2: 'grade-2',
     grade3: 'grade-3',
+    grade4: 'grade-4',
+    grade5: 'grade-5',
   },
   de: {
     animals: 'ausmalbilder-tiere',
@@ -247,16 +349,18 @@ export const WORKSHEET_CATEGORY_SLUGS: Record<Locale, Record<WorksheetCategory, 
     grade1: 'klasse-1',
     grade2: 'klasse-2',
     grade3: 'klasse-3',
+    grade4: 'klasse-4',
+    grade5: 'klasse-5',
   },
 };
 
 export function categoryFromSlug(locale: Locale, slug: string): WorksheetCategory | null {
   const slugs = WORKSHEET_CATEGORY_SLUGS[locale];
-  return WORKSHEET_CATEGORY_IDS.find((c) => slugs[c] === slug) ?? null;
+  return categoriesFor(locale).find((c) => slugs[c] === slug) ?? null;
 }
 
-export function categoriesOf(id: WorksheetId): WorksheetCategory[] {
-  return WORKSHEET_CATEGORY_IDS.filter((c) => (WORKSHEET_CATEGORIES[c] as readonly string[]).includes(id));
+export function categoriesOf(id: WorksheetId, locale: Locale): WorksheetCategory[] {
+  return categoriesFor(locale).filter((c) => (WORKSHEET_CATEGORIES[c] as readonly string[]).includes(id));
 }
 
 export interface CategoryText {
@@ -265,4 +369,13 @@ export interface CategoryText {
   intro: string[]; // uvodni pasusi
 }
 
-export type WorksheetCategoryTexts = Record<WorksheetCategory, CategoryText>;
+type LocalCategory = 'grade4' | 'grade5';
+
+export type WorksheetCategoryTexts = Record<Exclude<WorksheetCategory, LocalCategory>, CategoryText> & Partial<Record<LocalCategory, CategoryText>>;
+
+// Tekst teme; greška znači da je tema uključena za jezik (CATEGORY_LOCALES), a tekst nije napisan.
+export function categoryText(texts: WorksheetCategoryTexts, category: WorksheetCategory): CategoryText {
+  const text = texts[category];
+  if (!text) throw new Error(`Tema radnih listova "${category}" nema tekst na ovom jeziku.`);
+  return text;
+}

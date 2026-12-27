@@ -8,7 +8,7 @@ import { LOCALES, localeInfo } from './i18n/config';
 import { LocaleProvider } from './i18n/LocaleContext';
 import { localeBase } from './i18n/paths';
 import { LEKTIRE_SLUG, hasLektire } from './lektire/types';
-import { WORKSHEET_CATEGORY_IDS, WORKSHEET_CATEGORY_SLUGS } from './games/categories';
+import { categoriesFor, WORKSHEET_CATEGORY_SLUGS } from './games/categories';
 
 // Članak (react-markdown), O meni, igre/radni listovi i Škole u svetu su zasebni chunk-ovi — ne usporavaju početnu i listu.
 const BlogPost = lazy(() => import('./pages/BlogPost'));
@@ -45,7 +45,7 @@ export default function App() {
           <Route path={localeInfo[locale].aboutSlug} element={<About />} />
           <Route path={localeInfo[locale].worksheetSlug} element={<WorksheetsPage />} />
           {/* Statične rute tema imaju prednost nad :sheetId (slugovi sa crticom, id-jevi listova camelCase). */}
-          {WORKSHEET_CATEGORY_IDS.map((category) => (
+          {categoriesFor(locale).map((category) => (
             <Route
               key={category}
               path={`${localeInfo[locale].worksheetSlug}/${WORKSHEET_CATEGORY_SLUGS[locale][category]}`}

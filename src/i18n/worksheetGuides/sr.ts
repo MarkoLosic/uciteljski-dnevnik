@@ -2382,4 +2382,173 @@ export const worksheetGuidesSr: WorksheetGuides = {
     links: 'Svijet oko nas, 1–4. razred: ogledi i osobine materijala.',
     related: ['worldPlantGrowth', 'coloringPirates', 'worldWaterCycle'],
   },
+  mathBigNumbers: {
+    learn:
+      'Dijete vidi da vrijednost cifre zavisi od mjesta na kojem stoji i da nula čuva prazno mjesto. Vježba čitanje i pisanje višecifrenih brojeva, njihovo upoređivanje i zaokruživanje na hiljade.',
+    classroom:
+      'Prije lista podijelite šest učenika na mjesta od stotina hiljada do jedinica i dajte im kartice sa ciframa: odjeljenje čita broj, a zatim dvije cifre zamijene mjesta. Pri čitanju neka djeca prvo izgovore klasu hiljada, pa klasu jedinica. Najviše grešaka nastaje kod brojeva sa nulom, kao 306 040, pa njih upišite i u tabelu. Kod poređenja kreću slijeva i traže prvu cifru koja se razlikuje. Za zaokruživanje je dovoljno pogledati cifru stotina. Kod kuće dijete može čitati broj stanovnika gradova i poredati ih po veličini.',
+    talk: [
+      'Koliko vrijedi cifra 5 u broju 305 617, a koliko u broju 54 000?',
+      'Šta bi se desilo da u broju 306 040 zaboravimo nule?',
+      'Kada nam je dovoljan zaokružen broj?',
+    ],
+    links: 'Matematika, 4–5. razred: brojevi do milion i mjesna vrijednost cifre.',
+    related: ['mathTensOnes', 'mathLongMultiply', 'testGrade4'],
+  },
+  mathLongMultiply: {
+    learn:
+      'Dijete uvježbava postupak pismenog množenja jednocifrenim i dvocifrenim brojem i pismenog dijeljenja. Kvadratići mu pomažu da cifre potpiše tačno, a posljednji zadatak traži da samo odabere operacije.',
+    classroom:
+      'Prije računanja neka djeca procijene rezultat: 246 puta 35 je oko 250 puta 40, dakle nešto manje od 10 000. Tako će sama primijetiti veliku grešku. Kod množenja dvocifrenim brojem naglasite da drugi djelimični proizvod počinje jedno mjesto ulijevo. Kod zadatka 8 036 : 4 zastanite kod nule u količniku, jer je djeca često izostave. Dijeljenje neka provjere množenjem. Djeci kojoj je teško dajte tablicu množenja, da se bave postupkom, a ne pamćenjem. Kod kuće je bolje uraditi tri zadatka uredno nego cijelu stranu na brzinu, pa ostatak ostaviti za sutra.',
+    talk: [
+      'Kako možeš procijeniti rezultat prije računanja?',
+      'Kako provjeravaš da je dijeljenje tačno?',
+      'Zašto drugi red pomjeramo ulijevo?',
+    ],
+    links: 'Matematika, 4–5. razred: pismeno množenje i dijeljenje višecifrenih brojeva.',
+    related: ['mathMultiply', 'mathDivide', 'mathRemainders'],
+  },
+  mathEquations: {
+    learn:
+      'Dijete razlikuje izraz od jednačine, poštuje redoslijed operacija i nepoznati broj traži suprotnom operacijom. Provjerom rješenja stiče naviku da samo otkrije grešku.',
+    classroom:
+      'Počnite sa prva dva izraza: brojevi su isti, a zagrade mijenjaju rezultat. Pitajte zašto. Jednačinu objasnite kao vagu: šta uradimo na jednoj strani, moramo i na drugoj. Kod primjera 9 600 : x = 40 djeca često pomnože umjesto da podijele, pa pokažite isti odnos na manjim brojevima, 12 : x = 4. Rješenje se obavezno vraća u početnu jednačinu. Brži učenici mogu smisliti zagonetku o zamišljenom broju za druga iz klupe. Kod kuće roditelj može postaviti istu igru usmeno, sa brojevima do sto.',
+    talk: [
+      'Zašto (240 + 60) · 5 nije isto što i 240 + 60 · 5?',
+      'Kojom operacijom tražiš nepoznati djelilac?',
+      'Kako znaš da ti je rješenje tačno?',
+    ],
+    links: 'Matematika, 4–5. razred: brojevni izrazi, jednačine i nejednačine.',
+    related: ['mathMissing', 'mathLongMultiply', 'testMathOperations'],
+  },
+  mathDivisibility: {
+    learn:
+      'Dijete otkriva proste brojeve precrtavanjem, a zatim pravila djeljivosti koristi umjesto dugog dijeljenja. Povezuje rastavljanje na činioce sa zajedničkim djeliocima i sadržaocima.',
+    classroom:
+      'Sito uradite zajedno na tabli, a svaki broj čije sadržaoce precrtavate neka ima svoju boju. Zastanite kod broja 1: nije prost jer ima samo jednog djelioca. U tabeli neka djeca prvo gledaju posljednju cifru, a tek onda sabiraju cifre za 3 i 9. Za NZD i NZS slaba djeca mogu ispisati sve djelioce i nekoliko prvih sadržalaca, a brža koriste činioce. U nekim udžbenicima stoje oznake NZM i NZV, pa ih uskladite sa svojim. Kod kuće se pravila mogu vježbati na brojevima registarskih tablica.',
+    talk: [
+      'Zašto je 2 jedini paran prost broj?',
+      'Kako bez dijeljenja znaš da je 411 djeljivo sa 3?',
+      'Gdje bi ti u životu pomogao najmanji zajednički sadržalac?',
+    ],
+    links: 'Matematika, 5. razred: djeljivost, prosti i složeni brojevi, NZD i NZS.',
+    related: ['mathEvenOdd', 'mathFractionOps', 'testGrade5'],
+  },
+  mathFractionOps: {
+    learn:
+      'Dijete razumije da isti dio cjeline može imati različite zapise i to koristi kad razlomke svodi na zajednički nazivnik. Na kraju rezultat skraćuje ako je moguće.',
+    classroom:
+      'Krenite od papirne trake: presavijte je na pola, pa na četvrtine i osmine, i pokažite da je polovina isto što i četiri osmine. Tek onda pređite na račun. Česta greška je sabiranje nazivnika, pa pitajte može li pola torte i trećina torte biti dvije petine, što je manje od pola. Zadatak sa tortom neka djeca prvo osjenče na crtežu. Učenicima kojima je teško ponudite spisak sadržalaca brojeva 2, 3, 4, 6 i 10. Kod kuće razlomci oživljavaju uz recept: pola šolje i četvrtina šolje brašna.',
+    talk: [
+      'Zašto ne sabiramo nazivnike?',
+      'Kako znaš da se razlomak više ne može skratiti?',
+      'Da li je 5/8 veće ili manje od polovine?',
+    ],
+    links: 'Matematika, 5. razred: računske operacije sa razlomcima.',
+    related: ['mathFractions', 'mathDivisibility', 'mathDecimals'],
+  },
+  mathDecimals: {
+    learn:
+      'Dijete povezuje desetine i stotine sa razlomcima, čita decimalne brojeve sa brojevne prave i pravilno potpisuje zapetu pri računanju.',
+    classroom:
+      'Najbliži primjer je novac: 1,35 KM je jedna marka i 35 stotih dijelova marke. Kod poređenja mnoga djeca misle da je 2,45 veće od 2,5 jer ima više cifara. Dopišite nulu, 2,50, i razlika postaje jasna. Kod oduzimanja 20 − 7,35 pokažite da 20 možemo zapisati kao 20,00. Množenje i dijeljenje sa 10 i 100 neka djeca objasne pomjeranjem zapete. Kod kuće iskoristite račun iz prodavnice: dijete zaokruži cijene i procijeni ukupan iznos, pa provjeri tačan zbir. Djeci kojoj je teško brojevna prava neka prvo upišu sve desetine ispod crtica, pa tek onda traže slova.',
+    talk: [
+      'Zašto je 2,5 veće od 2,45?',
+      'Šta se dešava sa zapetom kad broj pomnožiš sa 100?',
+      'Gdje si danas vidio decimalni broj?',
+    ],
+    links: 'Matematika, 5. razred: decimalni zapis i računanje sa decimalnim brojevima.',
+    related: ['mathFractionOps', 'mathMoney', 'testGrade5'],
+  },
+  mathVolume: {
+    learn:
+      'Dijete vidi da je zapremina broj jediničnih kockica koje ispunjavaju tijelo i odatle dolazi do pravila dužina puta širina puta visina. Razlikuje površinu od zapremine.',
+    classroom:
+      'Ako imate kockice, neka grupe prvo sagrade tijela sa crteža. Pitajte koliko je kockica u jednom sloju i koliko ima slojeva. Na crtežu se ne vide sve kockice, pa djeca koja broje samo vidljive dobijaju premalo. Za površinu rastavite kutiju od čaja: šest strana, po dvije jednake. Mreže prerišite, izrežite i savijte, jer tada mreža B sama pokaže zašto ne može biti kocka. Kod kuće dijete može izmjeriti kutiju od cipela, izračunati njenu zapreminu i uporediti je sa nekom drugom kutijom koju ima u kući.',
+    talk: [
+      'Koliko kockica na crtežu ne vidimo?',
+      'Po čemu se razlikuju površina i zapremina?',
+      'Zašto se mreža B ne može saviti u kocku?',
+    ],
+    links: 'Matematika, 4–5. razred: geometrijska tijela, površina i zapremina.',
+    related: ['mathPerimeterArea', 'mathGeometry', 'mathMeasuring'],
+  },
+  langSentenceParts: {
+    learn:
+      'Dijete uči da se član rečenice prepoznaje pitanjem, a ne mjestom u rečenici. Vježba da kratku rečenicu obogati objektom, atributom i priloškim odredbama.',
+    classroom:
+      'Rečenicu iz drugog zadatka napišite na kartice i podijelite djeci. Neka stanu u red, a zatim mijenjaju mjesta: rečenica i dalje ima isti subjekat. Uvijek počnite od predikata, jer od njega postavljamo ostala pitanja. Upozorite da i u rečenici „U dvorištu rastu lipe“ subjekat može biti na kraju. Kod posljednjeg zadatka pročitajte nekoliko rješenja i uporedite kako se slika u glavi mijenja sa svakom dodatom riječju. Kod kuće dijete može uzeti jednu rečenicu iz lektire i postaviti sva pitanja. Djeci kojoj je teško dajte istu rečenicu izrezanu na dijelove, pa neka uz svaki dio prvo stave karticu sa pitanjem.',
+    talk: [
+      'Od koje riječi počinješ rastavljanje rečenice?',
+      'Može li rečenica biti bez objekta?',
+      'Koja dodata riječ je najviše promijenila rečenicu?',
+    ],
+    links: 'Srpski, bosanski i hrvatski jezik, 4–5. razred: rečenični članovi.',
+    related: ['langWordTypes', 'langCases', 'langSentenceOrder'],
+  },
+  langCases: {
+    learn:
+      'Dijete povezuje svaki padež sa njegovim pitanjem i uočava da se imenici mijenja nastavak. U rečenicama bira oblik prema smislu, a ne napamet.',
+    classroom:
+      'Uz tabelu koristite pomoćne riječi: nema učenika, dajem učeniku, vidim učenika, idem sa učenikom, pričam o učeniku. Genitiv i akuzativ imenice „učenik“ su isti, kao i dativ i lokativ, pa neka odluče pitanje i smisao rečenice. Kod imenice „škola“ razlika između genitiva i akuzativa se jasno vidi. Vokativ odglumite dozivanjem i podsjetite na zarez. Djeci kojoj je teško ostavite pitanja na tabli tokom cijelog časa. Kod kuće dijete može promijeniti po padežima ime svog ljubimca ili omiljenog predmeta. Tabelu sa lista mogu zalijepiti u svesku i koristiti je kao podsjetnik dok ne steknu sigurnost, a zatim je pokriti papirom.',
+    talk: [
+      'Koja dva padeža imenice „učenik“ izgledaju isto?',
+      'Kako razlikuješ dativ i lokativ?',
+      'Kad u govoru koristimo vokativ?',
+    ],
+    links: 'Srpski, bosanski i hrvatski jezik, 5. razred: promjena imenica po padežima.',
+    related: ['langGenderNumber', 'langSentenceParts', 'testGrade5'],
+  },
+  langVerbTenses: {
+    learn:
+      'Dijete razlikuje prošlo, sadašnje i buduće vrijeme i vidi da se zajedno sa vremenom mijenja cijeli glagolski oblik. Određuje lice i broj i prepoznaje infinitiv.',
+    classroom:
+      'Na podu označite tri polja: prošlo, sadašnje i buduće. Pročitajte rečenicu, a djeca stanu u pravo polje. Zatim ista rečenica putuje kroz sva tri. Obratite pažnju na pomoćne glagole i njihovo mjesto u rečenici, na primjer „Djeca su trčala“ i „Djeca će trčati“. Lice najlakše odrede kad ispred glagola stave zamjenicu. Kod infinitiva zastanite kod oblika „ići“ i „peći“, jer se često griješi u pisanju slova ć. Kod kuće dijete može napisati po jednu rečenicu o jučerašnjem, današnjem i sutrašnjem danu, pa podvući glagole u sve tri rečenice.',
+    talk: [
+      'Po čemu prepoznaješ prošlo vrijeme?',
+      'Koja zamjenica ti pomaže da odrediš lice?',
+      'Kako glasi infinitiv od „idem“?',
+    ],
+    links: 'Srpski, bosanski i hrvatski jezik, 4–5. razred: glagolska vremena, lice i broj.',
+    related: ['langWordTypes', 'langSentenceParts', 'testLanguageGrammar'],
+  },
+  worldRivers: {
+    learn:
+      'Dijete razvrstava rijeke po slivovima i uz pomoć karte povezuje ih sa gradovima. Razumije pojmove izvor, pritoka i ušće i prati put vode do mora.',
+    classroom:
+      'List radite uz kartu: dijete prvo prstom prati rijeku od izvora do ušća, pa tek onda upisuje. Pokažite da Sana prvo stiže u Unu, a Una u Savu, pa sve one pripadaju crnomorskom slivu. Neka djeca pronađu rijeku koja je najbliža njihovom mjestu i utvrde kojem slivu pripada. Brži učenici mogu tabelu dopuniti još jednom rijekom i gradom sa karte. Kod kuće neka uz pomoć odraslih opišu rijeku ili potok u blizini: kuda teče, kakva je voda i ko u njoj živi. Od tih opisa možete napraviti zajednički pano.',
+    talk: [
+      'Koja rijeka je najbliža tvojoj školi?',
+      'Zašto su mnogi gradovi nastali uz rijeke?',
+      'Kojim putem voda iz Vrbasa stiže do mora?',
+    ],
+    links: 'Priroda i društvo, 4–5. razred: vode Bosne i Hercegovine.',
+    related: ['worldWaterCycle', 'worldCompass', 'testGrade4'],
+  },
+  worldSolarSystem: {
+    learn:
+      'Dijete nabraja planete redom od Sunca i razlikuje dva kretanja Zemlje: oko svoje ose i oko Sunca. Povezuje ih sa danom i noći i sa godišnjim dobima.',
+    classroom:
+      'Zamračite učionicu, a baterijska lampa neka bude Sunce. Dijete sa globusom polako okreće Zemlju i pokazuje gdje sviće, a gdje pada mrak. Prije prvog zadatka smislite zajedno rečenicu u kojoj riječi počinju istim slovima kao planete. Naglasite da su na crtežu veličine i udaljenosti umanjene da bi sve stalo na papir. Česta zabluda je da je ljeti toplije jer smo bliže Suncu. Uzrok je nagnuta Zemljina osa. Kod kuće dijete može sedam večeri crtati oblik Mjeseca i uporediti crteže. Treći i četvrti zadatak ostavite za kraj časa, kao provjeru onoga što su vidjeli u ogledu.',
+    talk: [
+      'Šta bi bilo kad se Zemlja ne bi okretala?',
+      'Zašto Sunce nije planeta?',
+      'Zašto imamo godišnja doba?',
+    ],
+    links: 'Priroda i društvo, 5. razred: svemir, Sunčev sistem i kretanje Zemlje.',
+    related: ['coloringSpace', 'coloringEarth', 'timeYear'],
+  },
+  worldFoodChain: {
+    learn:
+      'Dijete razumije da lanac ishrane počinje biljkom i da strelica pokazuje ko je kome hrana. Zaključuje kako nestanak jedne karike utiče na ostale.',
+    classroom:
+      'Podijelite djeci kartice sa živim bićima i klupko vune. Vunom povežite ko se kime hrani, pa neka „trava“ pusti svoj kraj: svi osjete da se mreža pomjerila. Obratite pažnju na smjer strelice, jer je djeca često crtaju od lisice ka zecu. Pri razvrstavanju razgovarajte o medvjedu: jede i plodove i ribu, pa je svaštojed. Pomenite i razlagače, gljive i bakterije, kojih na listu nema. Kod kuće dijete može nacrtati lanac ishrane koji završava čovjekom, prema onome što je jelo za ručak. Djeci kojoj je teško dajte slike umjesto riječi, pa neka lanac prvo slože na klupi, a zatim ga prepišu.',
+    talk: [
+      'Zašto lanac ishrane uvijek počinje biljkom?',
+      'Kojem lancu pripada čovjek?',
+      'Šta bi bilo kad bi nestale sove?',
+    ],
+    links: 'Priroda i društvo, 4–5. razred: životne zajednice i lanci ishrane.',
+    related: ['worldLivingNature', 'coloringForestAnimals', 'testNatureSociety'],
+  },
 };

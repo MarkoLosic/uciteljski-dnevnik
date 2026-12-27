@@ -26,7 +26,9 @@ import {
   WORKSHEET_CATEGORIES,
   WORKSHEET_CATEGORY_IDS,
   WORKSHEET_CATEGORY_SLUGS,
+  categoriesFor,
   categoriesOf,
+  categoryText,
   type WorksheetCategory,
 } from './src/games/categories';
 import type { PostFrontmatter } from './src/types/post';
@@ -207,7 +209,7 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
         path: worksheetCategoryPath(l, category),
         meta: pageMeta.worksheetCategory(t(l), category),
         worksheetCategory: category,
-      })),
+      }), LOCALES.filter((l) => categoriesFor(l).includes(category))),
     ),
     ...WORKSHEET_IDS.map((id) =>
       everywhere(
@@ -401,7 +403,7 @@ interface RenderContext {
 function categoryLinks(locale: Locale, categories: readonly WorksheetCategory[]): string {
   const ws = dictionaries[locale].games.worksheet;
   return categories
-    .map((c) => `<li><a href="${worksheetCategoryPath(locale, c)}">${escapeXml(ws.categories[c].title)}</a> — ${escapeXml(ws.categories[c].description)}</li>`)
+    .map((c) => `<li><a href="${worksheetCategoryPath(locale, c)}">${escapeXml(categoryText(ws.categories, c).title)}</a> — ${escapeXml(categoryText(ws.categories, c).description)}</li>`)
     .join('');
 }
 
@@ -557,13 +559,13 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
         .join('');
       return `<h2>${escapeXml(ws.groups[group])}</h2><ul>${list}</ul>`;
     }).join('');
-    return `<div class="${wrap}"><header class="mb-9 border-b border-line pb-8"><h1 class="${h1}">${escapeXml(ws.sectionTitle)}</h1><p class="${lead}">${escapeXml(ws.sectionText)}</p><p><a href="${gamesPath(locale)}">${escapeXml(t.nav.games)}</a> · <a href="/pripreme">${escapeXml(t.nav.pripreme)}</a></p></header><nav aria-label="${escapeXml(ws.categoriesTitle)}"><h2>${escapeXml(ws.categoriesTitle)}</h2><ul>${categoryLinks(locale, WORKSHEET_CATEGORY_IDS)}</ul></nav><article class="prose">${sections}</article></div>`;
+    return `<div class="${wrap}"><header class="mb-9 border-b border-line pb-8"><h1 class="${h1}">${escapeXml(ws.sectionTitle)}</h1><p class="${lead}">${escapeXml(ws.sectionText)}</p><p><a href="${gamesPath(locale)}">${escapeXml(t.nav.games)}</a> · <a href="/pripreme">${escapeXml(t.nav.pripreme)}</a></p></header><nav aria-label="${escapeXml(ws.categoriesTitle)}"><h2>${escapeXml(ws.categoriesTitle)}</h2><ul>${categoryLinks(locale, categoriesFor(locale))}</ul></nav><article class="prose">${sections}</article></div>`;
   }
 
   if (page.worksheetCategory) {
     const category = page.worksheetCategory;
     const ws = t.games.worksheet;
-    const text = ws.categories[category];
+    const text = categoryText(ws.categories, category);
     const allowed = new Set(worksheetsFor(locale));
     const ids = WORKSHEET_CATEGORIES[category].filter((id) => allowed.has(id));
     const list = ids
@@ -572,7 +574,7 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
         return `<li><a href="${worksheetsPath(locale)}/${id}"><strong>${escapeXml(ws.sheets[id].title)}</strong></a>${about?.age ? ` (${escapeXml(about.age)})` : ''} — ${escapeXml(about?.text ?? ws.sheets[id].text)}</li>`;
       })
       .join('');
-    const others = WORKSHEET_CATEGORY_IDS.filter((c) => c !== category);
+    const others = categoriesFor(locale).filter((c) => c !== category);
     return `<div class="${wrap}"><p><a href="${worksheetsPath(locale)}">← ${escapeXml(ws.backToWorksheets)}</a></p><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(ws.sectionEyebrow)} · ${escapeXml(ws.sheetCount(ids.length))}</p><h1 class="${h1}">${escapeXml(text.title)}</h1>${text.intro.map((p) => `<p class="${lead}">${escapeXml(p)}</p>`).join('')}</header><article class="prose"><ul>${list}</ul><nav aria-label="${escapeXml(ws.categoriesTitle)}"><h2>${escapeXml(ws.categoriesTitle)}</h2><ul>${categoryLinks(locale, others)}</ul></nav></article></div>`;
   }
 
@@ -618,7 +620,7 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
           )
           .join('')}</ul><p>${escapeXml(ws.lessons.all)}: ${lessons.all.map((a) => `<a href="${a.url}">${escapeXml(a.title)}</a>`).join(' · ')}</p></section>`
       : '';
-    const cats = categoriesOf(id);
+    const cats = categoriesOf(id, locale);
     const catsHtml = cats.length > 0 ? `<nav aria-label="${escapeXml(ws.categoriesTitle)}"><h2>${escapeXml(ws.categoriesTitle)}</h2><ul>${categoryLinks(locale, cats)}</ul></nav>` : '';
     return `<div class="${wrap}"><p><a href="${worksheetsPath(locale)}">← ${escapeXml(ws.backToWorksheets)}</a></p><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(ws.eyebrow)} · ${escapeXml(ws.groups[group])}${about?.age ? ` · ${escapeXml(ws.ageLabel)}: ${escapeXml(about.age)}` : ''}</p><h1 class="${h1}">${escapeXml(sheet.title)}</h1><p class="${lead}">${escapeXml(sheet.text)}</p></header><article class="prose">${about ? `<section><h2>${escapeXml(ws.aboutTitle)}</h2><p>${escapeXml(about.text)}</p></section>` : ''}<p><img src="${escapeXml(worksheetOgImage(id))}" alt="${escapeXml(worksheetImageAlt(locale, id))}" loading="lazy" /></p><p>${escapeXml(ws.tip)}</p>${answersHtml}${guideHtml}${lessonsHtml}${catsHtml}${siblingsHtml}</article></div>`;
   }
@@ -713,7 +715,7 @@ function breadcrumbLd(locale: Locale, page: Page): unknown | null {
   } else if (page.country) {
     crumbs.push([t.nav.world, worldPath(locale)], [page.country.name, page.path]);
   } else if (page.worksheetCategory) {
-    crumbs.push([t.nav.worksheets, worksheetsPath(locale)], [t.games.worksheet.categories[page.worksheetCategory].title, page.path]);
+    crumbs.push([t.nav.worksheets, worksheetsPath(locale)], [categoryText(t.games.worksheet.categories, page.worksheetCategory).title, page.path]);
   } else if (page.worksheetId) {
     crumbs.push([t.nav.worksheets, worksheetsPath(locale)], [t.games.worksheet.sheets[page.worksheetId].title, page.path]);
   } else if (page.gameId) {
@@ -1052,8 +1054,8 @@ function buildLlmsFiles(posts: SourcePost[], countries: SourceCountry[], jedinic
     `## A4 radni listovi, bojanke, vježbanke i diferencirani testovi (${WORKSHEET_IDS.length} izdanja)`,
     '',
     `- [Svi A4 radni listovi i bojanke za štampu](${siteConfig.url}/radni-listovi): Besplatni materijali za predškolce i učenike od 1. do 5. razreda.`,
-    ...WORKSHEET_CATEGORY_IDS.map((c) => {
-      const cat = dictionaries.sr.games.worksheet.categories[c];
+    ...categoriesFor('sr').map((c) => {
+      const cat = categoryText(dictionaries.sr.games.worksheet.categories, c);
       return `- [${cat.title}](${siteConfig.url}${worksheetCategoryPath('sr', c)}): ${cat.description}`;
     }),
     `- [Vježbam kod kuće — matematika za 2. razred (vježbanka od 16 strana)](${siteConfig.url}/radni-listovi/homeWorkbookMath2)`,
