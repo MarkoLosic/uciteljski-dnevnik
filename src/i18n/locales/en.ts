@@ -414,6 +414,12 @@ export const en: Dictionary = {
         talk: 'Questions to talk about',
         links: 'Subject and grade links',
       },
+      lessons: {
+        title: 'Lesson plans for this worksheet',
+        text: 'Daily lesson plans with goals, lesson flow and tasks at three levels.',
+        all: 'All lesson plans',
+        grade: (g: string) => `Grade ${g}`,
+      },
       card: {
         open: 'Open to print',
         tests: 'Test · 3 levels',

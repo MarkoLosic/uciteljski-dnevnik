@@ -414,6 +414,12 @@ export const hr: Dictionary = {
         talk: 'Pitanja za razgovor',
         links: 'Veza s predmetom i razredom',
       },
+      lessons: {
+        title: 'Pripreme za sat uz ovaj listić',
+        text: 'Dnevne pripreme s ciljem, tijekom sata i zadacima za tri razine.',
+        all: 'Sve pripreme',
+        grade: (g: string) => `${g}. razred`,
+      },
       card: {
         open: 'Otvori za ispis',
         tests: 'Test · 3 razine',

@@ -90,7 +90,8 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
 ├── lastmod.json               # otisak sadržaja + datum po stranici, za <lastmod> (pravi ga build, komituje se — vidi 12)
 ├── plugins/
 │   ├── lastmod.ts             # računanje otiska i evidencija datuma
-│   └── pripremeStranice.ts    # statične stranice priprema: /pripreme/<slug>, po razredu i predmetu (vidi 10.8)
+│   ├── pripremeStranice.ts    # statične stranice priprema: /pripreme/<slug>, po razredu i predmetu (vidi 10.8)
+│   └── vezeListova.ts         # pravila koja povezuju pripreme i radne listove, u oba smjera (vidi 10.8)
 ├── scripts/
 │   ├── provjeri-zadatke.mjs   # validacija zadataka u banci priprema
 │   ├── generisi-og-listove.mjs # generiše 1200×630 JPG og:image kartice za radne listove koji je nemaju u public/slike/og-listovi/ (`-- --sve` pravi sve iznova)
@@ -143,6 +144,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── QrCode.tsx         # SVG QR kod (crno na bijelom), koristi ga zaglavlje radnog lista
     │   ├── CountryCode.tsx    # dvoslovna oznaka zemlje (umesto emoji zastave)
     │   ├── ResultsTable.tsx   # tabela PISA / TIMSS / PIRLS + prosek OECD-a
+    │   ├── SheetLessons.tsx   # pripreme za čas uz radni list (vidi 10.8)
     │   ├── WorksheetCard.tsx  # kartica radnog lista (katalog i tematske stranice)
     │   └── Motion.tsx         # animacije: MaskWords, Reveal, WordLight, CountUp, Statue, StackCards, FooterMark (sekcija 8.9)
     ├── pages/
@@ -195,6 +197,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── clipboard.ts       # copyText (Clipboard API + rezervna varijanta)
     │   ├── contact.ts         # teme, ograničenja i validacija kontakt forme (deli se sa api/contact.ts)
     │   ├── formatDate.ts      # formatiranje datuma (po jeziku)
+    │   ├── sheetLessons.ts    # tipovi i provjera podataka za SheetLessons (deli se sa vite.config.ts)
     │   ├── countries.ts       # čitanje zemalja (isti obrazac kao posts.ts)
     │   └── countryFrontmatter.ts # validateCountry (deli se sa vite.config.ts)
     └── content/
@@ -752,6 +755,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 - Zaglavlje priprema (`index.html`, `admin.html`, stil u `stil.css`, meni na telefonu u `zaglavlje.js`) je kopija zaglavlja sajta (`Header.tsx`): iste stavke, isti nazivi i iste boje. **Kad se mijenja meni sajta, mijenja se i ovdje.** Alati priprema (LAT/ĆIR, Generator) su u traci ispod zaglavlja, ne u meniju.
 - Biblioteka dnevnih priprema je statična aplikacija u `pripreme/` (`podaci.js` = 1.436 priprema, `app.js` = prikaz); Vite je kopira u `dist/`. Adresa biblioteke je `/pripreme` (ne `/pripreme/index.html`, to preusmjerava `vercel.json`); putanje u njenim HTML fajlovima su apsolutne (`/pripreme/stil.css`), da rade i bez kose crte na kraju.
 - **Statične stranice priprema** (`plugins/pripremeStranice.ts`, poziva ga `seo-files`): biblioteka otvara pripremu preko `#priprema=<slug>`, a pretraživači sve iza `#` odbacuju. Zato build pravi `/pripreme/<slug>` (cijela priprema u HTML-u + zadaci za 3 nivoa bez rješenja + JSON-LD `LearningResource` i `BreadcrumbList`; dugme vodi u biblioteku), `/pripreme/<r>-razred` i `/pripreme/<r>-razred/<predmet>` (sve pripreme po cjelinama), i dodaje ih u sitemap. Zaglavlje i skriptu teme uzima iz `pripreme/index.html`. U dev serveru se prave na zahtjev. Linkovi na razred u Reactu idu na `/pripreme/<r>-razred`.
+- **Veze priprema i radnih listova** su na jednom mjestu, u `plugins/vezeListova.ts`: `PRAVILA` (predmet → razredi + regex nad **nazivom časa** → listovi baš za tu temu) i `OPSTE` (ide uz svaki čas predmeta). Iz toga nastaju: blok „Radni listovi za ovaj čas“ na stranici pripreme i u prozoru biblioteke (`/pripreme/veze.js`), i sekcija „Pripreme za čas uz ovaj list“ na radnom listu (`SheetLessons.tsx`, podaci `/pripreme/listovi/<id>.json`, tekst u `t.games.worksheet.lessons`; samo sr, bs i hr, najviše 8 časova, samo iz `PRAVILA`). Oba fajla pravi build (dev server na zahtjev), ne komituju se. Čas bez pravog lista ostaje bez teme — ne dodavati približne veze. Build pada ako pravilo ne nađe nijedan čas ili ako list po uzrastu („N–M. razred“ u „O ovom listu“) nije za taj razred. Veze se ne štampaju i ne ulaze u otisak za `lastmod`. **Nov radni list ili tema časa → dodaj pravilo.**
 - **Slug pripreme mora biti jedinstven** (adresa stranice i ključ za `#priprema=`); build i `provjeri:zadatke` padaju na duplikat. Slova koja se bez dijakritika poklope razlikuju se ovako: š → `sh`, ž → `zh`, č → `ch`, ć → `cj`. Nov predmet → dodaj ga u `PREDMETI` u `pripremeStranice.ts`.
 - Zadaci za I, II i III nivo **nisu šablon po predmetu**, nego dolaze iz banke `pripreme/zadaci/` (`osnova.js` + `matematika.js`, `jezik.js`, `priroda.js`, `ostalo.js`): svaka tema časa ima svoje pravilo (`t:` regex nad nazivom časa, `r:` razredi). Prvo pravilo koje odgovara se koristi — specifičnija pravila idu ispred opštijih.
 - **Autorski potpis na štampi:** priprema (`@page @bottom-center` u `stil.css` + `.print-credit` na kraju), oba listića za učenike iz `app.js` (isto, `.credit`) i Word izvoz (`Footer` u `generisiDocxPripremu`). Novi izvoz ili štampa mora dobiti isti potpis.

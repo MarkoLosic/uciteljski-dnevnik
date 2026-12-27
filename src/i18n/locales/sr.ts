@@ -417,6 +417,12 @@ export const sr = {
         talk: 'Pitanja za razgovor',
         links: 'Veza sa predmetom i razredom',
       },
+      lessons: {
+        title: 'Pripreme za čas uz ovaj list',
+        text: 'Dnevne pripreme sa ciljem, tokom časa i zadacima za tri nivoa.',
+        all: 'Sve pripreme',
+        grade: (g: string) => `${g}. razred`,
+      },
       card: {
         open: 'Otvori za štampu',
         tests: 'Test · 3 nivoa',

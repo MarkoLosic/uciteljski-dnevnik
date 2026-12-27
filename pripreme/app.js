@@ -82,6 +82,7 @@
   const elModalUvodni = document.getElementById('modalUvodni');
   const elModalGlavni = document.getElementById('modalGlavni');
   const elModalZavrsni = document.getElementById('modalZavrsni');
+  const elModalListovi = document.getElementById('modalListovi');
 
   const elMetaSkola = document.getElementById('metaSkola');
   const elMetaDatum = document.getElementById('metaDatum');
@@ -617,6 +618,37 @@
     }
   }
 
+  // Radni listovi uz čas. window.VezeListova pravi build (plugins/vezeListova.ts); bez njega sekcije nema.
+  function prikaziListove(jedinica) {
+    if (!elModalListovi) return;
+    const veze = window.VezeListova;
+    const par = (veze && veze.casovi[jedinica.id]) || [[], []];
+    const blok = function (naslov, brojevi) {
+      if (brojevi.length === 0) return '';
+      return (
+        '<h3 class="static-title">' +
+        escapeHtml(preslovi(naslov)) +
+        '</h3><ul class="lesson-links">' +
+        brojevi
+          .map(function (n) {
+            const list = veze.listovi[n];
+            return (
+              '<li><a href="' +
+              escapeHtml(list.url) +
+              '" target="_blank" rel="noopener">' +
+              escapeHtml(preslovi(list.naslov)) +
+              '</a></li>'
+            );
+          })
+          .join('') +
+        '</ul>'
+      );
+    };
+    elModalListovi.innerHTML =
+      blok('Radni listovi za ovaj čas', par[0]) + blok(par[0].length > 0 ? 'Još uz ovaj predmet' : 'Uz ovaj predmet', par[1]);
+    elModalListovi.hidden = elModalListovi.innerHTML === '';
+  }
+
   // Otvaranje modala za izabranu nastavnu jedinicu
   function otvoriModalPoSlugu(slug, azurirajHash) {
     if (typeof nastavneJedinice === 'undefined') return;
@@ -696,6 +728,7 @@
     elModalUvodni.textContent = preslovi(jedinica.uvodniDio);
     elModalGlavni.textContent = preslovi(jedinica.glavniDio);
     elModalZavrsni.textContent = preslovi(jedinica.zavrsniDio);
+    prikaziListove(jedinica);
 
     // Ako je sekcija za 3 nivoa već bila uključena, osvježi je za novu pripremu; inače prikaži CTA baner
     if (triNivoaAktivno) {

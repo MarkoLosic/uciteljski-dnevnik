@@ -42,7 +42,9 @@ import { LEKTIRE_LOCALES, LEKTIRE_RAZREDI, LEKTIRE_SISTEMI, LEKTIRE_SLUG, type D
 import { worksheets } from './src/games/worksheets';
 import { WORKSHEET_PACKS } from './src/games/packs';
 import { crtezZaOtisak, tekstIzHtml, ucitajLastmod } from './plugins/lastmod';
-import { napraviStranicePriprema, ucitajPripreme, type Priprema, type StranicaPripreme } from './plugins/pripremeStranice';
+import { napraviStranicePriprema, predmetPutanja, pripremaPutanja, ucitajPripreme, type Priprema, type StranicaPripreme } from './plugins/pripremeStranice';
+import { pripremeZaListove, vezeSkripta } from './plugins/vezeListova';
+import { hasSheetLessons, sheetLessonsUrl, type SheetLessons } from './src/lib/sheetLessons';
 
 // gray-matter zavisi od Node-ovog Buffer-a, pa frontmatter parsiramo ovde (u Node-u),
 // a ne u browseru. Validacija ovde znači da neispravan članak obara `npm run build`.
@@ -392,6 +394,7 @@ interface RenderContext {
   posts: SourcePost[];
   countries: SourceCountry[];
   worldSummaries: Partial<Record<Locale, string>>;
+  sheetLessons: Partial<Record<WorksheetId, SheetLessons>>;
 }
 
 function categoryLinks(locale: Locale, categories: readonly WorksheetCategory[]): string {
@@ -596,9 +599,18 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
             : ''
         }</section>`
       : '';
+    const lessons = hasSheetLessons(locale) ? ctx.sheetLessons[id] : undefined;
+    const lessonsHtml = lessons?.lessons.length
+      ? `<section><h2>${escapeXml(ws.lessons.title)}</h2><p>${escapeXml(ws.lessons.text)}</p><ul>${lessons.lessons
+          .map(
+            (l) =>
+              `<li>${escapeXml(ws.lessons.grade(l.grade))}: ${escapeXml(l.title)} — ${l.links.map((k) => `<a href="${k.url}" aria-label="${escapeXml(`${l.title} — ${k.system}`)}">${escapeXml(k.system)}</a>`).join(', ')}</li>`,
+          )
+          .join('')}</ul><p>${escapeXml(ws.lessons.all)}: ${lessons.all.map((a) => `<a href="${a.url}">${escapeXml(a.title)}</a>`).join(' · ')}</p></section>`
+      : '';
     const cats = categoriesOf(id);
     const catsHtml = cats.length > 0 ? `<nav aria-label="${escapeXml(ws.categoriesTitle)}"><h2>${escapeXml(ws.categoriesTitle)}</h2><ul>${categoryLinks(locale, cats)}</ul></nav>` : '';
-    return `<div class="${wrap}"><p><a href="${worksheetsPath(locale)}">← ${escapeXml(ws.backToWorksheets)}</a></p><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(ws.eyebrow)} · ${escapeXml(ws.groups[group])}${about?.age ? ` · ${escapeXml(ws.ageLabel)}: ${escapeXml(about.age)}` : ''}</p><h1 class="${h1}">${escapeXml(sheet.title)}</h1><p class="${lead}">${escapeXml(sheet.text)}</p></header><article class="prose">${about ? `<section><h2>${escapeXml(ws.aboutTitle)}</h2><p>${escapeXml(about.text)}</p></section>` : ''}<p><img src="${escapeXml(worksheetOgImage(id))}" alt="${escapeXml(worksheetImageAlt(locale, id))}" loading="lazy" /></p><p>${escapeXml(ws.tip)}</p>${guideHtml}${catsHtml}${siblingsHtml}</article></div>`;
+    return `<div class="${wrap}"><p><a href="${worksheetsPath(locale)}">← ${escapeXml(ws.backToWorksheets)}</a></p><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(ws.eyebrow)} · ${escapeXml(ws.groups[group])}${about?.age ? ` · ${escapeXml(ws.ageLabel)}: ${escapeXml(about.age)}` : ''}</p><h1 class="${h1}">${escapeXml(sheet.title)}</h1><p class="${lead}">${escapeXml(sheet.text)}</p></header><article class="prose">${about ? `<section><h2>${escapeXml(ws.aboutTitle)}</h2><p>${escapeXml(about.text)}</p></section>` : ''}<p><img src="${escapeXml(worksheetOgImage(id))}" alt="${escapeXml(worksheetImageAlt(locale, id))}" loading="lazy" /></p><p>${escapeXml(ws.tip)}</p>${guideHtml}${lessonsHtml}${catsHtml}${siblingsHtml}</article></div>`;
   }
 
   if (page.kind === 'games') {
@@ -1102,6 +1114,9 @@ const latest = (dates: (string | undefined)[]): string | undefined =>
   dates.filter((d): d is string => Boolean(d)).sort().at(-1);
 
 // robots.txt, sitemap indeks i pod-mape, llms.txt, RSS po jeziku i statični HTML po ruti.
+const lessonsForSheets = (jedinice: Priprema[]) =>
+  pripremeZaListove(jedinice, { priprema: pripremaPutanja, predmet: predmetPutanja });
+
 function seoFiles(): Plugin {
   const placeholder = siteConfig.url.includes('example.');
   let posts: SourcePost[] = [];
@@ -1110,6 +1125,7 @@ function seoFiles(): Plugin {
   let groups: PageGroup[] = [];
   let pripreme: StranicaPripreme[] = [];
   let jedinice: Priprema[] = [];
+  let sheetLessons: RenderContext['sheetLessons'] = {};
   const pripremeSrc = path.resolve(__dirname, 'pripreme');
   const postsOf = (locale: Locale) => posts.filter((p) => p.locale === locale);
 
@@ -1125,9 +1141,11 @@ function seoFiles(): Plugin {
       if (fs.existsSync(pripremeSrc)) {
         jedinice = ucitajPripreme(pripremeSrc).jedinice;
         pripreme = napraviStranicePriprema(pripremeSrc);
+        sheetLessons = lessonsForSheets(jedinice);
       } else {
         jedinice = [];
         pripreme = [];
+        sheetLessons = {};
       }
     },
     generateBundle() {
@@ -1155,7 +1173,7 @@ function seoFiles(): Plugin {
         const worksheetGroups = groups.filter((g) => Object.values(g).some((p) => p?.worksheetId));
         const upis = !process.env.CI && !process.env.VERCEL;
         const evidencija = ucitajLastmod(path.resolve(__dirname, 'lastmod.json'), upis);
-        const ctx: RenderContext = { posts, countries, worldSummaries };
+        const ctx: RenderContext = { posts, countries, worldSummaries, sheetLessons };
         for (const [locale, page] of groups.flatMap(groupEntries)) {
           page.lastmod ??= evidencija.datum(page.path, pageContent(locale, page, ctx));
         }
@@ -1207,7 +1225,7 @@ function seoFiles(): Plugin {
       const index = bundle['index.html'];
       if (placeholder || !options.dir || index?.type !== 'asset') return;
       const template = String(index.source);
-      const ctx: RenderContext = { posts, countries, worldSummaries };
+      const ctx: RenderContext = { posts, countries, worldSummaries, sheetLessons };
       fs.writeFileSync(path.join(options.dir, '404.html'), notFoundHtml(template));
       for (const group of groups) {
         for (const [locale, page] of groupEntries(group)) {
@@ -1223,6 +1241,11 @@ function seoFiles(): Plugin {
           fs.mkdirSync(path.dirname(file), { recursive: true });
           fs.writeFileSync(file, stranica.html);
         }
+        fs.writeFileSync(path.join(options.dir, 'pripreme/veze.js'), vezeSkripta(jedinice));
+        fs.mkdirSync(path.join(options.dir, 'pripreme/listovi'), { recursive: true });
+        for (const id of WORKSHEET_IDS) {
+          fs.writeFileSync(path.join(options.dir, sheetLessonsUrl(id)), JSON.stringify(sheetLessons[id]));
+        }
       }
     },
   };
@@ -1237,6 +1260,21 @@ function pripremeDevRoute(): Plugin {
           const [pathname, search] = req.url.split('?');
           if (pathname === '/pripreme' || pathname === '/pripreme/') {
             req.url = `/pripreme/index.html${search ? `?${search}` : ''}`;
+          }
+          // Veze priprema i radnih listova (plugins/vezeListova.ts); u buildu ih piše seo-files.
+          else if (pathname === '/pripreme/veze.js' || pathname?.startsWith('/pripreme/listovi/')) {
+            const { jedinice } = ucitajPripreme(path.resolve(__dirname, 'pripreme'));
+            const id = /^\/pripreme\/listovi\/(\w+)\.json$/.exec(pathname)?.[1];
+            if (!id) {
+              res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
+              res.end(vezeSkripta(jedinice));
+              return;
+            }
+            if (isWorksheetId(id)) {
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.end(JSON.stringify(lessonsForSheets(jedinice)[id]));
+              return;
+            }
           }
           // Statične stranice priprema (u buildu ih piše seo-files); ovdje se prave na zahtjev.
           else if (pathname && /^\/pripreme\/[a-z0-9-]+(\/[a-z0-9-]+)?\/?$/.test(pathname)) {

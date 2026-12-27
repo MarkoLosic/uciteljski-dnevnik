@@ -6,6 +6,7 @@ import { siteConfig } from '../config/site';
 import { useLocale } from '../i18n/LocaleContext';
 import type { ReactNode } from 'react';
 import QrCode from '../components/QrCode';
+import SheetLessons from '../components/SheetLessons';
 import { isWorksheetId, worksheetsFor, type WorksheetId } from '../games/ids';
 import { worksheets } from '../games/worksheets';
 import { WORKSHEET_PACKS } from '../games/packs';
@@ -182,6 +183,7 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
           )}
         </section>
       )}
+      <SheetLessons key={id} id={id} />
     </div>
   );
 }

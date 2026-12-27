@@ -2087,6 +2087,14 @@ textarea {
   color: var(--muted);
 }
 
+.modal-sheets {
+  margin: 24px 0 8px;
+}
+
+.modal-sheets .lesson-links + .static-title {
+  margin-top: 20px;
+}
+
 .hub-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));

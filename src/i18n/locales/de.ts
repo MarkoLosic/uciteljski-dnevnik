@@ -416,6 +416,12 @@ export const de: Dictionary = {
         talk: 'Fragen für das Gespräch',
         links: 'Bezug zu Fach und Klasse',
       },
+      lessons: {
+        title: 'Unterrichtsentwürfe zu diesem Blatt',
+        text: 'Tagesentwürfe mit Ziel, Ablauf und Aufgaben auf drei Niveaus.',
+        all: 'Alle Entwürfe',
+        grade: (g: string) => `Klasse ${g}`,
+      },
       card: {
         open: 'Zum Drucken öffnen',
         tests: 'Test · 3 Stufen',
