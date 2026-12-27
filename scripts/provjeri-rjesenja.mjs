@@ -1,0 +1,168 @@
+// Provjerava rješenja uz radne listove (src/games/answers/): da li je svaki račun tačan i da li se njegovi
+// brojevi zaista nalaze na listu, na svim jezicima. Pokreni posle svake izmjene lista ili rješenja.
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const { outputFiles } = await build({
+  stdin: {
+    contents: `
+      import { createElement, Fragment } from 'react';
+      import { renderToStaticMarkup } from 'react-dom/server';
+      import { worksheets } from './src/games/worksheets';
+      import { dictionaries } from './src/i18n/dictionaries';
+      import { WORD_PROBLEM_ANSWERS } from './src/games/answers/basic';
+      import { solveColumn } from './src/games/answers/subjects';
+      import { COLUMN_PUZZLES, HOUSE_MAP, RESULT_COLORS } from './src/games/subjects/math';
+      import { answersFor, groupTitle } from './src/games/answers';
+      import { worksheetsFor } from './src/games/ids';
+      import { WORKSHEET_PACKS } from './src/games/packs';
+      export { LOCALES } from './src/i18n/config';
+      export { worksheetsFor, answersFor, groupTitle, dictionaries, WORD_PROBLEM_ANSWERS, solveColumn, COLUMN_PUZZLES, HOUSE_MAP, RESULT_COLORS, WORKSHEET_PACKS };
+      export const render = (id, locale) => {
+        const t = dictionaries[locale];
+        const ws = t.games.worksheet;
+        const pages = worksheets[id]({ alphabet: ws.alphabet, colorNames: t.games.colorNames, labels: ws.labels, ws });
+        return pages.map((p) => renderToStaticMarkup(createElement(Fragment, null, p))).join('');
+      };
+    `,
+    resolveDir: root,
+    loader: 'tsx',
+  },
+  bundle: true,
+  write: false,
+  platform: 'node',
+  format: 'cjs',
+  jsx: 'automatic',
+  logLevel: 'error',
+});
+const mod = { exports: {} };
+new Function('module', 'exports', 'require', outputFiles[0].text)(mod, mod.exports, createRequire(import.meta.url));
+const m = mod.exports;
+
+const problems = [];
+const GLYPHS = { '½': '1/2', '¼': '1/4', '¾': '3/4', '⅔': '2/3', '⅓': '1/3', '⅖': '2/5', '⅘': '4/5', '⅙': '1/6', '⅚': '5/6', '⅜': '3/8', '⅞': '7/8' };
+const text = (html) => html.replace(/[½¼¾⅔⅓⅖⅘⅙⅚⅜⅞]/g, (g) => GLYPHS[g]).replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+
+const NUM = String.raw`\d+(?:[.,]\d+)*`;
+const UNIT = String.raw`(?:\s?(?:KM|cm²|cm|m²|m|h|°|knjiga)(?![\p{L}²]))?`;
+const TERM = String.raw`\(?${NUM}\)?${UNIT}\)?`;
+const EXPR = String.raw`\(?${TERM}(?:\s*[+−·×:/]\s*\(?${TERM})*`;
+const RELATION = new RegExp(`${EXPR}(?:\\s*[=<>]\\s*${EXPR})+`, 'gu');
+const numeric = (s) => s.replace(new RegExp(String.raw`(\d)\s?(?:KM|cm²|cm|m²|m|h|°|knjiga)(?![\p{L}²])`, 'gu'), '$1').replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2').replace(/°/g, '');
+
+// „2 dm 5 cm“ → 250
+const MM = { mm: 1, cm: 10, dm: 100, m: 1000, km: 1000000 };
+const inMillimetres = (s) => [...s.matchAll(/(\d+)\s?(mm|cm|dm|km|m)/g)].reduce((sum, [, n, unit]) => sum + n * MM[unit], 0);
+
+function evaluate(raw) {
+  let s = numeric(raw).replace(/−/g, '-').replace(/[·×]/g, '*').replace(/:/g, '/').trim();
+  const open = (s.match(/\(/g) ?? []).length;
+  const close = (s.match(/\)/g) ?? []).length;
+  if (open > close) s = s.replace('(', '');
+  if (close > open) s = s.replace(/\)(?=[^)]*$)/, '');
+  if (!/^[\d\s+\-*/().]+$/.test(s)) return NaN;
+  return Function(`return (${s})`)();
+}
+const same = (a, b) => Math.abs(a - b) < 1e-9;
+
+let equations = 0;
+const without = [];
+const withAnswers = new Set();
+
+for (const locale of m.LOCALES) {
+  const ws = m.dictionaries[locale].games.worksheet;
+  for (const id of m.worksheetsFor(locale)) {
+    const groups = m.answersFor(id, ws);
+    if (groups.length === 0) {
+      if (locale === 'sr') without.push(id);
+      continue;
+    }
+    withAnswers.add(id);
+    const items = groups.flatMap((g) => g.items);
+    const where = `${locale}/${id}`;
+    if (items.some((s) => !s || /undefined|NaN|null|\[object/.test(s))) problems.push(`${where}: prazno ili neispravno rješenje`);
+    if (groups.some((g) => g.items.length === 0)) problems.push(`${where}: zadatak bez rješenja`);
+    if (m.WORKSHEET_PACKS[id]) continue; // paket ponavlja rješenja svojih listova
+
+    const numbersOnSheet = new Set((numeric(text(m.render(id, locale))).match(/\d+(?:\.\d+)?/g) ?? []));
+    const results = new Set();
+    const relations = [];
+    for (const item of items) {
+      if (/^\d+ (?:mm|cm|dm|km|m)\b[^=]*= \d+ \w+$/.test(item)) {
+        equations++;
+        const [a, b] = item.split('=').map(inMillimetres);
+        if (a !== b) problems.push(`${where}: netačno pretvaranje „${item}“`);
+        continue;
+      }
+      const rest = item.match(/^(?:\w\) )?.*?(\d+) : (\d+) = (\d+) +\(ost\. (\d+)\)/);
+      if (rest) {
+        const [a, b, q, r] = rest.slice(1).map(Number);
+        equations++;
+        if (q * b + r !== a || r >= b) problems.push(`${where}: netačno dijeljenje „${item}“`);
+        continue;
+      }
+      for (const [relation] of item.matchAll(RELATION)) {
+        if (/\d:\d\d/.test(relation)) continue; // sati
+        relations.push(relation);
+      }
+    }
+    for (const item of items) for (const [, n] of item.matchAll(/x = (\d+)/g)) results.add(n);
+    for (const relation of relations) {
+      const parts = relation.split(/\s*([=<>])\s*/);
+      equations++;
+      for (let i = 0; i + 2 < parts.length; i += 2) {
+        const [a, op, b] = [evaluate(parts[i]), parts[i + 1], evaluate(parts[i + 2])];
+        const ok = op === '=' ? same(a, b) : op === '<' ? a < b : a > b;
+        if (!ok) problems.push(`${where}: netačno „${relation}“`);
+        results.add(String(b)).add(String(a));
+      }
+    }
+    // Brojevi u računu moraju biti na listu ili nastati u nekom od koraka. Izuzeci: listovi na kojima su
+    // brojevi sličice ili dužine, i oni čija se rješenja računaju iz podataka lista.
+    if (!['adding', 'timeClockMath', 'mathWordProblems', 'mathHouses', 'mathColumn', 'mathBarChart', 'mathMeasuring', 'mathGeometry'].includes(id)) {
+      for (const relation of relations) {
+        for (const n of numeric(relation.split(/[=<>]/)[0]).match(/\d+(?:\.\d+)?/g) ?? []) {
+          if (!numbersOnSheet.has(n) && !results.has(n)) problems.push(`${where}: broja ${n} iz „${relation}“ nema na listu`);
+        }
+      }
+    }
+  }
+
+  // Tekstualni zadaci: računi moraju koristiti brojeve iz teksta, na svakom jeziku.
+  ws.labels.wordProblems.forEach((task, i) => {
+    const wanted = m.WORD_PROBLEM_ANSWERS[i].split('=')[0].match(/\d+/g);
+    const inTask = task.match(/\d+/g) ?? [];
+    const missing = inTask.filter((n) => !wanted.includes(n));
+    if (missing.length > 0) problems.push(`${locale}/mathWordProblems ${i + 1}: broj ${missing} iz teksta nije u računu „${m.WORD_PROBLEM_ANSWERS[i]}“ (${task})`);
+  });
+  if (ws.labels.wordProblems.length !== m.WORD_PROBLEM_ANSWERS.length) problems.push(`${locale}/mathWordProblems: broj zadataka i rješenja nije isti`);
+}
+
+// „Oboji po rezultatu“: svaki račun na crtežu daje boju svog polja.
+const drawn = [...m.render('mathColorResult', 'sr').matchAll(/>(\d+) ([+−]) (\d+)</g)].map(([, a, op, b]) => (op === '+' ? Number(a) + Number(b) : a - b));
+const wanted = m.HOUSE_MAP.flatMap((row) => [...row].map((key) => m.RESULT_COLORS[key][0]));
+if (drawn.join() !== wanted.join()) problems.push('mathColorResult: računi na crtežu ne daju kuću');
+
+for (const p of m.COLUMN_PUZZLES) {
+  if (m.solveColumn(...p).length !== 1) problems.push(`mathColumn: ${p.join(' ')} nema tačno jedno rješenje`);
+}
+
+const words = (s) => s.toLowerCase().match(/\p{L}+/gu) ?? [];
+for (const id of ['langSentenceOrder', 'langCapitalMarks']) {
+  const onSheet = new Set(words(text(m.render(id, 'sr'))));
+  for (const w of m.answersFor(id, m.dictionaries.sr.games.worksheet).flatMap((g) => g.items).flatMap(words)) {
+    if (!onSheet.has(w)) problems.push(`${id}: riječi „${w}“ nema na listu`);
+  }
+}
+
+console.log(`Listova sa rješenjima: ${withAnswers.size}; provjerenih računa (svi jezici): ${equations}.`);
+console.log(`Bez rješenja (${without.length}): ${without.filter((id) => !id.startsWith('coloring')).join(', ')} i bojanke.`);
+if (problems.length > 0) {
+  console.error(`\nProblema: ${problems.length}`);
+  for (const p of problems) console.error(`  ${p}`);
+  process.exit(1);
+}
+console.log('Sve u redu.');

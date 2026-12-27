@@ -5,7 +5,7 @@ import { Cell, Grid, INK, MUTED, Page, Pic, Rule, Rules, Task, TRACE_GRAY, Txt, 
 
 // ---------- desetice i jedinice ----------
 
-const TENS_CARDS = [34, 27, 52, 18, 45, 60];
+export const TENS_CARDS = [34, 27, 52, 18, 45, 60];
 const SPLIT_ROWS = ['47 = ___ + ___', '86 = ___ + ___', '93 = ___ + ___', '60 + 3 = ____', '20 + 9 = ____', '70 + 5 = ____', '5 D 8 J = ____', '9 D 0 J = ____', '1 D 6 J = ____'];
 
 function Blocks({ n, x, y }: { n: number; x: number; y: number }) {
@@ -61,8 +61,8 @@ function TensOnes() {
 
 // ---------- oboji po rezultatu ----------
 
-const HOUSE_MAP = ['BBBBRRBBBB', 'BBBRRRRBBB', 'BBRRRRRRBB', 'BRRRRRRRRB', 'BBYYYYYYBB', 'BBYBYYBYBB', 'BBYYYYYYBB', 'BBYYRRYYBB', 'GGGGRRGGGG'];
-const RESULT_COLORS = { R: [10, 'crvena'], Y: [12, 'žuta'], B: [15, 'plava'], G: [18, 'zelena'] } as const;
+export const HOUSE_MAP = ['BBBBRRBBBB', 'BBBRRRRBBB', 'BBRRRRRRBB', 'BRRRRRRRRB', 'BBYYYYYYBB', 'BBYBYYBYBB', 'BBYYYYYYBB', 'BBYYRRYYBB', 'GGGGRRGGGG'];
+export const RESULT_COLORS = { R: [10, 'crvena'], Y: [12, 'žuta'], B: [15, 'plava'], G: [18, 'zelena'] } as const;
 
 function ColorResult() {
   const rnd = seeded(77);
@@ -100,9 +100,9 @@ function ColorResult() {
 
 // ---------- magični kvadrati ----------
 
-const LO_SHU = [2, 7, 6, 9, 5, 1, 4, 3, 8];
+export const LO_SHU = [2, 7, 6, 9, 5, 1, 4, 3, 8];
 // Svaki kvadrat nastaje iz osnovnog (zbir 15): množenje i dodavanje istog broja svakom polju čuvaju magiju.
-const MAGIC: { times: number; plus: number; show: number[] }[] = [
+export const MAGIC: { times: number; plus: number; show: number[] }[] = [
   { times: 1, plus: 0, show: [0, 1, 4, 8] },
   { times: 1, plus: 1, show: [2, 5, 4, 6] },
   { times: 1, plus: 3, show: [8, 7, 4, 0] },
@@ -153,7 +153,7 @@ function MagicSquares() {
 
 // ---------- obim i površina ----------
 
-const AREA_FIGURES = ['M1 1h5v3h-5z', 'M2 1h4v4h-4z', 'M1 1h2v2h3v2h-5z', 'M1 1h6v2h-2v2h-2v-2h-2z', 'M1 1h2v2h2v-2h2v4h-6z', 'M1 1h2v1h2v1h2v2h-6z'];
+export const AREA_FIGURES = ['M1 1h5v3h-5z', 'M2 1h4v4h-4z', 'M1 1h2v2h3v2h-5z', 'M1 1h6v2h-2v2h-2v-2h-2z', 'M1 1h2v2h2v-2h2v4h-6z', 'M1 1h2v1h2v1h2v2h-6z'];
 
 function PerimeterArea() {
   const cell = 22;
@@ -183,7 +183,7 @@ function PerimeterArea() {
 // ---------- mjerenje ----------
 
 const CM = 33;
-const STRIPS: [string, number, number][] = [['olovka', 0, 9], ['ključ', 0, 6], ['vrpca', 2, 13], ['gumica', 5, 9]];
+export const STRIPS: [string, number, number][] = [['olovka', 0, 9], ['ključ', 0, 6], ['vrpca', 2, 13], ['gumica', 5, 9]];
 
 function RulerRow({ y, name, from, to }: { y: number; name: string; from: number; to: number }) {
   const x0 = 30;
@@ -233,7 +233,7 @@ function Measuring() {
 
 // ---------- grafikon ----------
 
-const FRUIT: [string, number][] = [['jabuka', 7], ['banana', 5], ['jagoda', 8], ['grožđe', 3], ['trešnja', 4]];
+export const FRUIT: [string, number][] = [['jabuka', 7], ['banana', 5], ['jagoda', 8], ['grožđe', 3], ['trešnja', 4]];
 const TRAVEL: [string, number][] = [['pješke', 9], ['autobus', 6], ['auto', 7], ['bicikl', 2]];
 
 function Axes({ x, y, w, max, step, names, values }: { x: number; y: number; w: number; max: number; step: number; names: string[]; values?: number[] }) {
@@ -288,9 +288,9 @@ function BarChart() {
 
 // ---------- računanje u stupcu ----------
 
-const COLUMN_TASKS: [number, '+' | '−', number][] = [[345, '+', 232], [456, '+', 327], [278, '+', 154], [609, '+', 285], [587, '−', 243], [782, '−', 457], [634, '−', 278], [900, '−', 356]];
+export const COLUMN_TASKS: [number, '+' | '−', number][] = [[345, '+', 232], [456, '+', 327], [278, '+', 154], [609, '+', 285], [587, '−', 243], [782, '−', 457], [634, '−', 278], [900, '−', 356]];
 // Zvjezdica je cifra koja nedostaje.
-const COLUMN_PUZZLES: [string, '+' | '−', string, string][] = [['3*5', '+', '24*', '589'], ['47*', '+', '*16', '690'], ['8*4', '−', '35*', '512'], ['7*2', '−', '17*', '564']];
+export const COLUMN_PUZZLES: [string, '+' | '−', string, string][] = [['3*5', '+', '24*', '589'], ['47*', '+', '*16', '690'], ['8*4', '−', '35*', '512'], ['7*2', '−', '17*', '564']];
 
 function Column({ x, y, top, op, bottom, result }: { x: number; y: number; top: string; op: string; bottom: string; result: string }) {
   const c = 30;
@@ -375,8 +375,8 @@ function NumberPatterns() {
 
 // ---------- dijeljenje sa ostatkom ----------
 
-const REMAINDERS: [number, number][] = [[14, 4], [17, 5], [11, 3], [13, 6], [19, 4], [16, 7]];
-const REMAINDER_DRILLS: [number, number][] = [[23, 5], [31, 4], [29, 3], [47, 6], [38, 7], [50, 8], [65, 9], [44, 5], [58, 7]];
+export const REMAINDERS: [number, number][] = [[14, 4], [17, 5], [11, 3], [13, 6], [19, 4], [16, 7]];
+export const REMAINDER_DRILLS: [number, number][] = [[23, 5], [31, 4], [29, 3], [47, 6], [38, 7], [50, 8], [65, 9], [44, 5], [58, 7]];
 
 function Remainders() {
   return (
@@ -415,7 +415,7 @@ function Remainders() {
 
 // ---------- koordinatna mreža ----------
 
-const MAP_ITEMS: [LucideIcon, string, number, number][] = [[House, 'kuća', 2, 3], [Apple, 'jabuka', 5, 6], [Cat, 'mačka', 7, 1], [Fish, 'riba', 9, 4], [Star, 'zvijezda', 1, 6], [Flower2, 'cvijet', 4, 2], [Car, 'auto', 6, 4], [Bird, 'ptica', 8, 6]];
+export const MAP_ITEMS: [LucideIcon, string, number, number][] = [[House, 'kuća', 2, 3], [Apple, 'jabuka', 5, 6], [Cat, 'mačka', 7, 1], [Fish, 'riba', 9, 4], [Star, 'zvijezda', 1, 6], [Flower2, 'cvijet', 4, 2], [Car, 'auto', 6, 4], [Bird, 'ptica', 8, 6]];
 const PLOT = [[2, 1], [8, 1], [8, 5], [5, 8], [2, 5], [2, 1]];
 
 function CoordinateGrid({ x, y, cols, rows, cell }: { x: number; y: number; cols: number; rows: number; cell: number }) {

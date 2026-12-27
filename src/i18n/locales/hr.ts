@@ -424,6 +424,16 @@ export const hr: Dictionary = {
         talk: 'Pitanja za razgovor',
         links: 'Veza s predmetom i razredom',
       },
+      // Rješenja uz list (src/games/answers/).
+      answers: {
+        title: 'Rješenja',
+        show: 'Prikaži rješenja',
+        text: 'Za učitelje i roditelje. Zadaci sa slobodnim odgovorom nisu navedeni ili imaju samo primjer (npr.).',
+        print: 'Ispiši rješenja',
+        task: (n: number) => `${n}. zadatak`,
+        picture: (row: number, pictures: string) => `${row}. red: sličica ${pictures}`,
+        row: (row: number, numbers: string) => `${row}. red: ${numbers}`,
+      },
       lessons: {
         title: 'Pripreme za sat uz ovaj listić',
         text: 'Dnevne pripreme s ciljem, tijekom sata i zadacima za tri razine.',

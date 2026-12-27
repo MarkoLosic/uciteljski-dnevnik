@@ -473,7 +473,7 @@ function Group({ Icon, n, cx, cy, size, gap }: { Icon: LucideIcon; n: number; cx
   );
 }
 
-const COUNT_ROWS: [LucideIcon, number, number[]][] = [
+export const COUNT_ROWS: [LucideIcon, number, number[]][] = [
   [Apple, 3, [2, 3, 4]],
   [Fish, 5, [5, 6, 3]],
   [Star, 7, [8, 6, 7]],
@@ -525,7 +525,7 @@ function QuantitySheet() {
   );
 }
 
-const ADDITIONS: [LucideIcon, number, number][] = [
+export const ADDITIONS: [LucideIcon, number, number][] = [
   [Apple, 1, 2],
   [Cherry, 2, 2],
   [Fish, 3, 1],
@@ -558,7 +558,7 @@ function AddingSheet() {
   );
 }
 
-const SIZE_ROWS: [LucideIcon, number[]][] = [
+export const SIZE_ROWS: [LucideIcon, number[]][] = [
   [Fish, [44, 72, 26, 58]],
   [Apple, [58, 30, 74, 44]],
   [Turtle, [28, 48, 60, 74]],
@@ -680,12 +680,12 @@ const MATCH_PAIRS = [
 ];
 const SHADOW_THINGS = [[Apple], [Fish], [Bell], [Umbrella], [Leaf], [Heart]];
 
-const DIFF_A: (Token | null)[] = [
+export const DIFF_A: (Token | null)[] = [
   { Icon: Cat }, { Icon: Sun }, { Icon: Apple }, { Icon: Fish },
   { Icon: House }, { Icon: Star }, { Icon: Flower }, { Icon: Car },
   { Icon: Bird }, { Icon: Umbrella }, { Icon: Heart }, { Icon: Moon },
 ];
-const DIFF_B: (Token | null)[] = DIFF_A.map((cell, i) => {
+export const DIFF_B: (Token | null)[] = DIFF_A.map((cell, i) => {
   const changes: Record<number, Token | null> = {
     1: { Icon: Cloud },
     2: { Icon: Apple, filled: true },
@@ -1250,7 +1250,7 @@ interface SyllableRow {
   partsCyr: string[];
 }
 
-const SYLLABLE_ROWS: SyllableRow[] = [
+export const SYLLABLE_ROWS: SyllableRow[] = [
   { Icon: Sun, partsLat: ['SU', 'NCE'], partsCyr: ['СУ', 'НЦЕ'] },
   { Icon: Fish, partsLat: ['RI', 'BA'], partsCyr: ['РИ', 'БА'] },
   { Icon: House, partsLat: ['KU', 'ĆA'], partsCyr: ['КУ', 'ЋА'] },
@@ -1317,7 +1317,7 @@ function SyllablesSheet({ script }: { script: 'lat' | 'cyr' }) {
   );
 }
 
-const BRIDGE_PAIRS: [string, string][] = [
+export const BRIDGE_PAIRS: [string, string][] = [
   ['B b', 'Б б'],
   ['V v', 'В в'],
   ['G g', 'Г г'],
@@ -1328,7 +1328,7 @@ const BRIDGE_PAIRS: [string, string][] = [
   ['Nj nj', 'Њ њ'],
 ];
 
-const BRIDGE_WORDS: [LucideIcon, string, string][] = [
+export const BRIDGE_WORDS: [LucideIcon, string, string][] = [
   [Sun, 'SUNCE', 'СУНЦЕ'],
   [Fish, 'RIBA', 'РИБА'],
   [House, 'KUĆA', 'КУЋА'],
@@ -1392,7 +1392,7 @@ function ScriptBridgeSheet() {
   );
 }
 
-const SUBTRACTIONS: [LucideIcon, number, number][] = [
+export const SUBTRACTIONS: [LucideIcon, number, number][] = [
   [Apple, 5, 2],
   [Cherry, 4, 1],
   [Fish, 6, 3],
@@ -1430,7 +1430,7 @@ function SubtractionSheet() {
   );
 }
 
-const COMPARE_ROWS: [LucideIcon, number, number][] = [
+export const COMPARE_ROWS: [LucideIcon, number, number][] = [
   [Apple, 4, 2],
   [Star, 3, 5],
   [Fish, 4, 4],
@@ -1457,13 +1457,13 @@ function CompareNumbersSheet() {
   );
 }
 
-const NUMBER_TRAINS: (number | null)[][] = [
+export const NUMBER_TRAINS: (number | null)[][] = [
   [1, 2, null, 4, 5, null, 7, 8, null, 10],
   [1, null, 3, null, 5, 6, null, 8, 9, null],
   [null, 2, 3, 4, null, 6, 7, null, 9, 10],
 ];
 
-const NEIGHBORS = [2, 4, 5, 6, 8, 9];
+export const NEIGHBORS = [2, 4, 5, 6, 8, 9];
 
 function MissingNumbersSheet() {
   return (
@@ -2527,7 +2527,7 @@ function DifferentiatedGrammarTestSheet() {
           </div>
           <p className="font-semibold text-[13px] pt-1">2. Podvuci riječi koje moraju biti napisane velikim početnim slovom (5 b):</p>
           <div className="bg-white p-2 rounded border border-gray-200 text-xs sm:text-sm italic">
-            „učenik marko i njegova sestra jelena žive u banjaluci blizu rijeke vrbas.”
+            „učenik marko i njegova sestra jelena žive u banjoj luci blizu rijeke vrbas.”
           </div>
         </div>
       }
@@ -2913,7 +2913,7 @@ function Grade2TestSheet() {
               Odgovor: _________________________________________________________________
             </div>
           </div>
-          <p className="font-semibold text-[13px] pt-1">8. Pronađi 3 greške i prepiši rečenicu pravilno velikim slovom (5 b):</p>
+          <p className="font-semibold text-[13px] pt-1">8. Pronađi 5 grešaka i prepiši rečenicu pravilno, sa velikim slovima (5 b):</p>
           <div className="bg-white p-2 rounded border border-gray-200 text-xs sm:text-sm">
             Netačno: <em>učenik marko i njegova sestra ana žive u sarajevu pored rijeke miljacke.</em><br />
             Pravilno: _________________________________________________________________
@@ -3143,7 +3143,7 @@ function Grade5TestSheet() {
 // SPOZNAJA VREMENA I SMISLENE BOJANKE (crtano u kodu, tekst iz rječnika)
 // ============================================================================
 
-type SheetLabels = Dictionary['games']['worksheet']['labels'];
+export type SheetLabels = Dictionary['games']['worksheet']['labels'];
 
 function Box({ x, y, w, h, r = 18 }: { x: number; y: number; w: number; h: number; r?: number }) {
   return <rect x={x} y={y} width={w} height={h} rx={r} fill="#fff" stroke={INK} strokeWidth="2.5" />;
@@ -3336,7 +3336,7 @@ function SequenceSheet() {
   );
 }
 
-const READ_HOURS = [2, 5, 8, 12, 4, 10];
+export const READ_HOURS = [2, 5, 8, 12, 4, 10];
 const DRAW_TIMES: [number, number][] = [
   [1, 0],
   [3, 0],
@@ -3835,7 +3835,7 @@ interface Drill {
   hide: 0 | 1 | 2; // 0 = prvi broj, 1 = drugi broj, 2 = rezultat
 }
 
-function solve({ a, op, b }: Drill): number {
+export function solve({ a, op, b }: Drill): number {
   if (op === '+') return a + b;
   if (op === '−') return a - b;
   if (op === '·') return a * b;
@@ -3955,7 +3955,7 @@ function DrillPage({ tasks }: { tasks: Drill[] }) {
 
 const drillPages = (id: string, pages: readonly Drill[][]) => pages.map((tasks, i) => <DrillPage key={`${id}-${i}`} tasks={tasks} />);
 
-const DRILL_SETS = {
+export const DRILL_SETS = {
   mathAdd10: [per(add10, 101), per(add10, 102)],
   mathSub10: [per(sub10, 201), per(sub10, 202)],
   mathMissing: [per(missing(10), 301), per(missing(20), 302)],
@@ -3965,10 +3965,17 @@ const DRILL_SETS = {
   mathDivide: [per(divide(1, 5), 701), per(divide(6, 10), 702)],
 } as const;
 
+// Lijevi sabirci na spratovima kućice.
+export function houseParts(n: number, seed: number): number[] {
+  const rnd = seeded(seed);
+  return [...new Set(Array.from({ length: 12 }, () => randInt(rnd, 0, n)))].slice(0, 4);
+}
+
+export const houseSeed = (i: number) => 800 + i;
+
 // Kućica: broj na krovu, a na svakom spratu dva sabirka od kojih je jedan prazan.
 function NumberHouse({ x, y, n, seed }: { x: number; y: number; n: number; seed: number }) {
-  const rnd = seeded(seed);
-  const parts = [...new Set(Array.from({ length: 12 }, () => randInt(rnd, 0, n)))].slice(0, 4);
+  const parts = houseParts(n, seed);
   const w = 132;
   const floor = 30;
   return (
@@ -3994,20 +4001,20 @@ function NumberHouse({ x, y, n, seed }: { x: number; y: number; n: number; seed:
   );
 }
 
-const HOUSES = [5, 6, 7, 8, 9, 10, 10, 12, 14, 15, 18, 20];
+export const HOUSES = [5, 6, 7, 8, 9, 10, 10, 12, 14, 15, 18, 20];
 
 function HousesSheet() {
   return (
     <Page height={640}>
       {HOUSES.map((n, i) => (
-        <NumberHouse key={i} x={10 + (i % 4) * 148} y={8 + Math.floor(i / 4) * 214} n={n} seed={800 + i} />
+        <NumberHouse key={i} x={10 + (i % 4) * 148} y={8 + Math.floor(i / 4) * 214} n={n} seed={houseSeed(i)} />
       ))}
     </Page>
   );
 }
 
 // Piramida: red 0 su osnovni brojevi, svaki sljedeći red je zbir dva susedna ispod. `hidden` su prazne cigle ("red-indeks").
-function pyramidRows(base: number[]): number[][] {
+export function pyramidRows(base: number[]): number[][] {
   const rows = [base];
   while (rows[rows.length - 1].length > 1) {
     const last = rows[rows.length - 1];
@@ -4043,7 +4050,7 @@ function Pyramid({ x, y, base, hidden, brick }: { x: number; y: number; base: nu
 }
 
 // Svaka piramida je rešiva: ako fali osnovni broj, poznata je cigla iznad njega.
-const PYRAMIDS_20: { base: number[]; hidden: string[] }[] = [
+export const PYRAMIDS_20: { base: number[]; hidden: string[] }[] = [
   { base: [2, 3, 1], hidden: ['1-0', '1-1', '2-0'] },
   { base: [4, 1, 5], hidden: ['1-0', '1-1', '2-0'] },
   { base: [3, 3, 2], hidden: ['1-0', '1-1', '2-0'] },
@@ -4051,7 +4058,7 @@ const PYRAMIDS_20: { base: number[]; hidden: string[] }[] = [
   { base: [1, 6, 3], hidden: ['0-0', '0-2', '2-0'] },
   { base: [2, 5, 4], hidden: ['0-1', '1-1', '2-0'] },
 ];
-const PYRAMIDS_100: { base: number[]; hidden: string[] }[] = [
+export const PYRAMIDS_100: { base: number[]; hidden: string[] }[] = [
   { base: [5, 8, 3, 6], hidden: ['1-0', '1-1', '1-2', '2-0', '2-1', '3-0'] },
   { base: [10, 4, 7, 9], hidden: ['1-0', '1-1', '1-2', '2-0', '2-1', '3-0'] },
   { base: [6, 12, 5, 8], hidden: ['1-0', '1-1', '1-2', '2-0', '2-1', '3-0'] },
@@ -4076,7 +4083,7 @@ function pyramidPages(): ReactNode[] {
 }
 
 // Brojevna prava 0–20: tri broja fale, a luk pokazuje skok.
-const JUMPS: [number, number][] = [
+export const JUMPS: [number, number][] = [
   [5, 3],
   [8, 6],
   [12, 5],
@@ -4085,6 +4092,18 @@ const JUMPS: [number, number][] = [
   [3, 9],
 ];
 
+// Tri broja koja fale na brojevnoj pravoj u redu `r`; početak i kraj skoka se uvijek vide.
+export function lineGaps(r: number): Set<number> {
+  const [from, jump] = JUMPS[r];
+  const rnd = seeded(900 + r);
+  const gaps = new Set<number>();
+  while (gaps.size < 3) {
+    const n = randInt(rnd, 1, 19);
+    if (n !== from && n !== from + jump) gaps.add(n);
+  }
+  return gaps;
+}
+
 function NumberLineSheet() {
   const step = 21;
   const x0 = 24;
@@ -4092,13 +4111,8 @@ function NumberLineSheet() {
     <Page height={640}>
       {JUMPS.map(([from, jump], r) => {
         const y = 74 + r * 104;
-        const rnd = seeded(900 + r);
         const to = from + jump;
-        const gaps = new Set<number>();
-        while (gaps.size < 3) {
-          const n = randInt(rnd, 1, 19);
-          if (n !== from && n !== to) gaps.add(n);
-        }
+        const gaps = lineGaps(r);
         const fx = x0 + from * step;
         const tx = x0 + to * step;
         const sign = jump > 0 ? '+' : '−';
@@ -4171,7 +4185,7 @@ function wordProblemPages(labels: SheetLabels): ReactNode[] {
 }
 
 // Čitanje sata: puni sati i pola sata, pa spajanje sa digitalnim zapisom.
-const READ_TIMES: [number, number][] = [
+export const READ_TIMES: [number, number][] = [
   [3, 0],
   [6, 30],
   [9, 0],
@@ -4185,7 +4199,7 @@ const READ_TIMES: [number, number][] = [
   [8, 30],
   [11, 30],
 ];
-const MATCH_TIMES: [number, number][] = [
+export const MATCH_TIMES: [number, number][] = [
   [4, 30],
   [10, 0],
   [1, 0],
@@ -4194,7 +4208,7 @@ const MATCH_TIMES: [number, number][] = [
   [3, 30],
 ];
 const MATCH_ORDER = [3, 0, 5, 2, 4, 1];
-const timeText = ([h, m]: [number, number]) => `${h}:${String(m).padStart(2, '0')}`;
+export const timeText = ([h, m]: [number, number]) => `${h}:${String(m).padStart(2, '0')}`;
 
 function TimeBox({ cx, y }: { cx: number; y: number }) {
   return (
@@ -4242,7 +4256,7 @@ function clockReadPages(): ReactNode[] {
 }
 
 // Računanje sa satom: [sat, minut, koliko sati dodati (negativno = oduzeti)].
-const CLOCK_MATH: [number, number, number][] = [
+export const CLOCK_MATH: [number, number, number][] = [
   [3, 0, 2],
   [7, 0, 3],
   [10, 0, 2],
@@ -4278,8 +4292,8 @@ function ClockMathSheet() {
 }
 
 // Dani i mjeseci: [indeks dana] za pre/posle, [tri mjeseca, koji fali], [mjesec → doba].
-const NEIGHBOUR_DAYS = [1, 3, 4, 6, 2];
-const MONTH_GAPS: [number[], number][] = [
+export const NEIGHBOUR_DAYS = [1, 3, 4, 6, 2];
+export const MONTH_GAPS: [number[], number][] = [
   [[0, 1, 2], 1],
   [[4, 5, 6], 1],
   [[8, 9, 10], 2],
@@ -4287,7 +4301,7 @@ const MONTH_GAPS: [number[], number][] = [
   [[2, 3, 4], 0],
   [[6, 7, 8], 1],
 ];
-const MONTHS_TO_MATCH = [0, 6, 3, 9, 11, 4];
+export const MONTHS_TO_MATCH = [0, 6, 3, 9, 11, 4];
 
 function DaysOrderSheet({ labels }: { labels: SheetLabels }) {
   const blank = (cx: number, y: number, w: number) => <rect x={cx - w / 2} y={y - 16} width={w} height="32" rx="7" fill="#fff" stroke={INK} strokeWidth="1.8" />;
@@ -4368,8 +4382,8 @@ function DaysOrderSheet({ labels }: { labels: SheetLabels }) {
 }
 
 // Kalendar: mjesec od 30 dana koji počinje u sredu (pitanja u rječniku su napisana za ovaj raspored).
-const CALENDAR_START = 2;
-const CALENDAR_DAYS = 30;
+export const CALENDAR_START = 2;
+export const CALENDAR_DAYS = 30;
 
 function calendarPages(labels: SheetLabels): ReactNode[] {
   const cell = 80;

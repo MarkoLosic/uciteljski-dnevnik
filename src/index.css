@@ -670,6 +670,44 @@
     color: #6b7280;
     user-select: none;
   }
+  /* Rješenja uz list: broj kolona prati raspored na listu, a na telefonu ih je najviše dvije. */
+  .answers {
+    display: grid;
+    gap: 1.1em;
+  }
+  .answers :is(h2, h3) {
+    margin-bottom: 0.3em;
+    font-family: var(--font-head);
+    font-weight: 700;
+  }
+  .answers ul {
+    display: grid;
+    gap: 0.3em 1.5em;
+    line-height: 1.45;
+  }
+  .answers-2,
+  .answers-3,
+  .answers-4,
+  .answers-5 {
+    grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr));
+  }
+  @media (min-width: 640px), print {
+    .answers-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .answers-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .answers-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .answers-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+  .sheet-answers {
+    font-size: 13.5px;
+  }
   /* QR kod u zaglavlju lista: samo za štampu i širi ekran (na telefonu je čitalac već na sajtu). */
   .sheet-qr {
     display: flex;

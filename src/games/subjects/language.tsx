@@ -166,7 +166,7 @@ function CapitalMarks({ tr }: TrProps) {
 
 // ---------- suprotne i srodne riječi ----------
 
-const OPPOSITES = [['veliko', 'malo'], ['toplo', 'hladno'], ['dan', 'noć'], ['visoko', 'nisko'], ['brzo', 'sporo'], ['otvoreno', 'zatvoreno'], ['puno', 'prazno']];
+export const OPPOSITES = [['veliko', 'malo'], ['toplo', 'hladno'], ['dan', 'noć'], ['visoko', 'nisko'], ['brzo', 'sporo'], ['otvoreno', 'zatvoreno'], ['puno', 'prazno']];
 const RIGHT_ORDER = [3, 5, 0, 6, 1, 4, 2];
 const SYNONYMS = ['kuća', 'brzo', 'lijep', 'hrabar', 'doktor', 'put'];
 const SYNONYM_BANK = ['krasan', 'dom', 'ljekar', 'hitro', 'cesta', 'odvažan'];
@@ -392,14 +392,14 @@ interface Entry {
   word: string;
   at: number;
 }
-const CROSS_PICTURES: Entry[] = [
+export const CROSS_PICTURES: Entry[] = [
   { Icon: Umbrella, word: 'KIŠOBRAN', at: 2 },
   { Icon: Cat, word: 'MAČKA', at: 3 },
   { Icon: Car, word: 'AUTO', at: 3 },
   { Icon: Pencil, word: 'OLOVKA', at: 1 },
   { Icon: Apple, word: 'JABUKA', at: 1 },
 ];
-const CROSS_HINTS: Entry[] = [
+export const CROSS_HINTS: Entry[] = [
   { hint: 'Okrugla je i šutiramo je na gol.', word: 'LOPTA', at: 2 },
   { hint: 'Djevojčica koja ima iste roditelje kao ti.', word: 'SESTRA', at: 4 },
   { hint: 'Najhladnije godišnje doba.', word: 'ZIMA', at: 1 },

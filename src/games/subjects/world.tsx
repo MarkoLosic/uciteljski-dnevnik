@@ -215,7 +215,7 @@ function PlantGrowth() {
 
 // ---------- životinje i mladunci ----------
 
-const YOUNG = [['krava', 'tele'], ['ovca', 'jagnje'], ['kokoš', 'pile'], ['konj', 'ždrijebe'], ['koza', 'jare'], ['pas', 'štene'], ['svinja', 'prase']];
+export const YOUNG = [['krava', 'tele'], ['ovca', 'jagnje'], ['kokoš', 'pile'], ['konj', 'ždrijebe'], ['koza', 'jare'], ['pas', 'štene'], ['svinja', 'prase']];
 const YOUNG_ORDER = [2, 5, 0, 6, 4, 1, 3];
 const HABITATS = ['vuk', 'kokoš', 'lisica', 'krava', 'jež', 'medvjed', 'koza', 'vjeverica', 'ovca', 'sova'];
 

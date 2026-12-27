@@ -424,6 +424,16 @@ export const en: Dictionary = {
         talk: 'Questions to talk about',
         links: 'Subject and grade links',
       },
+      // Rješenja uz list (src/games/answers/).
+      answers: {
+        title: 'Answer key',
+        show: 'Show answers',
+        text: 'For teachers and parents. Tasks with open answers are left out or have only an example.',
+        print: 'Print answers',
+        task: (n: number) => `Task ${n}`,
+        picture: (row: number, pictures: string) => `Row ${row}: picture ${pictures}`,
+        row: (row: number, numbers: string) => `Row ${row}: ${numbers}`,
+      },
       lessons: {
         title: 'Lesson plans for this worksheet',
         text: 'Daily lesson plans with goals, lesson flow and tasks at three levels.',

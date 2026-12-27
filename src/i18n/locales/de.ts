@@ -426,6 +426,16 @@ export const de: Dictionary = {
         talk: 'Fragen für das Gespräch',
         links: 'Bezug zu Fach und Klasse',
       },
+      // Rješenja uz list (src/games/answers/).
+      answers: {
+        title: 'Lösungen',
+        show: 'Lösungen anzeigen',
+        text: 'Für Lehrkräfte und Eltern. Aufgaben mit freier Antwort fehlen oder haben nur ein Beispiel.',
+        print: 'Lösungen drucken',
+        task: (n: number) => `Aufgabe ${n}`,
+        picture: (row: number, pictures: string) => `Reihe ${row}: Bild ${pictures}`,
+        row: (row: number, numbers: string) => `Reihe ${row}: ${numbers}`,
+      },
       lessons: {
         title: 'Unterrichtsentwürfe zu diesem Blatt',
         text: 'Tagesentwürfe mit Ziel, Ablauf und Aufgaben auf drei Niveaus.',

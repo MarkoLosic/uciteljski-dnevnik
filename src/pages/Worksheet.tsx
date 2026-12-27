@@ -4,11 +4,14 @@ import Icon from '../components/Icon';
 import NotFound from './NotFound';
 import { siteConfig } from '../config/site';
 import { useLocale } from '../i18n/LocaleContext';
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import QrCode from '../components/QrCode';
+import SheetAnswers, { AnswersPage } from '../components/SheetAnswers';
 import SheetLessons from '../components/SheetLessons';
 import { isWorksheetId, worksheetsFor, type WorksheetId } from '../games/ids';
 import { worksheets } from '../games/worksheets';
+import { answersFor } from '../games/answers';
 import { WORKSHEET_PACKS } from '../games/packs';
 import { worksheetOgImage } from '../games/thumbnails';
 import { usePageMeta } from '../lib/usePageMeta';
@@ -19,7 +22,7 @@ export default function Worksheet() {
   const { sheetId } = useParams();
   const { locale } = useLocale();
   if (!isWorksheetId(sheetId) || !worksheetsFor(locale).includes(sheetId)) return <NotFound />;
-  return <WorksheetPage id={sheetId} />;
+  return <WorksheetPage key={sheetId} id={sheetId} />;
 }
 
 function WorksheetPage({ id }: { id: WorksheetId }) {
@@ -47,6 +50,18 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
         ...own.slice(1).map((p) => ({ ...p, title: ws.labels.winterPack.diplomaTitle, text: ws.labels.winterPack.diplomaText })),
       ]
     : own;
+  const answers = answersFor(id, ws);
+  // Štampa se ili list ili rješenja, nikad zajedno: list ide djetetu.
+  const [printingAnswers, setPrintingAnswers] = useState(false);
+  useEffect(() => {
+    const reset = () => setPrintingAnswers(false);
+    window.addEventListener('afterprint', reset);
+    return () => window.removeEventListener('afterprint', reset);
+  }, []);
+  const printAnswers = () => {
+    flushSync(() => setPrintingAnswers(true));
+    window.print();
+  };
   usePageMeta({ ...pageMeta.worksheet(t, id), image: worksheetOgImage(id) });
   const year = new Date().getFullYear();
   // Odštampan list putuje kući; QR vodi roditelja nazad na ovaj list i ostale.
@@ -83,6 +98,7 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
       )}
       <p className="mb-6 text-[15px] text-muted print:hidden">{ws.tip}</p>
 
+      <div className={printingAnswers ? 'print:hidden' : undefined}>
       {pages.map((page, i) => (
           <article key={i} className="sheet">
             <header>
@@ -120,6 +136,9 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
             </footer>
           </article>
       ))}
+      </div>
+      {printingAnswers && <AnswersPage title={title} groups={answers} />}
+      {answers.length > 0 && <SheetAnswers groups={answers} onPrint={printAnswers} />}
 
       {/* Za učitelje i roditelje: ispod listova, da h1 (naslov na listu) ostane prvi naslov stranice. */}
       {(guide || categories.length > 0) && (

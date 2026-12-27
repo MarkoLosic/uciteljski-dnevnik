@@ -40,6 +40,7 @@ import { worksheetOgImage, worksheetPreview } from './src/games/thumbnails';
 import { LEKTIRE } from './src/lektire';
 import { LEKTIRE_LOCALES, LEKTIRE_RAZREDI, LEKTIRE_SISTEMI, LEKTIRE_SLUG, type Djelo } from './src/lektire/types';
 import { worksheets } from './src/games/worksheets';
+import { answersFor, groupTitle } from './src/games/answers';
 import { WORKSHEET_PACKS } from './src/games/packs';
 import { crtezZaOtisak, tekstIzHtml, ucitajLastmod } from './plugins/lastmod';
 import { napraviStranicePriprema, predmetPutanja, pripremaPutanja, ucitajPripreme, type Priprema, type StranicaPripreme } from './plugins/pripremeStranice';
@@ -599,6 +600,15 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
             : ''
         }</section>`
       : '';
+    const answers = answersFor(id, ws);
+    const answersHtml = answers.length
+      ? `<section><h2>${escapeXml(ws.answers.title)}</h2><p>${escapeXml(ws.answers.text)}</p>${answers
+          .map((g) => {
+            const title = groupTitle(ws, g);
+            return `${title ? `<h3>${escapeXml(title)}</h3>` : ''}<ul>${g.items.map((s) => `<li>${escapeXml(s)}</li>`).join('')}</ul>`;
+          })
+          .join('')}</section>`
+      : '';
     const lessons = hasSheetLessons(locale) ? ctx.sheetLessons[id] : undefined;
     const lessonsHtml = lessons?.lessons.length
       ? `<section><h2>${escapeXml(ws.lessons.title)}</h2><p>${escapeXml(ws.lessons.text)}</p><ul>${lessons.lessons
@@ -610,7 +620,7 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
       : '';
     const cats = categoriesOf(id);
     const catsHtml = cats.length > 0 ? `<nav aria-label="${escapeXml(ws.categoriesTitle)}"><h2>${escapeXml(ws.categoriesTitle)}</h2><ul>${categoryLinks(locale, cats)}</ul></nav>` : '';
-    return `<div class="${wrap}"><p><a href="${worksheetsPath(locale)}">← ${escapeXml(ws.backToWorksheets)}</a></p><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(ws.eyebrow)} · ${escapeXml(ws.groups[group])}${about?.age ? ` · ${escapeXml(ws.ageLabel)}: ${escapeXml(about.age)}` : ''}</p><h1 class="${h1}">${escapeXml(sheet.title)}</h1><p class="${lead}">${escapeXml(sheet.text)}</p></header><article class="prose">${about ? `<section><h2>${escapeXml(ws.aboutTitle)}</h2><p>${escapeXml(about.text)}</p></section>` : ''}<p><img src="${escapeXml(worksheetOgImage(id))}" alt="${escapeXml(worksheetImageAlt(locale, id))}" loading="lazy" /></p><p>${escapeXml(ws.tip)}</p>${guideHtml}${lessonsHtml}${catsHtml}${siblingsHtml}</article></div>`;
+    return `<div class="${wrap}"><p><a href="${worksheetsPath(locale)}">← ${escapeXml(ws.backToWorksheets)}</a></p><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(ws.eyebrow)} · ${escapeXml(ws.groups[group])}${about?.age ? ` · ${escapeXml(ws.ageLabel)}: ${escapeXml(about.age)}` : ''}</p><h1 class="${h1}">${escapeXml(sheet.title)}</h1><p class="${lead}">${escapeXml(sheet.text)}</p></header><article class="prose">${about ? `<section><h2>${escapeXml(ws.aboutTitle)}</h2><p>${escapeXml(about.text)}</p></section>` : ''}<p><img src="${escapeXml(worksheetOgImage(id))}" alt="${escapeXml(worksheetImageAlt(locale, id))}" loading="lazy" /></p><p>${escapeXml(ws.tip)}</p>${answersHtml}${guideHtml}${lessonsHtml}${catsHtml}${siblingsHtml}</article></div>`;
   }
 
   if (page.kind === 'games') {
@@ -1107,7 +1117,11 @@ function pageContent(locale: Locale, page: Page, ctx: RenderContext): unknown {
   const sheetCtx = { alphabet: ws.alphabet, colorNames: t.games.colorNames, labels: ws.labels, ws };
   const sheets = [...worksheets[id](sheetCtx), ...(WORKSHEET_PACKS[id] ?? []).map((sid) => worksheets[sid](sheetCtx)[0])];
   const html = sheets.map((sheet) => renderToStaticMarkup(createElement(Fragment, null, sheet))).join('');
-  return [ws.sheets[id], ws.about[id], ws.guides[id], crtezZaOtisak(html, path.resolve(__dirname, 'public'))];
+  const answers = answersFor(id, ws);
+  return [
+    ws.sheets[id], ws.about[id], ws.guides[id], crtezZaOtisak(html, path.resolve(__dirname, 'public')),
+    ...(answers.length > 0 ? [answers.map((g) => [groupTitle(ws, g), g.items])] : []),
+  ];
 }
 
 const latest = (dates: (string | undefined)[]): string | undefined =>

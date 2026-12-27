@@ -7,7 +7,7 @@ const line = { fill: 'none', stroke: INK, strokeWidth: 2.2, strokeLinecap: 'roun
 const shape = { ...line, fill: '#fff' } as const;
 
 // Tonovi od C1 do C2: naziv slovom i solmizacijom.
-const TONES = [['C', 'do'], ['D', 're'], ['E', 'mi'], ['F', 'fa'], ['G', 'sol'], ['A', 'la'], ['H', 'si'], ['C', 'do']];
+export const TONES = [['C', 'do'], ['D', 're'], ['E', 'mi'], ['F', 'fa'], ['G', 'sol'], ['A', 'la'], ['H', 'si'], ['C', 'do']];
 
 // `y` je gornja linija, `gap` razmak među linijama.
 function Staff({ x = 0, y, w = 600, gap = 12 }: { x?: number; y: number; w?: number; gap?: number }) {
@@ -50,7 +50,7 @@ function Note({ x, y, tone, gap = 12, value }: { x: number; y: number; tone: num
 
 // ---------- note na linijama ----------
 
-const READ_NOTES = [[4, 2, 0, 1, 5, 3, 7], [6, 4, 2, 7, 3, 0, 5]];
+export const READ_NOTES = [[4, 2, 0, 1, 5, 3, 7], [6, 4, 2, 7, 3, 0, 5]];
 const WRITE_NOTES = ['mi', 'sol', 'do', 'la', 'fa', 're', 'si'];
 
 function Notes() {
@@ -118,8 +118,8 @@ function TrebleClef() {
 // ---------- trajanje nota ----------
 
 const VALUES: [Value, string, string][] = [['whole', 'cijela', '4 dobe'], ['half', 'polovina', '2 dobe'], ['quarter', 'četvrtina', '1 doba'], ['eighth', 'osmina', 'pola dobe']];
-const NOTE_SUMS: Value[][] = [['quarter', 'quarter'], ['half', 'quarter'], ['half', 'half'], ['eighth', 'eighth'], ['whole', 'half'], ['quarter', 'eighth', 'eighth']];
-const BARS: Value[][] = [['half', 'quarter'], ['quarter', 'quarter'], ['half', 'eighth', 'eighth'], ['quarter', 'quarter', 'quarter']];
+export const NOTE_SUMS: Value[][] = [['quarter', 'quarter'], ['half', 'quarter'], ['half', 'half'], ['eighth', 'eighth'], ['whole', 'half'], ['quarter', 'eighth', 'eighth']];
+export const BARS: Value[][] = [['half', 'quarter'], ['quarter', 'quarter'], ['half', 'eighth', 'eighth'], ['quarter', 'quarter', 'quarter']];
 
 function NoteValues() {
   return (
@@ -170,7 +170,7 @@ function NoteValues() {
 // ---------- ritam ----------
 
 type Beat = 'ta' | 'titi' | 'pause';
-const RHYTHMS: Beat[][] = [['ta', 'ta', 'titi', 'ta'], ['titi', 'titi', 'ta', 'pause'], ['ta', 'pause', 'titi', 'ta'], ['titi', 'ta', 'titi', 'pause']];
+export const RHYTHMS: Beat[][] = [['ta', 'ta', 'titi', 'ta'], ['titi', 'titi', 'ta', 'pause'], ['ta', 'pause', 'titi', 'ta'], ['titi', 'ta', 'titi', 'pause']];
 
 function BeatPic({ x, y, beat }: { x: number; y: number; beat: Beat }) {
   if (beat === 'ta') return <NoteAt x={x} y={y + 14} />;
@@ -314,8 +314,8 @@ function LoudSoft() {
 
 // ---------- visoko i duboko ----------
 
-const TONE_PAIRS = [[1, 5], [7, 3], [2, 4], [6, 0], [3, 5], [4, 1]];
-const MELODY = [0, 2, 4, 4, 5, 3, 1, 1, 0];
+export const TONE_PAIRS = [[1, 5], [7, 3], [2, 4], [6, 0], [3, 5], [4, 1]];
+export const MELODY = [0, 2, 4, 4, 5, 3, 1, 1, 0];
 
 function HighLow() {
   return (
@@ -431,13 +431,16 @@ function Listening() {
 
 // ---------- potraga za riječima ----------
 
-const HIDDEN = ['MELODIJA', 'VIOLINA', 'GITARA', 'KLAVIR', 'PJESMA', 'BUBANJ', 'RITAM', 'TRUBA', 'TEMPO', 'NOTA', 'HOR'];
+export const HIDDEN = ['MELODIJA', 'VIOLINA', 'GITARA', 'KLAVIR', 'PJESMA', 'BUBANJ', 'RITAM', 'TRUBA', 'TEMPO', 'NOTA', 'HOR'];
 const LETTERS = 'ABCČDEGHIJKLMNOPRSŠTUVZŽ';
 
 // Riječi idu vodoravno i uspravno; generator sa fiksnim semenom daje uvijek istu mrežu.
-function wordSearch(size: number): string[][] {
+export const WORD_GRID = 12;
+
+export function wordSearch(size: number): { grid: string[][]; found: { word: string; row: number; col: number; across: boolean }[] } {
   const rnd = seeded(2027);
   const grid: string[][] = Array.from({ length: size }, () => Array<string>(size).fill(''));
+  const found: { word: string; row: number; col: number; across: boolean }[] = [];
   for (const word of HIDDEN) {
     let placed = false;
     for (let tries = 0; !placed && tries < 5000; tries++) {
@@ -447,22 +450,23 @@ function wordSearch(size: number): string[][] {
       const cells = [...word].map((ch, i) => ({ ch, r: across ? r : r + i, c: across ? c + i : c }));
       if (cells.some((p) => grid[p.r][p.c] !== '' && grid[p.r][p.c] !== p.ch)) continue;
       cells.forEach((p) => { grid[p.r][p.c] = p.ch; });
+      found.push({ word, row: r + 1, col: c + 1, across });
       placed = true;
     }
     if (!placed) throw new Error(`Riječ „${word}“ ne staje u mrežu.`);
   }
-  return grid.map((row) => row.map((ch) => ch || LETTERS[randInt(rnd, 0, LETTERS.length - 1)]));
+  return { grid: grid.map((row) => row.map((ch) => ch || LETTERS[randInt(rnd, 0, LETTERS.length - 1)])), found };
 }
 
 function MusicWords() {
-  const size = 12;
+  const size = WORD_GRID;
   const cell = 34;
   return (
     <Page height={650}>
       <Task y={12} n={1}>Pronađi i zaokruži 11 riječi. Kriju se vodoravno (→) i uspravno (↓).</Task>
       <Grid x={2} y={34} cols={size} rows={size} cell={cell} />
       <rect x={2} y={34} width={size * cell} height={size * cell} fill="none" stroke={INK} strokeWidth="2" />
-      {wordSearch(size).flatMap((row, r) =>
+      {wordSearch(size).grid.flatMap((row, r) =>
         row.map((ch, c) => <Txt key={`${r}-${c}`} x={2 + (c + 0.5) * cell} y={34 + (r + 0.5) * cell} anchor="middle" size={17} weight={600}>{ch}</Txt>),
       )}
       {HIDDEN.map((w, i) => (

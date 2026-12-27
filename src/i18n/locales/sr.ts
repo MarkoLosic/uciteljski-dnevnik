@@ -427,6 +427,16 @@ export const sr = {
         talk: 'Pitanja za razgovor',
         links: 'Veza sa predmetom i razredom',
       },
+      // Rješenja uz list (src/games/answers/).
+      answers: {
+        title: 'Rješenja',
+        show: 'Prikaži rješenja',
+        text: 'Za učitelje i roditelje. Zadaci sa slobodnim odgovorom nisu navedeni ili imaju samo primjer (npr.).',
+        print: 'Štampaj rješenja',
+        task: (n: number) => `${n}. zadatak`,
+        picture: (row: number, pictures: string) => `${row}. red: sličica ${pictures}`,
+        row: (row: number, numbers: string) => `${row}. red: ${numbers}`,
+      },
       lessons: {
         title: 'Pripreme za čas uz ovaj list',
         text: 'Dnevne pripreme sa ciljem, tokom časa i zadacima za tri nivoa.',

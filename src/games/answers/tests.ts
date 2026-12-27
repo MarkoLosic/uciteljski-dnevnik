@@ -1,0 +1,102 @@
+// Rješenja diferenciranih testova. Tekst testova je u crtežu (worksheets.tsx), pa se pri izmjeni testa mijenja i ovdje;
+// račune provjerava `npm run provjeri:rjesenja`.
+import type { WorksheetId } from '../ids';
+import type { AnswerGroup, AnswerSheet } from './types';
+
+const tasks = (...lists: string[][]): AnswerSheet => () => lists.map((items, i): AnswerGroup => ({ task: i + 1, items }));
+
+export const testAnswers: Partial<Record<WorksheetId, AnswerSheet>> = {
+  testMathOperations: tasks(
+    ['14 + 5 = 19;  19 − 7 = 12;  8 + 6 = 14;  15 − 9 = 6'],
+    ['10 + 7 = 17;  16 − 4 = 12;  20 − 5 = 15'],
+    ['a) (34 + 16) − 25 = 25', 'b) 80 − (24 + 18) = 38'],
+    ['a) x = 37  (37 + 27 = 64)', 'b) x = 37  (75 − 37 = 38)'],
+    ['45 + 18 < 80 − 15  (63 < 65)', '62 − 24 = 19 + 19  (38 = 38)'],
+    ['druga polica: 46 − 18 = 28', 'treća polica: 46 + 28 = 74', 'ukupno: 46 + 28 + 74 = 148 knjiga'],
+    ['14 + 15 + 16 = 45'],
+  ),
+  testMultiplicationDivision: tasks(
+    ['3 × 4 = 12;  5 × 6 = 30;  2 × 9 = 18;  4 × 7 = 28', '12 : 3 = 4;  20 : 5 = 4;  18 : 2 = 9;  28 : 4 = 7'],
+    ['a) 5 × 4 = 20', 'b) 3 × 6 = 18'],
+    ['a) 64 − 6 × 7 = 64 − 42 = 22', 'b) 8 × 8 + 26 = 64 + 26 = 90', 'c) 54 : 6 + 7 × 5 = 9 + 35 = 44', 'd) 90 − (45 : 9) = 90 − 5 = 85'],
+    ['7 × 8 > 6 × 9  (56 > 54)', '72 : 8 = 63 : 7  (9 = 9)', '9 × 4 > 40 − 5  (36 > 35)'],
+    ['a) x = 42 : 6 = 7', 'b) x = 56 : 7 = 8'],
+    ['1) 5 × 8 = 40', '2) 40 : 4 = 10', 'Svaka učionica je dobila 10 balona.'],
+    ['7 + 9 + 11 = 27'],
+  ),
+  testLanguageGrammar: tasks(
+    ['a) tačka  ( . )', 'b) upitnik  ( ? )', 'c) uzvičnik  ( ! )'],
+    ['Učenik, Marko, Jelena, Banjoj Luci, Vrbas'],
+    ['imenice: kuća, rijeka, drvo', 'glagoli: pjevati, crtati, trčati', 'pridjevi: plavo, vesela'],
+    ['a) jabuke: ženski rod, množina', 'b) sunce: srednji rod, jednina'],
+    ['ne znam, neću, nemam'],
+    ['1) Jahorinu;  2) Nismo;  3) da se;  4) Žuća'],
+    ['slobodan sastav: 3 povezane rečenice, 3 opisna pridjeva i 1 uzvična rečenica'],
+  ),
+  testNatureSociety: tasks(
+    ['pastrmka – planinska bistra rijeka', 'vjeverica – hrastova šuma', 'pčela medarica – rascvjetala livada', 'krtica – podzemni hodnici u zemlji'],
+    ['b) kamen;  c) sunce;  e) vazduh i voda'],
+    ['korijen, stablo (stabljika), list, cvijet; priznati i plod'],
+    ['korist od domaćih, npr.: mlijeko, meso, vuna, jaja', 'divlje pronalaze hranu same, u šumi i prirodi'],
+    ['a) svoje ose', 'b) Sunca', 'c) npr. lišće žuti i opada, ptice selice odlaze na jug'],
+    ['žaba 3, roda 4, zelena trava 1, skakavac 2', 'Bez žaba bi se skakavci namnožili i pojeli više trave.'],
+    ['npr. zatvaram slavinu dok perem zube', 'npr. nosim svoju flašu i razvrstavam plastiku'],
+  ),
+  testReadingComprehension: tasks(
+    ['a) pčelica Maja i mrav Borko', 'b) C) u ljeto', 'c) nektar'],
+    ['redom kako su napisani: 3, 1, 4, 2'],
+    ['Spremala je med za hladnu zimu, da ne bi gladovala.'],
+    ['npr. Ko na vrijeme radi, spreman je za teške dane. Poslovica: „Ko radi, ne boji se gladi.“'],
+    ['npr. Maja je bila dobra: ugostila je Borka toplim čajem i medom. Pravi prijatelj pomaže u nevolji.'],
+  ),
+  testGrade1: tasks(
+    ['4 + 3 = 7;  7 + 2 = 9;  9 − 5 = 4;  10 − 6 = 4'],
+    ['jabuka – J;  sunce – S;  riba – R'],
+    ['hrastovo drvo, pas (štene)'],
+    ['12 + 5 = 17;  18 − 6 = 12;  8 + 6 = 14;  15 − 7 = 8'],
+    ['LEP-TIR (2)', 'U-ČI-O-NI-CA (5)'],
+    ['ljeto, zima'],
+    ['1) 8 + 7 = 15', '2) 15 − 9 = 6', 'U korpi je ostalo 6 jabuka.'],
+    ['Novi đak marljivo uči u školi.'],
+  ),
+  testGrade2: tasks(
+    ['34 + 20 = 54;  52 + 25 = 77;  78 − 30 = 48;  89 − 46 = 43'],
+    ['Marko, knjiga, lastavica'],
+    ['krava – D;  vuk – Div;  kokoška – D;  lisica – Div'],
+    ['47 + 28 = 75;  39 + 36 = 75;  73 − 38 = 35;  91 − 47 = 44'],
+    ['a) ?  upitna rečenica', 'b) .  obavještajna (izjavna) rečenica', 'c) !  uzvična rečenica'],
+    ['jug (J), zapad (Z)'],
+    ['1) 38 + 17 = 55', '2) 38 + 55 = 93', 'Na obje police su 93 knjige.'],
+    ['Učenik Marko i njegova sestra Ana žive u Sarajevu pored rijeke Miljacke.'],
+  ),
+  testGrade3: tasks(
+    ['7 × 6 = 42;  8 × 9 = 72;  48 : 6 = 8;  63 : 7 = 9'],
+    ['trče, pjevaju, igraju'],
+    ['ravnica – plodno ravno tlo', 'brdo – uzvišenje do 500 m', 'planina – uzvišenje preko 500 m'],
+    ['a) 82 − 7 × 8 = 82 − 56 = 26', 'b) 9 × 6 + 36 : 4 = 54 + 9 = 63', 'c) (45 + 18) : 7 = 63 : 7 = 9', 'd) 100 − (24 : 3 × 5) = 100 − 40 = 60'],
+    ['a) sunce: srednji rod, jednina', 'b) knjige: ženski rod, množina', 'c) dječak: muški rod, jednina'],
+    ['rijeka – T;  jezero – S;  potok – T;  bara – S;  more – S'],
+    ['x = 72 : 8 = 9', '1) 9 × 8 = 72', '2) 72 − 58 = 14', 'Ostalo mu je 14 kiflica.'],
+    ['Mahovina je najčešće gušća na sjevernoj strani stabla, a godovi na panju su sa sjeverne strane obično uži.'],
+  ),
+  testGrade4: tasks(
+    ['35.400 + 24.300 = 59.700', '78.650 − 45.230 = 33.420'],
+    ['subjekat: učenici', 'predikat: rješavaju'],
+    ['srce – pumpa krv;  pluća – disanje;  mozak – upravlja tijelom'],
+    ['342 × 15 = 5.130', '896 : 4 = 224'],
+    ['O = 2 × (9 + 6) = 30 cm', 'P = 9 × 6 = 54 cm²'],
+    ['Same stvaraju hranu (šećer) pomoću Sunčeve svjetlosti, vode i ugljen-dioksida. Pri tome oslobađaju kiseonik.'],
+    ['1) 5 × 4 = 20 m²', '2) 20 × 25 = 500 KM'],
+    ['npr. Ko radi i sprema se na vrijeme, lakše dočeka teške dane. Tako je i sa redovnim učenjem.'],
+  ),
+  testGrade5: tasks(
+    ['3/8 + 4/8 = 7/8;  9/10 − 3/10 = 6/10 = 3/5;  1 − 4/7 = 3/7'],
+    ['a) akuzativ', 'b) dativ'],
+    ['1 km'],
+    ['a) 2/4 + 1/4 = 3/4', 'b) 5/6 − 1/3 = 5/6 − 2/6 = 3/6 = 1/2', 'c) 3.65 + 4.8 = 8.45', 'd) 10 − 3.45 = 6.55'],
+    ['odredba za vrijeme: juče', 'odredba za mjesto: u biblioteci', 'pravi objekat: (zanimljive) knjige'],
+    ['kora, omotač (plašt), jezgro'],
+    ['a) β = 90° − 38° = 52°', 'b) γ = 180° − (65° + 45°) = 180° − 110° = 70°'],
+    ['a) personifikacija (i epitet „zlatno“)', 'b) poređenje', 'treći dio: slobodan odgovor'],
+  ),
+};
