@@ -389,6 +389,16 @@ export const sr = {
       // Katalog radnih listova (WorksheetsPage): broj listova, filter po oblastima i broj u grupi.
       catalogCount: (n: number) => `${n} ${slavicPlural(n, 'list', 'lista', 'listova')} za štampu`,
       filter: {
+        search: 'Pretraži radne listove',
+        placeholder: 'Npr. množenje, jesen, slovo, sat',
+        level: 'Razred',
+        anyLevel: 'Svi',
+        preschool: 'Predškolci',
+        grade: (g: string) => `${g}. razred`,
+        results: (n: number) => `Pronađeno: ${n} ${slavicPlural(n, 'list', 'lista', 'listova')}`,
+        clear: 'Poništi pretragu i filtere',
+        emptyTitle: 'Nema listova za ovu pretragu',
+        emptyText: 'Probaj kraću riječ ili drugi razred.',
         label: 'Oblasti radnih listova',
         all: 'Sve',
         groups: {

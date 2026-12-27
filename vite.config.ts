@@ -36,7 +36,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { formatDate } from './src/lib/formatDate';
-import { worksheetOgImage } from './src/games/thumbnails';
+import { worksheetOgImage, worksheetPreview } from './src/games/thumbnails';
 import { LEKTIRE } from './src/lektire';
 import { LEKTIRE_LOCALES, LEKTIRE_RAZREDI, LEKTIRE_SISTEMI, LEKTIRE_SLUG, type Djelo } from './src/lektire/types';
 import { worksheets } from './src/games/worksheets';
@@ -1138,6 +1138,10 @@ function seoFiles(): Plugin {
       countries = readCountries();
       worldSummaries = readWorldSummaries();
       groups = pageGroups(posts, countries);
+      const bezSlicice = WORKSHEET_IDS.filter((id) => !fs.existsSync(path.join(__dirname, 'public', worksheetPreview(id))));
+      if (bezSlicice.length > 0) {
+        throw new Error(`Radni listovi bez sličice za katalog: ${bezSlicice.join(', ')} — pokreni \`npm run generisi:slicice\`.`);
+      }
       if (fs.existsSync(pripremeSrc)) {
         jedinice = ucitajPripreme(pripremeSrc).jedinice;
         pripreme = napraviStranicePriprema(pripremeSrc);

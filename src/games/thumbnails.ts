@@ -1,6 +1,9 @@
 import type { WorksheetId } from './ids';
 
-// Sličice radnih listova (kartice na stranici listova i og:image u statičnom HTML-u — vite.config.ts).
+// Kartica u katalogu: umanjen crtež prve strane lista. Pravi ga `npm run generisi:slicice`; bez njega build pada.
+export const worksheetPreview = (id: WorksheetId) => `/slike/listovi/${id}.webp`;
+
+// Ilustracije bojanki, za og:image u statičnom HTML-u (vite.config.ts).
 // Deli se sa vite.config.ts, pa ne sme uvoziti ništa zavisno od okruženja.
 export const WORKSHEET_THUMBNAILS: Partial<Record<string, string>> = {
   coloringClassroom: '/slike/bojanke/ucionica-i-skola.jpg',

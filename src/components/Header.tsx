@@ -77,16 +77,17 @@ export default function Header() {
         <Link
           to={paths.home}
           onClick={() => setIsMenuOpen(false)}
-          className="focus-ring flex items-center gap-2 sm:gap-2.5 rounded-lg font-head text-[15px] sm:text-base font-semibold tracking-tight shrink-0"
+          className="focus-ring flex items-center gap-2 sm:gap-2.5 rounded-lg font-head text-[13px] min-[380px]:text-[15px] sm:text-base font-semibold tracking-tight shrink-0"
         >
           <span className="grid h-7 w-7 place-items-center rounded-[9px] bg-accent text-accent-ink shrink-0">
             <Icon name="logo" />
           </span>
-          <span className="font-semibold text-ink">{siteConfig.name}</span>
+          {/* Na najužim telefonima ostaje samo znak; ime i dalje čitaju čitači ekrana. */}
+          <span className="sr-only font-semibold text-ink min-[340px]:not-sr-only">{siteConfig.name}</span>
         </Link>
 
-        {/* Desktop Nav: Prikazuje se na velikim i srednjim ekranima */}
-        <nav className="hidden lg:block" aria-label={t.nav.label}>
+        {/* Desktop Nav: Prikazuje se tek kad stanu sve stavke na svim jezicima (--breakpoint-nav u index.css) */}
+        <nav className="hidden nav:block" aria-label={t.nav.label}>
           <ul className="flex items-center gap-0.5">
             {navItems.map(({ to, label, external }) => (
               <li key={to}>
@@ -124,7 +125,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
-            className={`focus-ring grid h-[38px] w-[38px] place-items-center rounded-full border transition-all lg:hidden ${
+            className={`focus-ring grid h-[38px] w-[38px] place-items-center rounded-full border transition-all nav:hidden ${
               isMenuOpen
                 ? 'border-accent bg-accent text-accent-ink'
                 : 'border-line text-muted hover:border-line-strong hover:bg-surface-2 hover:text-ink'
@@ -141,7 +142,7 @@ export default function Header() {
       {/* Pozadinski zatamnjeni sloj za mobilni meni */}
       {isMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs lg:hidden"
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs nav:hidden"
           onClick={() => setIsMenuOpen(false)}
           aria-hidden="true"
         />
@@ -151,7 +152,7 @@ export default function Header() {
       {isMenuOpen && (
         <div
           id="mobile-nav"
-          className="fixed top-[64px] left-1/2 z-50 w-[min(1160px,calc(100%-24px))] -translate-x-1/2 rounded-3xl border border-line-strong bg-surface/95 p-3.5 shadow-2xl backdrop-blur-xl lg:hidden"
+          className="fixed top-[64px] left-1/2 z-50 w-[min(1160px,calc(100%-24px))] -translate-x-1/2 rounded-3xl border border-line-strong bg-surface/95 p-3.5 shadow-2xl backdrop-blur-xl nav:hidden"
         >
           <nav aria-label={t.nav.label}>
             <ul className="flex flex-col gap-1">

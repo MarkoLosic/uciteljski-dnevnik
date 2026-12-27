@@ -386,6 +386,16 @@ export const hr: Dictionary = {
       // Katalog radnih listova (WorksheetsPage): broj listova, filter po oblastima i broj u grupi.
       catalogCount: (n: number) => `${n} ${slavicPlural(n, 'listić', 'listića', 'listića')} za ispis`,
       filter: {
+        search: 'Pretraži radne listiće',
+        placeholder: 'Npr. množenje, jesen, slovo, sat',
+        level: 'Razred',
+        anyLevel: 'Svi',
+        preschool: 'Predškolci',
+        grade: (g: string) => `${g}. razred`,
+        results: (n: number) => `Pronađeno: ${n} ${slavicPlural(n, 'listić', 'listića', 'listića')}`,
+        clear: 'Poništi pretragu i filtre',
+        emptyTitle: 'Nema listića za ovu pretragu',
+        emptyText: 'Pokušaj s kraćom riječi ili drugim razredom.',
         label: 'Područja radnih listova',
         all: 'Sve',
         groups: {

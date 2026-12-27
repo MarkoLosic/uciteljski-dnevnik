@@ -384,6 +384,16 @@ export const de: Dictionary = {
       // Katalog radnih listova (WorksheetsPage): broj listova, filter po oblastima i broj u grupi.
       catalogCount: (n: number) => (n === 1 ? '1 Blatt zum Drucken' : `${n} Blätter zum Drucken`),
       filter: {
+        search: 'Arbeitsblätter durchsuchen',
+        placeholder: 'Z. B. Tiere, Herbst, Uhr',
+        level: 'Klasse',
+        anyLevel: 'Alle',
+        preschool: 'Vorschule',
+        grade: (g: string) => `${g}. Klasse`,
+        results: (n: number) => n === 1 ? '1 Arbeitsblatt gefunden' : `${n} Arbeitsblätter gefunden`,
+        clear: 'Suche und Filter zurücksetzen',
+        emptyTitle: 'Keine Arbeitsblätter zu dieser Suche',
+        emptyText: 'Versuchen Sie ein kürzeres Wort oder eine andere Klasse.',
         label: 'Bereiche der Arbeitsblätter',
         all: 'Alle',
         groups: {
