@@ -2,7 +2,7 @@
 title: "Gemeinsam laut denken: Gesprächsregeln für Gruppen in Klasse 3 und 4"
 date: "2026-12-08"
 excerpt: "Ein fertiger Workshop für eine Schulstunde, in dem Grundschulkinder eigene Gesprächsregeln für die Gruppe entwickeln, damit sie zu zweit und zu dritt wirklich gemeinsam denken."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Wenn wir Kindern sagen „Besprecht das in der Gruppe“, wissen die meisten nicht, was eigentlich von ihnen erwartet wird. Ein Kind übernimmt das Wort, eines nickt nur, und eines schaut aus dem Fenster. Dieser Workshop zeigt Grundschulkindern, wie das Gespräch in der Gruppe zu einem Werkzeug zum Denken wird – und zwar über Regeln, die sie selbst entwickeln.

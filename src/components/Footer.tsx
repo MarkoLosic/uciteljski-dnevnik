@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { siteConfig } from '../config/site';
 import { useLocale } from '../i18n/LocaleContext';
 import { localeBase } from '../i18n/paths';
-import { getAllPosts } from '../lib/posts';
+import { hasPosts } from '../lib/posts';
 import { hasCountries } from '../lib/countries';
 import { hasLektire } from '../lektire/types';
 import { FooterMark } from './Motion';
@@ -65,7 +65,7 @@ export default function Footer() {
             </a>
           ))}
           {/* RSS pravi build (vite.config.ts), samo za jezike koji imaju članke */}
-          {getAllPosts(locale).length > 0 && (
+          {hasPosts(locale) && (
             <a href={`${localeBase(locale)}/rss.xml`} type="application/rss+xml" className={linkClass}>
               {t.footer.rss}
             </a>

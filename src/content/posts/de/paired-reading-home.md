@@ -2,7 +2,7 @@
 title: "Paarlesen zu Hause: 10 Minuten täglich für flüssigeres Lesen in Klasse 1 und 2"
 date: "2026-12-16"
 excerpt: "Eine einfache Methode, bei der Eltern und Kind in Klasse 1 und 2 gemeinsam laut lesen: wie man ein Buch auswählt, was bei Fehlern hilft und wie Lehrkräfte Familien einbinden."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 Wenn ein Kind in der ersten oder zweiten Klasse die Buchstaben beherrscht, beginnt der schwierigere Teil: so schnell und flüssig zu lesen, dass noch Kraft für das Verstehen bleibt. Wer jedes Wort mühsam zusammenlautiert, hat am Ende des Satzes den Anfang vergessen. Leseflüssigkeit entsteht durch Übung, und ein großer Teil dieser Übung kann zu Hause stattfinden, in kurzen, ruhigen Einheiten mit einem Elternteil.

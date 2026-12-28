@@ -1,65 +1,29 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { Gamepad2, Printer, Search as SearchIcon } from 'lucide-react';
+import { useMemo, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { Gamepad2, Printer } from 'lucide-react';
 import Icon from '../components/Icon';
-import { useLocale } from '../i18n/LocaleContext';
+import { useWorksheetLocale } from '../i18n/useWorksheetLocale';
 import { WORKSHEET_GROUP_ORDER, WORKSHEET_GROUPS, worksheetGroupOf, worksheetsFor, type WorksheetGroup, type WorksheetId } from '../games/ids';
 import { isLevel, LEVELS, levelsOf } from '../games/levels';
 import { matchesAll, normalizeText, searchTerms } from '../lib/search';
+import { useUrlFilters } from '../lib/useUrlFilters';
 import { usePageMeta } from '../lib/usePageMeta';
 import { pageMeta } from '../lib/seo';
+import SearchInput from '../components/SearchInput';
 import EmptyState from '../components/EmptyState';
 import WorksheetCard from '../components/WorksheetCard';
 import { GROUP_ICONS } from '../components/worksheetGroupIcons';
 import { categoriesFor, categoryText } from '../games/categories';
 
-// Filter je u adresi, da se izbor može podijeliti i da „nazad“ sa lista vrati isti spisak.
-const PARAMS = { query: 'trazi', level: 'razred', group: 'oblast' } as const;
+const PARAMS = { level: 'razred', group: 'oblast' } as const;
 
 export default function WorksheetsPage() {
-  const { locale, t, paths } = useLocale();
+  const { locale, t, paths } = useWorksheetLocale();
   const g = t.games;
   const ws = g.worksheet;
   const filter = ws.filter;
-  const [params, setParams] = useSearchParams();
+  const { params, query, setQuery, setFilter, clear } = useUrlFilters();
   usePageMeta(pageMeta.worksheets(t));
-
-  const urlQuery = params.get(PARAMS.query) ?? '';
-  const [query, setQuery] = useState(urlQuery);
-  const sentQuery = useRef(urlQuery);
-
-  const setFilter = useCallback(
-    (name: string, value: string | null) => {
-      const next = new URLSearchParams(window.location.search);
-      if (value) next.set(name, value);
-      else next.delete(name);
-      setParams(next, { replace: true });
-    },
-    [setParams],
-  );
-
-  // Kucanje filtrira odmah, a u adresu ide tek kad se zastane.
-  useEffect(() => {
-    if (query === sentQuery.current) return;
-    const timer = setTimeout(() => {
-      sentQuery.current = query;
-      setFilter(PARAMS.query, query);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [query, setFilter]);
-
-  // Adresu je promijenio neko drugi (npr. klik na ovu stranicu u meniju).
-  useEffect(() => {
-    if (urlQuery === sentQuery.current) return;
-    sentQuery.current = urlQuery;
-    setQuery(urlQuery);
-  }, [urlQuery]);
-
-  const clear = () => {
-    sentQuery.current = '';
-    setQuery('');
-    setParams({}, { replace: true });
-  };
 
   const sheets = useMemo(
     () =>
@@ -127,18 +91,7 @@ export default function WorksheetsPage() {
       </nav>
 
       <search className="mt-8 block sm:mt-10">
-        <div className="relative max-w-[560px]">
-          <SearchIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-4 h-[18px] w-[18px] -translate-y-1/2 text-muted" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            aria-label={filter.search}
-            placeholder={filter.placeholder}
-            autoComplete="off"
-            className="focus-ring h-12 w-full rounded-full border border-line-strong bg-surface pr-5 pl-11 text-base text-ink placeholder:text-muted"
-          />
-        </div>
+        <SearchInput value={query} onChange={setQuery} label={filter.search} placeholder={filter.placeholder} />
 
         <FilterRow label={filter.level}>
           <FilterButton active={level === null} onClick={() => setFilter(PARAMS.level, null)}>

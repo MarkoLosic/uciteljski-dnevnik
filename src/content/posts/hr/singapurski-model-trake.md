@@ -2,7 +2,7 @@
 title: "Prvo kocke, pa crtež, pa broj: singapurski model trake u razrednoj nastavi"
 date: "2026-11-26"
 excerpt: "Kako Singapur uči matematiku redoslijedom konkretno–slikovno–apstraktno i modelom trake, što kažu podaci i kako to isprobati od 1. do 5. razreda."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 Tekstualni zadaci mjesto su gdje mnogo djece u razrednoj nastavi „pukne“: računati znaju, ali ne znaju što trebaju računati. Singapur, zemlja čiji četvrtaši godinama imaju najbolje rezultate iz matematike na svijetu, ima za to jednostavan i jeftin alat: crtanje pravokutnika. U ovom tekstu objašnjavam kako to funkcionira, što o tome govore podaci i kako ga isprobati već sljedeći tjedan.

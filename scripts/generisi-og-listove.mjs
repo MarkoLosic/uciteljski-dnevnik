@@ -26,7 +26,7 @@ const { outputFiles } = await build({
       import { worldSheets } from './src/games/subjects/world';
       export { WORKSHEET_IDS, WORKSHEET_GROUPS } from './src/games/ids';
       export { WORKSHEET_THUMBNAILS } from './src/games/thumbnails';
-      export { sr } from './src/i18n/locales/sr';
+      export { worksheetTextsSr } from './src/i18n/worksheetTexts/sr';
       const subjects = { ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets, ...grades45Sheets };
       export const subjectSvg = (id) =>
         id in subjects ? renderToStaticMarkup(createElement(Fragment, null, subjects[id]()[0])) : null;
@@ -42,9 +42,9 @@ const { outputFiles } = await build({
 });
 const bundled = { exports: {} };
 new Function('module', 'exports', 'require', outputFiles[0].text)(bundled, bundled.exports, createRequire(import.meta.url));
-const { WORKSHEET_IDS, WORKSHEET_GROUPS, WORKSHEET_THUMBNAILS, sr, subjectSvg } = bundled.exports;
-const worksheetAboutSr = sr.games.worksheet.about;
-const sheets = sr.games.worksheet.sheets;
+const { WORKSHEET_IDS, WORKSHEET_GROUPS, WORKSHEET_THUMBNAILS, worksheetTextsSr, subjectSvg } = bundled.exports;
+const worksheetAboutSr = worksheetTextsSr.about;
+const sheets = worksheetTextsSr.sheets;
 
 const GROUP_META = {
   books: { label: 'PRIRUČNIK I VJEŽBANKA · A4', accent: '#8b9bff', soft: '#1e2442' },

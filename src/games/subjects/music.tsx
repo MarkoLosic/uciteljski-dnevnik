@@ -1,7 +1,7 @@
 // Muzička kultura, 1–5. razred: deset listova. Note, ključ i instrumenti su crtani u kodu, da ne zavise od fonta.
-import type { ReactNode } from 'react';
+import { useContext, type ReactNode } from 'react';
 import { Bell, Bird, Car, Cat, Clock, Drum, Guitar, Leaf, Piano, Plane, Snowflake, Volume2, type LucideIcon } from 'lucide-react';
-import { Cell, Divider, Grid, INK, MUTED, Page, Pic, Rule, Rules, Task, TRACE_GRAY, Txt, randInt, seeded } from '../sheetParts';
+import { Cell, Divider, Grid, INK, MUTED, Page, Pic, Rule, Rules, SheetTranslationContext, Task, TRACE_GRAY, Txt, randInt, seeded } from '../sheetParts';
 
 const line = { fill: 'none', stroke: INK, strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 const shape = { ...line, fill: '#fff' } as const;
@@ -437,11 +437,11 @@ const LETTERS = 'ABCČDEGHIJKLMNOPRSŠTUVZŽ';
 // Riječi idu vodoravno i uspravno; generator sa fiksnim semenom daje uvijek istu mrežu.
 export const WORD_GRID = 12;
 
-export function wordSearch(size: number): { grid: string[][]; found: { word: string; row: number; col: number; across: boolean }[] } {
+export function wordSearch(size: number, words: readonly string[] = HIDDEN): { grid: string[][]; found: { word: string; row: number; col: number; across: boolean }[] } {
   const rnd = seeded(2027);
   const grid: string[][] = Array.from({ length: size }, () => Array<string>(size).fill(''));
   const found: { word: string; row: number; col: number; across: boolean }[] = [];
-  for (const word of HIDDEN) {
+  for (const word of words) {
     let placed = false;
     for (let tries = 0; !placed && tries < 5000; tries++) {
       const across = rnd() < 0.5;
@@ -459,6 +459,8 @@ export function wordSearch(size: number): { grid: string[][]; found: { word: str
 }
 
 function MusicWords() {
+  const translation = useContext(SheetTranslationContext);
+  const words = HIDDEN.map((w) => translation?.[w] ?? w);
   const size = WORD_GRID;
   const cell = 34;
   return (
@@ -466,10 +468,10 @@ function MusicWords() {
       <Task y={12} n={1}>Pronađi i zaokruži 11 riječi. Kriju se vodoravno (→) i uspravno (↓).</Task>
       <Grid x={2} y={34} cols={size} rows={size} cell={cell} />
       <rect x={2} y={34} width={size * cell} height={size * cell} fill="none" stroke={INK} strokeWidth="2" />
-      {wordSearch(size).grid.flatMap((row, r) =>
+      {wordSearch(size, words).grid.flatMap((row, r) =>
         row.map((ch, c) => <Txt key={`${r}-${c}`} x={2 + (c + 0.5) * cell} y={34 + (r + 0.5) * cell} anchor="middle" size={17} weight={600}>{ch}</Txt>),
       )}
-      {HIDDEN.map((w, i) => (
+      {words.map((w, i) => (
         <g key={w}>
           <Cell x={440} y={44 + i * 36} w={18} h={18} r={4} />
           <Txt x={468} y={53.5 + i * 36} size={15} weight={600}>{w}</Txt>

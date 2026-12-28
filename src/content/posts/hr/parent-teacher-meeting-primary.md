@@ -2,7 +2,7 @@
 title: "Razgovor s roditeljima na kraju polugodišta: jedan dogovor za 15 minuta"
 date: "2026-12-12"
 excerpt: "Praktičan vodič za učitelje od 1. do 4. razreda: kako pripremiti i voditi individualni razgovor s roditeljima da završi konkretnim dogovorom, a ne samo pročitanim ocjenama."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Kraj prvog polugodišta vrijeme je kada učitelji razredne nastave u kratkom roku razgovaraju s gotovo svim roditeljima u razredu. Ti se razgovori često svedu na čitanje ocjena i opće savjete poput „neka više vježba“. Ovaj vodič pokazuje kako isto vrijeme iskoristiti da roditelj izađe s jednim jasnim zadatkom koji može raditi kod kuće.

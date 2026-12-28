@@ -2,7 +2,7 @@
 title: "Rutine u razrednoj nastavi: kako naučiti razred mirnim prijelazima"
 date: "2026-11-28"
 excerpt: "Praktični vodič za učitelje od 1. do 4. razreda: koje rutine uvesti, kako ih naučiti djecu za dva tjedna i što istraživanja kažu o tome što djeluje, a što ne."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Mnogo minuta na satu ne gubi se na „loše ponašanje“, nego na prijelaze: dok se djeca smjeste, izvade bilježnicu, podijele materijal ili se presele u skupine. Rutina koja se jednom dobro nauči vraća to vrijeme svaki dan, cijele godine. Ovaj je vodič namijenjen prije svega učiteljima u razrednoj nastavi, uz kratke napomene za predmetnu nastavu.

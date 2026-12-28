@@ -2,7 +2,7 @@
 title: "Erst Würfel, dann Zeichnung, dann Zahl: das Balkenmodell aus Singapur"
 date: "2026-11-26"
 excerpt: "Wie Singapur Mathematik nach dem Prinzip konkret–bildlich–abstrakt und mit dem Balkenmodell lehrt, was die Daten zeigen und wie Sie es in Klasse 1 bis 5 ausprobieren."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 Bei Textaufgaben „steigen“ viele Grundschulkinder aus: Rechnen können sie, aber sie wissen nicht, was sie rechnen sollen. Singapur, dessen Viertklässler seit Jahren weltweit die besten Ergebnisse in Mathematik erzielen, hat dafür ein einfaches und günstiges Werkzeug: das Zeichnen von Rechtecken. In diesem Beitrag erkläre ich, wie das funktioniert, was die Daten dazu sagen und wie Sie es schon nächste Woche ausprobieren können.

@@ -2,7 +2,7 @@
 title: "How much is that, roughly? A Fermi problem workshop for grades 6–9"
 date: "2026-12-15"
 excerpt: "A complete estimation workshop for lower secondary: pupils break a big question into smaller ones, make assumptions, calculate and check whether the result makes sense."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Lower secondary pupils can usually solve a problem when all the numbers are given. It is harder when there are no numbers and the question is real: how much paper does our school use, how much water does a swimming pool need, is a figure from the internet even possible? This workshop practises exactly that: estimating, making assumptions and checking whether a result is reasonable.

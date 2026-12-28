@@ -2,7 +2,7 @@
 title: "Mali Školarac: besplatna aplikacija za učenje bez reklama"
 date: "2026-11-29"
 excerpt: "Aplikacija Mali Školarac za predškolce i mlađe osnovnoškolce: što nudi, zašto je dobra za 1, 2. i 3. razred, kako je mogu koristiti roditelji i učitelji i na što treba paziti."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 Roditelji djece od pet do devet godina dobro znaju taj problem: aplikacija se zove „edukativna“, a dijete u njoj više gleda reklame i skuplja nagrade nego što uči. Zato vrijedi izdvojiti aplikaciju koja na jeziku bliskom našem nudi kratke igre za brojeve, slova i logiku, bez reklama, bez kupnje u aplikaciji i bez prikupljanja podataka o djetetu. Riječ je o aplikaciji **Mali Školarac**, a u ovom tekstu objašnjavamo što nudi, kome je namijenjena i kako je pametno koristiti kod kuće i u školi.

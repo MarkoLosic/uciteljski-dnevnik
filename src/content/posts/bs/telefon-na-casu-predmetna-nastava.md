@@ -2,7 +2,7 @@
 title: "Telefon na času: pravila koja čuvaju pažnju, a ne zabranjuju učenje"
 date: "2026-11-27"
 excerpt: "Šta PISA 2022, UNESCO i britansko istraživanje SMART Schools kažu o telefonima u školi i kako nastavnik od 6. do 9. razreda može napraviti jasna pravila za svoj čas."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Do šestog ili sedmog razreda većina učenika već nosi pametni telefon u školu, a pitanje „šta s telefonima” svaki nastavnik predmetne nastave rješava, svjesno ili ne, na svakom času. Istraživanja posljednjih godina daju prilično jasnu poruku: problem nije uređaj sam po sebi, nego nekontrolisana upotreba. Ovaj tekst objašnjava šta podaci zaista kažu i kako napraviti pravila koja funkcionišu u odjeljenju od 25 učenika.

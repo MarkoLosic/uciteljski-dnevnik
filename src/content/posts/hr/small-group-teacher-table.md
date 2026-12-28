@@ -2,7 +2,7 @@
 title: "Mala skupina za učiteljevim stolom: rad s četvero djece u 1. i 2. razredu"
 date: "2026-12-19"
 excerpt: "Kako u 1. i 2. razredu organizirati kratak rad s malom skupinom tijekom sata, što za to vrijeme radi ostatak razreda i kako izbjeći trajnu podjelu na „jake“ i „slabe“."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 U svakom prvom i drugom razredu ima djece koja već tečno čitaju i djece koja još spajaju slova u slogove. Frontalni sat ne može istodobno odgovoriti i jednima i drugima, a dopunska nastava rijetko je dovoljna. Kratak, dobro organiziran rad s malom skupinom tijekom redovnog sata jedan je od najjeftinijih načina da učitelj dođe do djeteta kojemu je pomoć potrebna baš danas.

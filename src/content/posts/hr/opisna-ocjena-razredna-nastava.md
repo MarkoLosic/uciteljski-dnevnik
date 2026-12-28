@@ -2,7 +2,7 @@
 title: "Opisna ocjena u razrednoj nastavi: kako da opis zaista pomogne djetetu"
 date: "2026-11-30"
 excerpt: "Opisno ocjenjivanje u nižim razredima u BiH: što propisi predviđaju, što kažu istraživanja i kako napisati opis koji djetetu i roditelju zaista govori nešto korisno."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Opisna ocjena prvi je službeni dokument o tome kako dijete uči u školi. Roditelji je čitaju pažljivije od bilo koje kasnije petice, a učitelji na nju troše sate. Ipak, rasprava o opisnom ocjenjivanju u BiH uglavnom se vodi oko forme (riječ ili broj), a mnogo manje oko pitanja govori li opis djetetu i roditelju išta korisno.

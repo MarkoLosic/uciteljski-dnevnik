@@ -2,7 +2,7 @@
 title: "Verbalbeurteilung in der Grundschule: Wie ein Bericht dem Kind hilft"
 date: "2026-11-30"
 excerpt: "Verbalbeurteilung in den ersten Klassen in Bosnien und Herzegowina: was die Vorschriften vorsehen, was die Forschung sagt und wie ein wirklich hilfreicher Bericht aussieht."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 In Bosnien und Herzegowina ist die erste offizielle Beurteilung eines Kindes in den ersten Klassen oft eine verbale: einige Sätze statt einer Note. Eltern lesen sie aufmerksamer als jede spätere Fünf (in BiH die beste Note), und Lehrkräfte verbringen Stunden damit. Dennoch dreht sich die Debatte über die Verbalbeurteilung in BiH meist um die Form (Wort oder Zahl) und viel weniger um die Frage, ob die Beschreibung dem Kind und den Eltern überhaupt etwas Nützliches sagt.

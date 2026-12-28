@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Icon from '../components/Icon';
 import WorksheetCard from '../components/WorksheetCard';
-import { useLocale } from '../i18n/LocaleContext';
+import { useWorksheetLocale } from '../i18n/useWorksheetLocale';
 import { worksheetsFor } from '../games/ids';
 import { WORKSHEET_CATEGORIES, categoriesFor, categoryText, type WorksheetCategory } from '../games/categories';
 import { usePageMeta } from '../lib/usePageMeta';
@@ -13,7 +13,7 @@ interface WorksheetCategoryPageProps {
 
 // Tematska stranica: uvod + kartice listova iz kategorije + linkovi na ostale teme.
 export default function WorksheetCategoryPage({ category }: WorksheetCategoryPageProps) {
-  const { locale, t, paths } = useLocale();
+  const { locale, t, paths } = useWorksheetLocale();
   const ws = t.games.worksheet;
   const text = categoryText(ws.categories, category);
   const allowed = new Set(worksheetsFor(locale));

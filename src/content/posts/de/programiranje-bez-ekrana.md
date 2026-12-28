@@ -2,7 +2,7 @@
 title: "Programmieren ohne Bildschirm: informatisches Denken in der Grundschule"
 date: "2026-11-20"
 excerpt: "Wie Kinder der Klassen 1 bis 5 mit Papier, Karten und Kreide Grundlagen des Programmierens lernen, was die Forschung sagt und wie Sie schon morgen ohne Computer anfangen."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Wenn über Technik in der Schule gesprochen wird, geht es schnell um Tablets, Apps und Ausstattung, die viele Schulen in Bosnien und Herzegowina gar nicht haben. Das Wichtigste, was Kinder über Computer lernen sollten, ist aber nicht, wo man klickt, sondern wie ein Computer „denkt“: Schritt für Schritt, nach genauen Regeln. Das lässt sich in der Grundschule mit Papier, Karten und Kreide lernen – und dafür gibt es gute Belege.

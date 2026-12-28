@@ -2,7 +2,7 @@
 title: "End-of-term parent meetings: agreeing on one step in 15 minutes"
 date: "2026-12-12"
 excerpt: "A practical guide for primary teachers in grades 1 to 5: how to prepare and run a one-to-one parent meeting that ends with a concrete agreement, not just a list of grades."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 The end of the first term is when primary teachers talk to almost every parent in their class in a short space of time. These conversations often come down to reading out grades and general advice such as "they should practise more". This guide shows how to use the same time so that parents leave with one clear task they can do at home.

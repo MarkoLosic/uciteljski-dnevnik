@@ -2,7 +2,7 @@
 title: "Verteiltes Lernen: Schluss mit dem Pauken am Abend vor der Klassenarbeit"
 date: "2026-12-09"
 excerpt: "Was die Forschung über das Lernen in mehreren kurzen Einheiten sagt, wie Sie in Klasse 6 bis 9 einen Wiederholungsplan erstellen und wie Eltern helfen, ohne die Arbeit zu übernehmen."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Die meisten Schülerinnen und Schüler der Klassen 6 bis 9 lernen auf dieselbe Weise: bis zum letzten Tag nichts, dann zwei Stunden Lesen am Abend vor der Klassenarbeit. Die Note ist manchmal gar nicht schlecht, aber einen Monat später ist von diesem Wissen nur noch wenig übrig – und der Stoff aus Klasse 6 und 7 ist die Grundlage für Klasse 8 und 9. Dieser Beitrag erklärt, warum es besser ist, dieselbe Zeit auf mehrere kürzere Begegnungen mit dem Stoff zu verteilen, und wie daraus ein Plan wird, den ein Kind zwischen 11 und 15 Jahren tatsächlich einhalten kann.

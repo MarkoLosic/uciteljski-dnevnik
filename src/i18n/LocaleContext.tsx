@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { localeInfo, type Locale } from './config';
-import { getCachedDictionary, loadDictionary, sr, type Dictionary } from './clientDictionaries';
+import { getCachedDictionary, loadDictionary, type CoreDictionary } from './clientDictionaries';
 import { pathsFor, type Paths } from './paths';
 
 interface LocaleContextValue {
   locale: Locale;
-  t: Dictionary;
+  t: CoreDictionary;
   paths: Paths;
 }
 
@@ -17,7 +17,7 @@ interface LocaleProviderProps {
 }
 
 export function LocaleProvider({ locale, children }: LocaleProviderProps) {
-  const [loaded, setLoaded] = useState<{ locale: Locale; dict: Dictionary } | null>(() => {
+  const [loaded, setLoaded] = useState<{ locale: Locale; dict: CoreDictionary } | null>(() => {
     const cached = getCachedDictionary(locale);
     return cached ? { locale, dict: cached } : null;
   });
@@ -30,16 +30,19 @@ export function LocaleProvider({ locale, children }: LocaleProviderProps) {
       return;
     }
     let active = true;
-    loadDictionary(locale).then((dict) => {
-      if (active) setLoaded({ locale, dict });
-    });
+    loadDictionary(locale)
+      .then((dict) => {
+        if (active) setLoaded({ locale, dict });
+      })
+      .catch(() => undefined); // bez mreže ostaje prethodni jezik
     return () => {
       active = false;
     };
   }, [locale]);
 
-  const dict = (loaded?.locale === locale ? loaded.dict : getCachedDictionary(locale)) ?? loaded?.dict ?? sr;
-  const value = useMemo(() => ({ locale, t: dict, paths: pathsFor(locale) }), [locale, dict]);
+  const dict = (loaded?.locale === locale ? loaded.dict : getCachedDictionary(locale)) ?? loaded?.dict;
+  const value = useMemo(() => (dict ? { locale, t: dict, paths: pathsFor(locale) } : null), [locale, dict]);
+  if (!value) return null;
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }

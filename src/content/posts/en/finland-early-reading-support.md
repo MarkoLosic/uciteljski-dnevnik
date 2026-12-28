@@ -2,7 +2,7 @@
 title: "Small group, two lessons a week: how Finland supports struggling readers early"
 date: "2026-12-24"
 excerpt: "Finland's part-time special education helps children in grades 1 and 2 as soon as a reading difficulty appears, without waiting for a diagnosis. What research says and what we can use in class."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 Every first grade has children for whom letters still haven't "clicked" after several months. If we wait for the end of the year, for a diagnosis or for the child to "mature", the gap grows, and the fear of reading grows with it. Finland answers this problem with a simple, well-researched practice: short, targeted help in a small group, as soon as the teacher notices a difficulty.

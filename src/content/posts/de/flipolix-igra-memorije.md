@@ -2,7 +2,7 @@
 title: "Flipolix: ein ruhiges Memory-Spiel ohne Werbung für Kinder vor der Einschulung"
 date: "2026-11-29"
 excerpt: "Das Spiel Flipolix für Vorschulkinder von 4 bis 6 Jahren: was es bietet, warum es ohne Werbung eine gute Wahl ist, was Memory-Spiele realistisch leisten und wie sie zur Schulvorbereitung passen."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 Im Jahr vor der Einschulung suchen viele Eltern etwas „Sinnvolles“ für Handy oder Tablet. Das Problem: Spiele für die Jüngsten sind oft voller Werbung, Pop-up-Angebote und Belohnungen, die das Kind möglichst lange am Spielen halten sollen. **Flipolix** ist ein einfaches Memory-Spiel – kostenlos, ohne Werbung und ohne In-App-Käufe. Deshalb ist es eine gute Wahl für kurze, ruhige Einheiten mit einem Vorschulkind, vorausgesetzt, wir wissen, was ein Memory-Spiel realistisch leisten kann und was nicht.

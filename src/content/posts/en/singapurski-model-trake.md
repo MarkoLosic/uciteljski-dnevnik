@@ -2,7 +2,7 @@
 title: "Blocks, then a drawing, then a number: the Singapore bar model in primary school"
 date: "2026-11-26"
 excerpt: "How Singapore teaches maths through the concrete–pictorial–abstract sequence and the bar model, what the data says, and how to try it in grades 1 to 5."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 Word problems are where many primary school children "break": they know how to calculate, but not what to calculate. Singapore, whose fourth graders have topped the world in mathematics for years, has a simple and cheap tool for this: drawing rectangles. In this article I explain how it works, what the data says about it and how to try it as soon as next week.

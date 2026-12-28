@@ -2,7 +2,7 @@
 title: "Scharnierfragen: in zwei Minuten prüfen, ob die Klasse es verstanden hat"
 date: "2026-11-21"
 excerpt: "Wie Sie mitten in der Stunde von jedem Kind eine Antwort bekommen und entscheiden, ob es weitergeht: Beispiele aus Mathematik und Biologie, Forschung und Tipps für die Grundschule."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Die Frage „Haben das alle verstanden?“ bekommt fast immer dieselbe Antwort: Schweigen oder ein paar Kopfnicken. Die Lehrkraft macht weiter und merkt erst bei der nächsten Klassenarbeit, dass die halbe Klasse den zentralen Begriff falsch verstanden hat. Dieser Leitfaden erklärt eine einfache Technik der formativen Leistungsbeurteilung – die Scharnierfrage –, die mitten in der Stunde von jedem Kind eine Antwort liefert, solange sich noch etwas ändern lässt.

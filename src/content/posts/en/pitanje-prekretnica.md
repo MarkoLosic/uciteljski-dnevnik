@@ -2,7 +2,7 @@
 title: "Hinge questions: check in two minutes whether the whole class understood"
 date: "2026-11-21"
 excerpt: "How to get an answer from every pupil in the middle of a lesson and decide whether to move on: examples from maths and biology, what the research says, and tips for primary school."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 The question "Is that clear to everyone?" almost always gets the same answer: silence or a few nods. The teacher moves on, and only at the next test discovers that half the class misunderstood the key idea. This guide explains one simple formative assessment technique – the hinge question – that gets an answer from every pupil, in the middle of the lesson, while something can still be done about it.

@@ -2,7 +2,7 @@
 title: "Recall instead of rereading: teaching young pupils how to study for a test"
 date: "2026-11-18"
 excerpt: "Retrieval practice is one of the best-tested study techniques, but younger primary pupils need a guided version. What studies with fourth graders show and how to use it."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 When a child in third or fourth grade "studies for a test", it usually means reading the lesson in the textbook one more time, sometimes twice. It looks diligent, but research shows it is one of the weaker ways to learn. Much more comes from closing the book and trying to recall what was learned, provided that, at this age, someone helps the recall actually succeed.

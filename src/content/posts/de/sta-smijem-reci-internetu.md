@@ -2,7 +2,7 @@
 title: "Was darf ich dem Internet sagen: eine Stunde zu Daten für Klasse 3 und 4"
 date: "2026-12-04"
 excerpt: "Eine 45-minütige Stunde für Klasse 3 und 4: wie Kinder lernen, Angaben, die sie online teilen dürfen, von solchen zu unterscheiden, die sie für sich behalten, mit Daten aus BiH."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Kinder in der dritten und vierten Klasse spielen bereits Spiele mit Fremden, schauen Videos und schreiben in Gruppenchats, oft bevor jemand mit ihnen darüber gesprochen hat, was man gefahrlos schreiben kann. Deshalb sollte das Gespräch über persönliche Daten nicht bis zum Fachunterricht oder bis zur Informatikstunde warten. Dieser Artikel stellt eine einfache 45-minütige Stunde vor, die eine Klassenlehrerin oder ein Klassenlehrer auch ohne Computer durchführen kann.

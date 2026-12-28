@@ -2,7 +2,7 @@
 title: "WOOP-Workshop: Ziele, die Kinder der Klassen 5 und 6 wirklich erreichen"
 date: "2026-12-22"
 excerpt: "Ein Workshop für eine Unterrichtsstunde in Klasse 5 und 6: Kinder wählen einen Wunsch, stellen sich das Ergebnis vor, benennen ihr Hindernis und machen einen Wenn-dann-Plan."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Das Ende des ersten Halbjahres ist der Moment, in dem Kinder ihre Noten bekommen und sich vornehmen, „ab jetzt mehr zu lernen“. Der Vorsatz hält selten länger als eine Woche, denn das Kind weiß, was es will, aber nicht, was es tun soll, wenn das auftaucht, was es immer aufhält. Dieser Workshop bringt Kindern der Klassen 5 und 6 ein einfaches Verfahren in vier Schritten bei, das aus einem Wunsch einen konkreten Plan macht.

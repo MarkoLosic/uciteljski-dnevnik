@@ -2,7 +2,7 @@
 title: "Getting ready for school starts the night before: sleep, school bags and screens"
 date: "2026-12-02"
 excerpt: "How much sleep children aged 6 to 12 need, what research says about screens before bed, and how teachers and parents can build a simple school-night routine together."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 When we talk about getting ready for school, we usually think of homework and studying for a test. But for a seven- or nine-year-old, much of tomorrow's lesson is decided the evening before: how long they sleep, whether their bag is packed, and whether the last hour before bed was spent in front of a screen. This piece is for primary teachers (grades 1–5) and parents of younger pupils, with ideas you can put to use this week.

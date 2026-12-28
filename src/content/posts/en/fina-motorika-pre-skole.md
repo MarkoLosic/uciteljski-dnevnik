@@ -2,7 +2,7 @@
 title: "Fine motor skills before school: what they are and how to practise"
 date: "2026-10-30"
 excerpt: "Why first-graders struggle with pencils and scissors, how to spot it early, and which simple games at home build stronger, more skilful hands."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 ## Introduction

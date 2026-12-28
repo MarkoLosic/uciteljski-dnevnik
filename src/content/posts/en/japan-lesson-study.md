@@ -2,7 +2,7 @@
 title: "One lesson, ten teachers: what Japanese lesson study offers subject teams"
 date: "2026-11-19"
 excerpt: "How Japanese teachers plan, observe and analyse a single lesson together, what the research says, and how a subject team in lower secondary school can try the model."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 Most subject teachers spend years teaching behind closed doors: a colleague sees our lesson only when the school counsellor or an inspector visits, and then the aim is to judge the teacher, not to understand how students learn. Japan has a different habit, known as *lesson study*, in which a group of teachers plans, observes and analyses a single lesson together. This article explains how the model works, what research says about it, and how a subject team in primary school (grades 6–9) can try it without a new budget.

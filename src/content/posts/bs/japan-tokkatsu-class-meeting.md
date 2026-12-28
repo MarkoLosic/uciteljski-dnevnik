@@ -2,7 +2,7 @@
 title: "Odjeljenje koje samo odlučuje: šta nam nudi japanski razredni sastanak"
 date: "2026-12-17"
 excerpt: "Kako teče razredni sastanak u japanskoj osnovnoj školi (tokkatsu), šta je Egipat naučio kad ga je uveo i kako ga prilagoditi razrednoj nastavi, posebno 3. i 4. razredu."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 U japanskim osnovnim školama, koje traju od 1. do 6. razreda, dio rasporeda pripada aktivnostima u kojima djeca sama predlažu, raspravljaju i odlučuju kako da im život u odjeljenju bude bolji. Taj model se zove tokkatsu, a Egipat ga od 2018. godine uvodi u svoje škole. Za nas je zanimljiv zato što ne traži novu opremu ni nove predmete, nego drugačije korištenje časa odjeljenske zajednice koji većina škola u regiji već ima u rasporedu.

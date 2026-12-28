@@ -2,7 +2,7 @@
 title: "Who is behind this? A lateral reading workshop for checking online sources"
 date: "2026-11-17"
 excerpt: "A print-ready 45-minute workshop in which students learn to check a source the way professional fact-checkers do: by leaving the page."
-category: "Resursi"
+category: "Radionice"
 ---
 
 At school we teach students to read a text carefully, from beginning to end. Online, that habit works against them: the longer they stay on a page of doubtful origin, the more convincing it seems. This one-lesson workshop practises the opposite move, the one professional fact-checkers use.

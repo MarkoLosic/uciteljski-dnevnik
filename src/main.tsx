@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { detectLocaleFromPath, loadDictionary } from './i18n/clientDictionaries';
+import { preloadPosts } from './lib/posts';
 import './index.css';
 
 // Tab otvoren prije novog deploy-a traži chunk-ove sa starim hash-om, kojih na serveru više nema
@@ -22,8 +23,10 @@ window.addEventListener('vite:preloadError', (event) => {
   window.location.reload();
 });
 
-// Učitaj samo rječnik aktivnog jezika prije prvog iscrtavanja (bez preuzimanja ostala 4 jezika).
-loadDictionary(detectLocaleFromPath(window.location.pathname)).finally(() => {
+// Učitaj samo rječnik i spisak članaka aktivnog jezika prije prvog iscrtavanja (bez preuzimanja ostala 4 jezika).
+// Ako ne uspije, ostaje statični HTML stranice, koji se može čitati i bez React-a.
+const locale = detectLocaleFromPath(window.location.pathname);
+Promise.all([loadDictionary(locale), preloadPosts(locale)]).then(() => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <BrowserRouter>
@@ -31,4 +34,4 @@ loadDictionary(detectLocaleFromPath(window.location.pathname)).finally(() => {
       </BrowserRouter>
     </StrictMode>,
   );
-});
+}, console.error);

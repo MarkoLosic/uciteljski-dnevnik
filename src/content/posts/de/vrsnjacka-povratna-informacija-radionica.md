@@ -2,7 +2,7 @@
 title: "Freundlich, konkret, hilfreich: ein Workshop zum Peer-Feedback"
 date: "2026-12-01"
 excerpt: "Ein Workshop für die Klassen 6 bis 9, in dem Schülerinnen und Schüler lernen, einander Feedback zu geben, das die Arbeit wirklich besser macht – mit Varianten für die Grundschule."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Wenn eine Lehrkraft die Klasse bittet, sich die Arbeit des Banknachbarn anzusehen, hört sie meistens „super“ oder „nicht gut“. Beides hilft nicht, die Arbeit zu verbessern. Dieser Workshop zeigt Schülerinnen und Schülern der Klassen 6 bis 9, wie sie Feedback geben und annehmen, das zu einem besseren zweiten Versuch führt. Diese Fähigkeit lässt sich später in fast jedem Fach nutzen.

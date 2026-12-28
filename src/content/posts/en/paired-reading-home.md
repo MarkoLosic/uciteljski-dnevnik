@@ -2,7 +2,7 @@
 title: "Paired reading at home: 10 minutes a day for more fluent readers in grades 1–2"
 date: "2026-12-16"
 excerpt: "A simple way for a parent and child to read aloud together in grades 1 and 2: how to choose a book, what to do when the child makes a mistake and how teachers can involve families."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 Once a child in first or second grade has learned the letters, the harder part begins: reading quickly and smoothly enough to have energy left for understanding. If they sound out every word, by the end of the sentence they have forgotten how it started. Fluency is built through practice, and a large part of that practice can happen at home, in short, calm sessions with a parent.

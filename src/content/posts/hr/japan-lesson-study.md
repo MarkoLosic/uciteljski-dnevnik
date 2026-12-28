@@ -2,7 +2,7 @@
 title: "Jedan sat, deset nastavnika: što japanski lesson study nudi stručnim aktivima"
 date: "2026-11-19"
 excerpt: "Kako japanski nastavnici zajedno planiraju, promatraju i analiziraju jedan sat, što kažu istraživanja i kako stručni aktiv u predmetnoj nastavi može isprobati taj model."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 Većina nastavnika u predmetnoj nastavi godinama predaje iza zatvorenih vrata: kolega vidi naš sat tek kad dođe pedagog ili inspektor, i tada je cilj ocijeniti nastavnika, a ne razumjeti kako učenici uče. U Japanu postoji drukčija navika, poznata kao *lesson study*, u kojoj skupina nastavnika zajedno priprema, promatra i analizira jedan sat. Ovaj članak objašnjava kako taj model funkcionira, što o njemu kažu istraživanja i kako ga stručni aktiv u osnovnoj školi (6.–9. razred) može isprobati bez novog proračuna.

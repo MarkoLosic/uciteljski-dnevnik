@@ -2,7 +2,7 @@
 title: "Abrufen statt Wiederlesen: Wie Grundschulkinder für Klassenarbeiten lernen"
 date: "2026-11-18"
 excerpt: "Abrufübungen gehören zu den am besten belegten Lerntechniken, doch jüngere Grundschulkinder brauchen eine angeleitete Form. Was Studien mit Viertklässlern zeigen."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Wenn ein Kind in der dritten oder vierten Klasse „für die Klassenarbeit lernt“, heißt das meistens, dass es die Lektion im Schulbuch noch einmal liest, manchmal zweimal. Das sieht fleißig aus, doch die Forschung zeigt, dass es eine der schwächeren Arten zu lernen ist. Viel mehr bringt es, wenn das Kind das Buch zuklappt und versucht, sich an das Gelernte zu erinnern – vorausgesetzt, in diesem Alter hilft ihm jemand dabei, dass das Erinnern auch wirklich gelingt.

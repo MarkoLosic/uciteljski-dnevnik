@@ -2,7 +2,7 @@
 title: "Mehr als „mir geht's gut“: ein Workshop zu Gefühlswörtern in der Grundschule"
 date: "2026-11-24"
 excerpt: "Ein Workshop für eine Unterrichtsstunde in den Klassen 2 bis 4: Kinder lernen, Gefühle zu benennen, ihre Stärke einzuschätzen und darüber zu sprechen, was hilft."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Wenn ein Kind auf die Frage „Wie geht's dir?“ nur „gut“ oder „schlecht“ antworten kann, ist es für Lehrkräfte und Eltern schwer zu verstehen, was wirklich los ist. Ein Kind, das „ich bin enttäuscht“ von „ich bin wütend“ unterscheiden kann, bittet leichter um Hilfe, löst Konflikte leichter und findet leichter zum Lernen zurück. Dieser Workshop ist druckfertig und dauert eine Unterrichtsstunde.

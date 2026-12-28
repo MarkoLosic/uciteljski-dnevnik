@@ -2,7 +2,7 @@
 title: "Homework in middle grades: how parents can help without taking over"
 date: "2026-11-25"
 excerpt: "Research shows that in grades 6 to 9 what matters most is not how much parents help with homework, but how. What autonomy support means and how to apply it at home and in school."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 When a child [moves into sixth grade](/en/blog/prelazak-u-predmetnu-nastavu), there is more homework, there are more subjects, and parents increasingly feel unsure how to help. Many sit down next to their child and work through the assignments together, assuming that more help is always better. Over the past twenty years, research has pointed to something different: for pupils in the middle grades, *how* a parent helps matters far more than *how much*.

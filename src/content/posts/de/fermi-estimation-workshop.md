@@ -2,7 +2,7 @@
 title: "Wie viel ist das ungefähr? Ein Workshop zu Fermi-Aufgaben für Klasse 6–9"
 date: "2026-12-15"
 excerpt: "Ein vollständiger Schätz-Workshop für die Sekundarstufe I: Die Kinder zerlegen eine große Frage in kleinere, treffen Annahmen, rechnen und prüfen, ob das Ergebnis plausibel ist."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Schülerinnen und Schüler der Klassen 6 bis 9 können eine Aufgabe meist lösen, wenn alle Zahlen gegeben sind. Schwieriger wird es, wenn es keine Zahlen gibt und die Frage echt ist: Wie viel Papier verbraucht unsere Schule, wie viel Wasser braucht ein Schwimmbecken, kann eine Zahl aus dem Internet überhaupt stimmen? Genau das übt dieser Workshop: schätzen, Annahmen treffen und prüfen, ob ein Ergebnis plausibel ist.

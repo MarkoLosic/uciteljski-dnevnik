@@ -2,7 +2,7 @@
 title: "A small group at the teacher's table: working with four pupils in grades 1–2"
 date: "2026-12-19"
 excerpt: "How to run short small-group sessions during lessons in grades 1 and 2, what the rest of the class does in the meantime, and how to avoid a fixed split into \"strong\" and \"weak\"."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Every first and second grade has children who already read fluently and children who are still blending letters into syllables. A whole-class lesson cannot meet both groups at once, and extra lessons are rarely enough. Short, well-organised small-group work during the regular lesson is one of the cheapest ways for a teacher to reach the child who needs help today.

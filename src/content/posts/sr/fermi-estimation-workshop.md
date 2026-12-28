@@ -2,7 +2,7 @@
 title: "Koliko je to otprilike? Radionica Fermijevih problema za 6–9. razred"
 date: "2026-12-15"
 excerpt: "Kompletna radionica procjene za predmetnu nastavu: učenici razbijaju veliko pitanje na manja, prave pretpostavke, računaju i provjeravaju da li je rezultat razuman."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Učenici predmetne nastave uglavnom znaju da izračunaju zadatak kad su svi brojevi dati. Teže im je kad brojeva nema, a pitanje je stvarno: koliko papira potroši naša škola, koliko vode treba za bazen, da li je neki podatak s interneta uopšte moguć. Ova radionica vježba upravo to – procjenu, pretpostavke i provjeru razumnosti rezultata.

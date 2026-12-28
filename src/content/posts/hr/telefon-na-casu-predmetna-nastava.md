@@ -2,7 +2,7 @@
 title: "Mobitel na satu: pravila koja čuvaju pažnju, a ne zabranjuju učenje"
 date: "2026-11-27"
 excerpt: "Što PISA 2022, UNESCO i britansko istraživanje SMART Schools kažu o mobitelima u školi i kako učitelj od 6. do 9. razreda može postaviti jasna pravila za svoj sat."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Do šestog ili sedmog razreda većina učenika već nosi pametni telefon u školu, a pitanje „što s mobitelima” svaki učitelj predmetne nastave rješava, svjesno ili ne, na svakom satu. Istraživanja posljednjih godina daju prilično jasnu poruku: problem nije uređaj sam po sebi, nego nekontrolirana uporaba. Ovaj tekst objašnjava što podaci zaista kažu i kako postaviti pravila koja funkcioniraju u razredu od 25 učenika.

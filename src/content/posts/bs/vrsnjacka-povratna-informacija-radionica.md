@@ -2,7 +2,7 @@
 title: "Ljubazno, konkretno, korisno: radionica vršnjačke povratne informacije"
 date: "2026-12-01"
 excerpt: "Radionica za 6–9. razred u kojoj učenici uče da jedni drugima daju povratnu informaciju koja zaista pomaže da se rad popravi, uz varijacije za razrednu nastavu."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Kad nastavnik zamoli učenike da pogledaju rad druga iz klupe, najčešće čuje „super je“ ili „ne valja“. Ništa od toga ne pomaže da se rad popravi. Ova radionica uči učenike predmetne nastave kako da daju i prime povratnu informaciju koja vodi ka boljem drugom pokušaju, a to je vještina koja se kasnije može koristiti na gotovo svakom predmetu.

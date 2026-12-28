@@ -2,7 +2,7 @@
 title: "Fünfzehn Minuten Laufen am Tag: was die schottische Daily Mile bringt"
 date: "2026-12-10"
 excerpt: "Wie das tägliche 15-minütige Laufen an schottischen Grundschulen funktioniert, was die Forschung zeigt und wie man es in der Grundschule in Bosnien und Herzegowina ausprobieren kann."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 Kinder in der Grundschule verbringen den Großteil des Schultags im Sitzen, und viele bekommen auch nach der Schule nicht genug Bewegung. In Schottland hat eine Grundschule darauf mit einer Idee geantwortet, die weder Ausrüstung noch Geld noch eine Turnhalle braucht: jeden Tag fünfzehn Minuten draußen, jedes Kind in seinem eigenen Tempo. Die Praxis hat sich inzwischen auf Tausende Schulen ausgebreitet, und es gibt dazu ernsthafte Forschung. Es lohnt sich also, genauer hinzusehen, was sie wirklich bringt und was wir davon übernehmen können.

@@ -2,7 +2,7 @@
 title: "Gruppenarbeit, die wirklich funktioniert: Zusammenarbeit in Klasse 6 bis 9"
 date: "2026-12-05"
 excerpt: "Warum Sitzen in der Gruppe allein noch kein Lernen bringt, was die Forschung sagt und wie Sie eine Stunde gestalten, in der alle in Klasse 6 bis 9 lernen und beitragen müssen."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Gruppenarbeit gehört fast schon zu jeder Unterrichtsplanung, in der Praxis läuft sie aber oft auf dasselbe Bild hinaus: Ein Kind arbeitet, zwei schreiben ab, das vierte schaut aus dem Fenster. Die Forschung zeigt, dass Zusammenarbeit unter Schülerinnen und Schülern spürbare Lernfortschritte bringen kann – aber nur, wenn die Stunde so angelegt ist, dass alle etwas lernen und etwas beitragen müssen. Dieser Leitfaden richtet sich an Fachlehrkräfte der Klassen 6 bis 9, mit einem kurzen Hinweis, wie sich dieselbe Idee für jüngere Klassen anpassen lässt.

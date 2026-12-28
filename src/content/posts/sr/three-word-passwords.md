@@ -2,7 +2,7 @@
 title: "Lozinka od tri nasumične riječi: čas o jakim lozinkama za 5. i 6. razred"
 date: "2026-12-18"
 excerpt: "Čas od 45 minuta u kojem učenici 5. i 6. razreda uče da prave duge lozinke koje se lako pamte, a teško pogađaju, uz savjete za roditelje i prilagodbu za mlađe razrede."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Oko 5. i 6. razreda mnoga djeca dobijaju prve prave naloge: školski nalog za online učionicu, nalog za igricu, pristup porodičnom tabletu. Lozinke uglavnom smišljaju sama, na brzinu i po principu „ime psa i godina rođenja“. Ovaj članak donosi čas od 45 minuta koji ih uči jednostavnom pravilu koje danas preporučuju i stručnjaci za sajber bezbjednost.

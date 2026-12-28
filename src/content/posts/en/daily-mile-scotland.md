@@ -2,7 +2,7 @@
 title: "Fifteen minutes of running a day: what Scotland's The Daily Mile offers"
 date: "2026-12-10"
 excerpt: "How Scotland's daily 15-minute run in primary schools works, what the research shows, and how to try it in primary classrooms in Bosnia and Herzegovina and the region."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 Primary school children spend most of the school day sitting down, and many of them don't get enough movement after school either. In Scotland, one primary school answered this with an idea that needs no equipment, no money and no gym: fifteen minutes outside every day, everyone at their own pace. The practice has since spread to thousands of schools and has been the subject of serious research, so it is worth looking at what it really delivers and what we can borrow from it.

@@ -2,7 +2,7 @@
 title: "Mali Školarac: eine kostenlose Lern-App ohne Werbung für kleine Kinder"
 date: "2026-11-29"
 excerpt: "Die App Mali Školarac für Vorschulkinder und die Klassen 1 bis 3: was sie bietet, warum sie sich eignet, wie Eltern und Lehrkräfte sie nutzen können und worauf man achten sollte."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 Eltern von Kindern zwischen fünf und neun Jahren kennen das Problem: Eine App heißt „pädagogisch“, doch das Kind schaut darin mehr Werbung und sammelt mehr Belohnungen, als dass es lernt. Deshalb lohnt sich ein Blick auf eine App, die in unserer Sprache kurze Spiele zu Zahlen, Buchstaben und Logik anbietet – ohne Werbung, ohne In-App-Käufe und ohne Daten über das Kind zu sammeln. Es geht um die App **Mali Školarac** („Kleines Schulkind“). In diesem Beitrag erklären wir, was sie bietet, für wen sie gedacht ist und wie man sie zu Hause und in der Schule sinnvoll einsetzt.

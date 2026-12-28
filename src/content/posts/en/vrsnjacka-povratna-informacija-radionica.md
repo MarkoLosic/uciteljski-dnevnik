@@ -2,7 +2,7 @@
 title: "Kind, specific, helpful: a peer feedback workshop for grades 6 to 9"
 date: "2026-12-01"
 excerpt: "A one-lesson workshop for grades 6 to 9 in which pupils learn to give each other feedback that actually helps improve the work, with variations for younger classes."
-category: "Resursi"
+category: "Radionice"
 ---
 
 When a teacher asks pupils to look at their deskmate's work, the usual answer is "it's great" or "it's bad". Neither helps anyone improve the work. This workshop teaches pupils in grades 6 to 9 how to give and receive feedback that leads to a better second attempt, and that is a skill they can later use in almost every subject.

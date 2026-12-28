@@ -2,7 +2,7 @@
 title: "Mislimo naglas, zajedno: pravila razgovora u grupi za 3. i 4. razred"
 date: "2026-12-08"
 excerpt: "Gotova radionica od jednog školskog časa u kojoj učenici razredne nastave sami prave pravila za razgovor u grupi, da bi u parovima i trojkama zaista razmišljali zajedno."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Kad djeci kažemo „razgovarajte u grupi“, većina ne zna šta se od njih zapravo očekuje. Neko preuzme riječ, neko klimne glavom, a neko gleda kroz prozor. Ova radionica uči učenike razredne nastave kako da razgovor u grupi postane alat za razmišljanje, i to kroz pravila koja sami osmisle.

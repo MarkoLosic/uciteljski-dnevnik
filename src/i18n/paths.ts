@@ -1,6 +1,6 @@
 import { DEFAULT_LOCALE, localeInfo, type Locale } from './config';
-import { getPostBySlug } from '../lib/posts';
-import { getCountry } from '../lib/countries';
+import { hasPost } from '../lib/posts';
+import { hasCountry } from '../lib/countries';
 import { isGameId, isWorksheetId, worksheetsFor } from '../games/ids';
 import { LEKTIRE_SLUG, hasLektire } from '../lektire/types';
 import { WORKSHEET_CATEGORY_SLUGS, categoriesFor, categoryFromSlug, type WorksheetCategory } from '../games/categories';
@@ -71,14 +71,14 @@ export function switchLocalePath(pathname: string, from: Locale, to: Locale): st
   const worldSlug = localeInfo[from].worldSlug;
   if (rest === `/${worldSlug}`) return target.world;
   const countryMatch = new RegExp(`^/${worldSlug}/([^/]+)$`).exec(rest);
-  if (countryMatch) return getCountry(to, countryMatch[1]) ? target.country(countryMatch[1]) : target.world;
+  if (countryMatch) return hasCountry(to, countryMatch[1]) ? target.country(countryMatch[1]) : target.world;
 
   if (rest === `/${LEKTIRE_SLUG}`) return hasLektire(to) ? target.lektire : target.home;
 
   const postMatch = /^\/blog\/([^/]+)$/.exec(rest);
   if (postMatch) {
     const slug = postMatch[1];
-    return getPostBySlug(to, slug) ? target.post(slug) : target.blog;
+    return hasPost(to, slug) ? target.post(slug) : target.blog;
   }
   return target.home;
 }
@@ -122,14 +122,14 @@ export function alternatePathForLocale(pathname: string, from: Locale, to: Local
   const worldSlug = localeInfo[from].worldSlug;
   if (rest === `/${worldSlug}`) return target.world;
   const countryMatch = new RegExp(`^/${worldSlug}/([^/]+)$`).exec(rest);
-  if (countryMatch) return getCountry(to, countryMatch[1]) ? target.country(countryMatch[1]) : null;
+  if (countryMatch) return hasCountry(to, countryMatch[1]) ? target.country(countryMatch[1]) : null;
 
   if (rest === `/${LEKTIRE_SLUG}`) return hasLektire(to) ? target.lektire : null;
 
   const postMatch = /^\/blog\/([^/]+)$/.exec(rest);
   if (postMatch) {
     const slug = postMatch[1];
-    return getPostBySlug(to, slug) ? target.post(slug) : null;
+    return hasPost(to, slug) ? target.post(slug) : null;
   }
   return null;
 }

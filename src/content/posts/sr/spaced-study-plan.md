@@ -2,7 +2,7 @@
 title: "Raspoređeno učenje: kako odviknuti učenike od učenja noć prije kontrolnog"
 date: "2026-12-09"
 excerpt: "Šta istraživanja kažu o učenju u više kraćih navrata, kako napraviti plan ponavljanja pred kontrolni u 6–9. razredu i kako roditelji mogu pomoći bez preuzimanja posla."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Većina učenika predmetne nastave uči na isti način: ništa do posljednjeg dana, pa dva sata čitanja lekcije uveče prije kontrolnog. Ocjena ponekad i ne bude loša, ali za mjesec dana od tog znanja ostane vrlo malo, a gradivo iz 6. i 7. razreda je temelj za 8. i 9. Ovaj tekst objašnjava zašto je bolje isto vrijeme podijeliti na nekoliko kraćih susreta s gradivom i kako to pretvoriti u plan koji učenik od 11 do 15 godina zaista može slijediti.

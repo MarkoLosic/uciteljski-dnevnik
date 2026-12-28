@@ -2,7 +2,7 @@
 title: "Handys im Unterricht: Regeln, die Aufmerksamkeit schützen statt Lernen verbieten"
 date: "2026-11-27"
 excerpt: "Was PISA 2022, die UNESCO und die englische Studie SMART Schools über Handys in der Schule sagen und wie Lehrkräfte der Klassen 6 bis 9 klare Regeln für ihren Unterricht aufstellen."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Ab der sechsten oder siebten Klasse bringen die meisten Schülerinnen und Schüler ein Smartphone mit in die Schule, und die Frage „Was machen wir mit den Handys?“ beantwortet jede Fachlehrkraft in jeder Stunde – bewusst oder unbewusst. Die Forschung der letzten Jahre sendet eine ziemlich klare Botschaft: Das Problem ist nicht das Gerät an sich, sondern die unkontrollierte Nutzung. Dieser Beitrag erklärt, was die Daten tatsächlich zeigen und wie Sie Regeln aufstellen, die in einer Klasse mit 25 Kindern funktionieren.

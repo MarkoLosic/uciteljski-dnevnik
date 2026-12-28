@@ -2,7 +2,7 @@
 title: "Petnaest minuta trčanja dnevno: šta nam donosi škotski The Daily Mile"
 date: "2026-12-10"
 excerpt: "Kako radi škotska praksa svakodnevnog trčanja od 15 minuta u osnovnoj školi, šta pokazuju istraživanja i kako je isprobati u razrednoj nastavi u BiH i regionu."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 Djeca u razrednoj nastavi provedu veći dio školskog dana sjedeći, a mnoga ni poslije škole ne dobiju dovoljno kretanja. U Škotskoj je jedna osnovna škola na to odgovorila idejom koja ne traži ni opremu, ni novac, ni salu: svaki dan petnaest minuta napolju, svako svojim tempom. Ta praksa se u međuvremenu proširila na hiljade škola, a o njoj danas postoje i ozbiljna istraživanja, pa vrijedi pogledati šta zaista donosi i šta od nje možemo preuzeti.

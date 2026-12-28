@@ -1,5 +1,6 @@
 import { siteConfig } from '../config/site';
-import type { Dictionary } from '../i18n/dictionaries';
+import type { Dictionary } from '../i18n/fullDictionary';
+import type { CoreDictionary } from '../i18n/locales/sr';
 import type { GameId, WorksheetId } from '../games/ids';
 import { categoryText, type WorksheetCategory } from '../games/categories';
 import type { CountryFrontmatter } from '../types/country';
@@ -12,28 +13,28 @@ export interface PageMetaText {
   description: string;
 }
 
-export function documentTitle(title: string | null, t: Dictionary): string {
+export function documentTitle(title: string | null, t: CoreDictionary): string {
   return title ? `${title} — ${siteConfig.name}` : `${siteConfig.name} — ${t.site.tagline}`;
 }
 
 export const pageMeta = {
-  home: (t: Dictionary): PageMetaText => ({ title: null, description: t.site.description }),
-  blog: (t: Dictionary): PageMetaText => ({ title: t.blog.title, description: t.blog.description }),
-  about: (t: Dictionary): PageMetaText => ({ title: t.about.title, description: t.about.description }),
-  games: (t: Dictionary): PageMetaText => ({ title: t.games.title, description: t.games.intro }),
-  game: (t: Dictionary, id: GameId): PageMetaText => ({
+  home: (t: CoreDictionary): PageMetaText => ({ title: null, description: t.site.description }),
+  blog: (t: CoreDictionary): PageMetaText => ({ title: t.blog.title, description: t.blog.description }),
+  about: (t: CoreDictionary): PageMetaText => ({ title: t.about.title, description: t.about.description }),
+  games: (t: CoreDictionary): PageMetaText => ({ title: t.games.title, description: t.games.intro }),
+  game: (t: CoreDictionary, id: GameId): PageMetaText => ({
     title: `${t.games.list[id].title} — ${t.games.title}`,
     description: t.games.list[id].short,
   }),
-  world: (t: Dictionary): PageMetaText => ({ title: t.world.title, description: t.world.description }),
-  lektire: (t: Dictionary): PageMetaText => ({ title: t.lektire.title, description: t.lektire.description }),
-  copyright: (t: Dictionary): PageMetaText => ({ title: t.copyright.title, description: t.copyright.description }),
-  contact: (t: Dictionary): PageMetaText => ({ title: t.contact.title, description: t.contact.description }),
-  country: (t: Dictionary, country: Pick<CountryFrontmatter, 'name' | 'excerpt'>): PageMetaText => ({
+  world: (t: CoreDictionary): PageMetaText => ({ title: t.world.title, description: t.world.description }),
+  lektire: (t: CoreDictionary): PageMetaText => ({ title: t.lektire.title, description: t.lektire.description }),
+  copyright: (t: CoreDictionary): PageMetaText => ({ title: t.copyright.title, description: t.copyright.description }),
+  contact: (t: CoreDictionary): PageMetaText => ({ title: t.contact.title, description: t.contact.description }),
+  country: (t: CoreDictionary, country: Pick<CountryFrontmatter, 'name' | 'excerpt'>): PageMetaText => ({
     title: `${country.name} — ${t.world.title}`,
     description: country.excerpt,
   }),
-  worksheets: (t: Dictionary): PageMetaText => ({
+  worksheets: (t: CoreDictionary): PageMetaText => ({
     title: t.games.worksheet.sectionTitle,
     description: t.games.worksheet.sectionText,
   }),

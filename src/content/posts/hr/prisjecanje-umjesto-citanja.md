@@ -2,7 +2,7 @@
 title: "Prisjećanje umjesto ponovnog čitanja: kako naučiti učenike da uče za ispit"
 date: "2026-11-18"
 excerpt: "Vježba prisjećanja jedna je od najbolje provjerenih tehnika učenja, ali mlađim učenicima treba vođena inačica. Što pokazuju studije s četvrtašima i kako to primijeniti."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Kad dijete u trećem ili četvrtom razredu „uči za ispit“, to najčešće znači da još jednom pročita lekciju iz udžbenika, ponekad i dvaput. Izgleda marljivo, ali istraživanja pokazuju da je to jedan od slabijih načina učenja. Mnogo više donosi kad dijete zatvori knjigu i pokuša se sjetiti naučenog, pod uvjetom da mu u toj dobi netko pomogne da prisjećanje doista uspije.

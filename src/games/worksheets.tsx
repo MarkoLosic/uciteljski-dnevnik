@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode, type SVGProps } from 'react';
+import { isValidElement, useLayoutEffect, useRef, useState, type ReactNode, type SVGProps } from 'react';
 import {
   AlarmClock,
   Backpack,
@@ -66,9 +66,10 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { Shape, ToyColor, WorksheetId } from './ids';
-import type { Dictionary } from '../i18n/dictionaries';
+import type { Dictionary } from '../i18n/fullDictionary';
+import { sheetTranslation } from '../i18n/subjectText/types';
 import { shapePaths, toyHex } from './shared';
-import { Divider, FONT, GUIDE, INK, Label, MUTED, Page, Pic, TRACE_GRAY, W, polar, randInt, seeded, type Rnd } from './sheetParts';
+import { Divider, FONT, GUIDE, INK, Label, MUTED, Page, Pic, SheetTranslationContext, TRACE_GRAY, W, polar, randInt, seeded, type Rnd } from './sheetParts';
 import { artSheets } from './subjects/art';
 import { languageSheets } from './subjects/language';
 import { grades45Sheets } from './subjects/grades45';
@@ -2019,7 +2020,7 @@ function MathMoneySheet() {
         <g transform="translate(0, 0)">
           <rect x={0} y={0} width={530} height={42} rx={8} fill="#fff" stroke={INK} strokeWidth={1.8} />
           <text x={20} y={26} fill={INK} fontFamily={FONT} fontSize={13.5}>
-            a) Sveska + Olovka + Bojice = <strong>3 + 1 + 6 =</strong>
+            a) Sveska + Olovka + Bojice = <tspan fontWeight="700">3 + 1 + 6 =</tspan>
           </text>
           <rect x={380} y={7} width={65} height={28} rx={6} fill="#fff" stroke={INK} strokeWidth={1.8} />
           <text x={455} y={26} fill={INK} fontFamily={FONT} fontSize={13.5} fontWeight="bold">KM</text>
@@ -2028,7 +2029,7 @@ function MathMoneySheet() {
         <g transform="translate(0, 52)">
           <rect x={0} y={0} width={530} height={42} rx={8} fill="#fff" stroke={INK} strokeWidth={1.8} />
           <text x={20} y={26} fill={INK} fontFamily={FONT} fontSize={13.5}>
-            b) Pernica + Šestar + Sveska = <strong>8 + 4 + 3 =</strong>
+            b) Pernica + Šestar + Sveska = <tspan fontWeight="700">8 + 4 + 3 =</tspan>
           </text>
           <rect x={380} y={7} width={65} height={28} rx={6} fill="#fff" stroke={INK} strokeWidth={1.8} />
           <text x={455} y={26} fill={INK} fontFamily={FONT} fontSize={13.5} fontWeight="bold">KM</text>
@@ -2037,7 +2038,7 @@ function MathMoneySheet() {
         <g transform="translate(0, 104)">
           <rect x={0} y={0} width={530} height={42} rx={8} fill="#fff" stroke={INK} strokeWidth={1.8} />
           <text x={20} y={26} fill={INK} fontFamily={FONT} fontSize={13.5}>
-            c) Dvije sveske + Pernica = <strong>(2 × 3) + 8 = 6 + 8 =</strong>
+            c) Dvije sveske + Pernica = <tspan fontWeight="700">(2 × 3) + 8 = 6 + 8 =</tspan>
           </text>
           <rect x={380} y={7} width={65} height={28} rx={6} fill="#fff" stroke={INK} strokeWidth={1.8} />
           <text x={455} y={26} fill={INK} fontFamily={FONT} fontSize={13.5} fontWeight="bold">KM</text>
@@ -2054,7 +2055,7 @@ function MathMoneySheet() {
         <g transform="translate(0, 0)">
           <rect x={0} y={0} width={530} height={52} rx={8} fill="#f9fafb" stroke={INK} strokeWidth={1.8} />
           <text x={15} y={22} fill={INK} fontFamily={FONT} fontSize={13}>
-            a) Ana je kupila svesku i olovku (4 KM), a platila novčanicom od <strong>10 KM</strong>.
+            a) Ana je kupila svesku i olovku (4 KM), a platila novčanicom od <tspan fontWeight="700">10 KM</tspan>.
           </text>
           <text x={15} y={42} fill={INK} fontFamily={FONT} fontSize={13} fontWeight="bold">
             Račun: 10 - 4 = _____ KM &nbsp;&nbsp;&nbsp;➔&nbsp;&nbsp;&nbsp; Kusur je: [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ] KM
@@ -2064,7 +2065,7 @@ function MathMoneySheet() {
         <g transform="translate(0, 62)">
           <rect x={0} y={0} width={530} height={52} rx={8} fill="#f9fafb" stroke={INK} strokeWidth={1.8} />
           <text x={15} y={22} fill={INK} fontFamily={FONT} fontSize={13}>
-            b) Marko je kupio pernicu i bojice (14 KM), a dao novčanicu od <strong>20 KM</strong>.
+            b) Marko je kupio pernicu i bojice (14 KM), a dao novčanicu od <tspan fontWeight="700">20 KM</tspan>.
           </text>
           <text x={15} y={42} fill={INK} fontFamily={FONT} fontSize={13} fontWeight="bold">
             Račun: 20 - 14 = _____ KM &nbsp;&nbsp;&nbsp;➔&nbsp;&nbsp;&nbsp; Kusur je: [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ] KM
@@ -2074,7 +2075,7 @@ function MathMoneySheet() {
         <g transform="translate(0, 124)">
           <rect x={0} y={0} width={530} height={52} rx={8} fill="#f9fafb" stroke={INK} strokeWidth={1.8} />
           <text x={15} y={22} fill={INK} fontFamily={FONT} fontSize={13}>
-            c) Učiteljica je kupila knjigu od 35 KM i platila novčanicom od <strong>50 KM</strong>.
+            c) Učiteljica je kupila knjigu od 35 KM i platila novčanicom od <tspan fontWeight="700">50 KM</tspan>.
           </text>
           <text x={15} y={42} fill={INK} fontFamily={FONT} fontSize={13} fontWeight="bold">
             Račun: 50 - 35 = _____ KM &nbsp;&nbsp;&nbsp;➔&nbsp;&nbsp;&nbsp; Kusur je: [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ] KM
@@ -4437,6 +4438,26 @@ interface SheetContext {
   ws: Dictionary['games']['worksheet'];
 }
 
+// Listovi iz subjects/ su pisani na srpskom; na drugim jezicima tekst u crtežu prevodi SheetTranslationContext.
+// Prevod nema ćiriličnu stranu (key="cyr"), jer je ona ponovljeni list na drugom pismu.
+function translatable<K extends WorksheetId>(sheets: Record<K, () => ReactNode[]>): Record<K, (ctx: SheetContext) => ReactNode[]> {
+  const result = {} as Record<K, (ctx: SheetContext) => ReactNode[]>;
+  for (const id of Object.keys(sheets) as K[]) {
+    result[id] = ({ ws }) => {
+      const translation = sheetTranslation(ws.subjectText, id);
+      if (!translation) return sheets[id]();
+      return sheets[id]()
+        .filter((page) => !(isValidElement(page) && page.key === 'cyr'))
+        .map((page, i) => (
+          <SheetTranslationContext.Provider key={i} value={translation}>
+            {page}
+          </SheetTranslationContext.Provider>
+        ));
+    };
+  }
+  return result;
+}
+
 // Svaki list vraća svoje strane; stranica radnog lista oko svake dodaje zaglavlje i prelom strane.
 export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]> = {
   coloringClassroom: () => [
@@ -4754,10 +4775,5 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
   testNatureSociety: () => [<DifferentiatedNatureTestSheet key="testNatureSociety" />],
   testReadingComprehension: () => [<DifferentiatedReadingTestSheet key="testReadingComprehension" />],
   testMultiplicationDivision: () => [<DifferentiatedMultiplicationTestSheet key="testMultiplicationDivision" />],
-  ...mathSheets,
-  ...languageSheets,
-  ...artSheets,
-  ...musicSheets,
-  ...worldSheets,
-  ...grades45Sheets,
+  ...translatable({ ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets, ...grades45Sheets }),
 };

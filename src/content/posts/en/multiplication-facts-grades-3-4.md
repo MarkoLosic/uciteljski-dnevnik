@@ -2,7 +2,7 @@
 title: "Times tables without fear: recall and understanding in grades 3 and 4"
 date: "2026-12-23"
 excerpt: "How pupils in grades 3 and 4 can make times tables automatic through short, frequent practice and derived fact strategies, without a stopwatch, and how parents can help."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 In grades 3 and 4, times tables are a tool children use all the time: in division, written multiplication, word problems and measurement. If a child has to count on their fingers every time, they spend energy on something that should happen by itself. The good news is that research is fairly clear about what helps, and it is neither rote chanting nor a stopwatch.

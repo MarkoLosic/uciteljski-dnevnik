@@ -2,7 +2,7 @@
 title: "Jedna tema, pet predmeta: finski multidisciplinarni moduli i predmetna nastava"
 date: "2026-12-03"
 excerpt: "Finske škole svake godine organizuju bar jedan modul u kojem više predmeta zajedno istražuje jednu temu. Kako to radi, šta kažu istraživanja i kako to isprobati kod nas."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 U predmetnoj nastavi učenik sedmog razreda za jedan dan prođe kroz pet ili šest predmeta, a rijetko kad vidi kako se oni povezuju. Finska je to pitanje riješila jednim jednostavnim pravilom: svake školske godine svi učenici moraju proći bar jedan modul u kojem više predmeta zajedno istražuje istu temu. Ovaj članak objašnjava kako taj model radi, šta se o njemu zna i kako ga u malom obimu isprobati u našim školama.

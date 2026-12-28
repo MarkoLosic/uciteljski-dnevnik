@@ -2,7 +2,7 @@
 title: "Čitanje u paru kod kuće: 10 minuta dnevno za tečnije čitanje u 1. i 2. razredu"
 date: "2026-12-16"
 excerpt: "Jednostavna metoda čitanja naglas u paru s roditeljem za 1. i 2. razred: kako izabrati knjigu, šta raditi kad dijete pogriješi i kako učitelj može uključiti porodice."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 Kad dijete u prvom ili drugom razredu savlada slova, počinje teži dio: čitati dovoljno brzo i glatko da mu ostane snage za razumijevanje. Ako svaku riječ sriče, do kraja rečenice zaboravi početak. Tečnost se gradi vježbom, a veliki dio te vježbe može se odvijati kod kuće, u kratkim i mirnim sesijama s roditeljem.

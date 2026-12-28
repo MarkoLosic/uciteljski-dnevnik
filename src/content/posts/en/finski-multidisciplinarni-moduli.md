@@ -2,7 +2,7 @@
 title: "One topic, five subjects: Finnish multidisciplinary modules and subject teaching"
 date: "2026-12-03"
 excerpt: "Every year, Finnish schools run at least one module in which several subjects explore one topic together. How it works, what research says and how to try it in our schools."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 In subject teaching, a seventh-grader passes through five or six subjects in a single day and rarely sees how they connect. Finland tackled this with one simple rule: every school year, all students must take part in at least one module in which several subjects explore the same topic together. This article explains how the model works, what we know about it and how to try it on a small scale in our schools.

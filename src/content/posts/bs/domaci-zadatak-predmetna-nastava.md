@@ -2,7 +2,7 @@
 title: "Domaći u predmetnoj nastavi: kako da roditelji pomognu, a da ne preuzmu posao"
 date: "2026-11-25"
 excerpt: "Istraživanja pokazuju da kod učenika od 6. do 9. razreda nije presudno koliko roditelji pomažu oko domaćeg, nego kako. Šta znači podrška samostalnosti i kako je primijeniti kod kuće i u školi."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 Kad dijete [pređe u šesti razred](/bs/blog/prelazak-u-predmetnu-nastavu), domaćih zadataka je više, predmeta je više, a roditelji sve češće ne znaju kako pomoći. Mnogi tada sjednu pored djeteta i rade zajedno s njim, misleći da je više pomoći uvijek bolje. Istraživanja posljednjih dvadesetak godina govore nešto drugo: kod učenika predmetne nastave mnogo je važnije *kako* roditelj pomaže nego *koliko*.

@@ -2,7 +2,7 @@
 title: "Group work that actually works: organising collaboration in grades 6 to 9"
 date: "2026-12-05"
 excerpt: "Why sitting in a group does not by itself produce learning, what the research says, and how to run a lesson where every pupil in grades 6 to 9 has to learn and contribute."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Group work is almost mandatory in lesson plans, but in practice it often comes down to the same scene: one pupil does the work, two copy, and the fourth looks out of the window. Research shows that collaboration between pupils can bring noticeable gains in learning, but only if the lesson is designed so that everyone has to learn something and contribute something. This guide is for subject teachers in grades 6 to 9, with a short note on adapting the same idea for younger classes.

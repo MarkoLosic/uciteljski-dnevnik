@@ -2,7 +2,7 @@
 title: "Šta smijem reći internetu: čas o ličnim podacima za 3. i 4. razred"
 date: "2026-12-04"
 excerpt: "Čas od 45 minuta za 3. i 4. razred: kako djeci objasniti razliku između podataka koje smiju podijeliti na internetu i onih koje čuvaju, uz podatke iz BiH."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Djeca u trećem i četvrtom razredu već igraju igrice s nepoznatim igračima, gledaju video-snimke i dopisuju se u grupama, često prije nego što iko s njima razgovara o tome šta je sigurno napisati. Zato razgovor o ličnim podacima ne treba čekati predmetnu nastavu ni čas informatike. Ovaj članak donosi jednostavan čas od 45 minuta koji učiteljica ili učitelj mogu izvesti i bez računara.

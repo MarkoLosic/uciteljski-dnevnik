@@ -2,7 +2,7 @@
 title: "Priprema za školu počinje uveče: san, torba i ekrani kod mlađih osnovaca"
 date: "2026-12-02"
 excerpt: "Koliko sna trebaju djeca od 6 do 12 godina, šta istraživanja kažu o ekranima prije spavanja i kako učitelji i roditelji mogu složiti jednostavno veče prije škole."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 Kad govorimo o pripremi za nastavu, obično mislimo na domaći zadatak i učenje za kontrolni. Ali za dijete od sedam ili devet godina velik dio sutrašnjeg časa odlučuje se veče prije: koliko će spavati, da li je torba spakovana i da li je posljednji sat prije spavanja proveo pred ekranom. Ovaj tekst je za učitelje razredne nastave (1–5. razred) i roditelje mlađih osnovaca, s idejama koje se mogu primijeniti već ove sedmice.

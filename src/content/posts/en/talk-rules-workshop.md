@@ -2,7 +2,7 @@
 title: "Thinking aloud, together: ground rules for group talk in grades 3 and 4"
 date: "2026-12-08"
 excerpt: "A ready-to-use one-lesson workshop in which primary pupils create their own ground rules for group talk, so that in pairs and threes they really think together, not just chat."
-category: "Resursi"
+category: "Radionice"
 ---
 
 When we tell children to "discuss it in your group", most of them don't know what is actually expected. One child takes over, another nods along, and a third looks out of the window. This workshop teaches primary pupils how group talk can become a tool for thinking, through rules they come up with themselves.

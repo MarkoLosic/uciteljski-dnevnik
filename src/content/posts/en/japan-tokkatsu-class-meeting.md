@@ -2,7 +2,7 @@
 title: "A class that decides for itself: what the Japanese class meeting offers"
 date: "2026-12-17"
 excerpt: "How the class meeting works in Japanese primary schools (tokkatsu), what Egypt learned when it introduced it, and how to adapt it for primary pupils, especially in grades 3 and 4."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 In Japanese primary schools, which run from grade 1 to grade 6, part of the timetable belongs to activities in which children themselves propose, discuss and decide how to make life in their class better. The model is called tokkatsu, and Egypt has been introducing it into its schools since 2018. It is interesting for us because it needs no new equipment and no new subjects, only a different use of the form period that most schools in our region already have on the timetable.

@@ -2,7 +2,7 @@
 title: "More than “I'm fine”: a feeling-words workshop for primary school"
 date: "2026-11-24"
 excerpt: "A one-lesson workshop for pupils in grades 2 to 4: children learn to name their feelings, judge how strong they are and talk about what helps."
-category: "Resursi"
+category: "Radionice"
 ---
 
 When the only answers a child has to “How are you?” are “fine” or “bad”, it is hard for teachers and parents to understand what is really going on. A child who can tell “I'm disappointed” from “I'm angry” finds it easier to ask for help, to resolve a conflict and to get back to learning. This workshop is ready to print and takes one lesson.

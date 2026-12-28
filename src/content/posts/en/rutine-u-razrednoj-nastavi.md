@@ -2,7 +2,7 @@
 title: "Classroom routines in primary school: teaching calm transitions"
 date: "2026-11-28"
 excerpt: "A practical guide for teachers of grades 1 to 5: which routines to introduce, how to teach them in two weeks, and what research says about what works and what doesn't."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 A lot of lesson time is lost not to "bad behaviour" but to transitions: children settling in, getting out their exercise books, handing out materials or moving into groups. A routine that is learned well once gives that time back every day, all year long. This guide is written mainly for primary class teachers (grades 1–5), with short notes for subject teachers.

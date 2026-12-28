@@ -2,7 +2,7 @@
 title: "Flipolix: mirna igra memorije bez reklama za djecu pred polazak u školu"
 date: "2026-11-29"
 excerpt: "Igra Flipolix za predškolce od 4 do 6 godina: šta nudi, zašto je dobar izbor bez reklama, šta igre memorije realno mogu i kako ih povezati s pripremom za prvi razred."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 U godini pred polazak u prvi razred mnogi roditelji traže nešto „korisno“ za telefon ili tablet. Problem je što su igre za najmlađe često pune reklama, iskačućih ponuda i nagrada koje dijete tjeraju da igra što duže. **Flipolix** je jednostavna igra memorije, besplatna, bez reklama i bez kupovine u aplikaciji. Zato je dobar izbor za kratke, mirne sesije s predškolcem, pod uslovom da znamo šta igra memorije realno može dati, a šta ne može.

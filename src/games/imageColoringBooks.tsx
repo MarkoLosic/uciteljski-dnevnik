@@ -2,7 +2,7 @@
 // Mali potpis autora (donji desni ugao) je upisan u same slike (ImageMagick).
 // Ispod slike: naslov i kratak tekst (zanimljivost ili pitanje za razgovor) iz rječnika.
 import type { ReactNode } from 'react';
-import type { Dictionary } from '../i18n/dictionaries';
+import type { Dictionary } from '../i18n/fullDictionary';
 
 type Labels = Dictionary['games']['worksheet']['labels'];
 

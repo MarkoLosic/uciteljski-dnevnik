@@ -2,7 +2,7 @@
 title: "Prisjećanje umjesto ponovnog čitanja: kako naučiti osnovce da uče za kontrolnu"
 date: "2026-11-18"
 excerpt: "Vježba prisjećanja je jedna od najbolje provjerenih tehnika učenja, ali mlađim osnovcima treba vođena verzija. Šta pokazuju studije s četvrtacima i kako to primijeniti."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Kad dijete u trećem ili četvrtom razredu „uči za kontrolnu“, to najčešće znači da još jednom pročita lekciju iz udžbenika, ponekad i dvaput. Izgleda marljivo, ali istraživanja pokazuju da je to jedan od slabijih načina učenja. Mnogo više donosi kad dijete zatvori knjigu i pokuša se sjetiti naučenog, pod uslovom da mu u tom uzrastu neko pomogne da prisjećanje zaista uspije.

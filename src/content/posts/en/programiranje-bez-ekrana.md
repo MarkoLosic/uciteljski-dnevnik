@@ -2,7 +2,7 @@
 title: "Coding without screens: computational thinking in primary school"
 date: "2026-11-20"
 excerpt: "How children in grades 1 to 5 can learn the basics of programming with paper, cards and chalk, what the research says, and how to start tomorrow without a single computer."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 When people talk about technology in school, the conversation quickly turns to tablets, apps and equipment that many schools in Bosnia and Herzegovina simply don't have. But the most important thing children need to learn about computers is not where to click. It is how a computer "thinks": step by step, following exact rules. In primary school this can be taught with paper, cards and chalk, and there is good evidence for it.

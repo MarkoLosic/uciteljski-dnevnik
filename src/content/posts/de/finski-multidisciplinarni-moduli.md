@@ -2,7 +2,7 @@
 title: "Ein Thema, fünf Fächer: finnische multidisziplinäre Module und Fachunterricht"
 date: "2026-12-03"
 excerpt: "Finnische Schulen führen jedes Jahr mindestens ein Modul durch, in dem mehrere Fächer gemeinsam ein Thema erforschen. Wie das funktioniert, was die Forschung sagt und wie man es erprobt."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 Im Fachunterricht durchläuft ein Kind der siebten Klasse an einem Tag fünf oder sechs Fächer und sieht nur selten, wie sie zusammenhängen. Finnland hat darauf mit einer einfachen Regel geantwortet: In jedem Schuljahr müssen alle Schülerinnen und Schüler mindestens ein Modul durchlaufen, in dem mehrere Fächer gemeinsam dasselbe Thema erforschen. Dieser Artikel erklärt, wie das Modell funktioniert, was darüber bekannt ist und wie Sie es in kleinem Rahmen an unseren Schulen ausprobieren können.

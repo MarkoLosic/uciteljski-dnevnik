@@ -2,7 +2,7 @@
 title: "Hausaufgaben ab Klasse 6: Wie Eltern helfen, ohne die Arbeit zu übernehmen"
 date: "2026-11-25"
 excerpt: "Studien zeigen: In den Klassen 6 bis 9 zählt weniger, wie viel Eltern bei Hausaufgaben helfen, sondern wie. Was Autonomieunterstützung heißt und wie sie zu Hause und in der Schule gelingt."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 Wenn ein Kind [in die sechste Klasse wechselt](/de/blog/prelazak-u-predmetnu-nastavu), werden es mehr Hausaufgaben, es kommen mehr Fächer hinzu, und Eltern wissen immer seltener, wie sie sinnvoll helfen sollen. Viele setzen sich dann neben das Kind und bearbeiten die Aufgaben gemeinsam – in der Annahme, mehr Hilfe sei immer besser. Die Forschung der letzten zwanzig Jahre zeigt etwas anderes: Bei Schülerinnen und Schülern im Fachunterricht ist viel entscheidender, *wie* Eltern helfen, als *wie viel*.

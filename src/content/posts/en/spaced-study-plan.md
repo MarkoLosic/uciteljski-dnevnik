@@ -2,7 +2,7 @@
 title: "Spaced practice: weaning pupils off studying the night before a test"
 date: "2026-12-09"
 excerpt: "What research says about studying in several short sessions, how to build a review plan before a test in grades 6 to 9, and how parents can help without taking over the work."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Most pupils in the upper grades of primary school study the same way: nothing until the last day, then two hours of reading the lesson the evening before the test. The mark is sometimes not even bad, but a month later very little of that knowledge is left, and what is learned in grades 6 and 7 is the foundation for grades 8 and 9. This article explains why it is better to split the same amount of time into several shorter encounters with the material, and how to turn that into a plan an 11- to 15-year-old can actually follow.

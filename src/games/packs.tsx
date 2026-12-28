@@ -4,7 +4,7 @@
 import type { ReactNode } from 'react';
 import { Snowflake } from 'lucide-react';
 import type { WorksheetId } from './ids';
-import type { Dictionary } from '../i18n/dictionaries';
+import type { Dictionary } from '../i18n/fullDictionary';
 
 const INK = '#111827';
 const MUTED = '#6b7280';

@@ -2,7 +2,7 @@
 title: "Grupni rad koji zaista radi: kako organizovati saradnju u predmetnoj nastavi"
 date: "2026-12-05"
 excerpt: "Zašto sjedenje u grupi samo po sebi ne donosi znanje, šta kažu istraživanja i kako organizovati čas na kojem svaki učenik od 6. do 9. razreda mora naučiti i doprinijeti."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Grupni rad je u planovima časova gotovo obavezan, ali se u praksi često svodi na isti prizor: jedan učenik radi, dvojica prepisuju, četvrti gleda kroz prozor. Istraživanja pokazuju da saradnja među učenicima može donijeti primjetan napredak u znanju, ali samo ako je čas tako osmišljen da svako mora nešto naučiti i nešto doprinijeti. Ovaj vodič je namijenjen nastavnicima predmetne nastave (6–9. razred), uz kratku napomenu kako se ista ideja prilagođava mlađim razredima.

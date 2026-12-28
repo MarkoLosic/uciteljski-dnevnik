@@ -2,7 +2,7 @@
 title: "Grupni rad koji zaista funkcionira: kako organizirati suradnju na satu"
 date: "2026-12-05"
 excerpt: "Zašto sjedenje u skupini samo po sebi ne donosi znanje, što kažu istraživanja i kako organizirati sat na kojem svaki učenik od 6. do 9. razreda mora naučiti i pridonijeti."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Grupni rad u pripremama za sat gotovo je obavezan, ali se u praksi često svodi na isti prizor: jedan učenik radi, dvojica prepisuju, četvrti gleda kroz prozor. Istraživanja pokazuju da suradnja među učenicima može donijeti primjetan napredak u znanju, ali samo ako je sat tako osmišljen da svatko mora nešto naučiti i nešto pridonijeti. Ovaj vodič namijenjen je učiteljima predmetne nastave (6.–9. razred), uz kratku napomenu kako se ista ideja prilagođava mlađim razredima.

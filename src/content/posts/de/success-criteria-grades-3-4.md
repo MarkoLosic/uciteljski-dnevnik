@@ -2,7 +2,7 @@
 title: "Woran erkennt man gute Arbeit? Erfolgskriterien in Klasse 3 und 4"
 date: "2026-12-26"
 excerpt: "Wie Sie mit Kindern der Klassen 3 und 4 anhand von Beispielen Erfolgskriterien entwickeln, Selbsteinschätzung üben und alles an jüngere und ältere Klassen anpassen."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Viele Grundschulkinder geben sich wirklich Mühe, wissen aber nicht, wofür: Sie verzieren die Überschrift, schreiben sauber ab und übersehen, was der Lehrkraft am wichtigsten war. Erfolgskriterien, also eine kurze Liste dessen, woran man eine gelungene Arbeit erkennt, lösen dieses Problem nur, wenn die Kinder sie wirklich verstehen. Dieser Leitfaden zeigt, wie das in Klasse 3 und 4 mit wenigen Minuten pro Stunde gelingt.

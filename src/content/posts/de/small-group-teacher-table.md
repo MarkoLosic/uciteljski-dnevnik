@@ -2,7 +2,7 @@
 title: "Kleingruppe am Lehrertisch: mit vier Kindern arbeiten in Klasse 1 und 2"
 date: "2026-12-19"
 excerpt: "Wie Sie in Klasse 1 und 2 kurze Kleingruppenarbeit im Unterricht organisieren, was der Rest der Klasse währenddessen tut und wie Sie eine feste Einteilung in „Starke“ und „Schwache“ vermeiden."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 In jeder ersten und zweiten Klasse gibt es Kinder, die schon flüssig lesen, und Kinder, die noch Buchstaben zu Silben zusammenziehen. Frontalunterricht kann nicht beiden gleichzeitig gerecht werden, und Förderunterricht reicht selten aus. Kurze, gut organisierte Arbeit mit einer Kleingruppe im regulären Unterricht ist eine der günstigsten Möglichkeiten, das Kind zu erreichen, das gerade heute Hilfe braucht.

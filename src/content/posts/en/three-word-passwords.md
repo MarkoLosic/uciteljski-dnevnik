@@ -2,7 +2,7 @@
 title: "Three random words: a lesson on strong passwords for grades 5 and 6"
 date: "2026-12-18"
 excerpt: "A 45-minute lesson in which pupils in grades 5 and 6 learn to build long passwords that are easy to remember and hard to guess, with tips for parents and younger classes."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Around grades 5 and 6, many children get their first real accounts: a school account for an online classroom, an account for a game, access to the family tablet. They usually make up passwords themselves, quickly, following the "dog's name plus year of birth" approach. This article offers a 45-minute lesson that teaches them a simple rule that cyber security experts recommend today.

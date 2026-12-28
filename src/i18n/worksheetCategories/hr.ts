@@ -62,4 +62,24 @@ export const worksheetCategoriesHr: WorksheetCategoryTexts = {
       'Listovi su besplatni za upotrebu u razredu i kod kuće. Mogu poslužiti za ponavljanje prije provjere, za dodatnu i dopunsku nastavu ili kao domaća zadaća.',
     ],
   },
+  grade4: {
+    title: 'Radni listovi za 4. razred',
+    description:
+      'Radni listovi za četvrti razred: brojevi do milijun, pisano množenje i dijeljenje, jednadžbe, članovi rečenice, glagolska vremena i test na 3 razine.',
+    intro: [
+      'U četvrtom razredu brojevi rastu do milijun, a račun se više ne može držati u glavi. Ovdje su radni listovi za mjesnu vrijednost znamenke, pisano množenje i dijeljenje, izraze i jednadžbe, opseg, površinu i obujam. Uz račune su ostavljeni kvadratići, da dijete uredno potpiše znamenke i lakše pronađe pogrešku.',
+      'Iz jezika su tu članovi rečenice, glagolska vremena, vrste riječi i pisanje ije i je. Za prirodu i društvo možete ispisati hranidbene lance, strane svijeta i kruženje vode, a za likovnu i glazbenu kulturu listove o bojama, ornamentu, notama i ritmu.',
+      'Listovi sa zadacima imaju i rješenja, koja se ispisuju odvojeno od lista. Za provjeru znanja poslužit će diferencirani test za 4. razred s trima razinama, na kojem svako dijete kreće od osnovnog i ide dokle može.',
+    ],
+  },
+  grade5: {
+    title: 'Radni listovi za 5. razred',
+    description:
+      'Radni listovi za peti razred: djeljivost, razlomci, decimalni brojevi, obujam, padeži, glagolska vremena, Sunčev sustav i test na 3 razine.',
+    intro: [
+      'U petom razredu matematika postaje zahtjevnija: uče se djeljivost, računanje s razlomcima i decimalni brojevi. Ovdje su listovi koji svaku od tih tema vode korak po korak, od pravila i crteža do zadatka iz svakodnevnog života.',
+      'Iz jezika možete ispisati padeže, glagolska vremena i članove rečenice. O prirodi govore listovi o Sunčevu sustavu i hranidbenim lancima, a za likovnu i glazbenu kulturu tu su sjenčanje, ornament i trajanje nota.',
+      'Listovi su dobri i za ponavljanje gradiva na kraju godine. Listovi sa zadacima imaju rješenja za učitelje i roditelje, a diferencirani test za 5. razred na tri razine pokazuje što je usvojeno, a što treba još vježbati.',
+    ],
+  },
 };

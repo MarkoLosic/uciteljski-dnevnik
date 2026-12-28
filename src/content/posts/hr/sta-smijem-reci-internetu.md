@@ -2,7 +2,7 @@
 title: "Što smijem reći internetu: sat o osobnim podacima za 3. i 4. razred"
 date: "2026-12-04"
 excerpt: "Sat od 45 minuta za 3. i 4. razred: kako djeci objasniti razliku između podataka koje smiju podijeliti na internetu i onih koje čuvaju, uz podatke iz BiH."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Djeca u trećem i četvrtom razredu već igraju igrice s nepoznatim igračima, gledaju videozapise i dopisuju se u grupama, često prije nego što itko s njima razgovara o tome što je sigurno napisati. Zato razgovor o osobnim podacima ne treba čekati predmetnu nastavu ni sat informatike. Ovaj članak donosi jednostavan sat od 45 minuta koji učiteljica ili učitelj mogu izvesti i bez računala.

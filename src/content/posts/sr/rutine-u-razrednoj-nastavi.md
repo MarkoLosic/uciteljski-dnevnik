@@ -2,7 +2,7 @@
 title: "Rutine u razrednoj nastavi: kako naučiti odjeljenje mirnim prelazima"
 date: "2026-11-28"
 excerpt: "Praktični vodič za učitelje od 1. do 5. razreda: koje rutine uvesti, kako ih naučiti djecu za dvije sedmice i šta istraživanja kažu o tome šta radi, a šta ne."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Mnogo minuta na času ne gubi se na „lošem ponašanju“, nego na prelazima: dok se djeca smjeste, izvade svesku, podijele materijal ili se presele u grupe. Rutina koja se jednom dobro nauči vraća to vrijeme svaki dan, cijele godine. Ovaj vodič je namijenjen prvenstveno učiteljima u razrednoj nastavi (1–5. razred), uz kratke napomene za predmetnu nastavu.

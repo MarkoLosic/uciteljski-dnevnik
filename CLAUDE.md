@@ -56,7 +56,7 @@ Ovo je **React + TypeScript blog sajt** koji vodi **Marko Lošić** iz Banje Luk
 | Framework | React | 18.x | Funkcionalne komponente + Hooks |
 | Build alat | Vite | 5.x | `import.meta.glob` za čitanje fajlova |
 | Jezik | TypeScript | 5.x | `strict: true`, bez `any` |
-| Rutiranje | react-router-dom | 6.x | BrowserRouter, Routes, Route, Outlet |
+| Rutiranje | react-router-dom | 7.x | BrowserRouter, Routes, Route, Outlet |
 | Markdown | react-markdown | 9.x | + `remark-gfm` za tabele, liste zadataka, strikethrough |
 | Frontmatter | gray-matter | 4.x | Parsiranje YAML zaglavlja |
 | Stilizovanje | Tailwind CSS | 3.x ili 4.x | Utility klase, Vite plugin |
@@ -83,6 +83,7 @@ Napomena: `@types/node` je potreban za `path` module u `vite.config.ts` ako se k
 ```text
 Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
 ├── CLAUDE.md                  ← ovaj fajl
+├── .github/workflows/provjere.yml # GitHub Actions: build + provjeri:zadatke + provjeri:rjesenja (vidi 14)
 ├── package.json
 ├── tsconfig.json              # app (src/), referencira tsconfig.node.json
 ├── tsconfig.node.json         # vite.config.ts + deljeni validator
@@ -118,12 +119,17 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── paths.ts           # localeBase, pathsFor(locale), switchLocalePath
     │   ├── LocaleContext.tsx  # LocaleProvider + useLocale() → { locale, t, paths }
     │   ├── dictionaries.ts    # puni Record<Locale, Dictionary> za Node build (vite.config.ts)
-    │   ├── clientDictionaries.ts # dinamičko učitavanje samo aktivnog jezika u browseru
+    │   ├── clientDictionaries.ts # dinamičko učitavanje samo aktivnog jezika u browseru (bez teksta listova)
+    │   ├── fullDictionary.ts  # Dictionary = CoreDictionary (locales/) + WorksheetTexts (worksheetTexts/)
+    │   ├── useWorksheetLocale.ts # kao useLocale(), ali sa tekstom listova; samo za stranice listova (vidi 7.1)
+    │   ├── worksheetTexts/    # po jeziku skuplja naslove, about, guides i teme listova — zaseban chunk
     │   ├── locales/           # sr.ts (izvor tipa Dictionary), en.ts, hr.ts, bs.ts, de.ts
     │   ├── worksheetAbout/    # „O ovom listu“ po jeziku (sr.ts; ostali jezici kad se prevede)
-    │   ├── worksheetGuides/   # proširen tekst za najvažnije listove (sr, bs, hr) — vidi 10.5
-    │   ├── subjectSheets.ts   # naslov i uputstvo 63 lista po predmetima (zajednički za sve rječnike)
-    │   └── worksheetCategories/ # uvodni tekst tematskih stranica listova (4. i 5. razred samo sr i bs) — vidi 10.5
+    │   ├── worksheetGuides/   # proširen tekst za listove (svih pet jezika) — vidi 10.5
+    │   ├── subjectSheets.ts   # naslov i uputstvo 63 lista po predmetima (sr, bs)
+    │   ├── subjectSheetsHr.ts # isto na hrvatskom
+    │   ├── subjectText/hr.ts  # hrvatski prevod teksta u crtežima listova po predmetima (vidi 10.5)
+    │   └── worksheetCategories/ # uvodni tekst tematskih stranica listova (4. i 5. razred samo sr, bs i hr) — vidi 10.5
     ├── types/
     │   ├── post.ts            # Post, PostMeta, Category
     │   └── country.ts         # COUNTRY_FACTS, CountryFrontmatter, CountryMeta
@@ -149,6 +155,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── SheetAnswers.tsx   # rješenja uz radni list i njihova strana za štampu (vidi 10.5)
     │   ├── SheetLessons.tsx   # pripreme za čas uz radni list (vidi 10.8)
     │   ├── worksheetGroupIcons.ts # ikona po grupi radnih listova
+    │   ├── SearchInput.tsx    # polje za pretragu (blog, katalog listova)
     │   ├── WorksheetCard.tsx  # kartica radnog lista (katalog i tematske stranice)
     │   └── Motion.tsx         # animacije: MaskWords, Reveal, WordLight, CountUp, Statue, StackCards, FooterMark (sekcija 8.9)
     ├── pages/
@@ -200,6 +207,9 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── motion.ts          # motionEnabled, useInView, useScrollFrame (jedan listener skrola za sve animacije)
     │   ├── headings.ts        # extractHeadings, slugifyHeading — id-jevi naslova za sadržaj i sidra
     │   ├── qr.ts              # encodeQr — QR kod bez biblioteke (bajt mod, nivo M, verzije 1–10)
+    │   ├── perLocale.ts       # podaci u zasebnom chunk-u po jeziku (Suspense + keš)
+    │   ├── useUrlFilters.ts   # pretraga i filteri u adresi (blog, katalog listova)
+    │   ├── postMeta/, countryMeta/ # meta podaci članaka i zemalja, po jeziku (vidi 6)
     │   ├── search.ts          # pretraga bez dijakritika, velikih slova i pisma (katalog listova)
     │   ├── clipboard.ts       # copyText (Clipboard API + rezervna varijanta)
     │   ├── contact.ts         # teme, ograničenja i validacija kontakt forme (deli se sa api/contact.ts)
@@ -265,6 +275,10 @@ Definiši sledeće interfejse i koristi ih svuda gde se radi sa člancima:
 export const CATEGORIES = [
   'AI alati u nastavi',
   'Etika i AI',
+  'Metode rada',
+  'Radionice',
+  'Za roditelje',
+  'Primjeri iz svijeta',
   'Iskustva iz prakse',
   'Vijesti',
   'Resursi',
@@ -405,15 +419,7 @@ Prva stvar koju treba razumeti je...
 
 **Važno — gray-matter se NE izvršava u browseru.** gray-matter zavisi od Node-ovog `Buffer`-a, pa bi u browseru pukao (`Buffer is not defined`). Zato frontmatter parsira Vite plugin `markdownPosts` u `vite.config.ts` (radi u Node-u): za svaki `.md` modul pozove `matter()`, pozove `validateFrontmatter()` i vrati `export default { data, content }`. Posledica: **neispravan članak obara `npm run build` i dev server** sa porukom iz sekcije 6.3.
 
-Svaki `.md` se uvozi dvaput (code-splitting): `x.md?meta` → `{ data, readingMinutes }` (mali, eager, u glavnom paketu) i `x.md` → sirovi Markdown string (lazy, zaseban chunk po članku, učitava ga `BlogPost`):
-
-```typescript
-const metaModules = import.meta.glob('../content/posts/*/*.md', {
-  query: '?meta', import: 'default', eager: true,
-}) as Record<string, { data: unknown; readingMinutes: number }>;
-const contentModules = import.meta.glob('../content/posts/*/*.md', { import: 'default' })
-  as Record<string, () => Promise<string>>;
-```
+Svaki `.md` se uvozi dvaput (code-splitting): `x.md?meta` → `{ data, readingMinutes }` i `x.md` → sirovi Markdown string (lazy, zaseban chunk po članku, učitava ga `BlogPost`). **Meta podaci su zaseban chunk po jeziku** (`src/lib/postMeta/<jezik>.ts`, isto i `countryMeta/`), a učitava ih `perLocale()` iz `src/lib/perLocale.ts`: `main.tsx` ih za aktivni jezik preuzme prije prvog iscrtavanja (`preloadPosts`), a pri promjeni jezika stranicu dok se učitavaju drži `<Suspense>` iz `Layout`-a. Novi jezik traži fajl i u `postMeta/` i u `countryMeta/`.
 
 **Ne uvozi tekst članaka eager** — svih 5 jezika bi završilo u glavnom paketu.
 
@@ -451,18 +457,7 @@ Funkcija `validateFrontmatter(data: unknown, filename: string): PostFrontmatter`
 
 ### 6.4. Keširanje
 
-Rezultat `getAllPosts()` izračunaj jednom (modul-level konstanta) da se ne parsira pri svakom pozivu:
-
-```typescript
-let cachedPosts: PostMeta[] | null = null;
-
-export function getAllPosts(): PostMeta[] {
-  if (cachedPosts) return cachedPosts;
-  // ... parsiranje
-  cachedPosts = sorted;
-  return cachedPosts;
-}
-```
+Spisak članaka jezika se parsira i sortira jednom, pri učitavanju njegovog chunk-a, i ostaje u kešu `perLocale()`.
 
 ### 6.5. Sortiranje
 
@@ -500,7 +495,7 @@ Koristi `react-router-dom`:
 | `/igre` | `<Games />` | Igre za predškolce (sekcija 10.5) |
 | `/igre/:gameId` | `<GamePlay />` | Jedna igra; nepoznat `gameId` → `<NotFound />` |
 | `/igre/radni-listovi/:sheetId` | `<Worksheet />` | Radni list za štampu (`WORKSHEET_IDS`; ćirilica samo sr i bs) |
-| `/radni-listovi/<tema>` | `<WorksheetCategoryPage />` | Tematska stranica (`WORKSHEET_CATEGORY_SLUGS`, npr. `bojanke-zivotinje`, `1-razred`; en `grade-1`, de `klasse-1`); 4. i 5. razred samo na sr i bs |
+| `/radni-listovi/<tema>` | `<WorksheetCategoryPage />` | Tematska stranica (`WORKSHEET_CATEGORY_SLUGS`, npr. `bojanke-zivotinje`, `1-razred`; en `grade-1`, de `klasse-1`); 4. i 5. razred samo na sr, bs i hr |
 | `/skole-u-svetu` | `<World />` | Razredna nastava u svetu (sekcija 10.7) |
 | `/skole-u-svetu/:countryId` | `<Country />` | Jedna zemlja |
 | `/lektire` | `<Lektire />` | Lektire 1–5. razred (samo sr i bs: `/lektire`, `/bs/lektire`) |
@@ -515,6 +510,7 @@ Sve rute su umotane u `<Layout />` koji koristi `<Outlet />` (unutar `ErrorBound
 - `App.tsx` pravi isti skup ruta za svaki jezik iz `LOCALES`, umotan u `<LocaleProvider locale>`. Srpski nema prefiks (`/`, `/blog`, `/o-meni`); ostali imaju (`/en`, `/en/blog`, `/en/about`, `/hr/o-meni`, `/bs/o-meni`, `/de/ueber-mich`). Slug stranice „O meni“ je u `localeInfo[locale].aboutSlug`, a stranice igara u `localeInfo[locale].gamesSlug` (`igre`, en `games`, de `spiele`; `gameId` je isti na svim jezicima), a radnih listova u `worksheetSlug` (`radni-listovi`, en `worksheets`, de `arbeitsblaetter`), a Škola u svetu u `worldSlug` (`skole-u-svetu`, hr/bs `skole-u-svijetu`, en `schools-worldwide`, de `schulen-weltweit`).
 - **Linkove nikad ne hardkoduj** (`'/blog'`) — koristi `paths` iz `useLocale()`: `paths.home`, `paths.blog`, `paths.post(slug)`, `paths.about`, `paths.games`, `paths.game(id)`, `paths.worksheet(id)`, `paths.world`, `paths.country(id)`.
 - **Tekst interfejsa nikad ne hardkoduj** — koristi `t` iz `useLocale()`. Novi string dodaj u `locales/sr.ts`, a TypeScript će tražiti isti ključ u ostala četiri rečnika.
+- **Tekst radnih listova nije u osnovnom rječniku.** `t` iz `useLocale()` je `CoreDictionary`; `t.games.worksheet.sheets/about/guides/categories` postoje samo u `useWorksheetLocale()`, koji koriste stranice listova. Tako ostale stranice ne preuzimaju taj tekst — ne uvoziti `worksheetTexts/` u zajedničke komponente.
 - `LocaleProvider` postavlja `<html lang>` na BCP 47 tag jezika.
 - `LanguageSwitcher` vodi na istu stranicu na drugom jeziku (`switchLocalePath`); ako članak nema prevod, vodi na listu članaka tog jezika.
 - Varijante: srpski = **ijekavica** (dijete, mjesec, vrijeme, poslije, prije, vježba, uvijek; ali srpska leksika: sedmica, tačno, hiljada, uveče, juče) — važi za interfejs, članke, zemlje i sve radne listove; ekavicu ne koristiti nigdje; hrvatski = ijekavica i hrvatska leksika (tjedan, točno, učitelj); bosanski = ijekavica i bosanska leksika (sedmica, tačno, historija); njemački = „Sie“ forma.
@@ -655,6 +651,10 @@ interface CategoryBadgeProps {
 |------------|------|
 | AI alati u nastavi | `--accent-2` (indigo) |
 | Etika i AI | `--cat-purple` |
+| Metode rada | `--cat-blue` |
+| Radionice | `--cat-pink` |
+| Za roditelje | `--cat-orange` |
+| Primjeri iz svijeta | `--cat-teal` |
 | Iskustva iz prakse | `--accent` (zelena) |
 | Vijesti | `--cat-amber` |
 | Resursi | `--muted` |
@@ -703,6 +703,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 - Lista svih članaka preko `getAllPosts()`.
 - Svaki članak u `<PostCard />`.
 - Ako nema članaka: `<EmptyState />`.
+- Pretraga (`SearchInput`, `?trazi=`) po naslovu, opisu i kategoriji, bez obzira na dijakritike i pismo (`lib/search.ts`). Stanje pretrage i filtera u adresi vodi `useUrlFilters` — isti hook koristi i katalog listova.
 - Filter po kategoriji: pilule-linkovi („Sve“ + `getAllCategories`) u `<nav aria-label={t.blog.filterLabel}>`, stanje u URL-u `?kategorija=<CATEGORY_SLUGS>`; aktivni ima `aria-current="page"`. Prikazuje se samo ako postoje bar 2 kategorije.
 
 ### 10.3. `BlogPost.tsx`
@@ -734,11 +735,11 @@ Redosled sekcija (lično predstavljanje pa blog):
 - Bez zvuka, reklama i praćenja. Animacije poštuju `prefers-reduced-motion`.
 - Radni listovi (`WORKSHEET_IDS`, 21): list sa istim id kao igra je njena papirna verzija (`trace`, `dots`, `maze`, `shapes`, `colors`, `count`, `pattern`, `sizes`; `GamePlay` linkuje na njih preko `hasWorksheet`); `trace`/`dots`/`maze` dele data sa igrom (`PATHS`, `FIGURES`, `MAZES`). `numbers`, `latin`, `cyrillic` su listovi za pisanje (`WritingRow`: crni uzorak, sive kopije za precrtavanje, linije). Ostali listovi su jedan SVG širine 600 i visine ≤ 660 (`Page`), sa fiksnim (ne nasumičnim) rasporedom da se isto štampaju. Na stranici igara su grupisani po `WORKSHEET_GROUPS` (naslovi u `t.games.worksheet.groups`). `WORKSHEET_LOCALES` ograničava list na jezike (ćirilica: sr, bs); abeceda za `latin` je u `t.games.worksheet.alphabet` (en/de imaju svoju), a list `colors` koristi `t.games.colorNames`. Novi list: id u `WORKSHEET_IDS` i u jednu grupu, komponenta u `worksheets` (`worksheets.tsx`), `title`/`text` u svih pet rečnika.
 - Grupa `time` (Spoznaja vremena: `timeSequence`, `timeDayParts`, `timeRoutine`, `timeClock`, `timeWeek`, `timeYear`) i smislene bojanke (`coloringHandWash`, `coloringTraffic`, `coloringFood`, `coloringRecycle`, `coloringFeelings`) crtaju se u kodu (`worksheets.tsx`); isto važi za vežbe uz te lekcije (`timeClockRead`, `timeClockMath`, `timeDaysOrder`, `timeCalendar`) i matematiku sa mnogo zadataka (`mathAdd10`…`mathDivide` po 2 × 48 zadataka iz generatora sa fiksnim semenom — `DRILL_SETS`, da se štampa uvek isto; `mathHouses`, `mathPyramids`, `mathNumberLine`, `mathWordProblems` sa tekstom zadataka u `labels.wordProblems`). Pitanja u `labels.calendarTasks` važe za kalendar od 30 dana koji počinje u sredu (`CALENDAR_START`); natpisi na njima (dani, meseci, delovi dana, osećanja…) su u `t.games.worksheet.labels` i stižu kroz `SheetContext.labels` — imena dana i mjeseci su u rečnicima (ne iz `Intl`), da svaki jezik ima tačno svoje oblike (npr. hr: siječanj).
-- **Listovi po predmetima** (`src/games/subjects/`, 63 lista: po 10 za matematiku, srpski, likovno, muzičko i svijet oko nas, i 13 za 4. i 5. razred u `grades45.tsx`): matematika je u grupi `math`, ostali u grupama `language`, `art`, `music` i `world`. Postoje **samo na sr i bs** (`WORKSHEET_LOCALES`), jer je tekst u crtežima na ijekavici. Listovi iz jezika imaju dvije strane, latinicu i ćirilicu (`toCyrillic`) — ćirilični tekst je širi, pa provjeri da ne izlazi iz okvira. Naslov i uputstvo su u `src/i18n/subjectSheets.ts`, a ne u rječnicima. Novi takav list: komponenta u `subjects/<predmet>.tsx`, id u `ids.ts` (spisak, jezici, grupa), razredi u `categories.ts`, naslov, „O ovom listu“ i proširen tekst (sr, bs), pa `npm run generisi:og` (kartica prikazuje sam list).
-- **Proširen tekst lista** (`src/i18n/worksheetGuides/<jezik>.ts`, kroz `t.games.worksheet.guides`): za najvažnije listove `learn` (šta dijete uči), `classroom` (kako na času), `talk` (pitanja za razgovor), `links` (predmet i razred), `related` (id-jevi srodnih listova — stranica sama ispisuje njihove naslove kao linkove, pa se imena listova ne pišu rukom u tekst) i opciono `imageAlt` (opis prave ilustracije; bez njega alt = naslov + uzrast). Zajedno sa „O ovom listu“ 150–300 riječi. Piše se **samo o onome što je stvarno na listu**. Prikazuje se ispod listova (da h1 ostane prvi naslov), ne štampa se, i ide u statični HTML. Svi listovi imaju proširen tekst na sr i bs (190) i hr (124; vježbanka, oba priručnika za pisanje i listovi po predmetima ne postoje na hr); en/de imaju `guides: {}`. **Novi list → dodaj i njegov proširen tekst** u sr, bs i hr. List dostupan samo na nekim jezicima (npr. `homeWorkbookMath2`) ne smije se pominjati u tekstu jezika na kojem ne postoji.
+- **Listovi po predmetima** (`src/games/subjects/`, 63 lista: po 10 za matematiku, srpski, likovno, muzičko i svijet oko nas, i 13 za 4. i 5. razred u `grades45.tsx`): matematika je u grupi `math`, ostali u grupama `language`, `art`, `music` i `world`. Postoje **na sr, bs i hr** (`WORKSHEET_LOCALES`). Tekst u crtežima piše se na srpskom, a na hrvatski ga pri iscrtavanju prevodi `SheetTranslationContext` u `Txt`, po tabeli `src/i18n/subjectText/hr.ts` (ključ = tačan tekst sa crteža; pri izmjeni teksta mijenja se i ključ — `provjeri:rjesenja` javlja ključ kojeg više nema). Listovi iz jezika imaju dvije strane, latinicu i ćirilicu (`toCyrillic`) — ćirilični tekst je širi, pa provjeri da ne izlazi iz okvira. Naslov i uputstvo su u `src/i18n/subjectSheets.ts` i `subjectSheetsHr.ts`, a ne u rječnicima. Novi takav list: komponenta u `subjects/<predmet>.tsx`, id u `ids.ts` (spisak, jezici, grupa), razredi u `categories.ts`, naslov, „O ovom listu“ i proširen tekst (sr, bs, hr), prevod crteža (`subjectText/hr.ts`), pa `npm run generisi:og` (kartica prikazuje sam list).
+- **Proširen tekst lista** (`src/i18n/worksheetGuides/<jezik>.ts`, kroz `t.games.worksheet.guides`): za najvažnije listove `learn` (šta dijete uči), `classroom` (kako na času), `talk` (pitanja za razgovor), `links` (predmet i razred), `related` (id-jevi srodnih listova — stranica sama ispisuje njihove naslove kao linkove, pa se imena listova ne pišu rukom u tekst) i opciono `imageAlt` (opis prave ilustracije; bez njega alt = naslov + uzrast). Zajedno sa „O ovom listu“ 150–300 riječi. Piše se **samo o onome što je stvarno na listu**. Prikazuje se ispod listova (da h1 ostane prvi naslov), ne štampa se, i ide u statični HTML. Svi listovi imaju proširen tekst na svim jezicima na kojima postoje: sr i bs (190), hr (187; bez vježbanke i oba priručnika za pisanje), en i de (118). **Novi list → dodaj i njegov proširen tekst** na svakom od tih jezika. Na en i de crteži dijela listova (svi testovi, dio matematike, natpisi na bojankama) još imaju srpski tekst; kod testova i matematike to piše u `classroom` — kad se crtež prevede, ukloni i tu rečenicu. List dostupan samo na nekim jezicima (npr. `homeWorkbookMath2`) ne smije se pominjati u tekstu jezika na kojem ne postoji.
 - **Katalog listova** (`WorksheetsPage`): pretraga (naslov, uputstvo, „O ovom listu“, grupa, predmet; prvo pogoci u naslovu), filter po razredu i po oblasti. Izbor je u adresi (`?trazi=`, `?razred=`, `?oblast=`). Razred se čita iz `age` u „O ovom listu“ (`levelsOf`), pa uzrast piši kao „2–4. razred“ ili „4–7 godina“ (en „Grades 2–4“, de „2.–4. Klasse“), isto na svim jezicima. Kartica prikazuje sličicu pravog lista: **posle novog ili izmijenjenog crteža pokreni `npm run generisi:slicice`** (za izmijenjen list `-- <id>`); build pada ako sličica nedostaje.
 - **Rješenja uz listove** (`src/games/answers/`, `answersFor(id, ws)`): grupe po zadatku, sa istim brojem kolona kao na listu (`cols`). Što se može, računa se iz istih podataka iz kojih se crta list (zato su te konstante izvezene iz `worksheets.tsx` i `subjects/`); testovi i tekst upisan u crtež imaju ručno pisana rješenja, pa se pri izmjeni zadatka mijenja i rješenje. Prikazuju se ispod lista, zatvorena (`<details>`) da ih dijete ne vidi odmah, i nikad se ne štampaju uz list: dugme „Štampaj rješenja“ štampa samo stranu sa rješenjima (mora stati na jedan A4). Ulaze i u statični HTML i u otisak za `lastmod`. Bojanke, crtanje, pisanje slova i slobodni zadaci nemaju rješenja; paket ih skuplja iz svojih listova, a vježbanka ima svoju stranu. **Novi ili izmijenjen list sa zadacima → dodaj rješenja i pokreni `npm run provjeri:rjesenja`.**
-- **Tematske stranice** (`src/games/categories.ts`): `WORKSHEET_CATEGORIES` (životinje, godišnja doba, predškolci i razredi od 1. do 5.; list može biti u više tema), slugovi po jeziku u `WORKSHEET_CATEGORY_SLUGS` (sa crticom, pa se ne poklapaju sa camelCase id-jevima listova; u `App.tsx` statične rute imaju prednost nad `:sheetId`). Naslov, meta opis i uvodni pasusi su u `src/i18n/worksheetCategories/<jezik>.ts`. **4. i 5. razred postoje samo na sr i bs** (`CATEGORY_LOCALES`), jer na ostalim jezicima ima svega nekoliko listova za taj uzrast; zato teme jezika uvijek uzimaj kroz `categoriesFor(locale)`, a tekst kroz `categoryText()`. Izbor jezika sa teme koje na drugom jeziku nema vodi na katalog listova. Uvod ne smije pominjati list kojeg na tom jeziku nema. Nova tema: id + spisak u `WORKSHEET_CATEGORIES`, slug u svih 5 jezika, tekst na svim jezicima na kojima tema postoji — sitemap, hreflang, statični HTML, JSON-LD (`CollectionPage`) i breadcrumb nastaju sami iz `pageGroups()`.
+- **Tematske stranice** (`src/games/categories.ts`): `WORKSHEET_CATEGORIES` (životinje, godišnja doba, predškolci i razredi od 1. do 5.; list može biti u više tema), slugovi po jeziku u `WORKSHEET_CATEGORY_SLUGS` (sa crticom, pa se ne poklapaju sa camelCase id-jevima listova; u `App.tsx` statične rute imaju prednost nad `:sheetId`). Naslov, meta opis i uvodni pasusi su u `src/i18n/worksheetCategories/<jezik>.ts`. **4. i 5. razred postoje samo na sr, bs i hr** (`CATEGORY_LOCALES`), jer na en i de ima svega nekoliko listova za taj uzrast; zato teme jezika uvijek uzimaj kroz `categoriesFor(locale)`, a tekst kroz `categoryText()`. Izbor jezika sa teme koje na drugom jeziku nema vodi na katalog listova. Uvod ne smije pominjati list kojeg na tom jeziku nema. Nova tema: id + spisak u `WORKSHEET_CATEGORIES`, slug u svih 5 jezika, tekst na svim jezicima na kojima tema postoji — sitemap, hreflang, statični HTML, JSON-LD (`CollectionPage`) i breadcrumb nastaju sami iz `pageGroups()`.
 - Grupa `books` („Priručnici i vježbanke“) je prva na stranici radnih listova i drži izdanja od više strana (vježbanka i priručnik); nova takva izdanja idu u nju, a ne u tematske grupe.
 - **Paketi** (`packs.tsx`, `WORKSHEET_PACKS`): izdanje složeno od prve strane postojećih listova, jedan list = jedan dan. `Worksheet.tsx` daje svakoj takvoj strani zaglavlje njenog lista (naslov, uputstvo, eyebrow „Dan N“), pa staje na A4 isto kao sam list. Vlastite strane paketa: prva (plan) ide na početak, ostale (diploma) na kraj. U paket idu samo listovi od jedne strane koji postoje na svim jezicima paketa. „Paket za zimski raspust“ (`winterBreakPack`) = plan + 12 dana + diploma; tekst je u `t.games.worksheet.labels.winterPack`.
 - **Bojanka „Divlje životinje“** (`coloringWildAnimals`, `wildAnimals.tsx`, grupa `books`): naslovna strana, 12 životinja (svaka: scena + životinja + ime u slovima za bojenje + zanimljivost ispod) i strana za crtanje. Crteži su naši (SVG u kodu) — **ne precrtavati tuđe bojanke**. Bez vodenog žiga (autor ga ne želi); u donjem desnom uglu svake slike je mali potpis. Imena i zanimljivosti su u `t.games.worksheet.labels.wildAnimals`. Nova životinja: id u `WILD_ANIMALS`, komponenta u `ANIMALS`, scena u `SCENES`, tekst u svih pet rječnika.
@@ -858,7 +859,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 2. **Sav kod je TypeScript.** Ne koristi `.jsx`/`.js` za nove fajlove. Strogi režim (`strict: true` u `tsconfig.json`). Bez `any`.
 3. **Koristi funkcionalne komponente i React Hooks** (ne class komponente; jedini izuzetak je `ErrorBoundary`, jer React nema hook za to). Tipiziraj props interfejsima.
 4. **Pre dodavanja nove funkcionalnosti, proveri** da li već postoji slična komponenta ili funkcija — ne dupliraj kod.
-5. **Posle većih izmena, pokreni `npm run build`** (uključuje `tsc -b && vite build`) da proveriš da nema grešaka. Ako build padne, popravi pre nego što nastaviš.
+5. **Posle većih izmena, pokreni `npm run build`** (uključuje `tsc -b && vite build`) da proveriš da nema grešaka, a posle izmena listova ili priprema i `npm run provjeri:rjesenja` / `provjeri:zadatke`. Isto to pokreće GitHub na svaki push na `main` i svaki pull request (`.github/workflows/provjere.yml`). Ako build padne, popravi pre nego što nastaviš.
 6. **Kada menjaš strukturu fajlova, ažuriraj ovaj CLAUDE.md** (sekcija 3 i relevantne sekcije).
 7. **Ne instaliraj nove biblioteke bez eksplicitnog odobrenja korisnika.** Ako predlažeš novu zavisnost, objasni zašto.
 8. **Ne postavljaj analitiku, kolačiće, niti bilo kakvo praćenje** bez eksplicitnog zahteva.

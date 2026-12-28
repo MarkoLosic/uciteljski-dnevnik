@@ -2,7 +2,7 @@
 title: "Programiranje bez ekrana: računalno razmišljanje u razrednoj nastavi"
 date: "2026-11-20"
 excerpt: "Kako djeca od 1. do 5. razreda mogu učiti osnove programiranja uz papir, kartice i kredu, što o tome kažu istraživanja i kako početi već sutra, bez ijednog računala."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Kad se govori o tehnologiji u školi, razgovor brzo skrene na tablete, aplikacije i opremu koju mnoge škole u BiH nemaju. No ono najvažnije što djeca trebaju naučiti o računalima nije gdje se klikne, nego kako računalo „razmišlja“: korak po korak, po točnim pravilima. To se u razrednoj nastavi može učiti s papirom, karticama i kredom, i za to postoje dobri dokazi.

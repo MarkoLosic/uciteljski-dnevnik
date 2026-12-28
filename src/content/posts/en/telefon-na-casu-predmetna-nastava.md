@@ -2,7 +2,7 @@
 title: "Phones in class: rules that protect attention without banning learning"
 date: "2026-11-27"
 excerpt: "What PISA 2022, UNESCO and the English SMART Schools study say about phones in school, and how teachers of grades 6 to 9 can set clear rules for their own lessons."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 By sixth or seventh grade, most pupils already bring a smartphone to school, and every subject teacher deals with the question "what about the phones?" in every lesson, whether they think about it or not. Recent research sends a fairly clear message: the problem is not the device itself, but uncontrolled use. This post explains what the data actually say and how to set rules that work in a class of 25.

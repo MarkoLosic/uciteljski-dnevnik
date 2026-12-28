@@ -2,7 +2,7 @@
 title: "What can I tell the internet: a lesson on personal data for grades 3 and 4"
 date: "2026-12-04"
 excerpt: "A 45-minute lesson for grades 3 and 4: how to help children tell apart the information they can share online and the information they keep, with data from BiH."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Children in third and fourth grade already play games with strangers, watch videos and chat in group messages, often before anyone has talked with them about what is safe to write. That is why a conversation about personal information should not wait for subject teaching or a computer science class. This article offers a simple 45-minute lesson that a class teacher can run even without a computer.

@@ -2,7 +2,7 @@
 title: "Schulvorbereitung beginnt am Abend: Schlaf, Schulranzen und Bildschirme"
 date: "2026-12-02"
 excerpt: "Wie viel Schlaf Kinder von 6 bis 12 Jahren brauchen, was Studien über Bildschirme vor dem Schlafengehen sagen und wie Lehrkräfte und Eltern einen einfachen Schulabend gestalten."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 Wenn wir über die Vorbereitung auf den Unterricht sprechen, denken wir meist an Hausaufgaben und das Lernen für eine Klassenarbeit. Doch für ein Kind von sieben oder neun Jahren entscheidet sich ein großer Teil der morgigen Stunde schon am Abend davor: wie lange es schläft, ob der Schulranzen gepackt ist und ob es die letzte Stunde vor dem Schlafengehen vor einem Bildschirm verbracht hat. Dieser Text richtet sich an Lehrkräfte der Grundschule (1.–5. Klasse) und an Eltern jüngerer Schulkinder – mit Ideen, die Sie schon diese Woche umsetzen können.

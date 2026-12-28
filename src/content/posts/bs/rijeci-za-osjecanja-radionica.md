@@ -2,7 +2,7 @@
 title: "Više od „dobro sam“: radionica o riječima za osjećanja za razrednu nastavu"
 date: "2026-11-24"
 excerpt: "Radionica od jednog školskog časa za učenike od 2. do 4. razreda: djeca uče da imenuju osjećanja, procijene njihovu jačinu i razgovaraju o tome šta pomaže."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Kad dijete na pitanje „Kako si?“ zna da kaže samo „dobro“ ili „loše“, i učitelju i roditelju je teško da shvate šta se zaista dešava. Dijete koje razlikuje „razočaran sam“ od „ljut sam“ lakše traži pomoć, lakše rješava sukob i lakše se vraća učenju. Ova radionica je spremna za štampu i traje jedan školski čas.

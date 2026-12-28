@@ -2,7 +2,7 @@
 title: "Einmaleins ohne Angst: Merken und Verstehen in der 3. und 4. Klasse"
 date: "2026-12-23"
 excerpt: "Wie Kinder der 3. und 4. Klasse das Einmaleins durch kurzes, häufiges Üben und Ableitungsstrategien automatisieren, ohne Stoppuhr, und wie Eltern dabei helfen können."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 In der 3. und 4. Klasse ist das Einmaleins ein Werkzeug, das Kinder ständig brauchen: beim Dividieren, beim schriftlichen Multiplizieren, bei Textaufgaben und beim Messen. Wer jedes Mal an den Fingern abzählen muss, verbraucht Kraft für etwas, das eigentlich von selbst gehen sollte. Die gute Nachricht: Die Forschung zeigt recht deutlich, was hilft – und das ist weder stures Auswendiglernen noch die Stoppuhr.

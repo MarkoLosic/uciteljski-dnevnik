@@ -1,12 +1,13 @@
-// Rješenja listova po predmetima (samo sr i bs, kao i listovi). Što se može, računa se iz podataka lista;
+// Rješenja listova po predmetima (sr, bs i hr, kao i listovi). Što se može, računa se iz podataka lista;
 // ostalo je pisano rukom, pa se pri izmjeni zadatka u `subjects/` mijenja i ovdje.
 import type { WorksheetId } from '../ids';
 import {
   AREA_FIGURES, COLUMN_PUZZLES, COLUMN_TASKS, FRUIT, HOUSE_MAP, LO_SHU, MAGIC, MAP_ITEMS, REMAINDERS, REMAINDER_DRILLS, RESULT_COLORS, STRIPS, TENS_CARDS,
 } from '../subjects/math';
 import { CROSS_HINTS, CROSS_PICTURES, OPPOSITES } from '../subjects/language';
-import { BARS, MELODY, NOTE_SUMS, READ_NOTES, RHYTHMS, TONES, TONE_PAIRS, WORD_GRID, wordSearch } from '../subjects/music';
+import { BARS, HIDDEN, MELODY, NOTE_SUMS, READ_NOTES, RHYTHMS, TONES, TONE_PAIRS, WORD_GRID, wordSearch } from '../subjects/music';
 import { YOUNG } from '../subjects/world';
+import { sheetTranslation } from '../../i18n/subjectText/types';
 import type { AnswerSheet } from './types';
 
 // Površina i obim figure iz njene putanje („M1 1h5v3h-5z“): vodoravni i uspravni pomaci po kvadratićima.
@@ -247,10 +248,15 @@ export const subjectAnswers: Partial<Record<WorksheetId, AnswerSheet>> = {
     { task: 3, items: ['visok glas: miš, ptica, komarac', 'dubok glas: medvjed, lav, krava'] },
   ],
   musicKeyboard: () => [{ task: 2, items: ['Melodija je „Blistaj, blistaj, zvijezdo mala“.', 'Peti red je isti kao prvi, a šesti kao drugi.'] }],
-  musicWords: () => [
-    { task: 1, cols: 2, items: wordSearch(WORD_GRID).found.map(({ word, row, col, across }) => `${word} ${across ? '→' : '↓'}  ${row}. red, ${col}. kolona`) },
-    { task: 2, items: ['hor;  tempo;  nota'] },
-  ],
+  musicWords: (ws) => {
+    const translation = sheetTranslation(ws.subjectText, 'musicWords');
+    const tr = (s: string) => translation?.[s] ?? s;
+    const { found } = wordSearch(WORD_GRID, HIDDEN.map(tr));
+    return [
+      { task: 1, cols: 2, items: found.map(({ word, row, col, across }) => `${word} ${across ? '→' : '↓'}  ${row}. red, ${col}. ${tr('kolona')}`) },
+      { task: 2, items: ['hor;  tempo;  nota'] },
+    ];
+  },
 
   // ---------- svijet oko nas ----------
   worldSenses: () => [{ task: 1, cols: 2, items: ['oko – vid', 'uho – sluh', 'nos – miris', 'jezik – ukus', 'ruka (koža) – dodir'] }],

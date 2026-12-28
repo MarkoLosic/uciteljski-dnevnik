@@ -3,6 +3,10 @@ import type { Locale } from '../i18n/config';
 export const CATEGORIES = [
   'AI alati u nastavi',
   'Etika i AI',
+  'Metode rada',
+  'Radionice',
+  'Za roditelje',
+  'Primjeri iz svijeta',
   'Iskustva iz prakse',
   'Vijesti',
   'Resursi',
@@ -14,6 +18,10 @@ export type Category = (typeof CATEGORIES)[number];
 export const CATEGORY_SLUGS: Record<Category, string> = {
   'AI alati u nastavi': 'ai-alati',
   'Etika i AI': 'etika',
+  'Metode rada': 'metode',
+  Radionice: 'radionice',
+  'Za roditelje': 'za-roditelje',
+  'Primjeri iz svijeta': 'iz-svijeta',
   'Iskustva iz prakse': 'iskustva',
   Vijesti: 'vijesti',
   Resursi: 'resursi',

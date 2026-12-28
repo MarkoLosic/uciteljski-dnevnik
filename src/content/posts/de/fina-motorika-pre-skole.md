@@ -2,7 +2,7 @@
 title: "Feinmotorik vor der Schule: was sie ist und wie man sie übt"
 date: "2026-10-30"
 excerpt: "Warum Erstklässler mit Stift und Schere kämpfen, wie man das früh erkennt und mit welchen einfachen Spielen zu Hause geschickte Hände wachsen."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 ## Einleitung

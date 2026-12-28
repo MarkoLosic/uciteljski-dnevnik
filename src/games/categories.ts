@@ -305,11 +305,11 @@ export type WorksheetCategory = keyof typeof WORKSHEET_CATEGORIES;
 
 export const WORKSHEET_CATEGORY_IDS = Object.keys(WORKSHEET_CATEGORIES) as WorksheetCategory[];
 
-// Teme koje postoje samo na nekim jezicima: listovi za 4. i 5. razred su uglavnom na ijekavici, a na ostalim
-// jezicima bi ih na stranici bilo svega nekoliko.
+// Teme koje postoje samo na nekim jezicima: listovi za 4. i 5. razred uglavnom ne postoje na en i de,
+// pa bi ih na stranici bilo svega nekoliko.
 const CATEGORY_LOCALES: Partial<Record<WorksheetCategory, readonly Locale[]>> = {
-  grade4: ['sr', 'bs'],
-  grade5: ['sr', 'bs'],
+  grade4: ['sr', 'bs', 'hr'],
+  grade5: ['sr', 'bs', 'hr'],
 };
 
 export const categoriesFor = (locale: Locale): WorksheetCategory[] =>

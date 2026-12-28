@@ -2,7 +2,7 @@
 title: "What does good work look like? Success criteria and self-assessment, grades 3–4"
 date: "2026-12-26"
 excerpt: "How to build success criteria with pupils in grades 3 and 4 from examples, teach them to check their own work, and adapt it all for younger and older classes."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Many children in primary school really do try, but don't know where to put the effort: they decorate the title and copy neatly, and miss what mattered most to the teacher. Success criteria, a short list of what makes a piece of work good, solve that problem only if children truly understand them. This guide shows how to get there in grades 3 and 4, in a few minutes per lesson.

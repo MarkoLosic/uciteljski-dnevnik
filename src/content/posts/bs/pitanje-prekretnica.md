@@ -2,7 +2,7 @@
 title: "Pitanje-prekretnica: za dvije minute saznajte da li je odjeljenje razumjelo"
 date: "2026-11-21"
 excerpt: "Kako usred časa dobiti odgovor od svakog učenika i odlučiti da li idete dalje: primjeri iz matematike i biologije, šta kažu istraživanja i prilagođavanje za razrednu nastavu."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Pitanje „Je li svima jasno?“ gotovo uvijek dobije isti odgovor: tišinu ili nekoliko klimanja glavom. Nastavnik ide dalje, a tek na kontrolnom zadatku vidi da je pola odjeljenja pogrešno shvatilo ključni pojam. Ovaj vodič objašnjava jednu jednostavnu tehniku formativnog ocjenjivanja – pitanje-prekretnicu – koja daje odgovor od svakog učenika, usred časa, dok se još nešto može promijeniti.

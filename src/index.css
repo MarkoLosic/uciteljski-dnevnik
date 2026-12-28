@@ -17,6 +17,10 @@
   --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
   --cat-purple: #c4a5ff;
   --cat-amber: #f0b74e;
+  --cat-blue: #7cc0ff;
+  --cat-pink: #ff9ecb;
+  --cat-orange: #ffa66b;
+  --cat-teal: #5fd6cf;
   --danger: #f87171;
   color-scheme: dark;
 }
@@ -38,6 +42,10 @@
   --shadow: 0 30px 70px -35px rgba(15, 20, 32, 0.35);
   --cat-purple: #7c3aed;
   --cat-amber: #b45309;
+  --cat-blue: #1d4ed8;
+  --cat-pink: #be185d;
+  --cat-orange: #c2410c;
+  --cat-teal: #0f766e;
   --danger: #b91c1c;
   color-scheme: light;
 }

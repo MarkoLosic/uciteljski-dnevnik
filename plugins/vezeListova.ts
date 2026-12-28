@@ -2,7 +2,7 @@
 //   priprema → listovi: statična stranica pripreme i prozor pripreme u biblioteci (/pripreme/veze.js)
 //   list → pripreme:    stranica radnog lista (/pripreme/listovi/<id>.json i statični HTML)
 // Pravilo važi za naziv časa (ne za cjelinu, jer je ona preširoka) i samo za razrede kojima je list namijenjen.
-import { sr } from '../src/i18n/locales/sr';
+import { worksheetTextsSr } from '../src/i18n/worksheetTexts/sr';
 import { WORKSHEET_IDS, type WorksheetId } from '../src/games/ids';
 import type { SheetLessons } from '../src/lib/sheetLessons';
 import type { Priprema } from './pripremeStranice';
@@ -244,7 +244,7 @@ const TESTOVI: Record<string, WorksheetId> = {
   '5': 'testGrade5',
 };
 
-const { sheets, about } = sr.games.worksheet;
+const { sheets, about } = worksheetTextsSr;
 const veza = (id: WorksheetId): Veza => ({ naslov: sheets[id].title, url: `/radni-listovi/${id}` });
 
 // „2–4. razred“ → da li je list za taj razred; uzrast u godinama se ne provjerava.

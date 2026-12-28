@@ -2,7 +2,7 @@
 title: "Rituale in der Grundschule: ruhige Übergänge mit der Klasse einüben"
 date: "2026-11-28"
 excerpt: "Ein Praxisleitfaden für Lehrkräfte der Klassen 1 bis 5: welche Rituale sich lohnen, wie Kinder sie in zwei Wochen lernen und was die Forschung dazu sagt."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Viel Unterrichtszeit geht nicht durch „schlechtes Benehmen“ verloren, sondern durch Übergänge: bis die Kinder sitzen, ihr Heft herausholen, Material verteilen oder in Gruppen wechseln. Ein Ritual, das einmal gut gelernt ist, gibt diese Zeit jeden Tag zurück, das ganze Jahr. Dieser Leitfaden richtet sich vor allem an Klassenlehrkräfte der Klassen 1 bis 5, mit kurzen Hinweisen für den Fachunterricht.

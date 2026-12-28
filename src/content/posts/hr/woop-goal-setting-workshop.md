@@ -2,7 +2,7 @@
 title: "Radionica WOOP: cilj koji će učenici 5. i 6. razreda zaista ostvariti"
 date: "2026-12-22"
 excerpt: "Radionica od jednog sata za 5. i 6. razred: učenici biraju školsku želju, zamišljaju ishod, imenuju prepreku i rade plan „ako–onda“, uz prilagodbe za mlađe razrede."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Kraj prvog polugodišta trenutak je kada djeca dobiju ocjene i obećaju sebi da će „od sada više učiti“. Obećanje rijetko traje dulje od tjedan dana jer dijete zna što želi, ali ne i što će učiniti kad se pojavi ono što ga uvijek zaustavi. Ova radionica uči učenike 5. i 6. razreda jednostavnom postupku u četiri koraka koji želju pretvara u konkretan plan.

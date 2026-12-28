@@ -2,7 +2,7 @@
 title: "Lozinka od tri nasumične riječi: sat o jakim lozinkama za 5. i 6. razred"
 date: "2026-12-18"
 excerpt: "Sat od 45 minuta na kojem učenici 5. i 6. razreda uče sastaviti duge lozinke koje se lako pamte, a teško pogađaju, uz savjete za roditelje i prilagodbu za mlađe razrede."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Oko 5. i 6. razreda mnoga djeca dobivaju prve prave korisničke račune: školski račun za online učionicu, račun za igricu, pristup obiteljskom tabletu. Lozinke uglavnom smišljaju sama, na brzinu i po načelu „ime psa i godina rođenja“. Ovaj članak donosi sat od 45 minuta koji ih uči jednostavnom pravilu koje danas preporučuju i stručnjaci za kibernetičku sigurnost.

@@ -2,7 +2,7 @@
 title: "Eine Stunde, zehn Lehrkräfte: was japanische Lesson Study Fachteams bietet"
 date: "2026-11-19"
 excerpt: "Wie japanische Lehrkräfte eine Unterrichtsstunde gemeinsam planen, beobachten und auswerten, was die Forschung sagt und wie ein Fachteam der Sekundarstufe das Modell erproben kann."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 Die meisten Fachlehrkräfte unterrichten jahrelang hinter verschlossenen Türen: Eine Kollegin oder ein Kollege sieht unsere Stunde erst, wenn die Schulpädagogin oder die Schulaufsicht kommt – und dann geht es darum, die Lehrkraft zu bewerten, nicht darum, zu verstehen, wie Schülerinnen und Schüler lernen. In Japan gibt es eine andere Gewohnheit, bekannt als *Lesson Study*: Eine Gruppe von Lehrkräften plant, beobachtet und analysiert gemeinsam eine einzige Stunde. Dieser Artikel erklärt, wie das Modell funktioniert, was die Forschung darüber sagt und wie ein Fachteam an einer Grundschule (in Bosnien und Herzegowina die Klassen 6–9) es ohne zusätzliches Budget ausprobieren kann.

@@ -2,7 +2,7 @@
 title: "Eine Klasse, die selbst entscheidet: was der japanische Klassenrat bietet"
 date: "2026-12-17"
 excerpt: "Wie der Klassenrat an japanischen Grundschulen (Tokkatsu) abläuft, was Ägypten bei der Einführung gelernt hat und wie man ihn an die Grundschule anpasst, besonders an Klasse 3 und 4."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 An japanischen Grundschulen, die von der 1. bis zur 6. Klasse dauern, gehört ein Teil des Stundenplans Aktivitäten, in denen die Kinder selbst vorschlagen, diskutieren und entscheiden, wie das Leben in ihrer Klasse besser werden kann. Das Modell heißt Tokkatsu, und Ägypten führt es seit 2018 in seinen Schulen ein. Für uns ist es interessant, weil es weder neue Ausstattung noch neue Fächer verlangt, sondern nur eine andere Nutzung der Klassenlehrerstunde, die die meisten Schulen in unserer Region ohnehin im Stundenplan haben.

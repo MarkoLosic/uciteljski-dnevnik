@@ -16,11 +16,12 @@ const { outputFiles } = await build({
       import { WORD_PROBLEM_ANSWERS } from './src/games/answers/basic';
       import { solveColumn } from './src/games/answers/subjects';
       import { COLUMN_PUZZLES, HOUSE_MAP, RESULT_COLORS } from './src/games/subjects/math';
+      import { subjectTextHr } from './src/i18n/subjectText/hr';
       import { answersFor, groupTitle } from './src/games/answers';
       import { worksheetsFor } from './src/games/ids';
       import { WORKSHEET_PACKS } from './src/games/packs';
       export { LOCALES } from './src/i18n/config';
-      export { worksheetsFor, answersFor, groupTitle, dictionaries, WORD_PROBLEM_ANSWERS, solveColumn, COLUMN_PUZZLES, HOUSE_MAP, RESULT_COLORS, WORKSHEET_PACKS };
+      export { subjectTextHr, worksheets, worksheetsFor, answersFor, groupTitle, dictionaries, WORD_PROBLEM_ANSWERS, solveColumn, COLUMN_PUZZLES, HOUSE_MAP, RESULT_COLORS, WORKSHEET_PACKS };
       export const render = (id, locale) => {
         const t = dictionaries[locale];
         const ws = t.games.worksheet;
@@ -42,6 +43,10 @@ const mod = { exports: {} };
 new Function('module', 'exports', 'require', outputFiles[0].text)(mod, mod.exports, createRequire(import.meta.url));
 const m = mod.exports;
 
+// WritingRow mjeri tekst u browseru; React na to upozorava pri svakom iscrtavanju u Node-u.
+const { error } = console;
+console.error = (...args) => String(args[0]).includes('useLayoutEffect does nothing on the server') || error(...args);
+
 const problems = [];
 const GLYPHS = { '½': '1/2', '¼': '1/4', '¾': '3/4', '⅔': '2/3', '⅓': '1/3', '⅖': '2/5', '⅘': '4/5', '⅙': '1/6', '⅚': '5/6', '⅜': '3/8', '⅞': '7/8' };
 // „24 708“ (neprelomivi razmak) → 24708, „2,5“ → 2.5
@@ -54,11 +59,11 @@ const withSolution = (s) => {
 const text = (html) => plain(html).replace(/[½¼¾⅔⅓⅖⅘⅙⅚⅜⅞]/g, (g) => GLYPHS[g]).replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
 const NUM = String.raw`\d+(?:[.,]\d+)*`;
-const UNIT = String.raw`(?:\s?(?:KM|cm²|cm|m²|m|h|°|knjiga)(?![\p{L}²]))?`;
+const UNIT = String.raw`(?:\s?(?:KM|€|cm²|cm|m²|m|h|°|knjiga)(?![\p{L}²]))?`;
 const TERM = String.raw`\(?${NUM}\)?${UNIT}\)?`;
 const EXPR = String.raw`\(?${TERM}(?:\s*[+−·×:/]\s*\(?${TERM})*`;
 const RELATION = new RegExp(`${EXPR}(?:\\s*[=<>]\\s*${EXPR})+`, 'gu');
-const numeric = (s) => s.replace(new RegExp(String.raw`(\d)\s?(?:KM|cm²|cm|m²|m|h|°|knjiga)(?![\p{L}²])`, 'gu'), '$1').replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2').replace(/°/g, '');
+const numeric = (s) => s.replace(new RegExp(String.raw`(\d)\s?(?:KM|€|cm²|cm|m²|m|h|°|knjiga)(?![\p{L}²])`, 'gu'), '$1').replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2').replace(/°/g, '');
 
 // „2 dm 5 cm“ → 250
 const MM = { mm: 1, cm: 10, dm: 100, m: 1000, km: 1000000 };
@@ -162,6 +167,38 @@ for (const id of ['langSentenceOrder', 'langCapitalMarks']) {
   const onSheet = new Set(words(text(m.render(id, 'sr'))));
   for (const w of m.answersFor(id, m.dictionaries.sr.games.worksheet).flatMap((g) => g.items).flatMap(words)) {
     if (!onSheet.has(w)) problems.push(`${id}: riječi „${w}“ nema na listu`);
+  }
+}
+
+// Prevod crteža: ključ kojeg više nema na listu ni u rješenjima znači da je izvorni tekst promijenjen, pa bi ostao neprevedeno.
+{
+  const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
+// HTML oznaka unutar SVG teksta se ne iscrtava, pa bi na listu nestao dio zadatka (umjesto <strong> ide <tspan>).
+for (const locale of m.LOCALES) {
+  for (const id of m.worksheetsFor(locale)) {
+    for (const [, inner] of m.render(id, locale).matchAll(/<text\b[^>]*>(.*?)<\/text>/gs)) {
+      const tag = inner.match(/<(?!\/|tspan\b|textPath\b|title\b)([a-z]+)/i)?.[1];
+      if (tag) problems.push(`${locale}/${id}: <${tag}> unutar SVG teksta se ne vidi („${inner.replace(/<[^>]+>/g, '').trim()}“)`);
+    }
+  }
+}
+
+  const source = (id) => unescape(m.render(id, 'sr')) + '\n' + m.answersFor(id, m.dictionaries.sr.games.worksheet).flatMap((g) => [g.title ?? '', ...g.items]).join('\n');
+  const { common, sheets } = m.subjectTextHr;
+  for (const [id, table] of Object.entries(sheets)) {
+    const all = source(id);
+    for (const key of Object.keys(table)) if (!all.includes(key)) problems.push(`subjectTextHr.${id}: teksta „${key}“ nema na listu`);
+  }
+  const everything = Object.keys(sheets).map(source).join('\n');
+  for (const key of Object.keys(common)) if (!everything.includes(key)) problems.push(`subjectTextHr.common: teksta „${key}“ nema ni na jednom listu`);
+}
+
+// Broj listova u opisu kataloga i na početnoj.
+for (const locale of m.LOCALES) {
+  const t = m.dictionaries[locale];
+  const count = String(m.worksheetsFor(locale).length);
+  for (const [where, s] of [['nav.worksheetsBadge', t.nav.worksheetsBadge], ['worksheet.sectionText', t.games.worksheet.sectionText]]) {
+    if (s.match(/\d+/)?.[0] !== count) problems.push(`${locale}: ${where} ne navodi ${count} listova („${s.slice(0, 60)}…“)`);
   }
 }
 

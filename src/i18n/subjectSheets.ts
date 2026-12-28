@@ -1,4 +1,4 @@
-// Naslov i uputstvo listova po predmetima (src/games/subjects/). Listovi postoje samo na sr i bs
+// Naslov i uputstvo listova po predmetima (src/games/subjects/). Srpski i bosanski tekst; hrvatski je u subjectSheetsHr.ts
 // (WORKSHEET_LOCALES), pa je tekst zajednički, a ostali rječnici ga uključuju samo zbog tipa.
 export const subjectSheets = {
   mathTensOnes: {

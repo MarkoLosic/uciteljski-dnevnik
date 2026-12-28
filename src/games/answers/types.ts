@@ -1,4 +1,4 @@
-import type { Dictionary } from '../../i18n/dictionaries';
+import type { Dictionary } from '../../i18n/fullDictionary';
 
 export type SheetTexts = Dictionary['games']['worksheet'];
 

@@ -1660,4 +1660,887 @@ export const worksheetGuidesHr: WorksheetGuides = {
     links: 'Matematika, predškolci i 1. – 2. razred: snalaženje na mreži.',
     related: ['symmetry', 'mathGeometry', 'dots'],
   },
+  // Listovi po predmetima (crtež prevodi src/i18n/subjectText/hr.ts)
+  mathTensOnes: {
+    learn:
+      'Dijete razumije mjesnu vrijednost znamenke: ista znamenka ne vrijedi isto na mjestu desetica i na mjestu jedinica. Povezuje sliku (štapići i kockice), zapis s D i J i sam broj, a u posljednjem zadatku od triju znamenki sastavlja sve moguće dvoznamenkaste brojeve.',
+    classroom:
+      'Prije lista neka djeca od slamki vežu snopove po deset i sastave broj koji im kažete. Prvi zadatak rade samostalno, a drugi u paru: jedan čita desetice, drugi jedinice. Ako dijete napiše 502 umjesto 52, vratite ga na snopove. U četvrtom zadatku tražite sustav: prvo svi brojevi koji počinju s 3, pa s 5, pa s 8. Kod kuće se isto vježba s kutijicama po deset tjestenina. Djeci kojoj je teško ostavite snopove na klupi tijekom cijelog lista, a sklonite ih tek kad ih sama prestanu upotrebljavati.',
+    talk: [
+      'Zašto 34 i 43 nisu isti broj?',
+      'Što znači nula u broju 60?',
+      'Kako si provjerio da si napisao sve brojeve?',
+    ],
+    links:
+      'Matematika, 1. i 2. razred: brojevi do 100.',
+    related: ['mathNumberLine', 'mathAddSub100', 'compareNumbers'],
+  },
+  mathColorResult: {
+    learn:
+      'Dijete vježba zbrajanje i oduzimanje do 20 s rezultatima 10, 12, 15 i 18 i uočava da isti rezultat nastaje iz mnogo različitih računa. Slika služi kao samoprovjera: polje pogrešne boje odmah se primijeti.',
+    classroom:
+      'List je dobar za ponavljanje ili za djecu koja ranije završe. Savjetujte da prvo točkicom označe boju u nekoliko polja, pa tek onda boje. Sliku podijelite u paru: jedno dijete radi gornju, drugo donju polovicu. Nemojte unaprijed otkriti što je na slici. Za kraj neka svatko smisli još tri računa za rezultat 15 i usporedi ih s prijateljem iz klupe.',
+    talk: [
+      'Koje račune znaš napamet?',
+      'Kako si otkrio polje koje je pogrešno obojeno?',
+      'Koliko različitih računa ima rezultat 10?',
+    ],
+    links:
+      'Matematika, 1. i 2. razred: zbrajanje i oduzimanje do 20, uz likovnu kulturu.',
+    related: ['mathAddSub20', 'mathMissing', 'colorByNumber'],
+  },
+  mathMagicSquares: {
+    learn:
+      'Dijete zbraja tri broja, traži nepoznati pribrojnik i bira redak u kojem su već poznata dva broja. Uz računanje razvija strategiju i strpljenje, a u drugom zadatku istražuje što se događa kad svakom broju doda deset.',
+    classroom:
+      'Prvi kvadrat riješite zajedno i naglas recite kako birate redak: tražimo onaj u kojem nedostaje samo jedan broj. Zatim djeca rade u paru. Olovka i gumica su obavezne jer je pogrešan pokušaj dio zadatka. U drugom zadatku pustite ih da prvo pogode hoće li desni kvadrat biti magičan. Brži mogu svaki broj pomnožiti s dva i provjeriti. Kod kuće se kvadrat može složiti od papirića s brojevima od 1 do 9, pa se brojevi premještaju bez brisanja. Djeci kojoj je teško dajte samo prva dva kvadrata i dopustite da zbroj provjeravaju na papiru sa strane.',
+    talk: [
+      'Od kojeg si retka krenuo i zašto?',
+      'Koji broj stoji u sredini i kakav je prema zbroju?',
+      'Zašto je kvadrat ostao magičan kad smo svuda dodali 10?',
+    ],
+    links:
+      'Matematika, 2–4. razred: zbrajanje, oduzimanje i nepoznati pribrojnik.',
+    related: ['mathPyramids', 'mathNumberPatterns', 'mathMissing'],
+  },
+  mathPerimeterArea: {
+    learn:
+      'Dijete razlikuje opseg (duljinu ruba) i površinu (broj kvadratića u liku) i računa ih za pravokutnik, kvadrat i složene likove. U drugom zadatku otkriva da pravokutnici istog opsega mogu imati različitu površinu.',
+    classroom:
+      'Neka prvo prstom obiđu lik, a zatim dlanom pokriju njegovu unutrašnjost: to su opseg i površina. Kod složenih likova savjetujte da označe početni kut kako neku stranicu ne bi preskočili. Drugi zadatak riješite u skupinama i usporedite rješenja: 1 × 5, 2 × 4 i 3 × 3. Podsjetite da je i kvadrat pravokutnik. Kod kuće izmjerite stol ili tepih: koliko trake treba za rub, a koliko papira da se pokrije cijela površina. Djeci kojoj je teško savjetujte da kvadratiće u liku broje olovkom i u svaki upišu redni broj.',
+    talk: [
+      'Kada nam u životu treba opseg, a kada površina?',
+      'Koja dva lika imaju isti opseg?',
+      'Koji pravokutnik ima najveću površinu?',
+    ],
+    links:
+      'Matematika, 3–5. razred: opseg i površina pravokutnika i kvadrata.',
+    related: ['mathGeometry', 'mathMultiplicationGrid', 'mathMeasuring'],
+  },
+  mathMeasuring: {
+    learn:
+      'Dijete uči da je duljina razlika između kraja i početka, a ne broj na kojem predmet završava. Ponavlja odnose mjernih jedinica i crta dužinu zadane duljine, za što mu treba pravo ravnalo.',
+    classroom:
+      'Počnite pogreškom: postavite olovku od broja 2 na ravnalu i pitajte koliko je duga. Većina će pročitati broj na kraju, i to je dobar povod za razgovor. Prvi zadatak riješite zajedno, a jedinice samostalno. Ravnala na listu su nacrtana, pa ih ne treba upotrebljavati za mjerenje; treći se zadatak rješava svojim ravnalom. Kod kuće neka dijete izmjeri pet stvari iz svoje sobe i poreda ih od najkraće do najdulje. Tko griješi u pretvaranju jedinica, neka na papirnatoj traci označi jedan decimetar i podijeli ga na centimetre, pa traku drži pokraj lista.',
+    talk: [
+      'Zašto je važno odakle počinje predmet?',
+      'Što bi mjerio metrima, a što milimetrima?',
+      'Koliko je duga tvoja olovka?',
+    ],
+    links:
+      'Matematika, 2. i 3. razred: mjerenje duljine i mjerne jedinice.',
+    related: ['mathGeometry', 'mathPerimeterArea', 'mathNumberLine'],
+  },
+  mathBarChart: {
+    learn:
+      'Dijete povezuje visinu stupca s brojem, uspoređuje podatke i zbraja ih, a zatim obrnuto, broj iz tablice pretvara u stupac. Uči i postaviti pitanje na koje grafikon može odgovoriti.',
+    classroom:
+      'Prvo zajedno pročitajte što stoji na osima. Prva dva pitanja su čitanje, a druga dva traže račun, pa ih ne preskačite. Nakon lista provedite pravo glasanje u razredu: svatko stavi svoju kocku ili papirić na hrpu omiljenog voća, i grafikon nastaje pred djecom. Pitanja koja djeca smisle razmijenite među klupama. Kod kuće dijete može sedam dana bilježiti koliko je čaša vode popilo i od toga nacrtati svoj grafikon. Djeci kojoj je teško pokažite kako ravnalom prate crtu od vrha stupca do broja sa strane.',
+    talk: [
+      'Što se na grafikonu vidi brže nego u tablici?',
+      'Što nam grafikon ne može reći?',
+      'O čemu bi ti volio napraviti grafikon?',
+    ],
+    links:
+      'Matematika, 2–4. razred: prikazivanje podataka; veza s prirodom i društvom.',
+    related: ['mathWordProblems', 'worldWeatherDiary', 'compareNumbers'],
+  },
+  mathColumn: {
+    learn:
+      'Dijete uvježbava postupak pisanog zbrajanja i oduzimanja i pravilno potpisivanje znamenki. Kod skrivenih znamenki mora razumjeti postupak, a ne samo ponoviti ga. U tekstualnom zadatku bira računske radnje i provjerava rezultat.',
+    classroom:
+      'Jedan račun s prijelazom riješite na ploči i govorite što zamjenjujete: deset jedinica za jednu deseticu. Račun 900 − 356 izdvojite jer nule zbunjuju. Zadatke sa skrivenim znamenkama dajte u paru. Prije tekstualnog zadatka neka svatko procijeni hoće li rezultat biti veći ili manji od 648. Djeci kojoj je teško dajte prvo račune bez prijelaza, 345 + 232 i 587 − 243, a ostale sljedeći dan. Kod kuće je dovoljno pet računa na dan; bolje je riješiti manje i provjeriti ih nego žuriti kroz cijeli list.',
+    talk: [
+      'Što radiš kad je gornja znamenka manja od donje?',
+      'Kako provjeravaš oduzimanje?',
+      'Kako si pronašao skrivenu znamenku?',
+    ],
+    links:
+      'Matematika, 3. i 4. razred: brojevi do 1000.',
+    related: ['mathAddSub100', 'mathWordProblems', 'testMathOperations'],
+  },
+  mathNumberPatterns: {
+    learn:
+      'Dijete uočava pravilnost, provjerava je na svim zadanim brojevima i zapisuje riječima. Posljednja dva niza u prvom zadatku imaju korak koji se mijenja, pa potiču na pažljivije promatranje.',
+    classroom:
+      'Pokažite kako se između brojeva upisuje korak, na primjer +3 iznad svake strelice. To je najbolji način da se vidi pravilo. Nizove 7 i 8 ostavite za one koji su sigurni u prvih šest. U drugom zadatku neka objasne po čemu znaju da je broj uljez. Nizove koje djeca smisle razmijenite i napravite malu zbirku razreda. Kod kuće tražite nizove oko sebe: kućne brojeve u ulici, stranice u knjizi ili datume jednog dana u tjednu na kalendaru. Djeci kojoj je teško pomaže brojevni pravac, na kojem svaki korak niza pokažu skokom prsta.',
+    talk: [
+      'Kako si otkrio pravilo?',
+      'Može li isti početak imati dva različita nastavka?',
+      'Koji niz najbrže raste?',
+    ],
+    links:
+      'Matematika, 2–4. razred: brojevni nizovi i pravilnosti.',
+    related: ['pattern', 'mathMissing', 'mathMagicSquares'],
+  },
+  mathRemainders: {
+    learn:
+      'Dijete dijeli brojeve koji nisu djeljivi, zapisuje količnik i ostatak i zna da je ostatak uvijek manji od djelitelja. U trećem zadatku tumači rezultat: nekad treba dodati još jednu skupinu, a nekad ostatak zanemariti.',
+    classroom:
+      'Počnite sa žetonima ili kockicama i podijelite ih u jednake skupine. Provjeru uvedite odmah: količnik puta djelitelj plus ostatak. Treći zadatak vodite kao razgovor jer mnoga djeca odgovore „4 čamca“, pa tri učenika ostanu na obali. Usporedite ga s kutijama za jaja, gdje se ne zaokružuje naviše. Kod kuće neka dijete podijeli karte ili bombone članovima obitelji i kaže koliko je ostalo. Djeci koja još ne znaju tablicu napamet dopustite da je drže pred sobom jer je ovdje cilj razumjeti ostatak, a ne ispitivati množenje.',
+    talk: [
+      'Zašto ostatak ne može biti veći od djelitelja?',
+      'Što se dogodilo s učenicima iz ostatka?',
+      'Kako provjeravaš rezultat?',
+    ],
+    links:
+      'Matematika, 3. i 4. razred: dijeljenje s ostatkom.',
+    related: ['mathDivide', 'mathMultiply', 'testMultiplicationDivision'],
+  },
+  mathCoordinates: {
+    learn:
+      'Dijete određuje položaj točke parom brojeva i razumije zašto je redoslijed važan. U drugom zadatku pretvara zapis u crtež, a zatim samo zapisuje kutove prozora koji je dodalo.',
+    classroom:
+      'Napravite mrežu na podu ljepljivom trakom i neka djeca hodaju do zadane točke: „tri desno, dva gore“. Tek onda prijeđite na list. Najčešća je pogreška zamjena brojeva, pa usporedite točke (2, 5) i (5, 2). Brži učenici mogu nacrtati svoj lik na mreži i izdiktirati točke prijatelju. Kod kuće dijete može igrati potapanje brodova jer se i tu mjesto pogađa pomoću dvaju podataka. Djeci kojoj je teško neka jedan prst ide po donjoj crti, a drugi po lijevoj, dok se ne sretnu kod sličice.',
+    talk: [
+      'Jesu li (2, 3) i (3, 2) isto mjesto?',
+      'Gdje u životu upotrebljavamo ovakav zapis?',
+      'Kako bi prijatelju objasnio put do jabuke?',
+    ],
+    links:
+      'Matematika, 3–5. razred: orijentacija u ravnini; priprema za čitanje karte.',
+    related: ['copy', 'worldCompass', 'mathGeometry'],
+  },
+  mathBigNumbers: {
+    learn:
+      'Dijete vidi da vrijednost znamenke ovisi o mjestu na kojem stoji i da nula čuva prazno mjesto. Vježba čitanje i pisanje višeznamenkastih brojeva, njihovo uspoređivanje i zaokruživanje na tisuće.',
+    classroom:
+      'Prije lista podijelite šest učenika na mjesta od stotica tisuća do jedinica i dajte im kartice sa znamenkama: razred čita broj, a zatim dvije znamenke zamijene mjesta. Pri čitanju neka djeca prvo izgovore tisuće, pa ostatak broja. Najviše pogrešaka nastaje kod brojeva s nulom, kao 306 040, pa njih upišite i u tablicu. Kod uspoređivanja kreću slijeva i traže prvu znamenku koja se razlikuje. Za zaokruživanje je dovoljno pogledati znamenku stotica. Kod kuće dijete može čitati broj stanovnika gradova i poredati ih po veličini.',
+    talk: [
+      'Koliko vrijedi znamenka 5 u broju 305 617, a koliko u broju 54 000?',
+      'Što bi se dogodilo da u broju 306 040 zaboravimo nule?',
+      'Kada nam je dovoljan zaokružen broj?',
+    ],
+    links:
+      'Matematika, 4–5. razred: brojevi do milijun i mjesna vrijednost znamenke.',
+    related: ['mathTensOnes', 'mathLongMultiply', 'testGrade4'],
+  },
+  mathLongMultiply: {
+    learn:
+      'Dijete uvježbava postupak pisanog množenja jednoznamenkastim i dvoznamenkastim brojem i pisanog dijeljenja. Kvadratići mu pomažu da znamenke potpiše točno, a posljednji zadatak traži da samo odabere računske radnje.',
+    classroom:
+      'Prije računanja neka djeca procijene rezultat: 246 puta 35 je oko 250 puta 40, dakle nešto manje od 10 000. Tako će sama primijetiti veliku pogrešku. Kod množenja dvoznamenkastim brojem naglasite da drugi djelomični umnožak počinje jedno mjesto ulijevo. Kod zadatka 8 036 : 4 zastanite kod nule u količniku jer je djeca često izostave. Dijeljenje neka provjere množenjem. Djeci kojoj je teško dajte tablicu množenja, da se bave postupkom, a ne pamćenjem. Kod kuće je bolje riješiti tri zadatka uredno nego cijelu stranicu na brzinu, pa ostatak ostaviti za sutra.',
+    talk: [
+      'Kako možeš procijeniti rezultat prije računanja?',
+      'Kako provjeravaš je li dijeljenje točno?',
+      'Zašto drugi red pomičemo ulijevo?',
+    ],
+    links:
+      'Matematika, 4–5. razred: pisano množenje i dijeljenje višeznamenkastih brojeva.',
+    related: ['mathMultiply', 'mathDivide', 'mathRemainders'],
+  },
+  mathEquations: {
+    learn:
+      'Dijete razlikuje izraz od jednadžbe, poštuje redoslijed računskih radnji i nepoznati broj traži suprotnom radnjom. Provjerom rješenja stječe naviku da samo otkrije pogrešku.',
+    classroom:
+      'Počnite s prva dva izraza: brojevi su isti, a zagrade mijenjaju rezultat. Pitajte zašto. Jednadžbu objasnite kao vagu: što napravimo na jednoj strani, moramo i na drugoj. Kod primjera 9 600 : x = 40 djeca često pomnože umjesto da podijele, pa pokažite isti odnos na manjim brojevima, 12 : x = 4. Rješenje se obavezno vraća u početnu jednadžbu. Brži učenici mogu smisliti zagonetku o zamišljenom broju za prijatelja iz klupe. Kod kuće roditelj može postaviti istu igru usmeno, s brojevima do sto.',
+    talk: [
+      'Zašto (240 + 60) · 5 nije isto što i 240 + 60 · 5?',
+      'Kojom računskom radnjom tražiš nepoznati djelitelj?',
+      'Kako znaš da ti je rješenje točno?',
+    ],
+    links:
+      'Matematika, 4–5. razred: brojevni izrazi, jednadžbe i nejednadžbe.',
+    related: ['mathMissing', 'mathLongMultiply', 'testMathOperations'],
+  },
+  mathDivisibility: {
+    learn:
+      'Dijete otkriva proste brojeve križanjem višekratnika, a zatim pravila djeljivosti upotrebljava umjesto dugog dijeljenja. Povezuje rastavljanje na faktore sa zajedničkim djeliteljima i višekratnicima.',
+    classroom:
+      'Sito riješite zajedno na ploči, a svaki broj čije višekratnike križate neka ima svoju boju. Zastanite kod broja 1: nije prost jer ima samo jednog djelitelja. U tablici neka djeca prvo gledaju posljednju znamenku, a tek onda zbrajaju znamenke za 3 i 9. Za NZD i NZV djeca kojoj je teško mogu ispisati sve djelitelje i nekoliko prvih višekratnika, a brža se služe faktorima. U nekim se udžbenicima najveći zajednički djelitelj zove i najveća zajednička mjera, pa uskladite naziv sa svojim. Kod kuće se pravila mogu vježbati na brojevima registarskih tablica.',
+    talk: [
+      'Zašto je 2 jedini paran prost broj?',
+      'Kako bez dijeljenja znaš da je 411 djeljivo s 3?',
+      'Gdje bi ti u životu pomogao najmanji zajednički višekratnik?',
+    ],
+    links:
+      'Matematika, 5. razred: djeljivost, prosti i složeni brojevi, NZD i NZV.',
+    related: ['mathEvenOdd', 'mathFractionOps', 'testGrade5'],
+  },
+  mathFractionOps: {
+    learn:
+      'Dijete razumije da isti dio cjeline može imati različite zapise i to primjenjuje kad razlomke svodi na zajednički nazivnik. Na kraju rezultat skraćuje ako je moguće.',
+    classroom:
+      'Krenite od papirnate trake: presavijte je na pola, pa na četvrtine i osmine, i pokažite da je polovina isto što i četiri osmine. Tek onda prijeđite na račun. Česta je pogreška zbrajanje nazivnika, pa pitajte mogu li pola torte i trećina torte biti dvije petine, što je manje od pola. Zadatak s tortom neka djeca prvo osjenčaju na crtežu. Učenicima kojima je teško ponudite popis višekratnika brojeva 2, 3, 4, 6 i 10. Kod kuće razlomci oživljavaju uz recept: pola šalice i četvrtina šalice brašna.',
+    talk: [
+      'Zašto ne zbrajamo nazivnike?',
+      'Kako znaš da se razlomak više ne može skratiti?',
+      'Je li 5/8 veće ili manje od polovine?',
+    ],
+    links:
+      'Matematika, 5. razred: računske radnje s razlomcima.',
+    related: ['mathFractions', 'mathDivisibility', 'mathDecimals'],
+  },
+  mathDecimals: {
+    learn:
+      'Dijete povezuje desetinke i stotinke s razlomcima, čita decimalne brojeve s brojevnog pravca i pravilno potpisuje zarez pri računanju.',
+    classroom:
+      'Najbliži je primjer novac: 1,35 € je jedan euro i 35 centi. Kod uspoređivanja mnoga djeca misle da je 2,45 veće od 2,5 jer ima više znamenki. Dopišite nulu, 2,50, i razlika postaje jasna. Kod oduzimanja 20 − 7,35 pokažite da 20 možemo zapisati kao 20,00. Množenje i dijeljenje s 10 i 100 neka djeca objasne pomicanjem zareza. Kod kuće iskoristite račun iz trgovine: dijete zaokruži cijene i procijeni ukupan iznos, pa provjeri točan zbroj. Djeca kojoj je brojevni pravac težak neka prvo upišu sve desetinke ispod crtica, pa tek onda traže slova.',
+    talk: [
+      'Zašto je 2,5 veće od 2,45?',
+      'Što se događa sa zarezom kad broj pomnožiš sa 100?',
+      'Gdje si danas vidio decimalni broj?',
+    ],
+    links:
+      'Matematika, 5. razred: decimalni zapis i računanje s decimalnim brojevima.',
+    related: ['mathFractionOps', 'mathMoney', 'testGrade5'],
+  },
+  mathVolume: {
+    learn:
+      'Dijete vidi da je obujam broj jediničnih kockica koje ispunjavaju tijelo i odatle dolazi do pravila duljina puta širina puta visina. Razlikuje oplošje od obujma.',
+    classroom:
+      'Ako imate kockice, neka skupine prvo sagrade tijela s crteža. Pitajte koliko je kockica u jednom sloju i koliko ima slojeva. Na crtežu se ne vide sve kockice, pa djeca koja broje samo vidljive dobivaju premalo. Za oplošje rastavite kutiju od čaja: šest strana, po dvije jednake. Mreže precrtajte, izrežite i savijte, jer tada mreža B sama pokaže zašto ne može biti kocka. Kod kuće dijete može izmjeriti kutiju od cipela, izračunati njezin obujam i usporediti je s nekom drugom kutijom koju ima u kući.',
+    talk: [
+      'Koliko kockica na crtežu ne vidimo?',
+      'Po čemu se razlikuju oplošje i obujam?',
+      'Zašto se mreža B ne može saviti u kocku?',
+    ],
+    links:
+      'Matematika, 4–5. razred: geometrijska tijela, oplošje i obujam.',
+    related: ['mathPerimeterArea', 'mathGeometry', 'mathMeasuring'],
+  },
+  langSyllables: {
+    learn:
+      'Dijete sluša riječ i dijeli je na slogove, što pomaže i tečnijem čitanju i pravilnom prelasku u novi red. Uočava da svaki slog ima samoglasnik i da i kratka riječ, kao „pas“, može imati samo jedan slog.',
+    classroom:
+      'Prvo plješćite imena djece iz razreda i razvrstajte ih po broju slogova. Zatim izgovorite riječi s lista prije nego što ih djeca rastave. Kod riječi „auto“ zastanite: ima tri sloga, a-u-to. Izmiješane slogove možete napisati na kartice, pa da ih djeca slažu na klupi. Djeci koja brže rade predložite da od slogova s lista sastave nove, izmišljene riječi i objasne što znače. Kod kuće se slogovi mogu brojiti uz stube, jedan slog, jedna stuba. Dijete koje još teško čita neka prvo riješi samo prvi zadatak, uz sličice, a ostatak ostavite za sljedeći sat.',
+    talk: [
+      'Koliko slogova ima tvoje ime?',
+      'Koja riječ na listu ima najviše slogova?',
+      'Koje slovo mora postojati u svakom slogu?',
+    ],
+    links:
+      'Hrvatski jezik, 1. i 2. razred: slog, početno čitanje i pisanje.',
+    related: ['syllablesLatin', 'syllablesCyrillic', 'langCrossword'],
+  },
+  langWordTypes: {
+    learn:
+      'Dijete prepoznaje vrste riječi pomoću pitanja: tko ili što, što radi, kakav je. Zatim provjerava znanje u rečenici, gdje riječ mora odgovarati i po značenju i po obliku.',
+    classroom:
+      'Prvo svakoj vrsti dodijelite pokret: za imenicu ruke na stolu, za glagol trčanje u mjestu, za pridjev ruke kao okvir slike. Izgovarajte riječi, a djeca odgovaraju pokretom. Zatim rješavaju list. U trećem zadatku prihvatite različita rješenja i tražite da kažu na koje pitanje riječ odgovara. Djeca kojoj je teško neka prvo pronađu samo imenice, a zatim glagole; ono što ostane su pridjevi. Kod kuće se može igrati uz sliku iz novina: dijete kaže pet stvari koje vidi, što tko radi i kakvo je što.',
+    talk: [
+      'Kojim pitanjem prepoznaješ pridjev?',
+      'Može li rečenica biti bez glagola?',
+      'Koju ti je riječ bilo teško razvrstati?',
+    ],
+    links:
+      'Hrvatski jezik, 2–4. razred: gramatika, vrste riječi.',
+    related: ['testLanguageGrammar', 'langGenderNumber', 'langSentenceOrder'],
+  },
+  langSentenceOrder: {
+    learn:
+      'Dijete slaže riječi u rečenicu sa smislom i uočava znakove koji mu pomažu: riječ s velikim slovom ide na početak, a točka na kraj. U drugom zadatku proširuje rečenicu odgovarajući na pitanja kakav, gdje i kada.',
+    classroom:
+      'Napišite jednu rečenicu na velikim karticama i pozovite djecu da se poredaju ispred ploče. Neka isprobaju i drukčiji red: „Danas idemo u park“ i „Idemo danas u park“. Rečenica o dječaku koji trči dobra je za rad u skupini, pa usporedite koliko je različitih rečenica nastalo. Djeci kojoj je teško pomozite tako da podcrtaju riječ s velikim slovom i odmah je upišu na početak. Kod kuće roditelj može izrezati bilo koju rečenicu iz slikovnice, prepisanu na papir, pa je dijete ponovno sastavlja.',
+    talk: [
+      'Po čemu znaš koja je riječ prva?',
+      'Može li ista rečenica imati drukčiji red riječi?',
+      'Koja ti se proširena rečenica najviše sviđa?',
+    ],
+    links:
+      'Hrvatski jezik, 1–3. razred: rečenica, red riječi i jezično izražavanje.',
+    related: ['langCapitalMarks', 'langWordTypes', 'langStoryPlan'],
+  },
+  langCapitalMarks: {
+    learn:
+      'Dijete ispravlja rečenice napisane malim slovima i bira znak prema tome izjavljuje li rečenica nešto, pita ili usklikuje. Na kraju samo piše sve tri vrste rečenica.',
+    classroom:
+      'Pročitajte iste riječi na tri načina, kao izjavu, pitanje i usklik: „Pada kiša“. Djeca podižu karticu sa znakom koji su čula. Zatim rješavaju list. Kod rečenice o Petru podsjetite da se velikim slovom pišu i ime dječaka i ime grada. Za kraj neka u paru jedno drugom provjere rečenice iz trećeg zadatka. Kod kuće dijete može napisati popis: imena ukućana, mjesto, rijeku i planinu u blizini. Tako vlastita imena veže uz ono što poznaje. Djeca kojoj je teško neka prvo crvenom olovkom označe slova koja treba promijeniti, a tek onda prepišu rečenicu.',
+    talk: [
+      'Što se u glasu mijenja kad pitaš?',
+      'Koja imena pišemo velikim slovom?',
+      'Kada ti u pisanju zatreba uskličnik?',
+    ],
+    links:
+      'Hrvatski jezik, 2. i 3. razred: pravopis.',
+    related: ['langSentenceOrder', 'testLanguageGrammar', 'scriptBridge'],
+  },
+  langOpposites: {
+    learn:
+      'Dijete povezuje riječi po značenju i vidi kako zamjena jedne riječi mijenja cijelu rečenicu. Uči nove riječi, kao što su „krasan“, „hitro“ i „odvažan“, i bira ih prema smislu.',
+    classroom:
+      'Prvo igrajte usmeno: vi kažete riječ, a djeca suprotnu. Kod sličnih riječi pitajte mogu li uvijek zamijeniti jedna drugu: kažemo „idem kući“, ali ne uvijek „idem domu“. Treći zadatak neka svatko riješi samostalno, pa pročitajte rješenja naglas. Napravite na zidu popis riječi umjesto „lijepo“ i dopunjavajte ga. Kod kuće je dobra igra u automobilu: jedan kaže riječ, a drugi suprotnu, pa se zamijene. Djeci kojoj je teško pročitajte ponuđene riječi naglas i objasnite one koje rijetko čuju. Riječi koje su im nove neka upišu u svoj mali rječnik na kraju bilježnice.',
+    talk: [
+      'Ima li svaka riječ suprotnu?',
+      'Čime možeš zamijeniti riječ „dobar“?',
+      'Kako se promijenila rečenica o kući?',
+    ],
+    links:
+      'Hrvatski jezik, 2–4. razred: značenje riječi i bogaćenje rječnika.',
+    related: ['writingHandbookLatin', 'langWordTypes', 'langStoryPlan'],
+  },
+  langGenderNumber: {
+    learn:
+      'Dijete određuje rod imenice pomoću pokazne riječi i mijenja broj. Uočava da se uz imenicu mijenjaju i druge riječi u rečenici: učenik čita, učenici čitaju.',
+    classroom:
+      'Donesite nekoliko predmeta i neka djeca uz svaki kažu taj, ta ili to. Nepravilne imenice, kao što je „čovjek – ljudi“, obradite zajedno. Prihvatite oba oblika kad su pravilna. Rečenicu iz trećeg zadatka napišite na ploči i strelicama pokažite što se promijenilo. Kod kuće se rod vježba usput, uz posuđe ili odjeću: taj tanjur, ta žlica, to staklo. Djeci kojoj je teško savjetujte da imenicu uvijek izgovore naglas zajedno s pokaznom riječju jer će pogrešan spoj sama čuti. Brži učenici mogu smisliti još tri imenice koje u množini potpuno promijene oblik.',
+    talk: [
+      'Kako znaš kojeg je roda riječ „jezero“?',
+      'Koja te množina iznenadila?',
+      'Što se sve promijenilo u rečenici?',
+    ],
+    links:
+      'Hrvatski jezik, 2–4. razred: imenice, rod i broj.',
+    related: ['langWordTypes', 'testLanguageGrammar', 'langIjeJe'],
+  },
+  langIjeJe: {
+    learn:
+      'Dijete sluša je li slog dug ili kratak i bira ije ili je. Zatim uočava da se dugo ije često skraćuje u srodnoj riječi: cvijet, ali cvjetić. Pravilo ima iznimke, pa se česte riječi i pamte.',
+    classroom:
+      'Izgovarajte riječi polako i pretjerano dugo, a djeca rukom pokazuju dug ili kratak slog. Napravite na zidu dva stupca koja rastu cijele godine. Oblike u drugom zadatku pročitajte naglas prije pisanja. Rečenicu s pogreškama dajte kao detektivski zadatak, ali na kraju obavezno prepišite točnu, da pogrešan oblik ne ostane u pamćenju. Kod kuće je korisno da dijete svakog dana napiše po dvije teške riječi i upotrijebi ih u rečenici, umjesto da odjednom uči dug popis. Tko nije siguran, neka provjeri u rječniku ili pravopisu.',
+    talk: [
+      'Čuješ li razliku između „riječ“ i „rječnik“?',
+      'Koju riječ uvijek moraš provjeriti?',
+      'Kako pamtiš teške riječi?',
+    ],
+    links:
+      'Hrvatski jezik, 2–5. razred: pravopis, pisanje ije i je.',
+    related: ['testLanguageGrammar', 'langGenderNumber', 'langCapitalMarks'],
+  },
+  langReading: {
+    learn:
+      'Dijete čita s razumijevanjem: pronalazi podatak u tekstu, zaključuje ono što nije izravno rečeno i tumači postupak lika. Na kraju smišlja naslov, za što mora izdvojiti ono najvažnije.',
+    classroom:
+      'Neka prvo svi pročitaju tiho, a zatim naglas po ulogama. Kod prvog pitanja tražite dokaz iz teksta: tko kaže da je zima, neka pokaže po čemu zna. Posljednje pitanje nema jedan točan odgovor, pa saslušajte više mišljenja. Djeci koja sporije čitaju podijelite tekst na tri dijela i nakon svakog kratko porazgovarajte o tome što se dogodilo. Brži učenici mogu napisati što je dječak rekao kad je ostavio crtež. Kod kuće dijete može priču prepričati nekome tko je nije čitao, pa provjeriti je li spomenulo sve važno. Isti tekst pročitajte ponovno nakon nekoliko dana i usporedite koliko čitanje ide lakše.',
+    talk: [
+      'Kako se dječak osjećao na početku, a kako na kraju?',
+      'Što bi ti učinio na Milinu mjestu?',
+      'Zašto je dječak nacrtao baš dvije rukavice?',
+    ],
+    links:
+      'Hrvatski jezik, 2. i 3. razred: čitanje s razumijevanjem; razgovor o pomaganju.',
+    related: ['testReadingComprehension', 'langStoryPlan', 'coloringFeelings'],
+  },
+  langStoryPlan: {
+    learn:
+      'Dijete uči da priča ima početak, sredinu i kraj i da je lakše pisati kad se prvo napravi plan. Na kraju samo provjerava svoj tekst prema kratkom popisu.',
+    classroom:
+      'Prvo ispričajte zajedničku priču: svatko dodaje po jednu rečenicu. Zatim djeca popunjavaju plan, a mogu početi i crtežom, pa tek onda pisati. Riječi u vrhu su pomoć, a ne obaveza. Popis za provjeru upotrijebite na kraju: neka dijete uz svaku stavku pokaže mjesto u svojoj priči. Od plana priču prepišu u bilježnicu. Kod kuće dijete može plan prvo ispričati roditelju, pa ga tek onda zapisati. Kome je pisanje naporno, dovoljna je jedna rečenica u svakom dijelu.',
+    talk: [
+      'Što se neobično dogodilo tvojem liku?',
+      'Koji ti je dio priče bilo najteže smisliti?',
+      'Što bi promijenio kad bi priču pisao ponovno?',
+    ],
+    links:
+      'Hrvatski jezik, 2–4. razred: jezično izražavanje i stvaralačko pisanje.',
+    related: ['writingHandbookLatin', 'langReading', 'langOpposites'],
+  },
+  langCrossword: {
+    learn:
+      'Dijete piše riječi slovo po slovo i pazi na č, š i broj slova. Broj polja otkriva mu pogrešku, a skrivena riječ potvrđuje da je sve točno. U drugom dijelu riječ prepoznaje iz opisa.',
+    classroom:
+      'Objasnite da u svako polje ide jedno slovo. Prva je križaljka za samostalan rad, a opise u drugoj pročitajte zajedno s djecom koja sporije čitaju. Tko završi, neka na papiru s kvadratićima napravi križaljku sa svojim imenom u skrivenom stupcu i da je prijatelju da je riješi. Djeci kojoj je teško upišite po jedno slovo u svaku riječ ili im dajte odgovore na papiru, izmiješane, pa neka samo biraju. Kod kuće se ista igra može napraviti s imenima članova obitelji.',
+    talk: [
+      'Kako si znao da je riječ točno napisana?',
+      'Koji ti je opis bio najlakši?',
+      'Kako bi ti opisao riječ „sunce“?',
+    ],
+    links:
+      'Hrvatski jezik, 1–3. razred: pisanje riječi i rječnik.',
+    related: ['letterMatchLatin', 'initialLetterLatin', 'musicWords'],
+  },
+  langSentenceParts: {
+    learn:
+      'Dijete uči da se član rečenice prepoznaje pitanjem, a ne mjestom u rečenici. Vježba kratku rečenicu obogatiti objektom, atributom i priložnim oznakama.',
+    classroom:
+      'Rečenicu iz drugog zadatka napišite na kartice i podijelite djeci. Neka stanu u red, a zatim mijenjaju mjesta: rečenica i dalje ima isti subjekt. Uvijek počnite od predikata jer od njega postavljamo ostala pitanja. Upozorite da i u rečenici „U dvorištu rastu lipe“ subjekt može biti na kraju. Kod posljednjeg zadatka pročitajte nekoliko rješenja i usporedite kako se slika u glavi mijenja sa svakom dodanom riječju. Kod kuće dijete može uzeti jednu rečenicu iz lektire i postaviti sva pitanja. Djeci kojoj je teško dajte istu rečenicu izrezanu na dijelove, pa neka uz svaki dio prvo stave karticu s pitanjem.',
+    talk: [
+      'Od koje riječi počinješ rastavljati rečenicu?',
+      'Može li rečenica biti bez objekta?',
+      'Koja je dodana riječ najviše promijenila rečenicu?',
+    ],
+    links:
+      'Hrvatski jezik, 4–5. razred: članovi rečenice.',
+    related: ['langWordTypes', 'langCases', 'langSentenceOrder'],
+  },
+  langCases: {
+    learn:
+      'Dijete povezuje svaki padež s njegovim pitanjem i uočava da se imenici mijenja nastavak. U rečenicama bira oblik prema smislu, a ne napamet.',
+    classroom:
+      'Uz tablicu se poslužite pomoćnim riječima: nema učenika, dajem učeniku, vidim učenika, pričam o učeniku, idem s učenikom. Genitiv i akuzativ imenice „učenik“ su isti, kao i dativ i lokativ, pa neka odluče pitanje i smisao rečenice. Kod imenice „škola“ razlika između genitiva i akuzativa jasno se vidi. Vokativ odglumite dozivanjem i podsjetite na zarez. Djeci kojoj je teško ostavite pitanja na ploči tijekom cijelog sata. Kod kuće dijete može sklanjati ime svojeg ljubimca ili omiljenog predmeta. Tablicu s lista mogu zalijepiti u bilježnicu i služiti se njome kao podsjetnikom dok ne steknu sigurnost, a zatim je pokriti papirom.',
+    talk: [
+      'Koja dva padeža imenice „učenik“ izgledaju isto?',
+      'Kako razlikuješ dativ i lokativ?',
+      'Kad u govoru upotrebljavamo vokativ?',
+    ],
+    links:
+      'Hrvatski jezik, 5. razred: sklonidba imenica.',
+    related: ['langGenderNumber', 'langSentenceParts', 'testGrade5'],
+  },
+  langVerbTenses: {
+    learn:
+      'Dijete razlikuje prošlo, sadašnje i buduće vrijeme i vidi da se zajedno s vremenom mijenja cijeli glagolski oblik. Određuje lice i broj i prepoznaje infinitiv.',
+    classroom:
+      'Na podu označite tri polja: prošlo, sadašnje i buduće. Pročitajte rečenicu, a djeca stanu u pravo polje. Zatim ista rečenica putuje kroz sva tri. Obratite pažnju na pomoćne glagole i njihovo mjesto u rečenici, na primjer „Djeca su trčala“ i „Djeca će trčati“. Lice najlakše odrede kad ispred glagola stave zamjenicu. Kod infinitiva zastanite kod oblika „ići“ i „peći“ jer se često griješi u pisanju slova ć. Kod kuće dijete može napisati po jednu rečenicu o jučerašnjem, današnjem i sutrašnjem danu, pa podcrtati glagole u sve tri rečenice.',
+    talk: [
+      'Po čemu prepoznaješ prošlo vrijeme?',
+      'Koja ti zamjenica pomaže odrediti lice?',
+      'Kako glasi infinitiv od „idem“?',
+    ],
+    links:
+      'Hrvatski jezik, 4–5. razred: glagolska vremena, lice i broj.',
+    related: ['langWordTypes', 'langSentenceParts', 'testLanguageGrammar'],
+  },
+  artColorWheel: {
+    learn:
+      'Dijete razlikuje osnovne i izvedene boje i samo ih dobiva miješanjem. Uči da bijela i crna mijenjaju nijansu i da se od jedne boje može napraviti cijela ljestvica tonova.',
+    classroom:
+      'Podijelite samo crvenu, žutu, plavu, bijelu i crnu temperu, bez gotovih izvedenih boja. Djeca prvo popune tri osnovna polja, pa miješaju na poklopcu ili paleti. Crnu dodajte vrhom kista jer brzo prevlada. Ako radite bojicama, jednu boju nanesite preko druge laganim pritiskom. Gotove krugove izložite i usporedite različite zelene. Kod kuće se boje mogu miješati i s vodom i prehrambenim bojama u prozirnim čašama. Djeci koja su nesigurna recite da prvo isprobaju mješavinu na posebnom papiru, a u krug nanesu tek boju kojom su zadovoljna.',
+    talk: [
+      'Koje dvije boje daju zelenu?',
+      'Zašto nisu svi dobili istu ljubičastu?',
+      'Gdje u učionici vidiš izvedene boje?',
+    ],
+    links:
+      'Likovna kultura, 1–4. razred: osnovne i izvedene boje.',
+    related: ['colors', 'artWarmCool', 'colorByNumber'],
+  },
+  artWarmCool: {
+    learn:
+      'Dijete razvrstava boje na tople i hladne i svjesno ih bira. Uspoređuje dvije slike istog krajolika i riječima opisuje raspoloženje koje su boje stvorile.',
+    classroom:
+      'Prije bojenja razvrstajte bojice na dvije hrpe i razgovarajte zašto ih tako zovemo. Podsjetite da sunce na drugoj slici može biti i plavo ili ljubičasto jer slikar ne mora oponašati stvarnost. Mogu raditi i u paru, svatko po jednu sliku, pa ih izrežu i zalijepe zajedno. Na kraju usporedite radove cijelog razreda. Kod kuće dijete može razvrstati odjeću ili igračke na tople i hladne boje i reći kojih ima više. Djeci koja teže završavaju veliku površinu dopustite da nebo oboje položenom bojicom ili da rade vodenim bojama.',
+    talk: [
+      'Koje godišnje doba vidiš na prvoj, a koje na drugoj slici?',
+      'Koja je slika mirnija?',
+      'Koje bi boje odabrao za svoju sobu?',
+    ],
+    links:
+      'Likovna kultura, 1–4. razred: tople i hladne boje.',
+    related: ['artColorWheel', 'coloringSeasons', 'coloringFeelings'],
+  },
+  artLineKinds: {
+    learn:
+      'Dijete upoznaje liniju kao osnovno sredstvo crteža i vidi da linija može djelovati mirno ili nemirno. Popunjavajući ribu, spaja različite linije u cjelinu.',
+    classroom:
+      'Neka prvo linije crtaju prstom po zraku, a zatim hodaju po njima kao po konopcu. Na listu rade flomasterom ili crnom olovkom, bez boje, da linija dođe do izražaja. Podsjetite da jedno polje može imati guste, a drugo rijetke linije. Gotove ribe izrežite i napravite zajednički akvarij na panou. Kod kuće se iste linije mogu crtati prstom po brašnu na plehu ili štapom po pijesku. Djeci kojoj spirala teško ide pokažite prvo jednu veliku petlju, pa dvije, pa tek onda cijeli niz sitnih petlji kao na uzorku.',
+    talk: [
+      'Koja linija sliči moru, a koja munji?',
+      'Kakvu liniju ostavlja puž, a kakvu zec?',
+      'Što se mijenja kad su linije gušće?',
+    ],
+    links:
+      'Likovna kultura, 1–3. razred: linija; priprema i vježba za pisanje.',
+    related: ['lines', 'waves', 'artTextures'],
+  },
+  artSelfPortrait: {
+    learn:
+      'Dijete upoznaje osnovne odnose na licu: oči su otprilike na sredini glave, a ne pri vrhu. Promatra oblik lica, boju očiju i kose i uočava ono po čemu je posebno.',
+    classroom:
+      'Osigurajte mala ogledala ili crtajte po fotografiji od kuće. Neka djeca prvo rukama izmjere: od vrha glave do očiju i od očiju do brade. Pomoćne su linije blage, pa se mogu precrtati ili obrisati. Radove bez imena izložite i pogađajte tko je tko. Usporedite ih s radovima istog djeteta na kraju godine. Djeci koja kažu da ne znaju crtati predložite da krenu od onoga što im je najlakše, na primjer od kose ili naočala, a oči ostave za kraj. Kod kuće mogu na isti način nacrtati nekoga iz obitelji i usporediti što im je zajedničko.',
+    talk: [
+      'Što si primijetio tek kad si se dobro pogledao?',
+      'Kako crtež pokazuje da si raspoložen?',
+      'Po čemu se tvoje lice razlikuje od drugih?',
+    ],
+    links:
+      'Likovna kultura, 1–5. razred: portret; priroda i društvo: ja i drugi.',
+    related: ['worldBody', 'coloringFeelings', 'artMask'],
+  },
+  artMandala: {
+    learn:
+      'Dijete boji sitnija polja, vježba strpljenje i uočava simetriju oko sredine. Birajući boje unaprijed, planira ritam: iste latice dobivaju istu boju.',
+    classroom:
+      'Neka prvo odaberu najviše šest boja i oboje kružiće na dnu lista. Kreću od sredine, prsten po prsten. Uz tihu glazbu list može trajati i dva sata, a nitko ne mora završiti odjednom. Pokažite razliku: jedna mandala s dvije boje i jedna sa šest. Za starije: neka na prazan krug šestarom nacrtaju svoju. Djeci kojoj su sitna polja naporna dopustite da oboje samo srednji cvijet, a ostalo ostave za drugi dan. Naoštrene drvene bojice bolje su od debelih flomastera jer ne prelaze preko rubova. Kod kuće mandala može biti miran zajednički posao roditelja i djeteta.',
+    talk: [
+      'Koliko se puta ponavlja ista latica?',
+      'Kakav si osjećaj imao dok si bojio?',
+      'Gdje u prirodi vidiš krug s laticama?',
+    ],
+    links:
+      'Likovna kultura, 2–5. razred: ritam, simetrija i boja.',
+    related: ['symmetry', 'artKilim', 'coloringFlowers'],
+  },
+  artKilim: {
+    learn:
+      'Dijete uočava kako se motiv ponavlja i prenosi ga kvadratić po kvadratić. Razvija osjećaj za ritam i simetriju, a usput upoznaje ćilim kao dio narodnog stvaralaštva.',
+    classroom:
+      'Donesite pravi ćilim ili fotografiju i potražite motiv koji se ponavlja. Zatim zajedno pročitajte prvi red šare: koliko praznih, pa koliko obojenih polja. Neka prvo označe polja točkicom, pa tek onda boje. Trake izrežite i spojite u zajednički ćilim razreda. Pitajte kod kuće imaju li baka ili djed stari ćilim. Djeci kojoj je teško pokrijte papirom sve redove osim onoga koji upravo prenose, da se ne izgube u mreži. Kod kuće se ista šara može složiti od kockica ili nanizati od perlica. Gotov rad može postati i lijep straničnik za knjigu.',
+    talk: [
+      'Na kojem se polju šara ponovno pojavljuje?',
+      'Zašto su ljudi ukrašavali ćilime?',
+      'Koju bi šaru ti smislio?',
+    ],
+    links:
+      'Likovna kultura, 2–5. razred: ornament i ritam; priroda i društvo: tradicija.',
+    related: ['pattern', 'copy', 'artMandala'],
+  },
+  artFinishDrawing: {
+    learn:
+      'Dijete razvija maštu i fleksibilno razmišljanje: isti početak može postati mnogo različitih stvari. Dajući naziv crtežu, povezuje sliku i riječ.',
+    classroom:
+      'Pokažite na ploči krug i pitajte što sve može biti, dok ne skupite deset ideja. Zatim svatko radi sam, bez gledanja kod drugih. Papir se smije okretati. Kad završe, usporedite što je nastalo od istih točaka. Nemojte ocjenjivati ljepotu crteža, nego pohvalite neobičnu ideju. Jedan okvir može postati početak priče. Djetetu koje dugo gleda u prazan okvir predložite da list okrene naopako ili da se sjeti nečega iz kuhinje, šume ili svemira. Kod kuće roditelj i dijete mogu crtati isti početak na dva papira, pa na kraju usporediti ideje.',
+    talk: [
+      'Što je sve nastalo od valovite linije?',
+      'Koji ti je početak bio najteži?',
+      'Koji te naziv nasmijao?',
+    ],
+    links:
+      'Likovna kultura, 1–5. razred: maštovito crtanje; jezik: pričanje po slici.',
+    related: ['langStoryPlan', 'outlines', 'artLineKinds'],
+  },
+  artLightDark: {
+    learn:
+      'Dijete kontrolira pritisak olovke i dobiva više tonova jednom olovkom. Uočava da sjena ovisi o svjetlu i da zbog nje ravan crtež izgleda kao da ima volumen.',
+    classroom:
+      'Zamračite učionicu i osvijetlite loptu svjetiljkom s jedne strane. Neka djeca pokažu najsvjetliji i najtamniji dio, a zatim pomičite svjetiljku. Ljestvicu rade meko, u više slojeva, a ne odmah jakim pritiskom. Kod kutije se svaka strana sjenča drukčijim tonom, a kod lopte je prijelaz postupan. Najbolje se radi mekšom olovkom, na primjer 2B, dok tvrda olovka ne može dati taman ton. Djeca koja jako pritišću neka prvo sjenčaju na posebnom papiru. Kod kuće mogu navečer, uz jednu svjetiljku, promatrati sjenu čaše i nacrtati je iz dvaju položaja.',
+    talk: [
+      'Gdje je na lopti najsvjetlije mjesto?',
+      'Što se događa sa sjenom kad pomakneš svjetiljku?',
+      'Kako jednom olovkom dobivaš više tonova?',
+    ],
+    links:
+      'Likovna kultura, 3–5. razred: svijetlo i tamno, oblik i prostor.',
+    related: ['artTextures', 'mathGeometry', 'artLineKinds'],
+  },
+  artTextures: {
+    learn:
+      'Dijete povezuje dodir i crtež: istom olovkom crta grubu ciglu i meko krzno, mijenjajući vrstu i gustoću linija. Tehnikom otiska otkriva šare koje oko teško vidi.',
+    classroom:
+      'Počnite dodirom: u vrećici pripremite koru, vunu, kamen i tkaninu, pa neka djeca opisuju ono što osjećaju. Za otisak uzmite tanak papir i olovku ili voštanu boju položenu bočno. Otiske mogu napraviti na posebnom papiru, izrezati i zalijepiti u polja. Od preostalih isječaka napravite kolaž. Djeci kojoj je precrtavanje teško predložite da prvo prate uzorak prstom i kažu kakve su linije: duge, kratke, guste ili savijene. Kod kuće mogu napraviti zbirku otisaka, na primjer gumb, ključ, košara i tkanina, i pustiti ukućane da pogađaju što je što.',
+    talk: [
+      'Koja je površina najhrapavija?',
+      'Kako si nacrtao da je krzno meko?',
+      'Što si otkrio na otisku lista?',
+    ],
+    links:
+      'Likovna kultura, 2–5. razred: tekstura; priroda i društvo: svojstva materijala.',
+    related: ['artLightDark', 'artLineKinds', 'worldSenses'],
+  },
+  artMask: {
+    learn:
+      'Dijete crta simetričan oblik brojeći kvadratiće od osi. Birajući boje i ime, gradi lik, pa crtež postaje i početak priče ili male predstave.',
+    classroom:
+      'Pokažite kako se točka prenosi: tri kvadratića lijevo od crte postaju tri kvadratića desno. Neka prvo označe kutove, pa ih spoje. Kad je oboje, maska se može zalijepiti na karton, izrezati i prorezati za oči, uz pomoć odraslih. Na kraju svaka maska kaže svoje ime i pokaže svoju moć pokretom. Djeci kojoj je teško označite nekoliko kutova na desnoj strani, pa neka ih samo povežu. Os simetrije provjerite malim ogledalom postavljenim na isprekidanu crtu. Kod kuće dijete može masku oslikati i temperama, a list prethodno zalijepiti na tvrđi papir da se ne savija.',
+    talk: [
+      'Kako si našao mjesto za drugo oko?',
+      'Kakav je karakter tvoje maske?',
+      'Kada ljudi nose maske?',
+    ],
+    links:
+      'Likovna kultura, 2–5. razred: simetrija i maska; matematika: osna simetrija.',
+    related: ['symmetry', 'artSelfPortrait', 'copy'],
+  },
+  musicNotes: {
+    learn:
+      'Dijete povezuje mjesto note na crtovlju s njezinim imenom i visinom tona. Uočava da note idu redom: crta, praznina, crta, praznina.',
+    classroom:
+      'Otpjevajte ljestvicu uz pokret ruke, svaki ton malo više. Zatim na podu trakom napravite pet crta i neka djeca stanu na mjesto zadane note. Kod čitanja pomaže oslonac: nota so je na crti oko koje se ključ zavija. Treći zadatak rješavajte običnom olovkom, da se nota lako ispravi. Djeci kojoj je teško ostavite prvi red kao pomoć i neka od poznate note broje korake prema gore ili prema dolje. Kod kuće se imena nota mogu vježbati uz kartice: na jednoj strani nota, na drugoj ime. Dovoljno je pet minuta na dan, uz pjevanje svake note.',
+    talk: [
+      'Koja nota ima svoju malu crtu?',
+      'Kako znaš da je la više od fa?',
+      'Koju notu najlakše prepoznaješ?',
+    ],
+    links:
+      'Glazbena kultura, 3–5. razred: notno pismo i ljestvica.',
+    related: ['musicTrebleClef', 'musicKeyboard', 'musicHighLow'],
+  },
+  musicTrebleClef: {
+    learn:
+      'Dijete uči nacrtati violinski ključ od početne točke i zna da crtovlje ima pet crta i četiri praznine, koje se broje odozdo.',
+    classroom:
+      'Ključ prvo nacrtajte na ploči polako, u tri dijela: spirala, luk prema gore i ravna crta prema dolje. Djeca ga prate po zraku, pa po klupi. Na listu svatko tri puta prijeđe veliki ključ, svaki put drugom bojom. Mali su ključevi teži, pa pohvalite trud. Ne tražite savršen oblik, nego da spirala obavije drugu crtu. Ljevacima okrenite papir onako kako im odgovara. Kod kuće se ključ može pisati prstom po brašnu ili oblikovati od vunice i plastelina, što pomaže djeci koja još nemaju sigurnu ruku. Najljepši ključ iz reda neka svatko sam zaokruži.',
+    talk: [
+      'Koju crtu obavija spirala ključa?',
+      'Koliko crta, a koliko praznina ima crtovlje?',
+      'Na što te podsjeća oblik ključa?',
+    ],
+    links:
+      'Glazbena kultura, 2–5. razred: crtovlje i violinski ključ.',
+    related: ['musicNotes', 'waves', 'artLineKinds'],
+  },
+  musicNoteValues: {
+    learn:
+      'Dijete razlikuje cijelu notu, polovinku, četvrtinku i osminku i zna koliko doba traje svaka. Zbrajajući ih, uočava odnos cjeline i dijelova: dvije osminke traju kao jedna četvrtinka.',
+    classroom:
+      'Svaku notu prvo izvedite: pljesnite i držite dlanove spojene dok brojite dobe. Podijelite razred: jedni drže cijelu notu, a drugi plješću četvrtinke. Pokažite krug izrezan na polovine, četvrtine i osmine. Kod taktova neka djeca prvo ispod nota upišu broj doba, pa tek onda crtaju. Djeci kojoj je teško ispod svake note nacrtajte onoliko crtica koliko doba traje. Kod kuće se može izrezati papirnata traka za cijelu notu, pa je presavijati na polovine, četvrtine i osmine. Tako dijete rukama provjeri zadatke prije nego što ih upiše.',
+    talk: [
+      'Koja nota traje najdulje?',
+      'Koliko osminki stane u jednu dobu?',
+      'Gdje si još čuo za polovine i četvrtine?',
+    ],
+    links:
+      'Glazbena kultura, 3–5. razred: notne vrijednosti; matematika: razlomci.',
+    related: ['mathFractions', 'musicRhythm', 'musicNotes'],
+  },
+  musicRhythm: {
+    learn:
+      'Dijete čita znakove za jedan pljesak, dva brza pljeska i pauzu i izvodi ih u ravnomjernom tempu. Uči da je i tišina dio glazbe.',
+    classroom:
+      'Održavajte puls tapkanjem noge, a djeca izgovaraju: ta, ti-ti, a na pauzu prst na usta. Kad red ide sigurno, podijelite razred na četiri skupine, svaka svoj red. Zatim ih spojite u mali orkestar. Ritmove koje djeca smisle razmijenite: jedan svira, a drugi pokazuje koji je red čuo. Djeca kojoj je teško neka prvo samo izgovaraju slogove, bez pljeskanja, a pljesak dodajte tek kad glas ide ravnomjerno. Kod kuće se ritam može kucati drvenim žlicama. Neka roditelj ponovi ritam koji je dijete smislilo, pa zamijenite uloge.',
+    talk: [
+      'Što radimo kad vidimo znak za pauzu?',
+      'Koji ti je red bio najteži?',
+      'Kako zvuči tvoje ime u ritmu?',
+    ],
+    links:
+      'Glazbena kultura, 1–4. razred: ritam i stvaralaštvo.',
+    related: ['musicNoteValues', 'langSyllables', 'musicLoudSoft'],
+  },
+  musicInstruments: {
+    learn:
+      'Dijete prepoznaje glazbala i razvrstava ih po načinu na koji zvuče: titra žica, struji zrak ili se udara. Svoje zaključke zapisuje svojim riječima.',
+    classroom:
+      'Pustite kratke snimke svakog glazbala i neka djeca pokazuju sličicu. O klaviru i harmonici razgovarajte posebno: oba imaju tipke, ali u klaviru batić udara žicu, a u harmonici struji zrak. Zato je za njih posebna boja. Kod kuće mogu napraviti zvečku od bočice i riže i reći kojoj skupini pripada. Djeci koja neka glazbala nisu vidjela pokažite fotografiju ili snimku prije bojenja. Kod kuće neka uz omiljenu pjesmu pokušaju prepoznati barem dva glazbala. Ako netko u razredu svira, zamolite to dijete da donese glazbalo i pokaže kako nastaje zvuk.',
+    talk: [
+      'Kako nastaje zvuk na bubnju?',
+      'Po čemu su truba i frula slične?',
+      'Koje si glazbalo čuo uživo?',
+    ],
+    links:
+      'Glazbena kultura, 1–4. razred: glazbala; priroda i društvo: zvuk.',
+    related: ['coloringMusic', 'musicListening', 'musicWords'],
+  },
+  musicLoudSoft: {
+    learn:
+      'Dijete razlikuje jačinu zvuka i upoznaje oznake piano, mezzoforte i forte. Plješćući prema veličini krugova, izvodi crescendo i decrescendo i uči upravljati jačinom.',
+    classroom:
+      'Počnite minutom slušanja: što se čuje u učionici, a što izvana. Kod prvog zadatka prihvatite razlike jer zrakoplov daleko na nebu nije glasan. Zatim recite istu rečenicu tiho, srednje i glasno. Kod krugova dirigirajte rukama, pa dirigiranje prepustite djeci. Na kraju razgovarajte kada nam jak zvuk smeta. Djeci osjetljivoj na buku najavite glasne dijelove i dopustite da pokriju uši. Kod kuće se jačina može vježbati uz priču: medvjed govori glasno, a miš šapuće. Na kraju sata pokažite rukom znak za tiho i služite se njime i na drugim satima, umjesto podizanja glasa.',
+    talk: [
+      'Koji ti zvuk najviše smeta?',
+      'Zašto skladatelj negdje želi tišinu?',
+      'Je li tiho isto što i sporo?',
+    ],
+    links:
+      'Glazbena kultura, 1–4. razred: dinamika.',
+    related: ['musicRhythm', 'musicHighLow', 'worldSenses'],
+  },
+  musicHighLow: {
+    learn:
+      'Dijete uspoređuje visinu tonova i prati ide li melodija prema gore, prema dolje ili ostaje na istom mjestu. Razlikuje visinu od jačine, što se često miješa.',
+    classroom:
+      'Odsvirajte ili otpjevajte dva tona, a djeca ustaju kad čuju viši i čučnu kad čuju dublji. Zatim rukom u zraku crtaju kretanje melodije. Drugi zadatak rješavajte notu po notu, pokrivajući ostatak papirom. Glasove životinja obavezno odglumite. Naglasite da miš može cijukati tiho, ali visoko. Djeci kojoj je teško prvo dajte tonove koji su daleko jedan od drugoga, pa razliku postupno smanjujte. Kod kuće se čaše s različitom količinom vode mogu kucnuti žlicom i poredati od najdubljeg do najvišeg tona. To dijete čuje, vidi i samo provjeri.',
+    talk: [
+      'Može li dubok glas biti tih?',
+      'Gdje melodija ostaje na istom tonu?',
+      'Čiji je glas u razredu najdublji?',
+    ],
+    links:
+      'Glazbena kultura, 2–4. razred: visina tona i melodija.',
+    related: ['musicNotes', 'musicLoudSoft', 'musicKeyboard'],
+  },
+  musicKeyboard: {
+    learn:
+      'Dijete pronalazi tonove na tipkama i prati zapis melodije slijeva nadesno. Uočava redove koji se ponavljaju i tako razumije da pjesma ima oblik.',
+    classroom:
+      'Neka djeca prvo oboje tipke, a zatim krugove istim bojama. Melodiju prvo otpjevajte slovima, pa svirajte po nacrtanoj klavijaturi, svaki prst na svojoj tipki. Pravo glazbalo dođe na kraju, u malim skupinama. Pitajte tko prepoznaje melodiju: nastala je u Francuskoj u 18. stoljeću i pjeva se diljem svijeta s različitim riječima. Djeci kojoj je teško dajte samo prvi red melodije dok ga ne odsviraju bez zastajanja, a zatim dodajte drugi. Kod kuće se klavijatura s lista može zalijepiti na karton i upotrijebiti za tihu vježbu. Važnije je ravnomjerno svirati nego brzo.',
+    talk: [
+      'Koji su redovi potpuno isti?',
+      'Gdje se nalaze crne tipke?',
+      'Po kojem tonu prepoznaješ početak melodije?',
+    ],
+    links:
+      'Glazbena kultura, 1–5. razred: sviranje i oblik pjesme.',
+    related: ['musicNotes', 'musicHighLow', 'coloringMusic'],
+  },
+  musicListening: {
+    learn:
+      'Dijete sluša pažljivo i s ciljem, imenuje osobine glazbe i izražava doživljaj crtežom i riječima. Uči svoju ocjenu objasniti, a ne samo reći sviđa mi se.',
+    classroom:
+      'Odaberite kratku skladbu, do četiri minute, i pustite je dva puta. Prvi se put samo sluša, zatvorenih očiju. Drugi put djeca zaokružuju i crtaju. Naslov otkrijte tek na kraju i usporedite ga s crtežima. Listove čuvajte u mapi, pa na kraju godine svatko ima svoj glazbeni dnevnik. Mlađoj djeci pročitajte ponuđene riječi naglas i objasnite što znači svečana ili tajanstvena glazba. Kod kuće dijete može popuniti isti list za pjesmu koju vole roditelji, pa usporediti dojmove. Ne ispravljajte doživljaj; tražite samo da kaže što ga je u glazbi na to navelo.',
+    talk: [
+      'Što si zamislio dok je glazba svirala?',
+      'Koje si glazbalo prvo prepoznao?',
+      'Zašto dvoje ljudi istu glazbu čuje drukčije?',
+    ],
+    links:
+      'Glazbena kultura, 1–5. razred: slušanje glazbe; likovna kultura.',
+    related: ['musicInstruments', 'coloringFeelings', 'artLineKinds'],
+  },
+  musicWords: {
+    learn:
+      'Dijete ponavlja glazbene pojmove kao što su ritam, tempo i melodija, vježba pažnju i pravilno pisanje. U drugom zadatku povezuje riječ s njezinim značenjem.',
+    classroom:
+      'List je dobar za kraj teme ili zamjenu sata. Savjetujte sustav: prvo traži rijetko slovo, na primjer J ili V, pa gledaj desno i dolje. Pronađenu riječ dijete označi i na popisu. Prije rečenica neka svatko za tri riječi usmeno objasni što znače. Brži mogu na papiru s kvadratićima sastaviti svoju mrežu za prijatelja. Djeci kojoj je teško pokažite prvo slovo i smjer za dvije ili tri riječi. Kod kuće se potraga može igrati na vrijeme, ali samo ako to dijete zabavlja. Riječi koje su im nepoznate neka upišu u rječnik glazbenih pojmova na kraju bilježnice.',
+    talk: [
+      'Što znači riječ tempo?',
+      'Koju si riječ najteže pronašao?',
+      'Koju bi riječ ti dodao u mrežu?',
+    ],
+    links:
+      'Glazbena kultura, 2–5. razred: glazbeni pojmovi.',
+    related: ['langCrossword', 'musicInstruments', 'musicListening'],
+  },
+  worldSenses: {
+    learn:
+      'Dijete imenuje pet osjetila i razumije da jednu stvar najčešće upoznajemo pomoću više njih. Kratko promatranje bez vida pokazuje mu koliko se oslanja na oči.',
+    classroom:
+      'Pripremite kutiju iznenađenja: predmete koje djeca pogađaju samo dodirom ili mirisom. Provjerite prije toga da nitko nema alergiju. Tablicu popunite zajedno za jabuku, a ostalo u paru. Odgovori se mogu razlikovati, važno je objašnjenje. Podsjetite da se nepoznate stvari nikad ne kušaju i ne mirišu izbliza. Djeci koja se boje zatvoriti oči predložite da samo spuste pogled ili pokriju oči dlanovima. Kod kuće dijete može isto ponoviti na balkonu, u parku i u kuhinji, pa usporediti što je gdje čulo i namirisalo. Tako vidi da svako mjesto ima svoj zvuk i miris.',
+    talk: [
+      'Kojim osjetilom upoznaješ glazbu?',
+      'Što si čuo tek kad si zatvorio oči?',
+      'Kako se snalazi čovjek koji ne vidi?',
+    ],
+    links:
+      'Priroda i društvo, 1. i 2. razred: moje tijelo i osjetila.',
+    related: ['worldBody', 'musicLoudSoft', 'coloringHandWash'],
+  },
+  worldBody: {
+    learn:
+      'Dijete imenuje dijelove tijela, i one koje rjeđe spominje, kao što su lakat i rame, i zna čemu služe. Povezuje ih sa svakodnevnim navikama koje čuvaju zdravlje.',
+    classroom:
+      'Počnite igrom: vi kažete dio tijela, a djeca ga dodirnu, prvo polako, pa sve brže. Riječi ispod crteža su pomoć i mogu se presaviti za one koji žele teže. Treći zadatak povežite sa stvarnim danom: spavanje, voda, kretanje, pranje ruku. Od velikih papira možete napraviti obris jednog djeteta i zajedno upisati dijelove. Djeci koja tek uče pisati čitajte riječi redom, a ona neka upisuju samo početno slovo. Kod kuće se zdrave navike mogu pretvoriti u malu tablicu na hladnjaku, u kojoj dijete svaku večer označi što je napravilo. Nakon tjedan dana zajedno pogledajte što je bilo najteže.',
+    talk: [
+      'Koji dio tijela upotrebljavaš dok pišeš?',
+      'Što bi bilo teško bez lakta?',
+      'Koju zdravu naviku želiš uvesti?',
+    ],
+    links:
+      'Priroda i društvo, 1–3. razred: ljudsko tijelo i zdravlje.',
+    related: ['worldSenses', 'coloringHandWash', 'coloringFood'],
+  },
+  worldPlantParts: {
+    learn:
+      'Dijete prepoznaje korijen, stabljiku, list i cvijet i zna što svaki dio radi za biljku. Zatim znanje prenosi na hranu: mrkva je korijen, a zrno graška sjeme.',
+    classroom:
+      'Donesite jednu travku ili maslačak s korijenom i pustite djecu da ga promatraju povećalom. Zatim popunite crtež. Spajanje riješite u paru, uz objašnjenje: što bi bilo da biljka nema korijen? Za treći zadatak donesite mrkvu, salatu, jabuku i grašak ili njihove slike, pa neka ih djeca razvrstavaju. Djeci kojoj je teško prvo pokažite dio na pravoj biljci, pa tek onda isti dio na crtežu. Kod kuće se mrkvin vrh može staviti u tanjurić s vodom, a dijete će za nekoliko dana vidjeti nove listiće. Usput tražite u kuhinji hranu od svakog dijela biljke.',
+    talk: [
+      'Zašto biljci treba korijen?',
+      'Koji dio biljke jedeš kad jedeš mrkvu?',
+      'Zašto su cvjetovi šareni?',
+    ],
+    links:
+      'Priroda i društvo, 1–4. razred: biljke.',
+    related: ['worldPlantGrowth', 'coloringFlowers', 'testNatureSociety'],
+  },
+  worldPlantGrowth: {
+    learn:
+      'Dijete upoznaje redoslijed rasta: zrno, klica, prvi listovi, mlada biljka. Uči i kako radi istraživač: promatrati redovito, mjeriti i zapisivati i kad se ništa ne vidi.',
+    classroom:
+      'Potrebni su prozirna čaša, vata, voda i dva-tri zrna jer neko možda neće proklijati. Vata treba biti vlažna, a ne potopljena. Napravite i dvije usporedbe: jednu čašu u mraku i jednu bez vode. Bilježenje traje dvije minute, najbolje na početku sata. Ako zrno ne proklija, i to je rezultat o kojem vrijedi razgovarati. Djeci kojoj je mjerenje teško pomozite da nulu na ravnalu postave točno uz površinu vate. Ako pokus radite kod kuće, čašu držite na svijetlom mjestu, ali ne na radijatoru.',
+    talk: [
+      'Što je prvo izraslo iz zrna?',
+      'Što se dogodilo sa zrnom u mraku?',
+      'Zašto mjerimo istog dana i na isti način?',
+    ],
+    links:
+      'Priroda i društvo, 1–4. razred: biljke i pokusi; matematika: mjerenje.',
+    related: ['worldPlantParts', 'mathMeasuring', 'worldFloatSink'],
+  },
+  worldAnimalYoung: {
+    learn:
+      'Dijete uči nazive mladunaca, od kojih neke, kao ždrijebe i jare, rijetko čuje. Razlikuje domaće i divlje životinje prema tome tko se o njima brine i gdje žive.',
+    classroom:
+      'Podijelite kartice sa životinjama i mladuncima, pa neka djeca glasom životinje traže svoj par. Zatim rješavaju list. Kod razvrstavanja pitajte za objašnjenje: jež može doći u dvorište, ali se sam brine o sebi. Djeca sa sela često znaju više, pa im prepustite riječ. Na kraju napravite popis što dobivamo od životinja. Djeci kojoj je teško prvo dajte parove koje sigurno znaju, kao što su krava i tele ili pas i štene, a ostale pronađite zajedno. Kod kuće mogu potražiti mladunče neke divlje životinje, na primjer medvjeda ili lisice, i sutradan ga predstaviti drugima.',
+    talk: [
+      'Kako se zove mladunče koze?',
+      'Po čemu znaš da je životinja domaća?',
+      'O kojoj bi se životinji ti mogao brinuti?',
+    ],
+    links:
+      'Priroda i društvo, 1. i 2. razred: životinje; jezik: rječnik.',
+    related: ['coloringAnimals', 'coloringForestAnimals', 'worldLivingNature'],
+  },
+  worldLivingNature: {
+    learn:
+      'Dijete razlikuje živu i neživu prirodu i provjerava svoje mišljenje pomoću osobina: živa bića dišu, hrane se, rastu i razmnožavaju se. Uočava da je biljka živa iako ne hoda.',
+    classroom:
+      'Pitajte prvo: je li jela živa? A oblak, koji se kreće? Tako se vidi da kretanje nije dovoljno. Zatim razvrstajte sličice. Kod osobina provjerite svaku na ribi i na cvijetu; ako ne vrijedi za oboje, nije zajednička. Treći zadatak riješite vani, s podlogom i olovkom, pa usporedite nalaze. Djecu koja se dvoume kod drveta podsjetite na pitanja: hrani li se, raste li, daje li nove biljke? Kod kuće neka na jednoj polici ili u jednoj prostoriji pronađu po tri primjera i objasne ih ukućanima. Dobar su povod za razgovor i sjemenke jer na prvi pogled ne pokazuju život.',
+    talk: [
+      'Zašto je drvo živo biće?',
+      'Rastu li kamen i oblak?',
+      'Što živom biću treba od nežive prirode?',
+    ],
+    links:
+      'Priroda i društvo, 1–3. razred: priroda oko nas.',
+    related: ['worldPlantParts', 'worldAnimalYoung', 'testNatureSociety'],
+  },
+  worldWaterCycle: {
+    learn:
+      'Dijete razumije da se voda ne gubi, nego stalno kruži i mijenja stanje. Povezuje pojave koje poznaje, kišu, snijeg, rosu i paru, u jednu cjelinu.',
+    classroom:
+      'Napravite pokus: u staklenku ulijte malo tople vode, pokrijte je tanjurom s ledom i promatrajte kapljice. To radi odrasla osoba. Zatim djeca prate strelice prstom i pričaju priču jedne kapi. Kod posljednjeg zadatka razgovarajte o pari: ono bijelo iznad lonca već su sitne kapljice. Crtež oboje na kraju. Djeci kojoj je teško čitajte ponuđene riječi redom i pokazujte broj na crtežu. Kod kuće neka obilježe rub lokve kredom i vrate se nakon nekoliko sati da vide koliko se smanjila. Dva načina štednje vode mogu odmah isprobati i zapisati kako im je išlo.',
+    talk: [
+      'Odakle dolazi voda u oblaku?',
+      'Kamo ode lokva nakon kiše?',
+      'Kada kod kuće trošimo najviše vode?',
+    ],
+    links:
+      'Priroda i društvo, 2–4. razred: voda i vremenske pojave.',
+    related: ['worldWeatherDiary', 'testNatureSociety', 'coloringRecycle'],
+  },
+  worldWeatherDiary: {
+    learn:
+      'Dijete redovito promatra i bilježi, čita termometar i zaključuje iz tablice. Povezuje vrijeme s odjećom i ponašanjem i vidi zašto je važno mjeriti u isto doba dana.',
+    classroom:
+      'Dogovorite točno vrijeme promatranja, na primjer na početku drugog sata. Dežurni učenik čita termometar, a svi upisuju. Za vikend dijete bilježi kod kuće. Ako ponovite dnevnik u listopadu, siječnju i svibnju, dobit ćete lijepu usporedbu godišnjih doba, a od temperatura možete nacrtati grafikon. Djeci koja još ne čitaju termometar sigurno prvo pokažite gdje je nula, a zatim zajedno brojite crtice. Kod kuće mogu usporediti svoju prognozu s onom na televiziji. Ako neki dan preskoče, polje neka ostane prazno jer se podatak ne izmišlja, i to je važan dio promatranja.',
+    talk: [
+      'Kada je bilo najtoplije?',
+      'Je li tvoja prognoza bila točna?',
+      'Zašto mjerimo uvijek u isto vrijeme?',
+    ],
+    links:
+      'Priroda i društvo, 1–4. razred: vrijeme i godišnja doba; matematika: podaci.',
+    related: ['mathBarChart', 'coloringWeather', 'timeWeek'],
+  },
+  worldCompass: {
+    learn:
+      'Dijete određuje glavne strane svijeta pomoću Sunca i kompasa i primjenjuje ih na planu. Opisujući put, upotrebljava točne izraze umjesto „tamo“ i „ovuda“.',
+    classroom:
+      'Izađite ujutro u dvorište, okrenite se prema Suncu i raširite ruke. Označite kredom strane svijeta i igrajte: „Tri koraka na sjever!“ U učionici zalijepite oznake na zidove. Na planu je sjever gore, što pokazuje strelica. Brži učenici mogu smisliti svoj put, a prijatelj pogađa kamo su stigli. Djeca kojoj je teško neka prst postave na školu i pomiču ga polje po polje, izgovarajući stranu svijeta. Kod kuće neka uz pomoć roditelja otkriju na koju stranu gleda njihov prozor i kada kroz njega ulazi Sunce. Zatim mogu nacrtati jednostavan plan svoje ulice.',
+    talk: [
+      'Na kojoj su strani svijeta vrata naše učionice?',
+      'Kako bi se snašao bez kompasa?',
+      'Što je južno od škole na planu?',
+    ],
+    links:
+      'Priroda i društvo, 2–4. razred: orijentacija u prostoru i plan.',
+    related: ['mathCoordinates', 'coloringTraffic', 'maze'],
+  },
+  worldFloatSink: {
+    learn:
+      'Dijete uči korake pokusa: pretpostavka, provjera, bilježenje i zaključak. Otkriva da nije važno samo je li predmet velik, nego i od čega je napravljen.',
+    classroom:
+      'Pripremite prozirnu posudu, krpu i predmete iz tablice. Obavezno prvo popunite pretpostavke, prije nego što bilo što dodirne vodu. Naglasite da pogrešna pretpostavka nije pogreška, nego otkriće. Zadatak za kraj: neka isti komad plastelina jednom bude kuglica, a drugi put čamac, pa usporedite. Uz vodu uvijek treba biti odrasla osoba. Djeci koja se teško odlučuju recite da prvo uzmu predmet u ruku i osjete koliko je težak. Podijelite uloge u skupini: jedno spušta predmet, drugo promatra, treće zapisuje, pa ih zamijenite. Kod kuće se pokus lako ponavlja u umivaoniku, s drugim predmetima koje dijete samo odabere.',
+    talk: [
+      'Koji te predmet iznenadio?',
+      'Zašto jabuka pluta, a mali novčić tone?',
+      'Kako mogu plutati veliki brodovi?',
+    ],
+    links:
+      'Priroda i društvo, 1–4. razred: pokusi i svojstva materijala.',
+    related: ['worldPlantGrowth', 'coloringPirates', 'worldWaterCycle'],
+  },
+  worldRivers: {
+    learn:
+      'Dijete razvrstava rijeke po slijevovima i uz pomoć karte povezuje ih s gradovima. Razumije pojmove izvor, pritok i ušće i prati put vode do mora.',
+    classroom:
+      'List rješavajte uz kartu: dijete prvo prstom prati rijeku od izvora do ušća, pa tek onda upisuje. Pokažite da Sana prvo stiže u Unu, a Una u Savu, pa sve one pripadaju crnomorskom slijevu. Neka djeca pronađu rijeku koja je najbliža njihovu mjestu i utvrde kojem slijevu pripada. Brži učenici mogu dodati još jednu rijeku i grad s karte. Kod kuće neka uz pomoć odraslih opišu rijeku ili potok u blizini: kamo teče, kakva je voda i tko u njoj živi. Od tih opisa možete napraviti zajednički pano.',
+    talk: [
+      'Koja je rijeka najbliža tvojoj školi?',
+      'Zašto su mnogi gradovi nastali uz rijeke?',
+      'Kojim putem voda iz Vrbasa stiže do mora?',
+    ],
+    links:
+      'Priroda i društvo, 4–5. razred: vode Bosne i Hercegovine.',
+    related: ['worldWaterCycle', 'worldCompass', 'testGrade4'],
+  },
+  worldSolarSystem: {
+    learn:
+      'Dijete nabraja planete redom od Sunca i razlikuje dva gibanja Zemlje: oko svoje osi i oko Sunca. Povezuje ih s danom i noći i s godišnjim dobima.',
+    classroom:
+      'Zamračite učionicu, a ručna svjetiljka neka bude Sunce. Dijete s globusom polako okreće Zemlju i pokazuje gdje sviće, a gdje pada mrak. Prije prvog zadatka zajedno smislite rečenicu u kojoj riječi počinju istim slovima kao planeti. Naglasite da su na crtežu veličine i udaljenosti umanjene da bi sve stalo na papir. Česta je zabluda da je ljeti toplije jer smo bliže Suncu. Uzrok je nagnuta Zemljina os. Kod kuće dijete može sedam večeri crtati oblik Mjeseca i usporediti crteže. Treći i četvrti zadatak ostavite za kraj sata, kao provjeru onoga što su vidjeli u pokusu.',
+    talk: [
+      'Što bi bilo kad se Zemlja ne bi okretala?',
+      'Zašto Sunce nije planet?',
+      'Zašto imamo godišnja doba?',
+    ],
+    links:
+      'Priroda i društvo, 5. razred: svemir, Sunčev sustav i gibanje Zemlje.',
+    related: ['coloringSpace', 'coloringEarth', 'timeYear'],
+  },
+  worldFoodChain: {
+    learn:
+      'Dijete razumije da hranidbeni lanac počinje biljkom i da strelica pokazuje tko je komu hrana. Zaključuje kako nestanak jedne karike utječe na ostale.',
+    classroom:
+      'Podijelite djeci kartice sa živim bićima i klupko vune. Vunom povežite tko se kime hrani, pa neka „trava“ pusti svoj kraj: svi osjete da se mreža pomaknula. Obratite pažnju na smjer strelice jer je djeca često crtaju od lisice prema zecu. Pri razvrstavanju razgovarajte o medvjedu: jede i plodove i ribu, pa je svejed. Spomenite i razlagače, gljive i bakterije, kojih na listu nema. Kod kuće dijete može nacrtati hranidbeni lanac koji završava čovjekom, prema onome što je jelo za ručak. Djeci kojoj je teško dajte slike umjesto riječi, pa neka lanac prvo slože na klupi, a zatim ga prepišu.',
+    talk: [
+      'Zašto hranidbeni lanac uvijek počinje biljkom?',
+      'Kojem lancu pripada čovjek?',
+      'Što bi bilo kad bi nestale sove?',
+    ],
+    links:
+      'Priroda i društvo, 4–5. razred: životne zajednice i hranidbeni lanci.',
+    related: ['worldLivingNature', 'coloringForestAnimals', 'testNatureSociety'],
+  },
 };

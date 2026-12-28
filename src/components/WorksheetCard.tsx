@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Printer } from 'lucide-react';
 import Icon from './Icon';
-import { useLocale } from '../i18n/LocaleContext';
+import { useWorksheetLocale } from '../i18n/useWorksheetLocale';
 import { worksheetGroupOf, type WorksheetId } from '../games/ids';
 import { worksheetPreview } from '../games/thumbnails';
 
@@ -11,7 +11,7 @@ interface WorksheetCardProps {
 
 // Kartica radnog lista: katalog (WorksheetsPage) i tematske stranice (WorksheetCategoryPage).
 export default function WorksheetCard({ id }: WorksheetCardProps) {
-  const { t, paths } = useLocale();
+  const { t, paths } = useWorksheetLocale();
   const ws = t.games.worksheet;
   const group = worksheetGroupOf(id);
   const sheet = ws.sheets[id];

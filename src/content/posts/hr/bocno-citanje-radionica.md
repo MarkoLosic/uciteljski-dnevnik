@@ -2,7 +2,7 @@
 title: "Tko stoji iza ovoga? Radionica bočnog čitanja za provjeru izvora na internetu"
 date: "2026-11-17"
 excerpt: "Radionica od 45 minuta, spremna za ispis, u kojoj učenici uče provjeriti izvor onako kako to rade profesionalni provjeravatelji činjenica: izlaskom sa stranice."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Učenike u školi učimo da tekst čitaju pažljivo, od početka do kraja. Na internetu ta navika radi protiv njih: što dulje ostanu na stranici sumnjivog podrijetla, to im se ona čini uvjerljivijom. Ova radionica za jedan školski sat uvježbava suprotan potez, onaj kojim se služe profesionalni provjeravatelji činjenica.

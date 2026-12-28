@@ -3,7 +3,7 @@ import { Printer } from 'lucide-react';
 import Icon from '../components/Icon';
 import NotFound from './NotFound';
 import { siteConfig } from '../config/site';
-import { useLocale } from '../i18n/LocaleContext';
+import { useWorksheetLocale } from '../i18n/useWorksheetLocale';
 import { useEffect, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import QrCode from '../components/QrCode';
@@ -20,13 +20,13 @@ import { categoriesOf, categoryText } from '../games/categories';
 
 export default function Worksheet() {
   const { sheetId } = useParams();
-  const { locale } = useLocale();
+  const { locale } = useWorksheetLocale();
   if (!isWorksheetId(sheetId) || !worksheetsFor(locale).includes(sheetId)) return <NotFound />;
   return <WorksheetPage key={sheetId} id={sheetId} />;
 }
 
 function WorksheetPage({ id }: { id: WorksheetId }) {
-  const { locale, t, paths } = useLocale();
+  const { locale, t, paths } = useWorksheetLocale();
   const ws = t.games.worksheet;
   const { title, text } = ws.sheets[id];
   const about = ws.about[id];

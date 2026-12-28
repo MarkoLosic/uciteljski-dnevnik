@@ -2,7 +2,7 @@
 title: "Mali Školarac: a free, ad-free learning app for young children"
 date: "2026-11-29"
 excerpt: "The Mali Školarac app for preschoolers and grades 1 to 3: what it offers, why it works well for young learners, how parents and teachers can use it, and what to watch out for."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 Parents of children aged five to nine know the problem well: an app is called "educational", yet the child spends more time watching ads and collecting rewards than learning. That is why an app that offers short games for numbers, letters and logic in our language, with no ads, no in-app purchases and no collection of data about the child, deserves a closer look. The app is called **Mali Školarac** ("Little Schoolchild"), and in this post we explain what it offers, who it is for and how to use it sensibly at home and at school.

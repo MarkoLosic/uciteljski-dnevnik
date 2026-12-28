@@ -2,7 +2,7 @@
 title: "Flipolix: a calm, ad-free memory game for children about to start school"
 date: "2026-11-29"
 excerpt: "The Flipolix game for preschoolers aged 4 to 6: what it offers, why it is a good ad-free choice, what memory games can realistically do and how to link them to getting ready for school."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 In the year before starting school, many parents look for something "useful" for the phone or tablet. The problem is that games for young children are often full of ads, pop-up offers and rewards designed to keep the child playing as long as possible. **Flipolix** is a simple memory game: free, with no ads and no in-app purchases. That makes it a good choice for short, calm sessions with a preschooler, as long as we know what a memory game can realistically offer and what it cannot.

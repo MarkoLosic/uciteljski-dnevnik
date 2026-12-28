@@ -2,7 +2,7 @@
 title: "Kleingruppe, zwei Stunden pro Woche: Wie Finnland früh beim Lesen hilft"
 date: "2026-12-24"
 excerpt: "Finnlands Teilzeit-Förderunterricht hilft Kindern in Klasse 1 und 2, sobald Leseprobleme auftreten, ohne auf eine Diagnose zu warten. Was die Forschung sagt und was wir übernehmen können."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 In jeder ersten Klasse gibt es Kinder, bei denen die Buchstaben auch nach mehreren Monaten noch nicht „sitzen“. Wartet man auf das Jahresende, auf eine Diagnose oder darauf, dass das Kind „reift“, wächst der Rückstand und mit ihm die Angst vor dem Lesen. Finnland begegnet diesem Problem mit einer einfachen, gut erforschten Praxis: kurzer, gezielter Hilfe in der Kleingruppe, sobald die Lehrkraft eine Schwierigkeit bemerkt.

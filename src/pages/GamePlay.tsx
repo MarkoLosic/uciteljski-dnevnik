@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Printer, RotateCcw, Star } from 'lucide-react';
 import Icon from '../components/Icon';
 import NotFound from './NotFound';
 import { useLocale } from '../i18n/LocaleContext';
+import { useWorksheetLocale } from '../i18n/useWorksheetLocale';
 import { GAME_IDS, hasWorksheet, isGameId, worksheetsFor, type GameId, type WorksheetId } from '../games/ids';
 import { games } from '../games/registry';
 import { usePageMeta } from '../lib/usePageMeta';
@@ -73,7 +74,13 @@ function GameStage({ id }: { id: GameId }) {
                 className="focus-ring inline-flex items-center gap-2 rounded text-sm font-semibold text-accent hover:underline"
               >
                 <Printer aria-hidden="true" className="h-4 w-4" />
-                {linkedSheets.length > 1 ? g.worksheet.sheets[sheetId].title : g.worksheet.link}
+                {linkedSheets.length > 1 ? (
+                  <Suspense fallback={g.worksheet.link}>
+                    <SheetTitle id={sheetId} />
+                  </Suspense>
+                ) : (
+                  g.worksheet.link
+                )}
               </Link>
             ))}
           </div>
@@ -121,4 +128,9 @@ function GameStage({ id }: { id: GameId }) {
       </div>
     </div>
   );
+}
+
+function SheetTitle({ id }: { id: WorksheetId }) {
+  const { t } = useWorksheetLocale();
+  return <>{t.games.worksheet.sheets[id].title}</>;
 }

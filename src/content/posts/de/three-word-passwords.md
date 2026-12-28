@@ -2,7 +2,7 @@
 title: "Drei zufällige Wörter: eine Stunde zu starken Passwörtern für Klasse 5 und 6"
 date: "2026-12-18"
 excerpt: "Eine 45-minütige Stunde, in der Kinder der 5. und 6. Klasse lange Passwörter bilden, die leicht zu merken und schwer zu erraten sind – mit Tipps für Eltern und jüngere Klassen."
-category: "Resursi"
+category: "Radionice"
 ---
 
 Rund um die 5. und 6. Klasse bekommen viele Kinder ihre ersten richtigen Konten: ein Schulkonto für das Online-Klassenzimmer, ein Konto für ein Spiel, Zugang zum Familientablet. Passwörter denken sie sich meist selbst aus, schnell und nach dem Muster „Name des Hundes plus Geburtsjahr“. Dieser Artikel stellt eine 45-minütige Stunde vor, die ihnen eine einfache Regel beibringt, die heute auch Fachleute für Cybersicherheit empfehlen.

@@ -1,64 +1,67 @@
 import { CATEGORIES, type Category, type PostMeta } from '../types/post';
-import { isLocale, localeInfo, type Locale } from '../i18n/config';
+import { localeInfo, type Locale } from '../i18n/config';
 import { validateFrontmatter } from './frontmatter';
+import { perLocale } from './perLocale';
 
 // Frontmatter parsira plugin markdown-posts u vite.config.ts. Isti .md fajl se uvozi dvaput:
-// `?meta` (naslov, datum… — mali, odmah u glavnom paketu) i bez upita (tekst — zaseban chunk,
+// `?meta` (naslov, datum… — jedan mali chunk po jeziku, postMeta/<jezik>.ts) i bez upita (tekst — zaseban chunk,
 // učitava se tek kad se članak otvori). Putanja: content/posts/<jezik>/<slug>.md.
-const metaModules = import.meta.glob('../content/posts/*/*.md', {
-  query: '?meta',
-  import: 'default',
-  eager: true,
-}) as Record<string, { data: unknown; readingMinutes: number; image?: string }>;
+const metaLoaders: Record<Locale, () => Promise<{ default: Record<string, unknown> }>> = {
+  sr: () => import('./postMeta/sr'),
+  en: () => import('./postMeta/en'),
+  hr: () => import('./postMeta/hr'),
+  bs: () => import('./postMeta/bs'),
+  de: () => import('./postMeta/de'),
+};
 
 const contentModules = import.meta.glob('../content/posts/*/*.md', { import: 'default' }) as Record<
   string,
   () => Promise<string>
 >;
 
-interface Entry extends PostMeta {
-  loadContent: () => Promise<string>;
+interface RawMeta {
+  data: unknown;
+  readingMinutes: number;
+  image?: string;
 }
 
-let cachedEntries: Entry[] | null = null;
+const posts = perLocale(async (locale): Promise<PostMeta[]> => {
+  const modules = (await metaLoaders[locale]()).default as Record<string, RawMeta>;
+  return Object.entries(modules)
+    .map(([filepath, { data, readingMinutes, image }]): PostMeta => {
+      const filename = filepath.replace(/\?.*$/, '').split('/').slice(-1)[0];
+      const frontmatter = validateFrontmatter(data, `${locale}/${filename}`);
+      return { slug: filename.replace(/\.md$/, ''), locale, ...frontmatter, readingMinutes, image };
+    })
+    .sort((a, b) =>
+      a.date === b.date ? a.title.localeCompare(b.title, localeInfo[locale].tag) : b.date.localeCompare(a.date),
+    );
+});
 
-function loadEntries(): Entry[] {
-  if (cachedEntries) return cachedEntries;
+export const preloadPosts = posts.preload;
 
-  const entries = Object.entries(metaModules).map(([filepath, { data, readingMinutes, image }]): Entry => {
-    const file = filepath.replace(/\?.*$/, '');
-    const [locale, filename] = file.split('/').slice(-2);
-    if (!isLocale(locale)) throw new Error(`Nepoznat jezik članka "${locale}/${filename}"`);
-    const frontmatter = validateFrontmatter(data, `${locale}/${filename}`);
-    const loadContent = contentModules[file];
-    if (!loadContent) throw new Error(`Nema sadržaja za članak "${locale}/${filename}"`);
-    return { slug: filename.replace(/\.md$/, ''), locale, ...frontmatter, readingMinutes, image, loadContent };
-  });
+const contentOf = (locale: Locale, slug: string) => contentModules[`../content/posts/${locale}/${slug}.md`];
 
-  cachedEntries = entries.sort((a, b) =>
-    a.date === b.date ? a.title.localeCompare(b.title, localeInfo[a.locale].tag) : b.date.localeCompare(a.date),
-  );
-  return cachedEntries;
+// Postoji li članak na jeziku — bez učitavanja podataka tog jezika (izbor jezika, hreflang, podnožje).
+export function hasPost(locale: Locale, slug: string): boolean {
+  return contentOf(locale, slug) !== undefined;
 }
 
-function toMeta({ loadContent: _loadContent, ...meta }: Entry): PostMeta {
-  return meta;
+export function hasPosts(locale: Locale): boolean {
+  return Object.keys(contentModules).some((file) => file.startsWith(`../content/posts/${locale}/`));
 }
 
 export function getAllPosts(locale: Locale): PostMeta[] {
-  return loadEntries()
-    .filter((post) => post.locale === locale)
-    .map(toMeta);
+  return posts.read(locale);
 }
 
 export function getPostBySlug(locale: Locale, slug: string): PostMeta | null {
-  const entry = loadEntries().find((post) => post.locale === locale && post.slug === slug);
-  return entry ? toMeta(entry) : null;
+  return getAllPosts(locale).find((post) => post.slug === slug) ?? null;
 }
 
 // Sirovi Markdown članka; `null` ako članak ne postoji.
 export function loadPostContent(locale: Locale, slug: string): Promise<string> | null {
-  return loadEntries().find((post) => post.locale === locale && post.slug === slug)?.loadContent() ?? null;
+  return contentOf(locale, slug)?.() ?? null;
 }
 
 export function getPostsByCategory(locale: Locale, category: Category): PostMeta[] {

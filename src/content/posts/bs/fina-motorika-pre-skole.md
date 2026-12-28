@@ -2,7 +2,7 @@
 title: "Fina motorika prije škole: šta je, zašto je važna i kako je vježbati"
 date: "2026-10-30"
 excerpt: "Zašto se djeca u prvom razredu muče s olovkom i makazama, kako to prepoznati na vrijeme i kojim igrama kod kuće razvijati spretnost ruku."
-category: "Resursi"
+category: "Za roditelje"
 ---
 
 ## Uvod

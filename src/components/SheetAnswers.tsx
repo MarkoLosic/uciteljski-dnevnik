@@ -1,10 +1,10 @@
 import { Printer } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import { groupTitle, type AnswerGroup } from '../games/answers';
-import { useLocale } from '../i18n/LocaleContext';
+import { useWorksheetLocale } from '../i18n/useWorksheetLocale';
 
 function AnswerList({ groups, heading: Heading }: { groups: AnswerGroup[]; heading: 'h2' | 'h3' }) {
-  const { t } = useLocale();
+  const { t } = useWorksheetLocale();
   return (
     <div className="answers">
       {groups.map((group, i) => {
@@ -26,7 +26,7 @@ function AnswerList({ groups, heading: Heading }: { groups: AnswerGroup[]; headi
 
 // Zatvoreno dok se ne otvori: stranicu često gleda i dijete koje rješava list.
 export default function SheetAnswers({ groups, onPrint }: { groups: AnswerGroup[]; onPrint: () => void }) {
-  const { t } = useLocale();
+  const { t } = useWorksheetLocale();
   const labels = t.games.worksheet.answers;
   return (
     <section className="card mt-8 p-5 sm:p-7 print:hidden" aria-labelledby="rjesenja">
@@ -52,7 +52,7 @@ export default function SheetAnswers({ groups, onPrint }: { groups: AnswerGroup[
 
 // Posebna A4 strana, postoji samo dok se rješenja štampaju.
 export function AnswersPage({ title, groups }: { title: string; groups: AnswerGroup[] }) {
-  const { t } = useLocale();
+  const { t } = useWorksheetLocale();
   const ws = t.games.worksheet;
   return (
     <article className="sheet sheet-answers hidden print:block">

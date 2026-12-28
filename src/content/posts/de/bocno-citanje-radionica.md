@@ -2,7 +2,7 @@
 title: "Wer steckt dahinter? Ein Workshop zum lateralen Lesen von Online-Quellen"
 date: "2026-11-17"
 excerpt: "Ein druckfertiger 45-Minuten-Workshop, in dem Schülerinnen und Schüler lernen, eine Quelle so zu prüfen wie professionelle Faktenchecker: indem sie die Seite verlassen."
-category: "Resursi"
+category: "Radionice"
 ---
 
 In der Schule bringen wir Kindern bei, einen Text sorgfältig von Anfang bis Ende zu lesen. Im Internet arbeitet diese Gewohnheit gegen sie: Je länger sie auf einer Seite zweifelhafter Herkunft bleiben, desto überzeugender wirkt sie. Dieser Workshop für eine Unterrichtsstunde übt den umgekehrten Schritt, den professionelle Faktenchecker nutzen.

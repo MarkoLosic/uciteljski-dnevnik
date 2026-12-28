@@ -2,7 +2,7 @@
 title: "Descriptive grades in early primary: how a written report can help a child"
 date: "2026-11-30"
 excerpt: "Descriptive grading in the early grades in Bosnia and Herzegovina: what the regulations say, what research shows and how to write a report that tells a child and a parent something useful."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 In Bosnia and Herzegovina, a child's first official school report in the early grades is often descriptive: a few sentences instead of a number. Parents read it more carefully than any later "A", and teachers spend hours writing it. Yet the debate about descriptive grading in BiH is mostly about form (words or numbers) and much less about whether the description tells the child and the parent anything useful.

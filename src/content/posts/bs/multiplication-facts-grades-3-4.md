@@ -2,7 +2,7 @@
 title: "Tablica množenja bez straha: pamćenje i razumijevanje u 3. i 4. razredu"
 date: "2026-12-23"
 excerpt: "Kako učenici 3. i 4. razreda mogu automatizirati tablicu množenja kratkim, čestim vježbanjem i strategijama izvođenja, bez štoperice, i kako roditelji mogu pomoći."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Tablica množenja je u 3. i 4. razredu alat koji dijete stalno koristi: u dijeljenju, pisanom množenju, tekstualnim zadacima i mjerenju. Ako svaki put mora brojati na prste, troši snagu na ono što bi trebalo ići samo od sebe. Dobra vijest je da istraživanja prilično jasno pokazuju šta pomaže, i da to nije ni bubanje napamet ni štoperica.

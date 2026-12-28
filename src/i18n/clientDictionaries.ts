@@ -1,25 +1,22 @@
 import { DEFAULT_LOCALE, isLocale, type Locale } from './config';
-import { sr, type Dictionary } from './locales/sr';
+import type { CoreDictionary } from './locales/sr';
 
-const cache: Partial<Record<Locale, Dictionary>> = { sr };
+const cache: Partial<Record<Locale, CoreDictionary>> = {};
 
-const loaders: Record<Exclude<Locale, 'sr'>, () => Promise<Dictionary>> = {
+const loaders: Record<Locale, () => Promise<CoreDictionary>> = {
+  sr: () => import('./locales/sr').then((m) => m.sr),
   en: () => import('./locales/en').then((m) => m.en),
   hr: () => import('./locales/hr').then((m) => m.hr),
   bs: () => import('./locales/bs').then((m) => m.bs),
   de: () => import('./locales/de').then((m) => m.de),
 };
 
-export function getCachedDictionary(locale: Locale): Dictionary | undefined {
+export function getCachedDictionary(locale: Locale): CoreDictionary | undefined {
   return cache[locale];
 }
 
-export async function loadDictionary(locale: Locale): Promise<Dictionary> {
-  const existing = cache[locale];
-  if (existing) return existing;
-  const loaded = await loaders[locale as Exclude<Locale, 'sr'>]();
-  cache[locale] = loaded;
-  return loaded;
+export async function loadDictionary(locale: Locale): Promise<CoreDictionary> {
+  return (cache[locale] ??= await loaders[locale]());
 }
 
 export function detectLocaleFromPath(pathname: string): Locale {
@@ -27,5 +24,4 @@ export function detectLocaleFromPath(pathname: string): Locale {
   return isLocale(first) ? first : DEFAULT_LOCALE;
 }
 
-export { sr };
-export type { Dictionary };
+export type { CoreDictionary };

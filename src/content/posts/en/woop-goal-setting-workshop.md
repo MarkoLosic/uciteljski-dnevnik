@@ -2,7 +2,7 @@
 title: "A WOOP workshop: goals that pupils in grades 5 and 6 actually reach"
 date: "2026-12-22"
 excerpt: "A one-lesson workshop for grades 5 and 6: pupils pick a school wish, picture the outcome, name their obstacle and make an if–then plan, with adaptations for younger classes."
-category: "Resursi"
+category: "Radionice"
 ---
 
 The end of the first term is when children get their grades and promise themselves they will "study more from now on". The promise rarely lasts more than a week, because the child knows what they want, but not what they will do when the thing that always stops them shows up. This workshop teaches pupils in grades 5 and 6 a simple four-step method that turns a wish into a concrete plan.

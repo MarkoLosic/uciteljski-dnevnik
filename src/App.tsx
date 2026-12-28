@@ -6,18 +6,26 @@ import BlogList from './pages/BlogList';
 import NotFound from './pages/NotFound';
 import { LOCALES, localeInfo } from './i18n/config';
 import { LocaleProvider } from './i18n/LocaleContext';
+import { detectLocaleFromPath } from './i18n/clientDictionaries';
+import { preloadWorksheetTexts } from './i18n/useWorksheetLocale';
 import { localeBase } from './i18n/paths';
 import { LEKTIRE_SLUG, hasLektire } from './lektire/types';
 import { categoriesFor, WORKSHEET_CATEGORY_SLUGS } from './games/categories';
 
 // Članak (react-markdown), O meni, igre/radni listovi i Škole u svetu su zasebni chunk-ovi — ne usporavaju početnu i listu.
+// Tekst listova kreće zajedno sa kodom stranice, da se ne čeka jedno pa drugo.
+function withTexts<T>(page: Promise<T>): Promise<T> {
+  void preloadWorksheetTexts(detectLocaleFromPath(window.location.pathname));
+  return page;
+}
+
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const About = lazy(() => import('./pages/About'));
 const Games = lazy(() => import('./pages/Games'));
 const GamePlay = lazy(() => import('./pages/GamePlay'));
-const WorksheetsPage = lazy(() => import('./pages/WorksheetsPage'));
-const Worksheet = lazy(() => import('./pages/Worksheet'));
-const WorksheetCategoryPage = lazy(() => import('./pages/WorksheetCategoryPage'));
+const WorksheetsPage = lazy(() => withTexts(import('./pages/WorksheetsPage')));
+const Worksheet = lazy(() => withTexts(import('./pages/Worksheet')));
+const WorksheetCategoryPage = lazy(() => withTexts(import('./pages/WorksheetCategoryPage')));
 const World = lazy(() => import('./pages/World'));
 const Country = lazy(() => import('./pages/Country'));
 const Lektire = lazy(() => import('./pages/Lektire'));

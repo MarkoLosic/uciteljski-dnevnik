@@ -2,7 +2,7 @@
 title: "Elterngespräch zum Halbjahr: in 15 Minuten einen Schritt vereinbaren"
 date: "2026-12-12"
 excerpt: "Ein praktischer Leitfaden für Lehrkräfte der Klassen 1 bis 5: wie man ein Elterngespräch vorbereitet und so führt, dass es mit einer konkreten Vereinbarung endet und nicht nur mit Noten."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Das Ende des ersten Halbjahres ist die Zeit, in der Grundschullehrkräfte in kurzer Zeit mit fast allen Eltern ihrer Klasse sprechen. Diese Gespräche beschränken sich oft auf das Vorlesen von Noten und allgemeine Ratschläge wie „Es sollte mehr üben“. Dieser Leitfaden zeigt, wie Sie dieselbe Zeit so nutzen, dass die Eltern mit einer klaren Aufgabe nach Hause gehen, die sie dort umsetzen können.

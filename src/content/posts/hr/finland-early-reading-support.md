@@ -2,7 +2,7 @@
 title: "Mala skupina, dva sata tjedno: kako Finska rano pomaže djeci u čitanju"
 date: "2026-12-24"
 excerpt: "Finska povremena specijalna nastava pomaže djeci u 1. i 2. razredu čim se pojavi teškoća u čitanju, bez čekanja na dijagnozu. Što kažu istraživanja i što možemo primijeniti u razrednoj nastavi."
-category: "Resursi"
+category: "Primjeri iz svijeta"
 ---
 
 U svakom prvom razredu ima djece kojoj slova „ne sjedaju“ ni nakon nekoliko mjeseci. Ako se čeka kraj godine, dijagnoza ili „da sazri“, zaostatak raste, a s njim i strah od čitanja. Finska na taj problem odgovara jednostavnom, dobro istraženom praksom: kratkom, ciljanom pomoći u maloj skupini, odmah kad učitelj primijeti teškoću.

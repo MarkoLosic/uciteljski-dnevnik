@@ -2,7 +2,7 @@
 title: "Kako izgleda dobar rad? Kriterijumi uspjeha i samoprocjena u 3. i 4. razredu"
 date: "2026-12-26"
 excerpt: "Kako s učenicima 3. i 4. razreda na osnovu primjera napraviti kriterijume uspjeha, naučiti ih da sami provjere svoj rad i sve prilagoditi mlađima i starijima."
-category: "Resursi"
+category: "Metode rada"
 ---
 
 Mnoga djeca u razrednoj nastavi zaista se trude, ali ne znaju na šta da potroše trud: ukrašavaju naslov, prepisuju uredno, a propuste ono što je učitelju bilo najvažnije. Kriterijumi uspjeha, kratka lista onoga po čemu se prepoznaje dobro urađen zadatak, rješavaju taj problem samo ako ih djeca zaista razumiju. Ovaj vodič pokazuje kako to postići u 3. i 4. razredu, za nekoliko minuta po času.

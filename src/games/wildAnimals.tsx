@@ -3,7 +3,7 @@
 // U donjem desnom uglu svake slike je mali potpis autora i adresa sajta.
 import type { ReactNode, SVGProps } from 'react';
 import { siteConfig } from '../config/site';
-import type { Dictionary } from '../i18n/dictionaries';
+import type { Dictionary } from '../i18n/fullDictionary';
 
 type Labels = Dictionary['games']['worksheet']['labels'];
 
