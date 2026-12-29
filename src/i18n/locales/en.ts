@@ -690,8 +690,8 @@ export const en: CoreDictionary = {
     footerLink: 'Privacy',
     eyebrow: 'Your data',
     title: 'Privacy',
-    description: 'What data this site uses and what it does not: no accounts, no cookies, no tracking. What happens to a contact form message and what stays on your device.',
-    intro: 'You can use this site without an account and without giving any data. There are no cookies, ads or visitor tracking. This page explains what is processed anyway, and why.',
+    description: 'What data this site uses and what it does not: no accounts, no cookies, no ads. How visits are counted, what happens to a contact form message and what stays on your device.',
+    intro: 'You can use this site without an account and without giving any data. There are no cookies or ads. The site only counts how many times each page is opened. This page explains exactly what is processed, and why.',
     cta: 'Ask about your data',
     updated: (date: string) => `Last updated: ${date}`,
     sections: [
@@ -706,11 +706,23 @@ export const en: CoreDictionary = {
         ],
       },
       {
+        title: 'Counting visits',
+        text: 'To see which materials are useful, visits are counted by a service called Vercel Web Analytics:',
+        items: [
+          'It uses no cookies and does not follow you to other sites.',
+          'It counts which page was opened and when, which site you came from, your country, and the type of device, browser and system.',
+          'Your visit gets a temporary code that is deleted after 24 hours, so I cannot tell who you are or whether you have been here before.',
+          'What you type into search is not sent, and visits to the children’s games are not counted at all.',
+        ],
+      },
+      {
         title: 'What stays on your device',
         text: 'The site remembers some choices in your browser’s storage (localStorage). They are not sent to me:',
         items: [
           'light or dark theme, and the script (Latin or Cyrillic) in the lesson plans;',
           'lesson plans you marked with a star;',
+          'the curriculum you chose in the lesson plan library;',
+          'a lesson plan you write in the “Moja priprema” form, until you delete it;',
           'school name, teacher name and class, if you type them into a lesson plan header.',
           'To delete all of this, clear the data for this site in your browser.',
         ],

@@ -693,8 +693,8 @@ export const sr = {
     footerLink: 'Privatnost',
     eyebrow: 'Vaši podaci',
     title: 'Privatnost',
-    description: 'Koje podatke sajt koristi, a koje ne: bez naloga, kolačića i praćenja. Šta se dešava sa porukom iz kontakt forme i šta ostaje samo na vašem uređaju.',
-    intro: 'Sajt možete koristiti bez naloga i bez davanja podataka. Nema kolačića, reklama ni praćenja posjetilaca. Ovdje piše šta se ipak obrađuje, i zašto.',
+    description: 'Koje podatke sajt koristi, a koje ne: bez naloga, kolačića i reklama. Kako se broje posjete, šta se dešava sa porukom iz kontakt forme i šta ostaje samo na vašem uređaju.',
+    intro: 'Sajt možete koristiti bez naloga i bez davanja podataka. Nema kolačića ni reklama. Broji se samo koliko je puta koja stranica otvorena. Ovdje piše šta se tačno obrađuje, i zašto.',
     cta: 'Pitanje o podacima',
     updated: (date: string) => `Posljednja izmjena: ${date}`,
     sections: [
@@ -709,11 +709,23 @@ export const sr = {
         ],
       },
       {
+        title: 'Brojanje posjeta',
+        text: 'Da bih znao koji materijali su korisni, posjete broji servis Vercel Web Analytics:',
+        items: [
+          'Ne koristi kolačiće i ne prati vas na drugim sajtovima.',
+          'Broji se koja je stranica otvorena i kada, sa kog sajta ste došli, iz koje zemlje i kojom vrstom uređaja, pregledača i sistema.',
+          'Vaša posjeta dobija privremenu oznaku koja se briše poslije 24 sata, pa ne mogu znati ko ste ni da li ste već bili ovdje.',
+          'Ono što upišete u pretragu se ne šalje, a otvaranje igara za djecu se uopšte ne broji.',
+        ],
+      },
+      {
         title: 'Šta ostaje samo na vašem uređaju',
         text: 'Sajt neke izbore pamti u memoriji vašeg pregledača (localStorage). Ti podaci se ne šalju meni:',
         items: [
           'svijetla ili tamna tema i pismo (latinica ili ćirilica) u pripremama;',
           'pripreme koje ste označili zvjezdicom;',
+          'nastavni program koji ste izabrali u biblioteci priprema;',
+          'priprema koju pišete u obrascu „Moja priprema“, dok je ne obrišete;',
           'naziv škole, ime učitelja i odjeljenje, ako ih upišete u zaglavlje pripreme.',
           'Sve to brišete tako što u pregledaču obrišete podatke o ovom sajtu.',
         ],

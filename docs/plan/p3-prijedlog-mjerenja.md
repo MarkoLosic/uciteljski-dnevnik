@@ -1,12 +1,21 @@
 # P3 — prijedlog mjerenja posjeta
 
-Status: **čeka potvrdu.** Ništa od ovoga nije uključeno na sajtu.
+Status: **odobreno 29. 12. 2026.** Kod je spreman u grani `plan/faza-0-1` i počinje da radi tek kad se grana objavi.
+
+Redoslijed za vlasnika:
+
+1. Na Vercelu otvoriti projekat → **Analytics** → **Enable** (Web Analytics).
+2. Objaviti granu. Skripta se dodaje samo u produkcijskom buildu.
+3. Sutradan provjeriti da u Analytics ima posjeta, a da stranica igara među njima nema.
+4. U Search Console prijaviti sitemap (dio 1) i zapisati brojke za prvih 28 dana, kao početno stanje.
+
+Urađeno u kodu: stranica „Privatnost“ na pet jezika, skripta (`plugins/mjerenje.ts`), iz adrese se ne šalje pojam iz pretrage, a igre za djecu se ne broje.
 
 ## 1. Google Search Console (preporučeno, besplatno)
 
 Pokazuje koje riječi ljudi upisuju u Google prije nego što dođu na sajt, koje se stranice pojavljuju i koje imaju grešku. Na sajt se ne dodaje nikakav kod i ne prati se nijedan posjetilac.
 
-Šta uradi vlasnik naloga:
+Na sajtu već postoje dvije potvrde za Google (oznaka u `index.html`), pa je moguće da je nalog ranije povezan. Ako nije, šta uradi vlasnik naloga:
 
 1. U Search Console dodati svojstvo tipa **Domain**: `xn--uiteljskidnevnik-s7b.online`, bez `www` i `https`.
 2. TXT zapis koji Google prikaže upisati u DNS domena (polje Host ostaje prazno ili `@`).
