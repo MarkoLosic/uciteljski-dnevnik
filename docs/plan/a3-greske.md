@@ -8,7 +8,7 @@ Pregledano je svih 205 radnih listova (462 strane), 29. 12. 2026. Za svaki list 
 
 Spisak svih pregledanih listova je na dnu. Listovi kojih nema u tabelama ispod su bez nađene greške.
 
-Sve greške iz tabela su ispravljene u grani `plan/faza-0-1`. Adresa pripreme sa „linijeudesno“ je ostala ista, da stari linkovi rade.
+Sve greške iz tabela su ispravljene i objavljene 29. 12. 2026. Adresa pripreme sa „linijeudesno“ je ostala ista, da stari linkovi rade.
 
 ## Testovi (10)
 

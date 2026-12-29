@@ -103,7 +103,13 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
 │   ├── generisi-slike-clanaka.mjs # WebP verzije slika iz članaka: public/slike/clanci/ + dimenzije u src/lib/postImages.json (samo nove i zamijenjene; `-- --sve`; traži `cwebp`)
 │   ├── izvezi-pripreme.mjs    # spisak svih priprema → docs/plan/pripreme.csv (`npm run izvezi:pripreme`, posle izmjene podaci.js)
 │   └── indexnow.mjs           # šalje URL-ove iz dist/sitemap-*.xml na IndexNow API (Bing, ChatGPT Search, Copilot)
-├── docs/plan/                 # plan unapređenja: spisak grešaka (a3-greske.md), pripreme.csv, prijedlog mjerenja (nije dio sajta)
+├── docs/plan/                 # plan unapređenja: stanje faza, odluke i šta čeka (stanje.md — ažurirati poslije svake faze), spisak grešaka (a3-greske.md), pripreme.csv, prijedlog mjerenja (nije dio sajta)
+├── pripreme/                  # biblioteka priprema, bez Reacta (vidi 10.8)
+│   ├── index.html, app.js, stil.css, zaglavlje.js # biblioteka
+│   ├── stranica.js            # dugmad na stranici jedne pripreme
+│   ├── moja-priprema.js       # obrazac za vlastitu pripremu
+│   ├── podaci.js, admin.html  # izvor podataka i unos, samo lokalno (ne objavljuju se)
+│   └── zadaci/                # banka zadataka za 3 nivoa
 ├── vercel.json                # SPA rewrite: sve rute → index.html
 ├── api/
 │   └── contact.ts             # Vercel funkcija: kontakt forma → mejl preko Resend-a (sekcija 10.11)
