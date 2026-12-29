@@ -12,6 +12,9 @@ import vm from 'node:vm';
 import { siteConfig } from '../src/config/site';
 import { tekstIzHtml } from './lastmod';
 import { vezeCasa, type Veza } from './vezeListova';
+import { TEKST } from '../src/roditelji/tekst';
+import { TEME, temaZaPripremu } from '../src/roditelji/teme';
+import { RODITELJI_SLUG } from '../src/roditelji/types';
 
 export interface Priprema {
   id: number;
@@ -385,7 +388,15 @@ ${NIVOI.map(
     : '';
 
   const veze = vezeCasa(j);
+  const tema = temaZaPripremu(j.slug);
+  const zaRoditelje = tema
+    ? `      <section class="static-block">
+        <h2 class="static-title">Za roditelje</h2>
+        <p><a href="/${RODITELJI_SLUG}/${tema.slug}">${esc(tema.naslov)}</a>. ${esc(TEKST.uzListTekst)}</p>
+      </section>`
+    : '';
   const povezaniBlok = [
+    zaRoditelje,
     listaListova('Radni listovi za ovaj čas', veze.tema),
     listaListova(veze.tema.length > 0 ? 'Još uz ovaj predmet' : 'Uz ovaj predmet', veze.opste),
   ]
@@ -691,6 +702,10 @@ export function napraviStranicePriprema(dir: string): StranicaPripreme[] {
   const okvir = okvirIz(dir);
   const naslovPoCasu = naslovi(jedinice);
   const stranice: Stranica[] = [stranicaMojaPriprema()];
+  const slugovi = new Set(jedinice.map((j) => j.slug));
+  for (const p of TEME.flatMap((t) => t.pripreme)) {
+    for (const slug of [p.rs, p.fbih]) if (!slugovi.has(slug)) throw new Error(`roditelji: ne postoji priprema "${slug}"`);
+  }
 
   for (const r of RAZREDI) {
     const razred = jedinice.filter((j) => j.razred === r);

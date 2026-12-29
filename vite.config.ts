@@ -42,6 +42,10 @@ import { formatDate } from './src/lib/formatDate';
 import { POST_IMAGES, postImageFiles, postImageProps } from './src/lib/postImages';
 import { worksheetOgImage, worksheetPreview } from './src/games/thumbnails';
 import { LEKTIRE } from './src/lektire';
+import TemaTekst from './src/roditelji/TemaTekst';
+import { TEKST } from './src/roditelji/tekst';
+import { TEME, temeZaList } from './src/roditelji/teme';
+import { RODITELJI_LOCALES, RODITELJI_SLUG, VECERAS_SLUG, hasRoditelji, type Tema } from './src/roditelji/types';
 import { LEKTIRE_LOCALES, LEKTIRE_RAZREDI, LEKTIRE_SISTEMI, LEKTIRE_SLUG, type Djelo } from './src/lektire/types';
 import { worksheets } from './src/games/worksheets';
 import { answersFor, groupTitle } from './src/games/answers';
@@ -149,7 +153,7 @@ function readWorldSummaries(): Partial<Record<Locale, string>> {
   return summaries;
 }
 
-type PageKind = 'home' | 'blog' | 'about' | 'lektire' | 'copyright' | 'privacy' | 'contact' | 'games' | 'worksheets' | 'mathGenerator' | 'world';
+type PageKind = 'home' | 'blog' | 'about' | 'lektire' | 'parents' | 'parentsTonight' | 'copyright' | 'privacy' | 'contact' | 'games' | 'worksheets' | 'mathGenerator' | 'world';
 
 interface Page {
   path: string;
@@ -159,6 +163,7 @@ interface Page {
   article?: SourcePost;
   country?: SourceCountry;
   gameId?: GameId;
+  tema?: Tema;
   worksheetId?: WorksheetId;
   worksheetCategory?: WorksheetCategory;
   image?: { src: string; alt: string }; // og:image i Google Image Sitemap (jpg/png)
@@ -171,6 +176,8 @@ const gamesPath = (locale: Locale) => `${base(locale)}/${localeInfo[locale].game
 const worksheetsPath = (locale: Locale) => `${base(locale)}/${localeInfo[locale].worksheetSlug}`;
 const mathGeneratorPath = (locale: Locale) => `${worksheetsPath(locale)}/${localeInfo[locale].mathGeneratorSlug}`;
 const worldPath = (locale: Locale) => `${base(locale)}/${localeInfo[locale].worldSlug}`;
+
+const parentsPath = (locale: Locale) => `${base(locale)}/${RODITELJI_SLUG}`;
 
 const worksheetCategoryPath = (locale: Locale, category: WorksheetCategory) =>
   `${worksheetsPath(locale)}/${WORKSHEET_CATEGORY_SLUGS[locale][category]}`;
@@ -256,6 +263,9 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
       (l) => ({ path: `${base(l)}/${LEKTIRE_SLUG}`, meta: pageMeta.lektire(t(l)), kind: 'lektire', lastmod: LEKTIRE[l]?.checked }),
       LEKTIRE_LOCALES,
     ),
+    everywhere((l) => ({ path: parentsPath(l), meta: pageMeta.parents(), kind: 'parents' }), RODITELJI_LOCALES),
+    everywhere((l) => ({ path: `${parentsPath(l)}/${VECERAS_SLUG}`, meta: pageMeta.parentsTonight(), kind: 'parentsTonight' }), RODITELJI_LOCALES),
+    ...TEME.map((tema) => everywhere((l) => ({ path: `${parentsPath(l)}/${tema.slug}`, meta: pageMeta.parentTopic(tema), tema }), RODITELJI_LOCALES)),
   );
   // Škole u svetu: samo jezici koji imaju bar jednu zemlju.
   const worldLocales = LOCALES.filter((l) => countries.some((c) => c.locale === l));
@@ -542,7 +552,8 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
       .join('');
     const extraLinks = [
       `<a href="/pripreme">${escapeXml(`${h.entries.teacher.title}: ${h.ctaPripreme}`)}</a>`,
-      `<a href="${worksheetsPath(locale)}">${escapeXml(`${h.entries.parent.title}: ${h.ctaWorksheets}`)}</a>`,
+      `<a href="${worksheetsPath(locale)}">${escapeXml(hasRoditelji(locale) ? h.ctaWorksheets : `${h.entries.parent.title}: ${h.ctaWorksheets}`)}</a>`,
+      ...(hasRoditelji(locale) ? [`<a href="${parentsPath(locale)}">${escapeXml(`${h.entries.parent.title}: ${TEKST.naslov}`)}</a>`] : []),
       `<a href="${gamesPath(locale)}">${escapeXml(t.nav.games)}</a>`,
       `<a href="${base(locale)}/blog">${escapeXml(h.readBlog)}</a>`,
       ...(localeCountries.length > 0 ? [`<a href="${worldPath(locale)}">${escapeXml(t.nav.world)}</a>`] : []),
@@ -643,6 +654,10 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
           .join('')}</section>`
       : '';
     const lessons = hasSheetLessons(locale) ? ctx.sheetLessons[id] : undefined;
+    const temeUzList = hasRoditelji(locale) ? temeZaList(id) : [];
+    const temeHtml = temeUzList.length
+      ? `<section><h2>${escapeXml(TEKST.uzList)}</h2><ul>${temeUzList.map((x) => `<li><a href="${parentsPath(locale)}/${x.slug}">${escapeXml(x.naslov)}</a></li>`).join('')}</ul></section>`
+      : '';
     const lessonsHtml = lessons?.lessons.length
       ? `<section><h2>${escapeXml(ws.lessons.title)}</h2><p>${escapeXml(ws.lessons.text)}</p><ul>${lessons.lessons
           .map(
@@ -653,7 +668,7 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
       : '';
     const cats = categoriesOf(id, locale);
     const catsHtml = cats.length > 0 ? `<nav aria-label="${escapeXml(ws.categoriesTitle)}"><h2>${escapeXml(ws.categoriesTitle)}</h2><ul>${categoryLinks(locale, cats)}</ul></nav>` : '';
-    return `<div class="${wrap}"><p><a href="${worksheetsPath(locale)}">← ${escapeXml(ws.backToWorksheets)}</a></p><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(ws.eyebrow)} · ${escapeXml(ws.groups[group])}${about?.age ? ` · ${escapeXml(ws.ageLabel)}: ${escapeXml(about.age)}` : ''}</p><h1 class="${h1}">${escapeXml(sheet.title)}</h1><p class="${lead}">${escapeXml(sheet.text)}</p></header><article class="prose">${about ? `<section><h2>${escapeXml(ws.aboutTitle)}</h2><p>${escapeXml(about.text)}</p></section>` : ''}<p><img src="${escapeXml(worksheetOgImage(id))}" alt="${escapeXml(worksheetImageAlt(locale, id))}" loading="lazy" /></p><p>${escapeXml(ws.tip)}</p>${answersHtml}${guideHtml}${lessonsHtml}${catsHtml}${siblingsHtml}</article></div>`;
+    return `<div class="${wrap}"><p><a href="${worksheetsPath(locale)}">← ${escapeXml(ws.backToWorksheets)}</a></p><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(ws.eyebrow)} · ${escapeXml(ws.groups[group])}${about?.age ? ` · ${escapeXml(ws.ageLabel)}: ${escapeXml(about.age)}` : ''}</p><h1 class="${h1}">${escapeXml(sheet.title)}</h1><p class="${lead}">${escapeXml(sheet.text)}</p></header><article class="prose">${about ? `<section><h2>${escapeXml(ws.aboutTitle)}</h2><p>${escapeXml(about.text)}</p></section>` : ''}<p><img src="${escapeXml(worksheetOgImage(id))}" alt="${escapeXml(worksheetImageAlt(locale, id))}" loading="lazy" /></p><p>${escapeXml(ws.tip)}</p>${answersHtml}${guideHtml}${lessonsHtml}${temeHtml}${catsHtml}${siblingsHtml}</article></div>`;
   }
 
   if (page.kind === 'games') {
@@ -691,6 +706,29 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
       })
       .join('');
     return `<div class="${wrap}"><header class="mb-9 border-b border-line pb-8"><h1 class="${h1}">${escapeXml(p.title)}</h1><p class="${lead}">${escapeXml(p.intro)}</p><p class="${meta}">${escapeXml(p.updated(formatDate(siteConfig.privacyUpdated, locale)))}</p></header><article class="prose">${sections}<p><a href="${base(locale)}/${localeInfo[locale].contactSlug}">${escapeXml(p.cta)}</a></p></article></div>`;
+  }
+
+  const temeLista = (teme: readonly Tema[]) =>
+    `<ul>${teme.map((x) => `<li><a href="${parentsPath(locale)}/${x.slug}">${escapeXml(x.naslov)}</a> (${escapeXml(TEKST.razred(x.razred))}): ${escapeXml(x.uci)}</li>`).join('')}</ul>`;
+  if (page.kind === 'parents') {
+    return `<div class="${wrap}"><h1 class="${h1}">${escapeXml(TEKST.naslov)}</h1><p class="${lead}">${escapeXml(TEKST.uvod)}</p><article class="prose">${temeLista(TEME)}<p><a href="${parentsPath(locale)}/${VECERAS_SLUG}">${escapeXml(TEKST.veceras)}</a>: ${escapeXml(TEKST.vecerasTekst)}</p><p><a href="${worksheetsPath(locale)}">${escapeXml(TEKST.listoviLink)}</a></p></article></div>`;
+  }
+  if (page.kind === 'parentsTonight') {
+    const teme = TEME.map((x) => {
+      const v = x.veceras;
+      return `<h2><a href="${parentsPath(locale)}/${x.slug}">${escapeXml(x.kratko)}</a> (${escapeXml(TEKST.razred(x.razred))})</h2><p>${escapeXml(TEKST.pitajte)}: ${escapeXml(v.pitaj)}</p><p>${escapeXml(TEKST.pokazite)}: ${escapeXml(v.pokazi)}</p><p>${escapeXml(TEKST.reci)}: „${escapeXml(v.reci)}“</p><ol>${v.zadaci.map((z) => `<li>${escapeXml(z.tekst)}</li>`).join('')}</ol>`;
+    }).join('');
+    return `<div class="${wrap}"><h1 class="${h1}">${escapeXml(TEKST.veceras)}</h1><p class="${lead}">${escapeXml(TEKST.vecerasOpis)}</p><article class="prose">${teme}</article></div>`;
+  }
+  if (page.tema) {
+    const x = page.tema;
+    const tekst = renderToStaticMarkup(createElement(TemaTekst, { tema: x, tr: (s: string) => s }));
+    const listovi = x.listovi.map((id) => `<li><a href="${worksheetsPath(locale)}/${id}">${escapeXml(t.games.worksheet.sheets[id].title)}</a></li>`).join('');
+    const pripreme = x.pripreme
+      .map((p) => `<li>${escapeXml(p.naziv)}: <a href="/pripreme/${p.rs}">Republika Srpska</a>, <a href="/pripreme/${p.fbih}">Federacija BiH</a></li>`)
+      .join('');
+    const program = x.program.map((p) => `<li><a href="${escapeXml(p.url)}">${escapeXml(p.naziv)}</a></li>`).join('');
+    return `<div class="${wrap}"><p><a href="${parentsPath(locale)}">${escapeXml(TEKST.naslov)}</a></p><h1 class="${h1}">${escapeXml(x.naslov)}</h1><p class="${meta}">${escapeXml(`${TEKST.razred(x.razred)} · ${x.predmet}`)}</p><article class="prose">${tekst}<h2>${escapeXml(TEKST.dalje)}</h2><h3>${escapeXml(TEKST.daljeListovi)}</h3><ul>${listovi}</ul><h3>${escapeXml(TEKST.daljePripreme)}</h3><ul>${pripreme}</ul><h3>${escapeXml(TEKST.program)}</h3><ul>${program}</ul><h2>${escapeXml(TEKST.ostalo)}</h2>${temeLista(TEME.filter((o) => o !== x))}</article></div>`;
   }
 
   const lektire = page.kind === 'lektire' ? LEKTIRE[locale] : undefined;
@@ -756,6 +794,10 @@ function breadcrumbLd(locale: Locale, page: Page): unknown | null {
     crumbs.push([t.nav.blog, `${base(locale)}/blog`], [page.article.title, page.path]);
   } else if (page.country) {
     crumbs.push([t.nav.world, worldPath(locale)], [page.country.name, page.path]);
+  } else if (page.tema) {
+    crumbs.push([TEKST.naslov, parentsPath(locale)], [page.tema.kratko, page.path]);
+  } else if (page.kind === 'parentsTonight') {
+    crumbs.push([TEKST.naslov, parentsPath(locale)], [TEKST.veceras, page.path]);
   } else if (page.worksheetCategory) {
     crumbs.push([t.nav.worksheets, worksheetsPath(locale)], [categoryText(t.games.worksheet.categories, page.worksheetCategory).title, page.path]);
   } else if (page.kind === 'mathGenerator') {
@@ -857,6 +899,29 @@ function structuredData(locale: Locale, page: Page, url: string, ctx: RenderCont
       about: { '@type': 'Country', name: c.name },
       author: person(locale),
       citation: c.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })),
+    });
+    return items;
+  }
+
+  if (page.tema) {
+    const x = page.tema;
+    items.push({
+      '@context': 'https://schema.org',
+      '@type': 'LearningResource',
+      name: x.naslov,
+      description: x.opis,
+      url,
+      inLanguage,
+      learningResourceType: 'Guide',
+      educationalLevel: TEKST.razred(x.razred),
+      about: x.predmet,
+      teaches: x.kratko,
+      timeRequired: 'PT10M',
+      isAccessibleForFree: true,
+      license: licenseUrl,
+      audience: { '@type': 'EducationalAudience', educationalRole: 'parent' },
+      author: person(locale),
+      citation: x.program.map((p) => ({ '@type': 'CreativeWork', name: p.naziv, url: p.url })),
     });
     return items;
   }
@@ -983,7 +1048,7 @@ function structuredData(locale: Locale, page: Page, url: string, ctx: RenderCont
     return items;
   }
 
-  if (page.kind === 'worksheets' || page.kind === 'blog' || page.kind === 'games') {
+  if (page.kind === 'worksheets' || page.kind === 'parents' || page.kind === 'blog' || page.kind === 'games') {
     items.push({
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
@@ -1107,6 +1172,10 @@ function buildLlmsFiles(posts: SourcePost[], countries: SourceCountry[], jedinic
     '## Školske lektire (1–5. razred, RS i FBiH)',
     '',
     `- [Lektire za osnovnu školu od 1. do 5. razreda](${siteConfig.url}/lektire): Zvanični spiskovi lektira za Republiku Srpsku (RPZ) i Federaciju BiH (NPP KS), uz preporuke za čitanje i savjete za roditelje i učitelje.`,
+    '',
+    `## Za roditelje: ${TEKST.naslov}`,
+    '',
+    ...TEME.map((x) => `- [${x.naslov}](${siteConfig.url}${parentsPath('sr')}/${x.slug}): ${x.opis}`),
     '',
     '## Škole u svijetu — uporedna analiza razredne nastave (PISA 2025, TIMSS 2023, PIRLS 2021)',
     '',

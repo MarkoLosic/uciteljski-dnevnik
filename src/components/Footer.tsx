@@ -5,6 +5,8 @@ import { localeBase } from '../i18n/paths';
 import { hasPosts } from '../lib/posts';
 import { hasCountries } from '../lib/countries';
 import { hasLektire } from '../lektire/types';
+import { TEKST } from '../roditelji/tekst';
+import { hasRoditelji } from '../roditelji/types';
 import { FooterMark } from './Motion';
 
 const linkClass = 'focus-ring rounded py-2 transition-colors hover:text-accent';
@@ -37,6 +39,11 @@ export default function Footer() {
           {hasLektire(locale) && (
             <Link to={paths.lektire} className={linkClass}>
               {t.nav.lektire}
+            </Link>
+          )}
+          {hasRoditelji(locale) && (
+            <Link to={paths.parents} className={linkClass}>
+              {TEKST.meni}
             </Link>
           )}
           <Link to={paths.games} className={linkClass}>

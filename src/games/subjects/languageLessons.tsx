@@ -4,7 +4,7 @@
 import type { ReactNode } from 'react';
 import { Star } from 'lucide-react';
 import { Cell, Divider, GUIDE, INK, MUTED, Page, Pic, Rule, Rules, Task, TRACE_GRAY, Txt, W } from '../sheetParts';
-import { toCyrillic } from '../writingHandbook';
+import { toCyrillic } from '../../lib/cyrillic';
 
 export type Tr = (s: string) => string;
 export interface TrProps {

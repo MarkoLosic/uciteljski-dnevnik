@@ -187,6 +187,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── World.tsx          # Škole u svetu: kartice zemalja + tabela za poređenje
     │   ├── Country.tsx        # jedna zemlja: činjenice, tekst, izvori
     │   ├── Lektire.tsx        # lektire 1–5. razred (RS i FBiH) + preporuke i savjeti (sekcija 10.9)
+    │   ├── Parents.tsx, ParentTopic.tsx, ParentsTonight.tsx # „Objasni djetetu“: spisak tema, jedna tema, „Pomoć za večeras“ (sekcija 10.14)
     │   ├── Copyright.tsx      # Autorska prava: šta je dozvoljeno, šta nije, navođenje izvora (sekcija 10.10)
     │   ├── Privacy.tsx        # Privatnost (sekcija 10.13)
     │   ├── Contact.tsx        # Kontakt forma (sekcija 10.11)
@@ -213,6 +214,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── writingHandbook.tsx # priručnik „Kako nastaje priča“ za mlade pisce (15 strana, latinica i ćirilica)
     │   └── Balloons.tsx, ColorSort.tsx, ShapeMatch.tsx, Trace.tsx, ConnectDots.tsx,
     │       Maze.tsx, Memory.tsx, Pattern.tsx, Count.tsx, Sizes.tsx, Coloring.tsx, Letters.tsx
+    ├── roditelji/             # teme za roditelje (sekcija 10.14): types.ts, teme.ts (sadržaj), tekst.ts (natpisi), TemaTekst.tsx, usePismo.ts, PismoDugme.tsx
     ├── lektire/               # sadržaj stranice Lektire (sekcija 10.9)
     │   ├── types.ts           # tipovi, LEKTIRE_LOCALES (sr, bs), LEKTIRE_SLUG, hasLektire
     │   ├── spiskovi.ts        # RS_DJELA, FBIH_DJELA — djela iz nastavnih programa
@@ -231,6 +233,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── useUrlFilters.ts   # pretraga i filteri u adresi (blog, katalog listova)
     │   ├── postMeta/, countryMeta/ # meta podaci članaka i zemalja, po jeziku (vidi 6)
     │   ├── search.ts          # pretraga bez dijakritika, velikih slova i pisma (katalog listova)
+    │   ├── cyrillic.ts        # toCyrillic — latinica u ćirilicu
     │   ├── clipboard.ts       # copyText (Clipboard API + rezervna varijanta)
     │   ├── contact.ts         # teme, ograničenja i validacija kontakt forme (deli se sa api/contact.ts)
     │   ├── formatDate.ts      # formatiranje datuma (po jeziku)
@@ -519,6 +522,9 @@ Koristi `react-router-dom`:
 | `/radni-listovi/<tema>` | `<WorksheetCategoryPage />` | Tematska stranica (`WORKSHEET_CATEGORY_SLUGS`, npr. `bojanke-zivotinje`, `1-razred`; en `grade-1`, de `klasse-1`); 4. i 5. razred samo na sr, bs i hr |
 | `/skole-u-svetu` | `<World />` | Razredna nastava u svetu (sekcija 10.7) |
 | `/skole-u-svetu/:countryId` | `<Country />` | Jedna zemlja |
+| `/roditelji` | `<Parents />` | Za roditelje (samo sr i bs; sekcija 10.14) |
+| `/roditelji/pomoc-za-veceras` | `<ParentsTonight />` | Jedna tema za 10 minuta; `?tema=<slug>` bira temu |
+| `/roditelji/:temaSlug` | `<ParentTopic />` | Jedno objašnjenje; nepoznat slug → `<NotFound />` |
 | `/lektire` | `<Lektire />` | Lektire 1–5. razred (samo sr i bs: `/lektire`, `/bs/lektire`) |
 | `/kontakt` | `<Contact />` | Kontakt forma (en `/en/contact`, de `/de/kontakt`); `?tema=<id>` bira temu |
 | `/privatnost` | `<Privacy />` | Privatnost (en `/en/privacy`, de `/de/datenschutz`) |
@@ -851,6 +857,18 @@ Redosled sekcija (lično predstavljanje pa blog):
 
 - Tekst je u `t.privacy` (svih pet rječnika, `sections`), slug u `localeInfo[locale].privacySlug`, datum u `siteConfig.privacyUpdated`; statični HTML pravi `prerender` (`kind: 'privacy'`).
 - **Tekst mora odgovarati onome što sajt stvarno radi.** Novi servis, kolačić, `localStorage` ključ ili mjerenje posjeta → prvo promijeni ovu stranicu na svih pet jezika i datum.
+
+### 10.14. `src/roditelji/` — stranice za roditelje
+
+- Postoje samo na sr i bs (`RODITELJI_LOCALES`), sa istim tekstom, pa koristi samo riječi koje su ispravne u oba jezika. Natpisi su u `roditelji/tekst.ts`, ne u rječnicima. Na hr, en i de „Ja sam roditelj“ na početnoj vodi na katalog listova.
+- **Tema** (`TEME` u `teme.ts`) ima osam dijelova: šta dijete uči, provjeri šta zna, objasni za 5 minuta (uradi + reci), kako se radi u školi, česta greška, pet zadataka, kada stati, dalje. Uz to ide `veceras` sa tri zadatka. Build pada ako broj zadataka nije tačan ili ako povezana priprema ne postoji.
+- **Razred teme se upisuje samo iz službenog programa**, sa nazivom dokumenta i stranicom u `program`. Ako izvora nema, tema se ne objavljuje.
+- Pisati kao učitelj koji razgovara s roditeljem: kratko, konkretno, sa stvarima iz kuće. Bez poruka da dijete „kasni“ ili da je roditelj kriv, bez obećanja o ocjeni; za teškoće koje traju uputiti na učitelja. Bez imena djece, naloga i ocjena.
+- Tri smjera povezivanja nastaju iz `listovi` i `pripreme` u temi: tema vodi na listove i pripreme, radni list prikazuje `TEKST.uzList`, a stranica pripreme blok „Za roditelje“ (`pripremeStranice.ts`).
+- `TemaTekst.tsx` ne smije koristiti hookove: iscrtava ga i `vite.config.ts` za statični HTML.
+- Ćirilica nastaje preslovljavanjem (`usePismo`), a izbor je zajednički sa pripremama (`localStorage.pripreme_pismo`).
+- Štampa: `.stampa-roditelji` (`@page roditelji`), tema na dva lista (objašnjenje, pa zadaci sa rješenjima na dnu), „Pomoć za večeras“ na jednom. „Pomoć za večeras“ mora stati i na jedan ekran telefona (390 × 844).
+- Nova tema: unos u `TEME`; ruta, sitemap, statični HTML, JSON-LD i `llms.txt` nastaju sami. **Ostale teme se pišu tek poslije vlasnikovih komentara na prve tri.**
 
 ### 10.6. `NotFound.tsx`
 

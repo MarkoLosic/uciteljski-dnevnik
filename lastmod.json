@@ -1,7 +1,7 @@
 {
-  "/": ["d80899beeb68","2026-12-29"],
+  "/": ["8925ff852d28","2026-12-29"],
   "/blog": ["1b8e799b4b1b","2026-12-29"],
-  "/bs": ["02e84faae92e","2026-12-29"],
+  "/bs": ["e82529313976","2026-12-29"],
   "/bs/blog": ["8f827634130c","2026-12-29"],
   "/bs/igre": ["578916ffc80b","2026-12-29"],
   "/bs/igre/balloons": ["62cb7fc280b6","2026-12-29"],
@@ -233,6 +233,11 @@
   "/bs/radni-listovi/writingHandbookCyrillic": ["01c166c917ff","2026-12-01"],
   "/bs/radni-listovi/writingHandbookLatin": ["faae7ea665f6","2026-12-01"],
   "/bs/radni-listovi/za-predskolce": ["28f4c95282c8","2026-12-27"],
+  "/bs/roditelji": ["1f51a6517d5c","2026-12-29"],
+  "/bs/roditelji/dijeljenje-s-ostatkom": ["fc570d658d89","2026-12-29"],
+  "/bs/roditelji/pomoc-za-veceras": ["1e7aa0ef6108","2026-12-29"],
+  "/bs/roditelji/sastav-broja-do-10": ["953db202b46a","2026-12-29"],
+  "/bs/roditelji/sta-je-mnozenje": ["92913a681d17","2026-12-29"],
   "/bs/skole-u-svijetu": ["c59fa992c7d2","2026-11-24"],
   "/de": ["f9fbca81fdda","2026-12-29"],
   "/de/arbeitsblaetter": ["74c94bee033b","2026-12-29"],
@@ -2454,5 +2459,10 @@
   "/radni-listovi/writingHandbookCyrillic": ["01c166c917ff","2026-12-01"],
   "/radni-listovi/writingHandbookLatin": ["ef3ed8090fb6","2026-12-01"],
   "/radni-listovi/za-predskolce": ["73b2bce8ae68","2026-12-27"],
+  "/roditelji": ["1f51a6517d5c","2026-12-29"],
+  "/roditelji/dijeljenje-s-ostatkom": ["fc570d658d89","2026-12-29"],
+  "/roditelji/pomoc-za-veceras": ["1e7aa0ef6108","2026-12-29"],
+  "/roditelji/sastav-broja-do-10": ["953db202b46a","2026-12-29"],
+  "/roditelji/sta-je-mnozenje": ["92913a681d17","2026-12-29"],
   "/skole-u-svetu": ["07c2908335ee","2026-11-24"]
 }

@@ -9,6 +9,9 @@ import GeneratorPromo from '../components/GeneratorPromo';
 import SheetPaper from '../components/SheetPaper';
 import SheetAnswers, { AnswersPage } from '../components/SheetAnswers';
 import SheetLessons from '../components/SheetLessons';
+import { TEKST } from '../roditelji/tekst';
+import { temeZaList } from '../roditelji/teme';
+import { hasRoditelji } from '../roditelji/types';
 import { isWorksheetId, worksheetsFor, type WorksheetId } from '../games/ids';
 import { worksheets } from '../games/worksheets';
 import { answersFor } from '../games/answers';
@@ -47,6 +50,7 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
   const allowed = worksheetsFor(locale);
   const related = guide?.related.filter((rid) => rid !== id && allowed.includes(rid)) ?? [];
   const categories = categoriesOf(id, locale);
+  const teme = hasRoditelji(locale) ? temeZaList(id) : [];
   const ctx = { alphabet: ws.alphabet, colorNames: t.games.colorNames, labels: ws.labels, ws };
   const own = worksheets[id](ctx).map((content) => ({ content, title, text, eyebrow: ws.eyebrow }));
   const pack = WORKSHEET_PACKS[id];
@@ -182,6 +186,23 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
         </section>
       )}
       <SheetLessons key={id} id={id} />
+      {teme.length > 0 && (
+        <section className="card mt-6 p-5 sm:p-7 print:hidden" aria-labelledby="za-roditelje">
+          <h2 id="za-roditelje" className="section-title">
+            {TEKST.uzList}
+          </h2>
+          <p className="mt-2 text-[15.5px] text-muted">{TEKST.uzListTekst}</p>
+          <ul className="mt-3 grid gap-2">
+            {teme.map((tema) => (
+              <li key={tema.slug}>
+                <Link to={paths.parentTopic(tema.slug)} className="focus-ring rounded text-accent underline underline-offset-2">
+                  {tema.naslov}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

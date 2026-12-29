@@ -16,6 +16,7 @@ import Icon from '../components/Icon';
 import { useLocale } from '../i18n/LocaleContext';
 import { usePageMeta } from '../lib/usePageMeta';
 import { pageMeta } from '../lib/seo';
+import { hasRoditelji } from '../roditelji/types';
 import { siteConfig } from '../config/site';
 import { clamp01, useScrollFrame } from '../lib/motion';
 import { CountUp, MaskWords, Reveal, StackCards, Statue, WordLight, type StatueName } from '../components/Motion';
@@ -84,7 +85,7 @@ export default function Home() {
               <strong>{t.home.entries.teacher.title}</strong>
               <span>{t.home.entries.teacher.text}</span>
             </a>
-            <Link to={paths.worksheets} className="hero-entry focus-ring">
+            <Link to={hasRoditelji(locale) ? paths.parents : paths.worksheets} className="hero-entry focus-ring">
               <House aria-hidden="true" />
               <strong>{t.home.entries.parent.title}</strong>
               <span>{t.home.entries.parent.text}</span>

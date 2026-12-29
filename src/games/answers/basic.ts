@@ -6,7 +6,7 @@ import {
   MATCH_TIMES, MONTHS_TO_MATCH, MONTH_GAPS, NEIGHBORS, NEIGHBOUR_DAYS, NUMBER_TRAINS, PYRAMIDS_100, PYRAMIDS_20, READ_HOURS, READ_TIMES, SIZE_ROWS,
   SUBTRACTIONS, SYLLABLE_ROWS, houseParts, houseSeed, lineGaps, pyramidRows, solve, timeText,
 } from '../worksheets';
-import { toCyrillic } from '../writingHandbook';
+import { toCyrillic } from '../../lib/cyrillic';
 import type { AnswerSheet } from './types';
 
 const drills =

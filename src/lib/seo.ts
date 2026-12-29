@@ -3,6 +3,8 @@ import type { Dictionary } from '../i18n/fullDictionary';
 import type { CoreDictionary } from '../i18n/locales/sr';
 import type { GameId, WorksheetId } from '../games/ids';
 import { categoryText, type WorksheetCategory } from '../games/categories';
+import { TEKST } from '../roditelji/tekst';
+import type { Tema } from '../roditelji/types';
 import type { CountryFrontmatter } from '../types/country';
 
 // Deli se između stranica (usePageMeta) i vite.config.ts (statični HTML po ruti, RSS),
@@ -28,6 +30,9 @@ export const pageMeta = {
   }),
   world: (t: CoreDictionary): PageMetaText => ({ title: t.world.title, description: t.world.description }),
   lektire: (t: CoreDictionary): PageMetaText => ({ title: t.lektire.title, description: t.lektire.description }),
+  parents: (): PageMetaText => ({ title: `${TEKST.naslov}: gradivo za roditelje`, description: TEKST.opis }),
+  parentsTonight: (): PageMetaText => ({ title: `${TEKST.veceras}: 10 minuta vježbe sa djetetom`, description: TEKST.vecerasOpis }),
+  parentTopic: (tema: Tema): PageMetaText => ({ title: tema.naslov, description: tema.opis }),
   copyright: (t: CoreDictionary): PageMetaText => ({ title: t.copyright.title, description: t.copyright.description }),
   privacy: (t: CoreDictionary): PageMetaText => ({ title: t.privacy.title, description: t.privacy.description }),
   contact: (t: CoreDictionary): PageMetaText => ({ title: t.contact.title, description: t.contact.description }),

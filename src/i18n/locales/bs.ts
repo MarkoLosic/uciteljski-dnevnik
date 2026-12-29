@@ -115,7 +115,7 @@ export const bs: CoreDictionary = {
     entriesLabel: 'Izaberite ulaz',
     entries: {
       teacher: { title: 'Ja sam učitelj', text: 'Pripreme, radni listovi i Word' },
-      parent: { title: 'Ja sam roditelj', text: 'Listovi i bojanke za vježbu kod kuće' },
+      parent: { title: 'Ja sam roditelj', text: 'Kako objasniti gradivo i vježbati kod kuće' },
     },
     ctaPripreme: 'Biblioteka priprema (1.436)',
     ctaWorksheets: `Bojanke i radni listovi (${SHEETS})`,
@@ -713,7 +713,7 @@ export const bs: CoreDictionary = {
         title: 'Šta ostaje samo na vašem uređaju',
         text: 'Sajt neke izbore pamti u memoriji vašeg preglednika (localStorage). Ti podaci se ne šalju meni:',
         items: [
-          'svijetla ili tamna tema i pismo (latinica ili ćirilica) u pripremama;',
+          'svijetla ili tamna tema i pismo (latinica ili ćirilica) u pripremama i na stranicama za roditelje;',
           'pripreme koje ste označili zvjezdicom;',
           'nastavni program koji ste izabrali u biblioteci priprema;',
           'priprema koju pišete u obrascu „Moja priprema“, dok je ne obrišete;',

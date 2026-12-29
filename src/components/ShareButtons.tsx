@@ -6,10 +6,12 @@ import { copyText } from '../lib/clipboard';
 interface ShareButtonsProps {
   title: string;
   url: string;
+  /** Naslov iznad dugmadi; podrazumijevano „Podijeli članak“. */
+  heading?: string;
 }
 
 /** Obični linkovi za deljenje — bez skripti trećih strana i bez praćenja. */
-export default function ShareButtons({ title, url }: ShareButtonsProps) {
+export default function ShareButtons({ title, url, heading }: ShareButtonsProps) {
   const { t } = useLocale();
   const [copied, setCopied] = useState(false);
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
@@ -38,7 +40,7 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
   return (
     <section aria-labelledby="podeli-clanak" className="mt-14 border-t border-line pt-7">
       <h2 id="podeli-clanak" className="eyebrow mb-4">
-        {t.blog.share}
+        {heading ?? t.blog.share}
       </h2>
       <ul className="flex flex-wrap gap-2.5">
         {canShare && (

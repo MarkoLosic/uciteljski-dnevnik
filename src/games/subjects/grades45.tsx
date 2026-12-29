@@ -2,7 +2,7 @@
 // računaju rješenja (src/games/answers/grades45.ts).
 import type { ReactNode } from 'react';
 import { Cell, Grid, INK, MUTED, Page, Rule, Task, TRACE_GRAY, Txt } from '../sheetParts';
-import { toCyrillic } from '../writingHandbook';
+import { toCyrillic } from '../../lib/cyrillic';
 
 interface TrProps {
   tr: (s: string) => string;

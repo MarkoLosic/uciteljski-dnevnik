@@ -115,11 +115,11 @@ export const sr = {
     heroTitleHighlight: 'svakodnevni rad u školi',
     heroLead:
       'Svaki školski dan traži dobru pripremu, strpljenje i prilagođavanje svakom djetetu u učionici. Zato je „učiteljskidnevnik.online“ osmišljen kao praktična baza alata za učitelje: od 1.436 gotovih dnevnih priprema za čas, diferenciranih očekivanja za tri nivoa postignuća učenika i radnih listova za A4 štampu, do edukativnih igara i savjeta iz prakse koji štede sate administracije.',
-    // dva ulaza u heroju; roditeljski vodi na katalog listova dok nema stranice za roditelje
+    // dva ulaza u heroju; roditeljski vodi na „Objasni djetetu“, a na hr, en i de na katalog listova
     entriesLabel: 'Izaberite ulaz',
     entries: {
       teacher: { title: 'Ja sam učitelj', text: 'Pripreme, radni listovi i Word' },
-      parent: { title: 'Ja sam roditelj', text: 'Listovi i bojanke za vježbu kod kuće' },
+      parent: { title: 'Ja sam roditelj', text: 'Kako objasniti gradivo i vježbati kod kuće' },
     },
     ctaPripreme: 'Biblioteka priprema (1.436)',
     ctaWorksheets: `Bojanke i radni listovi (${SHEETS})`,
@@ -718,7 +718,7 @@ export const sr = {
         title: 'Šta ostaje samo na vašem uređaju',
         text: 'Sajt neke izbore pamti u memoriji vašeg pregledača (localStorage). Ti podaci se ne šalju meni:',
         items: [
-          'svijetla ili tamna tema i pismo (latinica ili ćirilica) u pripremama;',
+          'svijetla ili tamna tema i pismo (latinica ili ćirilica) u pripremama i na stranicama za roditelje;',
           'pripreme koje ste označili zvjezdicom;',
           'nastavni program koji ste izabrali u biblioteci priprema;',
           'priprema koju pišete u obrascu „Moja priprema“, dok je ne obrišete;',

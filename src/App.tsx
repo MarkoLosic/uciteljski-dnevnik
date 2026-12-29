@@ -10,6 +10,7 @@ import { detectLocaleFromPath } from './i18n/clientDictionaries';
 import { preloadWorksheetTexts } from './i18n/useWorksheetLocale';
 import { localeBase } from './i18n/paths';
 import { LEKTIRE_SLUG, hasLektire } from './lektire/types';
+import { RODITELJI_SLUG, VECERAS_SLUG, hasRoditelji } from './roditelji/types';
 import { categoriesFor, WORKSHEET_CATEGORY_SLUGS } from './games/categories';
 
 // Članak (react-markdown), O meni, igre/radni listovi i Škole u svetu su zasebni chunk-ovi — ne usporavaju početnu i listu.
@@ -30,6 +31,9 @@ const MathGenerator = lazy(() => withTexts(import('./pages/MathGenerator')));
 const World = lazy(() => import('./pages/World'));
 const Country = lazy(() => import('./pages/Country'));
 const Lektire = lazy(() => import('./pages/Lektire'));
+const Parents = lazy(() => import('./pages/Parents'));
+const ParentTopic = lazy(() => import('./pages/ParentTopic'));
+const ParentsTonight = lazy(() => import('./pages/ParentsTonight'));
 const Copyright = lazy(() => import('./pages/Copyright'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Contact = lazy(() => import('./pages/Contact'));
@@ -78,6 +82,13 @@ export default function App() {
           <Route path={localeInfo[locale].privacySlug} element={<Privacy />} />
           <Route path={localeInfo[locale].contactSlug} element={<Contact />} />
           {hasLektire(locale) && <Route path={LEKTIRE_SLUG} element={<Lektire />} />}
+          {hasRoditelji(locale) && (
+            <Route path={RODITELJI_SLUG}>
+              <Route index element={<Parents />} />
+              <Route path={VECERAS_SLUG} element={<ParentsTonight />} />
+              <Route path=":temaSlug" element={<ParentTopic />} />
+            </Route>
+          )}
           <Route path="*" element={<NotFound />} />
         </Route>
       ))}
