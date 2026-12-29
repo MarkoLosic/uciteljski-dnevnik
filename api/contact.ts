@@ -10,7 +10,7 @@ const TOPIC_LABELS: Record<ContactTopic, string> = {
   question: 'Pitanje',
   collaboration: 'Saradnja',
   copyright: 'Autorska prava / preuzet sadržaj',
-  bug: 'Greška na sajtu',
+  bug: 'Greška na sajtu ili u pripremi',
   other: 'Drugo',
 };
 
@@ -67,7 +67,7 @@ export async function POST(request: Request): Promise<Response> {
     `Mejl: ${email}`,
     `Tema: ${TOPIC_LABELS[data.topic]}`,
     `Jezik: ${data.locale || '-'}`,
-    `Stranica: ${data.page || '-'}`,
+    `Stranica: ${data.page.startsWith('/') ? origin + data.page : data.page || '-'}`,
     '',
     data.message.trim(),
     '',

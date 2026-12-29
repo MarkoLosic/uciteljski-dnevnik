@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "provjeri:zadatke": "node scripts/provjeri-zadatke.mjs",
     "provjeri:rjesenja": "node scripts/provjeri-rjesenja.mjs",
+    "izvezi:pripreme": "node scripts/izvezi-pripreme.mjs",
     "generisi:slicice": "node scripts/generisi-slicice.mjs",
     "generisi:slike": "node scripts/generisi-slike-clanaka.mjs",
     "generisi:og": "node scripts/generisi-og-listove.mjs",

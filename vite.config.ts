@@ -149,7 +149,7 @@ function readWorldSummaries(): Partial<Record<Locale, string>> {
   return summaries;
 }
 
-type PageKind = 'home' | 'blog' | 'about' | 'lektire' | 'copyright' | 'contact' | 'games' | 'worksheets' | 'mathGenerator' | 'world';
+type PageKind = 'home' | 'blog' | 'about' | 'lektire' | 'copyright' | 'privacy' | 'contact' | 'games' | 'worksheets' | 'mathGenerator' | 'world';
 
 interface Page {
   path: string;
@@ -200,6 +200,12 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
       meta: pageMeta.copyright(t(l)),
       kind: 'copyright',
       lastmod: siteConfig.copyrightUpdated,
+    })),
+    everywhere((l) => ({
+      path: `${base(l)}/${localeInfo[l].privacySlug}`,
+      meta: pageMeta.privacy(t(l)),
+      kind: 'privacy',
+      lastmod: siteConfig.privacyUpdated,
     })),
     everywhere((l) => ({ path: `${base(l)}/${localeInfo[l].contactSlug}`, meta: pageMeta.contact(t(l)), kind: 'contact' })),
     everywhere((l) => ({ path: gamesPath(l), meta: pageMeta.games(t(l)), kind: 'games' })),
@@ -674,6 +680,17 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
     const list = (items: readonly string[]) => `<ul>${items.map((i) => `<li>${escapeXml(i)}</li>`).join('')}</ul>`;
     const example = `${c.credit.source}: ${siteConfig.author.name}, ${siteConfig.name}, ${siteConfig.displayDomain}${worksheetsPath(locale)}`;
     return `<div class="${wrap}"><header class="mb-9 border-b border-line pb-8"><h1 class="${h1}">${escapeXml(c.title)}</h1><p class="${lead}">${escapeXml(c.intro)}</p><p class="${meta}">${escapeXml(c.updated(formatDate(siteConfig.copyrightUpdated, locale)))}</p></header><article class="prose"><h2>${escapeXml(c.owner.title)}</h2><p>${escapeXml(c.owner.text(siteConfig.author.name))}</p>${list(c.owner.items)}<h2>${escapeXml(c.allowed.title)}</h2><p>${escapeXml(c.allowed.text)}</p>${list(c.allowed.items)}<h2>${escapeXml(c.forbidden.title)}</h2><p>${escapeXml(c.forbidden.text)}</p>${list(c.forbidden.items)}<h2>${escapeXml(c.never.title)}</h2>${list(c.never.items)}<h2>${escapeXml(c.credit.title)}</h2><p>${escapeXml(c.credit.text)}</p><blockquote><p>${escapeXml(example)}</p></blockquote><h2>${escapeXml(c.others.title)}</h2>${list(c.others.items)}<h2>${escapeXml(c.report.title)}</h2><p>${escapeXml(c.report.text)}</p><h2>${escapeXml(c.permission.title)}</h2><p>${escapeXml(c.permission.text)}</p></article></div>`;
+  }
+
+  if (page.kind === 'privacy') {
+    const p = t.privacy;
+    const sections = p.sections
+      .map((s) => {
+        const items = s.items.length > 0 ? `<ul>${s.items.map((i) => `<li>${escapeXml(i)}</li>`).join('')}</ul>` : '';
+        return `<h2>${escapeXml(s.title)}</h2>${s.text ? `<p>${escapeXml(s.text)}</p>` : ''}${items}`;
+      })
+      .join('');
+    return `<div class="${wrap}"><header class="mb-9 border-b border-line pb-8"><h1 class="${h1}">${escapeXml(p.title)}</h1><p class="${lead}">${escapeXml(p.intro)}</p><p class="${meta}">${escapeXml(p.updated(formatDate(siteConfig.privacyUpdated, locale)))}</p></header><article class="prose">${sections}<p><a href="${base(locale)}/${localeInfo[locale].contactSlug}">${escapeXml(p.cta)}</a></p></article></div>`;
   }
 
   const lektire = page.kind === 'lektire' ? LEKTIRE[locale] : undefined;

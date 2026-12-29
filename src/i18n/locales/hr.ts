@@ -59,7 +59,7 @@ export const hr: CoreDictionary = {
   pripremePromo: {
     eyebrow: 'Za učitelje i nastavnike · 1.–5. razred (BiH)',
     title: 'Knjižnica dnevnih priprema za nastavu (1.436 priprema)',
-    desc: 'Cjelovita baza metodički razrađenih dnevnih priprema za cijelu školsku godinu od 1. do 5. razreda osnovne škole u Bosni i Hercegovini (ZJNPP FBiH i RPZ RS). Kopiranje za e-Dnevnik jednim klikom, A4 ispis, radni listići i Word (.docx) preuzimanje.',
+    desc: 'Dnevne pripreme za ključne nastavne jedinice od 1. do 5. razreda osnovne škole u Bosni i Hercegovini, posebno za Federaciju BiH (ZJNPP) i Republiku Srpsku (RPZ). Kopiranje za e-Dnevnik jednim klikom, A4 ispis, radni listići i Word (.docx) preuzimanje.',
     ctaAll: 'Otvori sve pripreme (1.436)',
     gradeLabel: (r: number) => `${r}. razred`,
   },
@@ -118,7 +118,7 @@ export const hr: CoreDictionary = {
       {
         value: '1.436',
         label: 'Dnevnih priprema (1.–5. razred)',
-        detail: 'Pokrivena cijela školska godina za svih 6 nastavnih predmeta (ZJNPP FBiH i RPZ RS).',
+        detail: 'Ključne nastavne jedinice iz 6 predmeta, posebno za FBiH (ZJNPP) i RS (RPZ).',
       },
       {
         value: '3 razine',
@@ -143,8 +143,8 @@ export const hr: CoreDictionary = {
     pillars: [
       {
         badge: 'Nastavni plan i program',
-        title: 'Dnevne pripreme za cijelu školsku godinu (1.–5. razred)',
-        text: 'Cjelovito razrađene nastavne jedinice za Materinski jezik, Matematiku, Prirodu i društvo / Moju okolinu, Likovnu kulturu, Glazbenu kulturu i Tjelesnu i zdravstvenu kulturu — s ciljem, ishodima te uvodnim, glavnim i završnim dijelom sata.',
+        title: 'Dnevne pripreme za ključne nastavne jedinice (1.–5. razred)',
+        text: 'Razrađene nastavne jedinice za Materinski jezik, Matematiku, Prirodu i društvo / Moju okolinu, Likovnu kulturu, Glazbenu kulturu i Tjelesnu i zdravstvenu kulturu — s ciljem, ishodima te uvodnim, glavnim i završnim dijelom sata.',
         linkText: 'Pretraži pripreme →',
         href: '/pripreme',
       },
@@ -187,7 +187,7 @@ export const hr: CoreDictionary = {
     gradesEyebrow: '02 — Baza po razredima',
     gradesTitle: 'Odaberite razred i odmah otvorite pripreme za nastavu',
     gradesIntro:
-      'Svaki razred obuhvaća cjelokupan godišnji fond sati za oba nastavna plana i programa u Bosni i Hercegovini (ZJNPP Federacije BiH i RPZ Republike Srpske).',
+      'Za svaki razred su pripreme za ključne nastavne jedinice, posebno za Federaciju BiH (ZJNPP) i Republiku Srpsku (RPZ). Broj sati u vašem godišnjem planu može biti veći.',
     gradesList: [
       {
         grade: 1,
@@ -685,6 +685,56 @@ export const hr: CoreDictionary = {
       cta: 'Pišite mi',
     },
   },
+  privacy: {
+    footerLink: 'Privatnost',
+    eyebrow: 'Vaši podaci',
+    title: 'Privatnost',
+    description: 'Koje podatke stranica koristi, a koje ne: bez računa, kolačića i praćenja. Što se događa s porukom iz kontaktnog obrasca i što ostaje samo na vašem uređaju.',
+    intro: 'Stranicu možete koristiti bez računa i bez davanja podataka. Nema kolačića, reklama ni praćenja posjetitelja. Ovdje piše što se ipak obrađuje, i zašto.',
+    cta: 'Pitanje o podacima',
+    updated: (date: string) => `Posljednja izmjena: ${date}`,
+    sections: [
+      {
+        title: 'Kontaktni obrazac',
+        text: '',
+        items: [
+          'Kada mi pišete, obrazac šalje ime, e-adresu, temu, poruku, jezik i adresu stranice na koju se poruka odnosi.',
+          'Podatke koristim samo da vam odgovorim ili ispravim pogrešku. Ne objavljujem ih, ne prodajem i ne šaljem reklame.',
+          'Poruka se ne sprema u bazu na stranici. U moj sandučić dostavlja je servis Resend.',
+          'Molim vas da u poruku ne upisujete imena, ocjene ni druge podatke o djeci.',
+        ],
+      },
+      {
+        title: 'Što ostaje samo na vašem uređaju',
+        text: 'Stranica neke izbore pamti u memoriji vašeg preglednika (localStorage). Ti se podaci ne šalju meni:',
+        items: [
+          'svijetla ili tamna tema i pismo (latinica ili ćirilica) u pripremama;',
+          'pripreme koje ste označili zvjezdicom;',
+          'naziv škole, ime učitelja i razredni odjel, ako ih upišete u zaglavlje pripreme.',
+          'Sve to brišete tako da u pregledniku obrišete podatke o ovoj stranici.',
+        ],
+      },
+      {
+        title: 'Servisi koji sudjeluju u radu stranice',
+        text: 'Kada otvorite stranicu, ovi servisi tehnički vide vašu IP adresu, jer bez nje ne mogu poslati sadržaj:',
+        items: [
+          'Vercel: na njemu se stranica nalazi;',
+          'Google Fonts: s njega se učitavaju slova;',
+          'unpkg i cdnjs: samo kada kliknete na preuzimanje pripreme u Wordu.',
+        ],
+      },
+      {
+        title: 'Djeca',
+        text: 'Igre i radni listovi ne traže ime, dob ni račun i ne pamte rezultate. Ime i datum na radnom listu dijete piše olovkom, na papiru.',
+        items: [],
+      },
+      {
+        title: 'Vaša prava',
+        text: 'Možete tražiti da vam kažem koje podatke iz prepiske imam, da ih ispravim ili izbrišem. Dovoljno je pisati mi preko kontaktnog obrasca. Ako smatrate da nešto nije u redu, možete se obratiti i tijelu za zaštitu osobnih podataka u svojoj državi.',
+        items: [],
+      },
+    ],
+  },
   contact: {
     eyebrow: 'Kontakt',
     title: 'Kontaktirajte me',
@@ -704,7 +754,7 @@ export const hr: CoreDictionary = {
       question: 'Pitanje',
       collaboration: 'Suradnja',
       copyright: 'Autorska prava ili preuzet sadržaj',
-      bug: 'Pogreška na stranici',
+      bug: 'Pogreška na stranici ili u pripremi',
       other: 'Ostalo',
     },
     errors: {
@@ -714,6 +764,8 @@ export const hr: CoreDictionary = {
       message: 'Poruka mora imati najmanje 10 znakova.',
     },
     privacy: 'Ime i e-adresu koristim samo da vam odgovorim. Ne objavljujem ih, ne dijelim ih i ne šaljem vam reklame.',
+    privacyLink: 'Više o privatnosti',
+    aboutPage: 'Poruka se odnosi na stranicu:',
     submit: 'Pošalji poruku',
     sending: 'Šaljem…',
     successTitle: 'Poruka je poslana',

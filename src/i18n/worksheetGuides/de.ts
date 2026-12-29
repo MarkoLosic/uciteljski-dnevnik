@@ -76,7 +76,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
   },
   coloringWinter: {
     learn:
-      'Kinder malen Winterspaß aus: einen Schlitten, der den Hang hinuntersaust, Mütze und Schal, Schneeflocken und einen fröhlichen Hund im Schnee. Sie sprechen darüber, was man bei Kälte anzieht und welche Spiele es nur im Winter gibt.',
+      'Kinder malen einen Schneemann mit Hut und Schal, einen Schlitten, Tannen und Schneeflocken aus. Sie sprechen darüber, was man bei Kälte anzieht und welche Spiele es nur im Winter gibt.',
     classroom:
       'Das Blatt passt in den Dezember und in die letzten Tage vor den Ferien. Lassen Sie die Kinder aufzählen, was sie bei Schnee anziehen. Wenn es schneit, betrachten Sie draußen Flocken auf einem dunklen Ärmel. Das Bild ist auch der erste Tag im Paket für die Winterferien. Zu Hause wählt Ihr Kind seine Kleidung selbst, und Sie prüfen nur Mütze, Schal und Handschuhe.',
     talk: [
@@ -104,12 +104,12 @@ export const worksheetGuidesDe: WorksheetGuides = {
   },
   coloringSafari: {
     learn:
-      'Kinder lernen Tiere der afrikanischen Savanne kennen: einen Löwen mit Mähne, eine Giraffe, einen Elefanten mit Rüssel und einen Affen im Baum. Sie erfahren, was Wildtiere von Bauernhoftieren unterscheidet.',
+      'Kinder lernen Tiere der afrikanischen Savanne kennen: einen Löwen mit Mähne, eine Giraffe und einen Affen im Baum. Sie erfahren, was Wildtiere von Bauernhoftieren unterscheidet.',
     classroom:
       'Zeigen Sie zuerst Afrika auf der Karte oder dem Globus. Fragen Sie, welche Körperteile nur diese Tiere haben: Mähne, Rüssel, sehr langer Hals. Legen Sie das Blatt danach neben das Bauernhofbild und lassen Sie die Tiere in zwei Gruppen sortieren. Ältere Kinder schreiben zu jedem Tier einen Satz. Zu Hause können Sie einen kurzen Tierfilm über die Savanne ansehen und die Tiere wiederfinden.',
     talk: [
       'Warum hat die Giraffe einen langen Hals?',
-      'Wo leben Löwen und Elefanten?',
+      'Wo leben Löwen und Giraffen?',
       'Was unterscheidet Wildtiere von Bauernhoftieren?',
     ],
     links:
@@ -244,7 +244,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
   },
   coloringSports: {
     learn:
-      'Kinder malen Bälle, ein Fahrrad, Turnschuhe und einen Pokal aus. Sie sprechen über Lieblingssportarten, über Bewegung als Teil eines gesunden Lebens und über faires Gewinnen und Verlieren.',
+      'Kinder malen ein Mädchen auf dem Fahrrad, einen Jungen mit Fußball, ein Springseil und einen Pokal aus. Sie sprechen über Lieblingssportarten, über Bewegung als Teil eines gesunden Lebens und über faires Gewinnen und Verlieren.',
     classroom:
       'Das Blatt passt nach dem Sportunterricht oder als Einstieg in ein Gesundheitsthema. Die Kinder sagen, welchen Sport sie treiben oder ausprobieren möchten. Sprechen Sie über Fairness und darüber, wie man der anderen Mannschaft gratuliert. Ältere Kinder befragen die Klasse und zeichnen ein Diagramm der Lieblingssportarten. Zu Hause wählen Sie gemeinsam eine Aktivität fürs Wochenende.',
     talk: [
@@ -258,7 +258,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
   },
   coloringMusic: {
     learn:
-      'Kinder lernen Gitarre, Klavier, Schlagzeug und Geige kennen, dazu schwebende Noten. Sie benennen die Instrumente, zeigen, wie man sie spielt, und lernen, sie am Klang zu unterscheiden.',
+      'Kinder lernen Gitarre, Klavier und Trommel kennen, dazu schwebende Noten. Sie benennen die Instrumente, zeigen, wie man sie spielt, und lernen, sie am Klang zu unterscheiden.',
     classroom:
       'Spielen Sie von jedem Instrument eine kurze Aufnahme vor, lassen Sie raten und das Spielen pantomimisch zeigen. Das Blatt passt zum Musikunterricht und zur Vorbereitung einer Aufführung. Wer ein Instrument spielt, bringt es vielleicht mit. Zu Hause entstehen Instrumente aus Alltagsdingen: Der Topf wird zur Trommel, eine Schachtel mit Gummibändern zur Gitarre.',
     talk: [
@@ -272,7 +272,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
   },
   coloringBakery: {
     learn:
-      'Eine Torte mit Kerzen, Donuts mit Streuseln, Cupcakes und Eis machen das Blatt zum Festtagsbild. Kinder wählen eigene Farben, lernen Wörter für Süßes und üben beim Zählen der Kerzen und Verzierungen.',
+      'Eine Torte mit Kerzen, ein Donut mit Streuseln und ein Cupcake machen das Blatt zum Festtagsbild. Kinder wählen eigene Farben, lernen Wörter für Süßes und üben beim Zählen der Kerzen und Verzierungen.',
     classroom:
       'Heben Sie das Blatt für Geburtstage auf: Das Geburtstagskind bekommt eines, die anderen malen ihres als Glückwunsch aus. Fragen Sie, wie viele Kerzen auf die nächste Torte kommen. Zusammen mit dem Blatt über gesundes Essen lässt sich besprechen, wann wir Süßes essen. Zu Hause darf Ihr Kind beim Backen helfen: abmessen, Eier zählen und verzieren.',
     talk: [
@@ -1071,7 +1071,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
   },
   mathFractions: {
     learn:
-      'Kinder lernen Brüche kennen, indem sie Teile von Figuren ausmalen: Hälften, Drittel, Viertel und Achtel. Sie schreiben Brüche auf und vergleichen solche mit gleichem Nenner. Dabei verstehen sie, dass ein Bruch gleich große Teile meint.',
+      'Kinder lernen Brüche kennen, indem sie Teile von Figuren ausmalen: Hälften, Drittel, Viertel und Sechstel. Sie schreiben Brüche auf und vergleichen solche mit gleichem Nenner. Dabei verstehen sie, dass ein Bruch gleich große Teile meint.',
     classroom:
       'Teilen Sie zuerst einen Apfel, einen Pfannkuchen oder ein Blatt Papier in Hälften und Viertel und fragen Sie, welches Stück größer ist. Auf dem Blatt wird erst ausgemalt, dann geschrieben. Beim Vergleichen zählen die gefärbten Teile, nicht nur die Zahlen: 3/8 ist weniger als 5/8, weil weniger von derselben Figur gefärbt ist. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt.',
     talk: [
@@ -1533,7 +1533,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
   },
   testGrade2: {
     learn:
-      'Kinder zeigen, wie sicher sie bis 100 rechnen, mit und ohne Zehnerübergang, ob sie Wortarten und Satzarten erkennen und Grundwissen über die Natur haben. Stufe III verlangt Aufgaben in zwei Schritten und einen kurzen Text.',
+      'Kinder zeigen, wie sicher sie bis 100 rechnen, mit und ohne Zehnerübergang, ob sie Nomen und Satzarten erkennen und Nutz- und Wildtiere sowie die Himmelsrichtungen kennen. Stufe III verlangt eine Aufgabe in zwei Schritten und das Verbessern eines Satzes.',
     classroom:
       'Nutzen Sie den Test am Ende eines Themas oder Halbjahres. Erklären Sie vorher, dass die Stufen schwerer werden und nicht alle fertig werden müssen. Lesen Sie langsamen Lesern die Anweisungen vor. Bilden Sie danach Übungsgruppen nach erreichter Stufe. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Die Zahlenaufgaben funktionieren in jeder Sprache, der Sprachteil richtet sich an Lernende des Serbischen, Bosnischen oder Kroatischen.',
     talk: [
@@ -1561,7 +1561,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
   },
   testGrade4: {
     learn:
-      'Der Test zeigt, wie sicher Kinder bei mehrstelligen Zahlen, schriftlichem Malnehmen und Teilen, Umfang und Fläche, Subjekt und Prädikat, menschlichem Körper und Ökosystemen sind. Stufe III zeigt, wer Wissen anwendet und nicht nur wiedererkennt.',
+      'Der Test zeigt, wie sicher Kinder bei mehrstelligen Zahlen, schriftlichem Malnehmen und Teilen, Umfang und Fläche, Subjekt und Prädikat, den Organen des Menschen und der Fotosynthese sind. Stufe III zeigt, wer Wissen anwendet und nicht nur wiedererkennt.',
     classroom:
       'Geben Sie der ganzen Klasse dasselbe Blatt und genug Zeit, denn schriftliches Teilen braucht Konzentration. Lesen Sie die Anweisungen der Stufe III vor. Nach der Rückgabe findet und verbessert jedes Kind einen eigenen Fehler. Die Ergebnisse helfen bei der Planung von Förder- und Fordergruppen. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Zahlen- und Geometrieaufgaben lassen sich leicht in jeder Sprache nutzen.',
     talk: [
@@ -1589,13 +1589,13 @@ export const worksheetGuidesDe: WorksheetGuides = {
   },
   testMathOperations: {
     learn:
-      'Kinder zeigen, wie sicher sie addieren und subtrahieren: auf Stufe I bis 20, auf Stufe II bis 100 mit Klammern und unbekannter Zahl, auf Stufe III mit einer längeren Sachaufgabe und einem magischen Quadrat, bei dem man probieren und prüfen muss.',
+      'Kinder zeigen, wie sicher sie addieren und subtrahieren: auf Stufe I bis 20, auf Stufe II bis 100 mit Klammern und unbekannter Zahl, auf Stufe III mit einer längeren Sachaufgabe und einem Rätsel zu drei aufeinanderfolgenden Zahlen, bei dem man probieren und prüfen muss.',
     classroom:
-      'Nutzen Sie den Rest der Stunde, um die Lösungen gemeinsam durchzugehen. Das magische Quadrat ist auch eine gute Herausforderung für alle: Wer es löst, erklärt den Gedankengang. Das Blatt kann Hausaufgabe vor einer Klassenarbeit sein. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Die meisten Aufgaben sind reine Rechnungen, die Sachaufgabe lesen Sie übersetzt vor.',
+      'Nutzen Sie den Rest der Stunde, um die Lösungen gemeinsam durchzugehen. Das Zahlenrätsel ist auch eine gute Herausforderung für alle: Wer es löst, erklärt den Gedankengang. Das Blatt kann Hausaufgabe vor einer Klassenarbeit sein. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Die meisten Aufgaben sind reine Rechnungen, die Sachaufgabe lesen Sie übersetzt vor.',
     talk: [
       'Was rechnest du zuerst, wenn Klammern dastehen?',
       'Wie hast du die unbekannte Zahl gefunden?',
-      'Wie hast du das magische Quadrat gelöst?',
+      'Wie hast du die drei aufeinanderfolgenden Zahlen gefunden?',
     ],
     links:
       'Mathematik, 1.–2. Klasse: Plus und Minus bis 20 und 100.',
@@ -1631,7 +1631,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
   },
   testReadingComprehension: {
     learn:
-      'Anhand einer kurzen Fabel über eine fleißige Biene und eine sorglose Ameise zeigt der Test, wie viel ein Kind versteht: Figuren und Ort auf Stufe I, Reihenfolge und Ursachen auf Stufe II, die Lehre und eine eigene Meinung auf Stufe III.',
+      'Anhand einer kurzen Fabel über eine fleißige Biene und eine sorglose Ameise zeigt der Test, wie viel ein Kind versteht: Figuren, Jahreszeit und Fakten auf Stufe I, Reihenfolge und Ursachen auf Stufe II, die Lehre und eine eigene Meinung auf Stufe III.',
     classroom:
       'Die Kinder lesen die Fabel zweimal still, bevor sie antworten. Geht es Ihnen nur um das Verstehen, lesen Sie sie langsamen Lesern vor. Sprechen Sie danach über die Lehre: Sind alle einverstanden, und warum? Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Auch die Fabel selbst ist serbisch, das Blatt eignet sich also für Kinder, die Serbisch, Bosnisch oder Kroatisch lernen.',
     talk: [

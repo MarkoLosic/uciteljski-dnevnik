@@ -58,7 +58,7 @@ export const de: CoreDictionary = {
   pripremePromo: {
     eyebrow: 'Für Grundschullehrkräfte · 1.–5. Klasse (BiH)',
     title: 'Bibliothek täglicher Unterrichtsvorbereitungen (1.436 Pläne)',
-    desc: 'Vollständige Sammlung methodisch ausgearbeiteter Unterrichtsentwürfe für das gesamte Schuljahr der Klassen 1 bis 5 in Bosnien und Herzegowina (RPZ RS & ZJNPP FBiH) — inklusive 1-Klick-Kopie für e-Dnevnik, A4-Druck, Arbeitsblättern und Word-Download (.docx).',
+    desc: 'Unterrichtsentwürfe für zentrale Unterrichtseinheiten der Klassen 1 bis 5 in Bosnien und Herzegowina, getrennt für die Republika Srpska (RPZ) und die Föderation BiH (ZJNPP) — inklusive 1-Klick-Kopie für e-Dnevnik, A4-Druck, Arbeitsblättern und Word-Download (.docx).',
     ctaAll: 'Alle 1.436 Unterrichtspläne öffnen',
     gradeLabel: (r: number) => `${r}. Klasse`,
   },
@@ -117,7 +117,7 @@ export const de: CoreDictionary = {
       {
         value: '1.436',
         label: 'Tägliche Unterrichtspläne (Kl. 1–5)',
-        detail: 'Deckt das gesamte Schuljahr in allen 6 Grundschulfächern ab (RPZ RS & ZJNPP FBiH).',
+        detail: 'Zentrale Unterrichtseinheiten in 6 Fächern, getrennt für RS (RPZ) und FBiH (ZJNPP).',
       },
       {
         value: '3 Niveaus',
@@ -142,8 +142,8 @@ export const de: CoreDictionary = {
     pillars: [
       {
         badge: 'Lehrplan & Struktur',
-        title: 'Tägliche Unterrichtsentwürfe für das ganze Schuljahr (1.–5. Klasse)',
-        text: 'Vollständig ausgearbeitete Unterrichtseinheiten für Muttersprache, Mathematik, Sachunterricht, Kunst, Musik und Sport — mit Stundenziel, Lernresultaten sowie Einstieg, Hauptteil und Schluss.',
+        title: 'Unterrichtsentwürfe für zentrale Unterrichtseinheiten (1.–5. Klasse)',
+        text: 'Ausgearbeitete Unterrichtseinheiten für Muttersprache, Mathematik, Sachunterricht, Kunst, Musik und Sport — mit Stundenziel, Lernresultaten sowie Einstieg, Hauptteil und Schluss.',
         linkText: 'Unterrichtspläne durchsuchen →',
         href: '/pripreme',
       },
@@ -186,7 +186,7 @@ export const de: CoreDictionary = {
     gradesEyebrow: '02 — Nach Klassenstufe',
     gradesTitle: 'Klassenstufe wählen und direkt zu den Unterrichtsplänen springen',
     gradesIntro:
-      'Jede Klassenstufe umfasst das gesamte Jahresstundenvolumen für beide Lehrpläne in Bosnien und Herzegowina (RPZ RS und ZJNPP FBiH).',
+      'Für jede Klasse gibt es Entwürfe für zentrale Unterrichtseinheiten, getrennt für die Republika Srpska (RPZ) und die Föderation BiH (ZJNPP). Ihr Jahresplan kann mehr Stunden enthalten.',
     gradesList: [
       {
         grade: 1,
@@ -688,6 +688,56 @@ export const de: CoreDictionary = {
       cta: 'Schreiben Sie mir',
     },
   },
+  privacy: {
+    footerLink: 'Datenschutz',
+    eyebrow: 'Ihre Daten',
+    title: 'Datenschutz',
+    description: 'Welche Daten diese Seite nutzt und welche nicht: kein Konto, keine Cookies, kein Tracking. Was mit einer Nachricht geschieht und was auf Ihrem Gerät bleibt.',
+    intro: 'Sie können diese Seite ohne Konto und ohne Angabe von Daten nutzen. Es gibt keine Cookies, keine Werbung und kein Tracking. Hier steht, was trotzdem verarbeitet wird und warum.',
+    cta: 'Frage zu Ihren Daten',
+    updated: (date: string) => `Letzte Änderung: ${date}`,
+    sections: [
+      {
+        title: 'Kontaktformular',
+        text: '',
+        items: [
+          'Wenn Sie mir schreiben, sendet das Formular Name, E-Mail-Adresse, Thema, Nachricht, Sprache und die Adresse der Seite, um die es geht.',
+          'Ich nutze diese Daten nur, um Ihnen zu antworten oder einen Fehler zu beheben. Ich veröffentliche und verkaufe sie nicht und verschicke keine Werbung.',
+          'Die Nachricht wird nicht in einer Datenbank der Seite gespeichert. Der Dienst Resend stellt sie in mein Postfach zu.',
+          'Bitte schreiben Sie keine Namen, Noten oder andere Angaben über Kinder in die Nachricht.',
+        ],
+      },
+      {
+        title: 'Was nur auf Ihrem Gerät bleibt',
+        text: 'Die Seite merkt sich einige Einstellungen im Speicher Ihres Browsers (localStorage). Sie werden nicht an mich gesendet:',
+        items: [
+          'helles oder dunkles Design und die Schrift (Lateinisch oder Kyrillisch) in den Unterrichtsentwürfen;',
+          'Entwürfe, die Sie mit einem Stern markiert haben;',
+          'Name der Schule, der Lehrkraft und der Klasse, falls Sie sie in den Kopf eines Entwurfs eintragen.',
+          'Sie löschen alles, indem Sie im Browser die Daten dieser Seite löschen.',
+        ],
+      },
+      {
+        title: 'Dienste, die am Betrieb der Seite beteiligt sind',
+        text: 'Wenn Sie eine Seite öffnen, sehen diese Dienste technisch bedingt Ihre IP-Adresse, weil sie sonst keine Inhalte senden könnten:',
+        items: [
+          'Vercel: dort liegt die Seite;',
+          'Google Fonts: von dort werden die Schriften geladen;',
+          'unpkg und cdnjs: nur wenn Sie einen Entwurf als Word-Datei herunterladen.',
+        ],
+      },
+      {
+        title: 'Kinder',
+        text: 'Spiele und Arbeitsblätter fragen weder nach Name oder Alter noch nach einem Konto und speichern keine Ergebnisse. Name und Datum schreibt das Kind mit dem Stift auf das Papier.',
+        items: [],
+      },
+      {
+        title: 'Ihre Rechte',
+        text: 'Sie können mich fragen, welche Daten ich aus unserem Schriftwechsel habe, und sie berichtigen oder löschen lassen. Schreiben Sie mir einfach über das Kontaktformular. Wenn Sie meinen, dass etwas nicht stimmt, können Sie sich auch an die Datenschutzbehörde Ihres Landes wenden.',
+        items: [],
+      },
+    ],
+  },
   contact: {
     eyebrow: 'Kontakt',
     title: 'Kontakt aufnehmen',
@@ -707,7 +757,7 @@ export const de: CoreDictionary = {
       question: 'Frage',
       collaboration: 'Zusammenarbeit',
       copyright: 'Urheberrecht oder übernommene Inhalte',
-      bug: 'Fehler auf der Website',
+      bug: 'Fehler auf der Seite oder in einem Entwurf',
       other: 'Sonstiges',
     },
     errors: {
@@ -717,6 +767,8 @@ export const de: CoreDictionary = {
       message: 'Die Nachricht muss mindestens 10 Zeichen lang sein.',
     },
     privacy: 'Ihren Namen und Ihre E-Mail-Adresse verwende ich nur, um Ihnen zu antworten. Ich veröffentliche sie nicht, gebe sie nicht weiter und schicke Ihnen keine Werbung.',
+    privacyLink: 'Mehr zum Datenschutz',
+    aboutPage: 'Die Nachricht betrifft die Seite:',
     submit: 'Nachricht senden',
     sending: 'Wird gesendet…',
     successTitle: 'Nachricht gesendet',

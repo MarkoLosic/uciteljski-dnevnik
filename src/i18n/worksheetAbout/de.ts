@@ -4,27 +4,27 @@ export const worksheetAboutDe: WorksheetAbout = {
   // Differenzierte Tests
   testGrade1: {
     age: '1. Klasse',
-    text: 'Ein Test in drei Lernstufen: Jedes Kind bearbeitet Aufgaben passend zu seinem Lernstand, und die Lehrkraft erkennt sofort, wer die Grundlagen sicher beherrscht und wer bereit für mehr ist. Abgedeckt werden Zahlen, Buchstaben und Anlaute, Plus und Minus bis 20 sowie erste Sätze. Ideal zur Lernstandskontrolle am Halbjahresende oder zum Wiederholen zu Hause.',
+    text: 'Ein Test in drei Lernstufen: Jedes Kind bearbeitet Aufgaben passend zu seinem Lernstand, und die Lehrkraft erkennt sofort, wer die Grundlagen sicher beherrscht und wer bereit für mehr ist. Abgedeckt werden Rechnen bis 20, Anfangsbuchstaben und Silben, belebte Natur, Jahreszeiten und das Bilden eines Satzes. Ideal zur Lernstandskontrolle am Halbjahresende oder zum Wiederholen zu Hause.',
   },
   testGrade2: {
     age: '2. Klasse',
-    text: 'Differenzierte Lernkontrolle für die 2. Klasse: Rechnen bis 100 ohne und mit Zehnerübergang, Wortarten, Satzarten und Jahreszeiten. Die ganze Klasse erhält dasselbe Arbeitsblatt, und jedes Kind löst die Stufe, die es gut bewältigen kann. Geeignet als Klassenarbeit, zur Wiederholung am Schuljahresende oder zum Üben zu Hause.',
+    text: 'Differenzierte Lernkontrolle für die 2. Klasse: Rechnen bis 100 ohne und mit Zehnerübergang, Nomen, Satzarten, Großschreibung, Nutz- und Wildtiere und Himmelsrichtungen. Die ganze Klasse erhält dasselbe Arbeitsblatt, und jedes Kind löst die Stufe, die es gut bewältigen kann. Geeignet als Klassenarbeit, zur Wiederholung am Schuljahresende oder zum Üben zu Hause.',
   },
   testGrade3: {
     age: '3. Klasse',
-    text: 'Lernkontrolle für die 3. Klasse in drei Lernstufen: Einmaleins und Division, Klammerausdrücke, Nomen, Verben und Adjektive sowie räumliche Orientierung und Ortsplan. Stufe I prüft die Grundlagen, während Stufe III Sachaufgaben mit unbekanntem Faktor verlangt. Gut einsetzbar als Lernzielkontrolle oder zur gezielten Wiederholung.',
+    text: 'Lernkontrolle für die 3. Klasse in drei Lernstufen: Einmaleins und Division, Klammerausdrücke, Verben, Geschlecht und Zahl der Nomen, Landschaftsformen, Gewässer und Orientierung in der Natur. Stufe I prüft die Grundlagen, Stufe III verlangt eine Gleichung, eine Sachaufgabe in zwei Schritten und eine Erklärung in eigenen Worten. Gut einsetzbar als Lernzielkontrolle oder zur gezielten Wiederholung.',
   },
   testGrade4: {
     age: '4. Klasse',
-    text: 'Differenzierter Test für die 4. Klasse: mehrstellige Zahlen, schriftliche Multiplikation und Division, Rechtschreibung, Subjekt und Prädikat sowie der Mensch und Ökosysteme. Durch den Aufbau in drei Lernstufen zeigt sich schnell, wer zusätzliche Förderung braucht und wer größere Herausforderungen meistert.',
+    text: 'Differenzierter Test für die 4. Klasse: mehrstellige Zahlen, schriftliche Multiplikation und Division, Umfang und Fläche des Rechtecks, Subjekt und Prädikat, Organe des Menschen, Fotosynthese und die Lehre einer Fabel. Durch den Aufbau in drei Lernstufen zeigt sich schnell, wer zusätzliche Förderung braucht und wer größere Herausforderungen meistert.',
   },
   testGrade5: {
     age: '5. Klasse',
-    text: 'Lernkontrolle für die 5. Klasse auf drei Niveaus: Brüche, Winkel und Geometrieaufgaben, Wortarten und Satzglieder, Fälle, sprachliche Bilder sowie Arbeit mit der Landkarte. Ideal zur abschließenden Wiederholung und zum sicheren Übergang in die weiterführenden Klassen.',
+    text: 'Lernkontrolle für die 5. Klasse auf drei Niveaus: Brüche und Dezimalzahlen, Winkel, Fälle, Satzglieder, sprachliche Bilder, Kartenmaßstab und Aufbau der Erde. Ideal zur abschließenden Wiederholung und zum sicheren Übergang in die weiterführenden Klassen.',
   },
   testMathOperations: {
     age: '1.–2. Klasse',
-    text: 'Differenzierte Mathe-Probe zu Addition und Subtraktion in drei Lernstufen: vom Grundrechnen bis 20 über Aufgaben bis 100 mit Klammern und Platzhaltern bis zur mehrschrittigen Sachaufgabe und einem magischen Quadrat. Einsetzbar als Lernzielkontrolle, Hausaufgabe oder Wiederholung.',
+    text: 'Differenzierte Mathe-Probe zu Addition und Subtraktion in drei Lernstufen: vom Grundrechnen bis 20 über Aufgaben bis 100 mit Klammern und Platzhaltern bis zur mehrschrittigen Sachaufgabe und einem Rätsel zu drei aufeinanderfolgenden Zahlen. Einsetzbar als Lernzielkontrolle, Hausaufgabe oder Wiederholung.',
   },
   testLanguageGrammar: {
     age: '2.–3. Klasse',
@@ -32,15 +32,15 @@ export const worksheetAboutDe: WorksheetAbout = {
   },
   testNatureSociety: {
     age: '1.–3. Klasse',
-    text: 'Differenzierter Test für den Sachunterricht: Pflanzenteile, Lebensräume und Nutzen von Haustieren und Nutztieren, Jahreszeiten, Nahrungskette sowie Schutz von Wasser und Wald. Auf der dritten Stufe erklären die Kinder Zusammenhänge in eigenen Worten und zeigen so echtes Verständnis statt bloßem Auswendiglernen.',
+    text: 'Differenzierter Test für den Sachunterricht: Pflanzenteile, Lebensräume und Nutzen von Haustieren und Nutztieren, Jahreszeiten, Nahrungskette sowie Schutz von Wasser und Natur vor Plastik. Auf der dritten Stufe erklären die Kinder Zusammenhänge in eigenen Worten und zeigen so echtes Verständnis statt bloßem Auswendiglernen.',
   },
   testReadingComprehension: {
     age: '2.–4. Klasse',
-    text: 'Test zum Leseverständnis rund um eine kurze Fabel: Hauptfiguren und Handlungsort, Reihenfolge und Ursachen der Ereignisse sowie Botschaft der Fabel und eigene Meinung. So wird deutlich, ob ein Kind nur flüssig liest oder das Gelesene auch wirklich versteht.',
+    text: 'Test zum Leseverständnis rund um eine kurze Fabel: Hauptfiguren und Fakten aus der Geschichte, Reihenfolge und Ursachen der Ereignisse sowie Botschaft der Fabel und eigene Meinung. So wird deutlich, ob ein Kind nur flüssig liest oder das Gelesene auch wirklich versteht.',
   },
   testMultiplicationDivision: {
     age: '2.–3. Klasse',
-    text: 'Lernkontrolle zu Multiplikation und Division in drei Lernstufen: kleines Einmaleins bis 5, Einmaleins bis 10 mit Punkt-vor-Strich-Rechnung und Zahlenvergleich sowie Gleichungen mit Platzhaltern und eine Sachaufgabe. Ideal als Probe nach der Einführung des Einmaleins.',
+    text: 'Lernkontrolle zu Multiplikation und Division in drei Lernstufen: Grundaufgaben des Einmaleins, dann Punkt-vor-Strich-Rechnung, Zahlenvergleich und unbekannte Zahl sowie eine Sachaufgabe in zwei Schritten und eine Logikaufgabe. Ideal als Probe nach der Einführung des Einmaleins.',
   },
 
   // Handbücher und Übungshefte
@@ -164,7 +164,7 @@ export const worksheetAboutDe: WorksheetAbout = {
   },
   coloringWinter: {
     age: '3–7 Jahre',
-    text: 'Winter-Ausmalbild mit Schlittenfahrt, Schneeflocken, warmer Mütze und Schal. Schön für die Advents- und Winterzeit, die Ferien und Gespräche über passende Kleidung bei Kälte.',
+    text: 'Winter-Ausmalbild mit Schneemann, Schlitten, Tannen und Schneeflocken. Schön für die Advents- und Winterzeit, die Ferien und Gespräche über passende Kleidung bei Kälte.',
   },
   coloringAnimals: {
     age: '3–6 Jahre',
@@ -172,7 +172,7 @@ export const worksheetAboutDe: WorksheetAbout = {
   },
   coloringSafari: {
     age: '4–7 Jahre',
-    text: 'Wilde Tiere der afrikanischen Savanne: Löwe, Giraffe, Elefant und Affe. Ein schöner Einstieg in Gespräche darüber, worin sich Wildtiere von Haustieren unterscheiden und in welchen Lebensräumen sie wohnen.',
+    text: 'Wilde Tiere der afrikanischen Savanne: Löwe, Giraffe und Affe. Ein schöner Einstieg in Gespräche darüber, worin sich Wildtiere von Haustieren unterscheiden und in welchen Lebensräumen sie wohnen.',
   },
   coloringPets: {
     age: '3–6 Jahre',
@@ -212,15 +212,15 @@ export const worksheetAboutDe: WorksheetAbout = {
   },
   coloringSports: {
     age: '4–7 Jahre',
-    text: 'Bälle, Fahrrad, Turnschuhe und ein Siegerpokal. Schön zum Thema Bewegung und Gesundheit oder als ruhiger Ausklang nach dem Sportunterricht.',
+    text: 'Fußball, Radfahren, ein Springseil und ein Siegerpokal. Schön zum Thema Bewegung und Gesundheit oder als ruhiger Ausklang nach dem Sportunterricht.',
   },
   coloringMusic: {
     age: '4–7 Jahre',
-    text: 'Gitarre, Klavier, Schlagzeug, Geige und Musiknoten. Eine kreative Ergänzung für den Musikunterricht: Kinder benennen die Instrumente und zeigen, wie sie gespielt werden.',
+    text: 'Gitarre, Klavier, Trommel und Musiknoten. Eine kreative Ergänzung für den Musikunterricht: Kinder benennen die Instrumente und zeigen, wie sie gespielt werden.',
   },
   coloringBakery: {
     age: '3–7 Jahre',
-    text: 'Geburtstagstorte mit Kerzen, Donuts, Muffins und Eis. Ein fröhliches Ausmalbild für Geburtstage und kleine Feste im Kindergarten oder in der Grundschulklasse.',
+    text: 'Geburtstagstorte mit Kerzen, Donut und Cupcake mit Kirsche. Ein fröhliches Ausmalbild für Geburtstage und kleine Feste im Kindergarten oder in der Grundschulklasse.',
   },
   coloringLatin: {
     age: '5–7 Jahre, 1. Klasse',

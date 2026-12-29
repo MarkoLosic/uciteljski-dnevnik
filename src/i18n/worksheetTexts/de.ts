@@ -325,27 +325,27 @@ export const worksheetTextsDe: WorksheetTexts = {
   sheets: {
     testGrade1: {
       title: 'Differenzierter Test für 1. Klasse (3 Stufen)',
-      text: 'Probe für die 1. Klasse: Stufe I (Zahlen bis 10, Buchstaben- und Lauterkennung), Stufe II (Addition/Subtraktion bis 20, Silben und Wörter), Stufe III (Textaufgabe und Satzbau).',
+      text: 'Probe für die 1. Klasse: Stufe I (Rechnen bis 10, Anfangsbuchstabe, belebte Natur), Stufe II (Addition und Subtraktion bis 20, Wörter in Silben trennen, Jahreszeiten), Stufe III (Textaufgabe und einen Satz aus Wörtern bilden).',
     },
     testGrade2: {
       title: 'Differenzierter Test für 2. Klasse (3 Stufen)',
-      text: 'Probe für die 2. Klasse: Stufe I (Rechnen bis 100 ohne Zehnerübergang, Nomen & Sätze), Stufe II (mit Zehnerübergang, Wortarten), Stufe III (zweischrittige Textaufgaben und Kurzbeschreibung).',
+      text: 'Probe für die 2. Klasse: Stufe I (Rechnen bis 100 ohne Zehnerübergang, Nomen, Nutz- und Wildtiere), Stufe II (mit Zehnerübergang, Satzarten, Himmelsrichtungen), Stufe III (Textaufgabe in zwei Schritten und einen Satz verbessern).',
     },
     testGrade3: {
       title: 'Differenzierter Test für 3. Klasse (3 Stufen)',
-      text: 'Probe für die 3. Klasse: Stufe I (Einmaleins und Division, Nomen & Verben), Stufe II (Klammerausdrücke, Adjektive, Himmelsrichtungen), Stufe III (Gleichungen mit Unbekannter & Ortsplan).',
+      text: 'Probe für die 3. Klasse: Stufe I (Einmaleins und Division, Verben, Landschaftsformen), Stufe II (Klammerausdrücke, Geschlecht und Zahl der Nomen, fließende und stehende Gewässer), Stufe III (Gleichung, Textaufgabe und Orientierung in der Natur).',
     },
     testGrade4: {
       title: 'Differenzierter Test für 4. Klasse (3 Stufen)',
-      text: 'Probe für die 4. Klasse: Stufe I (Mehrstellige Zahlen, Rechtschreibung & Zeichensetzung), Stufe II (Schriftliche Multiplikation/Division, Subjekt & Prädikat, Organe), Stufe III (Fläche/Umfang, Textanalyse & Ökosysteme).',
+      text: 'Probe für die 4. Klasse: Stufe I (mehrstellige Zahlen, Subjekt und Prädikat, Organe), Stufe II (schriftliche Multiplikation und Division, Umfang und Fläche des Rechtecks, Fotosynthese), Stufe III (Fläche und Preis eines Fußbodens, Lehre einer Fabel).',
     },
     testGrade5: {
       title: 'Differenzierter Test für 5. Klasse (3 Stufen)',
-      text: 'Probe für die 5. Klasse: Stufe I (Einfache Brüche, Wortarten & Fälle), Stufe II (Bruchrechnung, Satzglieder, Landkarte), Stufe III (Winkel & Geometrieaufgaben, Stilmittel & Textinterpretation).',
+      text: 'Probe für die 5. Klasse: Stufe I (gleichnamige Brüche, Fälle, Kartenmaßstab), Stufe II (Brüche und Dezimalzahlen, Satzglieder, Aufbau der Erde), Stufe III (Winkel berechnen, Stilmittel und eine kurze Meinung).',
     },
     testMathOperations: {
       title: 'Differenzierter Test: Addition & Subtraktion (3 Stufen)',
-      text: 'Differenzierte Mathematik-Probe: Stufe I (Grundrechnen bis 20), Stufe II (Rechnen bis 100 mit Klammern und Variable x), Stufe III (mehrschrittige Textaufgabe und magisches Quadrat).',
+      text: 'Differenzierte Mathematik-Probe: Stufe I (Grundrechnen bis 20), Stufe II (Rechnen bis 100 mit Klammern und Variable x), Stufe III (mehrschrittige Textaufgabe und ein Rätsel zu drei aufeinanderfolgenden Zahlen).',
     },
     testLanguageGrammar: {
       title: 'Differenzierter Test: Sprache & Grammatik (3 Stufen)',
@@ -353,16 +353,16 @@ export const worksheetTextsDe: WorksheetTexts = {
     },
     testNatureSociety: {
       title: 'Differenzierter Test: Sachunterricht & Natur (3 Stufen)',
-      text: 'Differenzierter Naturtest: Stufe I (Pflanzenteile und Lebensräume), Stufe II (Nutztiere und Jahreszeiten), Stufe III (Nahrungskette und Umweltschutz).',
+      text: 'Differenzierter Naturtest: Stufe I (Lebensräume, unbelebte Natur und Pflanzenteile), Stufe II (Nutz- und Wildtiere, Bewegung der Erde und Jahreszeiten), Stufe III (Nahrungskette und Wasser sparen und Plastikmüll vermeiden).',
     },
     testReadingComprehension: {
       title: 'Differenzierter Test: Leseverständnis (3 Stufen)',
-      text: 'Differenzierter Lesetest: Stufe I (Hauptfiguren und Handlungsort), Stufe II (chronologische Reihenfolge), Stufe III (Botschaft der Fabel und eigene Meinung).',
+      text: 'Differenzierter Lesetest: Stufe I (Hauptfiguren, Jahreszeit und Fakten aus der Geschichte), Stufe II (chronologische Reihenfolge), Stufe III (Botschaft der Fabel und eigene Meinung).',
     },
     ...subjectSheets,
     testMultiplicationDivision: {
       title: 'Differenzierter Test: Multiplikation & Division (3 Stufen)',
-      text: 'Differenzierter Rechentest: Stufe I (Einmaleins bis 5), Stufe II (Einmaleins bis 10 und Punkt-vor-Strich), Stufe III (Gleichungen und Textaufgabe).',
+      text: 'Differenzierter Rechentest: Stufe I (Grundaufgaben und wiederholte Addition), Stufe II (Punkt-vor-Strich, Vergleiche und unbekannte Zahl), Stufe III (Textaufgabe in zwei Schritten und Logikaufgabe).',
     },
     coloringClassroom: {
       title: 'Ausmalbild: Mein Klassenzimmer & Schule',
@@ -386,7 +386,7 @@ export const worksheetTextsDe: WorksheetTexts = {
     },
     coloringWinter: {
       title: 'Ausmalbild: Winterfreuden & Schlittenfahren',
-      text: 'Male fröhliche Winterspiele im Schnee: Kinder auf dem Schlitten, warme Mützen und Schals, Schneeflocken und einen Hund.',
+      text: 'Male einen Schneemann mit Hut und Schal, einen Schlitten im Schnee, Tannen und Schneeflocken aus.',
     },
     coloringAnimals: {
       title: 'Ausmalbild: Tiere auf dem Bauernhof',
@@ -394,7 +394,7 @@ export const worksheetTextsDe: WorksheetTexts = {
     },
     coloringSafari: {
       title: 'Ausmalbild: Safari & wilde Tiere',
-      text: 'Entdecke die afrikanische Savanne: Löwenjunges mit Mähne, hohe Giraffe, kleiner Elefant und ein Äffchen auf dem Baum.',
+      text: 'Entdecke die afrikanische Savanne: Löwenjunges mit Mähne, hohe Giraffe, ein Äffchen auf dem Baum und die afrikanische Sonne.',
     },
     coloringPets: {
       title: 'Ausmalbild: Liebe Haustiere',
@@ -434,15 +434,15 @@ export const worksheetTextsDe: WorksheetTexts = {
     },
     coloringSports: {
       title: 'Ausmalbild: Sport & Bewegung für Kinder',
-      text: 'Male sportliche Aktivitäten aus: Fußball, Basketball, Kinderfahrrad, Laufschuhe und einen glänzenden Siegerpokal.',
+      text: 'Male einen Sporttag im Park aus: ein Mädchen auf dem Fahrrad, einen Jungen, der aufs Tor schießt, ein Springseil und einen Siegerpokal.',
     },
     coloringMusic: {
       title: 'Ausmalbild: Musikorchester & Instrumente',
-      text: 'Bringe Musik in Farben: akustische Gitarre, Klaviertasten, Trommeln, Violine und schwebende Noten in der Luft.',
+      text: 'Bringe Musik in Farben: akustische Gitarre, Klaviertasten, Trommel und schwebende Noten in der Luft.',
     },
     coloringBakery: {
       title: 'Ausmalbild: Süße Bäckerei & Leckereien',
-      text: 'Male köstliche Backwaren aus: festliche Geburtstagstorte mit Kerzen, glasierte Donuts, Muffins und leckeres Eis.',
+      text: 'Male köstliche Backwaren aus: eine Geburtstagstorte mit Kerzen, einen Donut mit Streuseln und einen Cupcake mit Kirsche.',
     },
     coloringLatin: {
       title: 'Buchstaben-Ausmalbuch — Lateinisch',
@@ -686,7 +686,7 @@ export const worksheetTextsDe: WorksheetTexts = {
     },
     mathFractions: {
       title: 'Mathe: Brüche & Teile des Ganzen',
-      text: 'Brüche spielerisch lernen: Hälften (1/2), Drittel (1/3), Viertel (1/4) und Achtel (1/8) an geometrischen Formen ausmalen, Brüche notieren und vergleichen.',
+      text: 'Brüche spielerisch lernen: Hälften (1/2), Drittel (1/3), Viertel (1/4) und Sechstel (1/6) an geometrischen Formen ausmalen, Brüche notieren und vergleichen.',
     },
     mathGeometry: {
       title: 'Mathe: Geometrische Formen & Körper',
@@ -702,7 +702,7 @@ export const worksheetTextsDe: WorksheetTexts = {
     },
     mathRomanNumerals: {
       title: 'Mathe: Römische Zahlen (I–XX)',
-      text: 'Römische Ziffern meistern: arabische und römische Zahlen verbinden, Daten schreiben und einfache Rechenaufgaben mit römischen Zahlen lösen.',
+      text: 'Römische Ziffern meistern: arabische und römische Zahlen verbinden, Zahlen römisch schreiben und einfache Rechenaufgaben mit römischen Zahlen lösen.',
     },
     mathMultiplicationGrid: {
       title: 'Mathe: Multiplikation & Punktegitter',

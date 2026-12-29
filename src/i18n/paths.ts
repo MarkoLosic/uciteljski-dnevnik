@@ -28,6 +28,7 @@ export function pathsFor(locale: Locale) {
     lektire: `${base}/${LEKTIRE_SLUG}`,
     copyright: `${base}/${localeInfo[locale].copyrightSlug}`,
     contact: `${base}/${localeInfo[locale].contactSlug}`,
+    privacy: `${base}/${localeInfo[locale].privacySlug}`,
   };
 }
 
@@ -45,6 +46,7 @@ export function switchLocalePath(pathname: string, from: Locale, to: Locale): st
   if (rest === `/${localeInfo[from].aboutSlug}`) return target.about;
   if (rest === `/${localeInfo[from].copyrightSlug}`) return target.copyright;
   if (rest === `/${localeInfo[from].contactSlug}`) return target.contact;
+  if (rest === `/${localeInfo[from].privacySlug}`) return target.privacy;
 
   const worksheetSlug = localeInfo[from].worksheetSlug;
   if (rest === `/${worksheetSlug}` || rest === '/bojanke') return target.worksheets;
@@ -97,6 +99,7 @@ export function alternatePathForLocale(pathname: string, from: Locale, to: Local
   if (rest === `/${localeInfo[from].aboutSlug}`) return target.about;
   if (rest === `/${localeInfo[from].copyrightSlug}`) return target.copyright;
   if (rest === `/${localeInfo[from].contactSlug}`) return target.contact;
+  if (rest === `/${localeInfo[from].privacySlug}`) return target.privacy;
 
   const worksheetSlug = localeInfo[from].worksheetSlug;
   if (rest === `/${worksheetSlug}` || rest === '/bojanke') return target.worksheets;

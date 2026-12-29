@@ -23,6 +23,11 @@ export interface ContactPayload {
   elapsedMs: number;
 }
 
+// Adresa stranice iz linka „Prijavi grešku“ (/kontakt?tema=bug&stranica=/pripreme/…). Prihvata samo putanju na ovom sajtu.
+export function internalPage(value: string | null): string {
+  return value !== null && value.length <= 250 && /^\/(?!\/)[\w./-]*$/.test(value) ? value : '';
+}
+
 export type ContactField = 'name' | 'email' | 'topic' | 'message';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

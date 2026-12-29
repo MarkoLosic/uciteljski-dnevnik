@@ -325,27 +325,27 @@ export const worksheetTextsEn: WorksheetTexts = {
   sheets: {
     testGrade1: {
       title: 'Differentiated Test for Grade 1 (3 Levels)',
-      text: 'Grade 1 evaluation: Level I (numbers to 10, letter & sound recognition), Level II (addition/subtraction to 20, syllables & words), Level III (word problem & sentence construction).',
+      text: 'Grade 1 evaluation: Level I (math within 10, first letter of a word, living nature), Level II (addition and subtraction to 20, splitting words into syllables, seasons), Level III (word problem and building a sentence from given words).',
     },
     testGrade2: {
       title: 'Differentiated Test for Grade 2 (3 Levels)',
-      text: 'Grade 2 evaluation: Level I (math to 100 without regrouping, nouns & sentences), Level II (addition/subtraction with regrouping, parts of speech), Level III (two-step problems & short creative prompt).',
+      text: 'Grade 2 evaluation: Level I (math to 100 without regrouping, nouns, farm and wild animals), Level II (regrouping, sentence types, compass directions), Level III (two-step word problem and correcting a sentence).',
     },
     testGrade3: {
       title: 'Differentiated Test for Grade 3 (3 Levels)',
-      text: 'Grade 3 evaluation: Level I (multiplication & division table, nouns & verbs), Level II (parentheses expressions, adjectives, map directions), Level III (equations with unknown factor & community map).',
+      text: 'Grade 3 evaluation: Level I (multiplication and division facts, verbs, landforms), Level II (expressions with parentheses, gender and number of nouns, flowing and still waters), Level III (an equation, a word problem and finding directions in nature).',
     },
     testGrade4: {
       title: 'Differentiated Test for Grade 4 (3 Levels)',
-      text: 'Grade 4 evaluation: Level I (multi-digit numbers, spelling & punctuation), Level II (long multiplication & division, subject & predicate, human biology), Level III (geometry area/perimeter, text analysis & ecosystems).',
+      text: 'Grade 4 evaluation: Level I (multi-digit numbers, subject and predicate, human organs), Level II (long multiplication and division, perimeter and area of a rectangle, photosynthesis), Level III (area and cost of a floor, moral of a fable).',
     },
     testGrade5: {
       title: 'Differentiated Test for Grade 5 (3 Levels)',
-      text: 'Grade 5 evaluation: Level I (basic fractions, grammatical cases), Level II (fraction arithmetic, sentence syntax, geography map), Level III (angles & geometry challenges, figurative language & analysis).',
+      text: 'Grade 5 evaluation: Level I (fractions with like denominators, grammatical cases, map scale), Level II (fractions and decimals, parts of the sentence, layers of the Earth), Level III (calculating angles, figurative language and a short opinion).',
     },
     testMathOperations: {
       title: 'Differentiated test: Addition & subtraction (3 levels)',
-      text: 'Differentiated math test: Level I (basic operations up to 20), Level II (operations up to 100 with parentheses and unknown x), Level III (multi-step word problem and magic square).',
+      text: 'Differentiated math test: Level I (basic operations up to 20), Level II (operations up to 100 with parentheses and unknown x), Level III (multi-step word problem and a puzzle about three consecutive numbers).',
     },
     testLanguageGrammar: {
       title: 'Differentiated test: Language & grammar (3 levels)',
@@ -353,16 +353,16 @@ export const worksheetTextsEn: WorksheetTexts = {
     },
     testNatureSociety: {
       title: 'Differentiated test: Science & Nature (3 levels)',
-      text: 'Differentiated nature test: Level I (plant parts and animal habitats), Level II (domestic vs wild animals and seasons), Level III (food chain and environmental protection).',
+      text: 'Differentiated nature test: Level I (habitats, non-living nature and plant parts), Level II (domestic vs wild animals and seasons), Level III (food chain and saving water and reducing plastic waste).',
     },
     testReadingComprehension: {
       title: 'Differentiated test: Reading comprehension (3 levels)',
-      text: 'Differentiated reading test: Level I (main characters and setting), Level II (chronological sequence of events), Level III (main moral of the story and personal reflection).',
+      text: 'Differentiated reading test: Level I (main characters, season and facts from the story), Level II (chronological sequence of events), Level III (main moral of the story and personal reflection).',
     },
     ...subjectSheets,
     testMultiplicationDivision: {
       title: 'Differentiated test: Multiplication & division (3 levels)',
-      text: 'Differentiated operations test: Level I (basic tables up to 5), Level II (tables up to 10, order of operations and comparisons), Level III (equations with unknown factors and word problem).',
+      text: 'Differentiated operations test: Level I (basic facts and repeated addition), Level II (order of operations, comparisons and unknown numbers), Level III (a two-step word problem and a logic problem).',
     },
     coloringClassroom: {
       title: 'Coloring page: My school & classroom',
@@ -386,7 +386,7 @@ export const worksheetTextsEn: WorksheetTexts = {
     },
     coloringWinter: {
       title: 'Coloring: Winter Fun & Sledding',
-      text: 'Color winter games in the snow: kids sledding down a hill, cozy winter clothes, snowflakes, and a playful dog.',
+      text: 'Color a snowman with a hat and scarf, a sled in the snow, fir trees, and snowflakes.',
     },
     coloringAnimals: {
       title: 'Coloring page: Farm animals',
@@ -394,7 +394,7 @@ export const worksheetTextsEn: WorksheetTexts = {
     },
     coloringSafari: {
       title: 'Coloring: Safari & Wild Animals',
-      text: 'Explore the African savanna: color a brave lion cub, a tall giraffe, a baby elephant, and a monkey on a branch.',
+      text: 'Explore the African savanna: color a brave lion cub, a tall giraffe, a monkey on a branch, and the African sun.',
     },
     coloringPets: {
       title: 'Coloring: Cute Household Pets',
@@ -434,15 +434,15 @@ export const worksheetTextsEn: WorksheetTexts = {
     },
     coloringSports: {
       title: 'Coloring: Sports & Outdoor Games',
-      text: 'Color the joy of movement: a soccer ball, basketball, bicycle, running sneakers, and a golden winner trophy.',
+      text: 'Color a sports day in the park: a girl on a bicycle, a boy kicking a soccer ball at the goal, a jump rope, and a winner’s trophy.',
     },
     coloringMusic: {
       title: 'Coloring: Music Band & Instruments',
-      text: 'Make music in colors: color an acoustic guitar, piano keys, drums, violin, and dancing musical notes in the air.',
+      text: 'Make music in colors: color an acoustic guitar, piano keys, a drum, and dancing musical notes in the air.',
     },
     coloringBakery: {
       title: 'Coloring: Sweet Bakery & Treats',
-      text: 'Color delicious bakery treats: a festive birthday cake with candles, frosted donuts with sprinkles, cupcakes, and ice cream.',
+      text: 'Color delicious bakery treats: a birthday cake with candles, a donut with sprinkles, and a cupcake with a cherry.',
     },
     coloringLatin: {
       title: 'Alphabet colouring book — Latin letters',
@@ -686,7 +686,7 @@ export const worksheetTextsEn: WorksheetTexts = {
     },
     mathFractions: {
       title: 'Math: Fractions & Equal Parts',
-      text: 'Learn fractions through coloring: color halves (1/2), thirds (1/3), quarters (1/4), and eighths (1/8) on shapes, write fractions, and compare them.',
+      text: 'Learn fractions through coloring: color halves (1/2), thirds (1/3), quarters (1/4), and sixths (1/6) on shapes, write fractions, and compare them.',
     },
     mathGeometry: {
       title: 'Math: Geometric Shapes & Solids',
@@ -702,7 +702,7 @@ export const worksheetTextsEn: WorksheetTexts = {
     },
     mathRomanNumerals: {
       title: 'Math: Roman Numerals (I–XX)',
-      text: 'Master Roman numerals: match Arabic and Roman numerals, write dates in Roman numerals, and solve fun arithmetic equations with Roman numbers.',
+      text: 'Master Roman numerals: match Arabic and Roman numerals, write numbers in Roman numerals, and solve fun arithmetic equations with Roman numbers.',
     },
     mathMultiplicationGrid: {
       title: 'Math: Multiplication & Rectangular Grid',

@@ -58,7 +58,7 @@ export const en: CoreDictionary = {
   pripremePromo: {
     eyebrow: 'For Primary Teachers · Grades 1–5 (BiH Curricula)',
     title: 'Daily Lesson Plans Library (1,436 Lesson Plans)',
-    desc: 'Complete library of methodically structured daily lesson plans covering the entire school year for grades 1 to 5 in Bosnia and Herzegovina (Republika Srpska RPZ & Federation of BiH ZJNPP), with one-click e-Dnevnik copy, A4 print, student worksheets, and Word (.docx) export.',
+    desc: 'Daily lesson plans for key teaching units in grades 1 to 5 in Bosnia and Herzegovina, separate for Republika Srpska (RPZ) and the Federation of BiH (ZJNPP), with one-click e-Dnevnik copy, A4 print, student worksheets, and Word (.docx) export.',
     ctaAll: 'Browse all 1,436 lesson plans',
     gradeLabel: (r: number) => `Grade ${r}`,
   },
@@ -117,7 +117,7 @@ export const en: CoreDictionary = {
       {
         value: '1,436',
         label: 'Daily Lesson Plans (Grades 1–5)',
-        detail: 'Covers the entire school year across all 6 primary subjects (RPZ RS & ZJNPP FBiH).',
+        detail: 'Key teaching units in 6 subjects, separate for RS (RPZ) and FBiH (ZJNPP).',
       },
       {
         value: '3 Levels',
@@ -141,9 +141,9 @@ export const en: CoreDictionary = {
       'Instead of searching through dozens of scattered folders and spreadsheets, find structured materials that follow the real pace of the school year and actual classroom needs.',
     pillars: [
       {
-        badge: 'Full Curriculum',
-        title: 'Daily Lesson Plans for the Entire School Year (Grades 1–5)',
-        text: 'Complete daily lesson plans for Mother Tongue, Mathematics, Science & Social Studies, Art, Music, and Physical Education — including lesson goals, learning outcomes, and intro, main, and closing activities.',
+        badge: 'Lesson plans',
+        title: 'Daily Lesson Plans for Key Teaching Units (Grades 1–5)',
+        text: 'Lesson plans for Mother Tongue, Mathematics, Science & Social Studies, Art, Music, and Physical Education — including lesson goals, learning outcomes, and intro, main, and closing activities.',
         linkText: 'Browse lesson plans →',
         href: '/pripreme',
       },
@@ -186,7 +186,7 @@ export const en: CoreDictionary = {
     gradesEyebrow: '02 — Browse by Grade',
     gradesTitle: 'Pick your grade and open daily lesson plans right away',
     gradesIntro:
-      'Each grade covers the full annual teaching schedule across all six subjects for both curricula in Bosnia and Herzegovina (RPZ RS and ZJNPP FBiH).',
+      'Each grade has lesson plans for key teaching units, separate for Republika Srpska (RPZ) and the Federation of BiH (ZJNPP). Your yearly schedule may include more lessons.',
     gradesList: [
       {
         grade: 1,
@@ -686,6 +686,56 @@ export const en: CoreDictionary = {
       cta: 'Write to me',
     },
   },
+  privacy: {
+    footerLink: 'Privacy',
+    eyebrow: 'Your data',
+    title: 'Privacy',
+    description: 'What data this site uses and what it does not: no accounts, no cookies, no tracking. What happens to a contact form message and what stays on your device.',
+    intro: 'You can use this site without an account and without giving any data. There are no cookies, ads or visitor tracking. This page explains what is processed anyway, and why.',
+    cta: 'Ask about your data',
+    updated: (date: string) => `Last updated: ${date}`,
+    sections: [
+      {
+        title: 'Contact form',
+        text: '',
+        items: [
+          'When you write to me, the form sends your name, email, topic, message, language and the address of the page the message is about.',
+          'I use this only to reply to you or to fix a mistake. I do not publish or sell it, and I do not send advertising.',
+          'The message is not stored in a database on the site. A service called Resend delivers it to my inbox.',
+          'Please do not include names, grades or other details about children in your message.',
+        ],
+      },
+      {
+        title: 'What stays on your device',
+        text: 'The site remembers some choices in your browser’s storage (localStorage). They are not sent to me:',
+        items: [
+          'light or dark theme, and the script (Latin or Cyrillic) in the lesson plans;',
+          'lesson plans you marked with a star;',
+          'school name, teacher name and class, if you type them into a lesson plan header.',
+          'To delete all of this, clear the data for this site in your browser.',
+        ],
+      },
+      {
+        title: 'Services that help run the site',
+        text: 'When you open a page, these services technically see your IP address, because they cannot send you the content without it:',
+        items: [
+          'Vercel, which hosts the site;',
+          'Google Fonts, which provides the fonts;',
+          'unpkg and cdnjs, only when you click to download a lesson plan as a Word file.',
+        ],
+      },
+      {
+        title: 'Children',
+        text: 'Games and worksheets do not ask for a name, age or account, and they do not store results. Children write their name and the date on the worksheet by hand, on paper.',
+        items: [],
+      },
+      {
+        title: 'Your rights',
+        text: 'You can ask me what data I have from our correspondence, and ask me to correct or delete it. Just write to me through the contact form. If you think something is wrong, you can also contact the data protection authority in your country.',
+        items: [],
+      },
+    ],
+  },
   contact: {
     eyebrow: 'Contact',
     title: 'Get in touch',
@@ -705,7 +755,7 @@ export const en: CoreDictionary = {
       question: 'Question',
       collaboration: 'Collaboration',
       copyright: 'Copyright or copied content',
-      bug: 'Problem on the site',
+      bug: 'A mistake on the site or in a lesson plan',
       other: 'Other',
     },
     errors: {
@@ -715,6 +765,8 @@ export const en: CoreDictionary = {
       message: 'The message must be at least 10 characters long.',
     },
     privacy: 'I use your name and email only to reply to you. I don’t publish or share them, and I won’t send you advertising.',
+    privacyLink: 'More about privacy',
+    aboutPage: 'This message is about the page:',
     submit: 'Send message',
     sending: 'Sending…',
     successTitle: 'Message sent',

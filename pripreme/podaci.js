@@ -211,7 +211,7 @@ const nastavneJedinice = [
     "razred": "1",
     "predmet": "Maternji jezik i književnost",
     "cjelina": "Predvježbe za čitanje i pisanje (ZJNPP FBiH)",
-    "naziv": "Grafomotoričke predvježbe – kose linijeudesno i ulijevo i cik-cak nizovi",
+    "naziv": "Grafomotoričke predvježbe – kose linije udesno i ulijevo i cik-cak nizovi",
     "tipCasa": "Obrada",
     "cilj": "Razvijanje koordinacije pokreta šake pri pisanju kosih i izlomljenih linija kao direktna priprema za pisanje slova A, V, M, N, K, Z.",
     "ishodi": "Učenik će moći da: uredno povlači kose linije sa jednakim razmakom; bez podizanja olovke ispiše izlomljenu cik-cak liniju u radnom redu.",

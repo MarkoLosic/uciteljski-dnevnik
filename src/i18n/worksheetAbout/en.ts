@@ -6,27 +6,27 @@ export const worksheetAboutEn: WorksheetAbout = {
   // Differentiated tests
   testGrade1: {
     age: 'Grade 1',
-    text: 'One test at three levels: each child works at the right level, and teachers see right away who has the basics down and who is ready for more. Covers numbers, letters and sounds, math within 20, and first sentences. Great for mid-year checks or home review.',
+    text: 'One test at three levels: each child works at the right level, and teachers see right away who has the basics down and who is ready for more. Covers math within 20, first letters and syllables, living nature, seasons, and building a sentence. Great for mid-year checks or home review.',
   },
   testGrade2: {
     age: 'Grade 2',
-    text: 'A three-level Grade 2 check covering math within 100 (with and without regrouping), parts of speech, sentences, and seasons. The whole class gets one sheet while each child works at a comfortable level. Useful for class tests, year-end review, or home practice.',
+    text: 'A three-level Grade 2 check covering math within 100 (with and without regrouping), nouns, sentence types, capital letters, farm and wild animals, and compass directions. The whole class gets one sheet while each child works at a comfortable level. Useful for class tests, year-end review, or home practice.',
   },
   testGrade3: {
     age: 'Grade 3',
-    text: 'A three-level Grade 3 assessment: times tables and division, parentheses, nouns, verbs and adjectives, map directions, and community plans. Level 1 checks core skills, while Level 3 adds word problems with unknown factors. Great for unit tests or end-of-topic review.',
+    text: 'A three-level Grade 3 assessment: times tables and division, parentheses, verbs, gender and number of nouns, landforms, bodies of water, and finding directions in nature. Level I checks core skills, while Level III adds an equation, a two-step word problem, and a written explanation. Great for unit tests or end-of-topic review.',
   },
   testGrade4: {
     age: 'Grade 4',
-    text: 'A differentiated Grade 4 test covering multi-digit numbers, long multiplication and division, spelling, subject and predicate, the human body, and ecosystems. Tasks are split into three levels so it is easy to see who needs extra support and who is ready for a bigger challenge.',
+    text: 'A differentiated Grade 4 test covering multi-digit numbers, long multiplication and division, perimeter and area of a rectangle, subject and predicate, human organs, photosynthesis, and the moral of a fable. Tasks are split into three levels so it is easy to see who needs extra support and who is ready for a bigger challenge.',
   },
   testGrade5: {
     age: 'Grade 5',
-    text: 'A three-level Grade 5 check covering fractions, angles and geometry, parts of speech and sentence roles, grammatical cases, figurative language, and map skills. Ideal as an end-of-primary review before pupils move on to subject-based middle grades.',
+    text: 'A three-level Grade 5 check covering fractions and decimals, angles, grammatical cases, parts of the sentence, figurative language, map scale, and the layers of the Earth. Ideal as an end-of-primary review before pupils move on to subject-based middle grades.',
   },
   testMathOperations: {
     age: 'Grades 1–2',
-    text: 'A three-level addition and subtraction check: from basic facts within 20, to calculations within 100 with parentheses and missing numbers, up to a word problem and magic square. Works well as a class quiz, homework sheet, or review exercise.',
+    text: 'A three-level addition and subtraction check: from basic facts within 20, to calculations within 100 with parentheses and missing numbers, up to a word problem and a puzzle about three consecutive numbers. Works well as a class quiz, homework sheet, or review exercise.',
   },
   testLanguageGrammar: {
     age: 'Grades 2–3',
@@ -34,15 +34,15 @@ export const worksheetAboutEn: WorksheetAbout = {
   },
   testNatureSociety: {
     age: 'Grades 1–3',
-    text: 'A differentiated science and nature test: plant parts, animal habitats and farm animals, seasons, food chains, and protecting water and forests. Level 3 asks children to explain ideas in their own words, showing who truly understands the topic rather than just memorizing it.',
+    text: 'A differentiated science and nature test: plant parts, animal habitats and farm animals, seasons, food chains, and keeping water and nature free of plastic. Level 3 asks children to explain ideas in their own words, showing who truly understands the topic rather than just memorizing it.',
   },
   testReadingComprehension: {
     age: 'Grades 2–4',
-    text: 'A three-level reading comprehension check built around a short fable: main characters and setting, sequence of events and causes, plus the moral and a personal response. Helps parents and teachers see whether a child understands what they read, not just decodes the words.',
+    text: 'A three-level reading comprehension check built around a short fable: main characters and facts from the story, sequence of events and causes, plus the moral and a personal response. Helps parents and teachers see whether a child understands what they read, not just decodes the words.',
   },
   testMultiplicationDivision: {
     age: 'Grades 2–3',
-    text: 'A three-level multiplication and division check: tables up to 5, tables up to 10 with order of operations and comparisons, then missing-factor equations and a word problem. Ideal as a quiz right after learning the times tables.',
+    text: 'A three-level multiplication and division check: basic facts, then order of operations, comparisons and unknown numbers, and finally a two-step word problem and a logic problem. Ideal as a quiz right after learning the times tables.',
   },
 
   // Handbooks and workbooks
@@ -166,7 +166,7 @@ export const worksheetAboutEn: WorksheetAbout = {
   },
   coloringWinter: {
     age: 'Ages 3–7',
-    text: 'A cozy winter coloring page with sledding, snowflakes, warm hats, and scarves. Great for December classroom activities, winter break, and talking about how we dress for cold weather.',
+    text: 'A cozy winter coloring page with a snowman, a sled, fir trees, and snowflakes. Great for December classroom activities, winter break, and talking about how we dress for cold weather.',
   },
   coloringAnimals: {
     age: 'Ages 3–6',
@@ -174,7 +174,7 @@ export const worksheetAboutEn: WorksheetAbout = {
   },
   coloringSafari: {
     age: 'Ages 4–7',
-    text: 'Wild animals of the African savanna: a lion, giraffe, elephant, and monkey. Opens easy questions about where wild animals live and how they differ from farm animals and pets.',
+    text: 'Wild animals of the African savanna: a lion, giraffe, and monkey. Opens easy questions about where wild animals live and how they differ from farm animals and pets.',
   },
   coloringPets: {
     age: 'Ages 3–6',
@@ -214,15 +214,15 @@ export const worksheetAboutEn: WorksheetAbout = {
   },
   coloringSports: {
     age: 'Ages 4–7',
-    text: "Balls, a bicycle, sneakers, and a winner's trophy on one energetic page. Fits lessons on sports and healthy habits, or works nicely as a calm wind-down after PE class.",
+    text: 'Soccer, cycling, a jump rope, and a trophy on one energetic page. Fits lessons on sports and healthy habits, or works nicely as a calm wind-down after PE class.',
   },
   coloringMusic: {
     age: 'Ages 4–7',
-    text: 'An acoustic guitar, piano, drums, violin, and floating musical notes. Pairs well with music class as children name each instrument, imitate its sound, and show how it is played.',
+    text: 'An acoustic guitar, piano, drum, and floating musical notes. Pairs well with music class as children name each instrument, imitate its sound, and show how it is played.',
   },
   coloringBakery: {
     age: 'Ages 3–7',
-    text: 'A birthday cake with candles, frosted donuts, cupcakes, and ice cream cones. A festive sheet to pull out for classroom birthdays, preschool parties, or pretend bakery play.',
+    text: 'A birthday cake with candles, a donut, and a cupcake with a cherry. A festive sheet to pull out for classroom birthdays, preschool parties, or pretend bakery play.',
   },
   coloringLatin: {
     age: 'Ages 5–7, Grade 1',

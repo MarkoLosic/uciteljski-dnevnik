@@ -5,7 +5,7 @@ import type { WorksheetGuides } from './sr';
 export const worksheetGuidesHr: WorksheetGuides = {
   testGrade1: {
     learn:
-      'Test ne uči novo gradivo, nego pokazuje što je dijete usvojilo iz brojeva, slova i glasova, računanja do 20 i prvih rečenica. Dijete vježba i samostalan rad: pročitati uputu, riješiti zadatak do kraja i provjeriti ga.',
+      'Test ne uči novo gradivo, nego pokazuje što je dijete usvojilo iz računanja do 20, slova, slogova i prvih rečenica i koliko poznaje prirodu oko sebe. Dijete vježba i samostalan rad: pročitati uputu, riješiti zadatak do kraja i provjeriti ga.',
     classroom:
       'Podijelite isti list cijelom razredu i recite da svatko počne od I. razine i ide dokle može. Tako nitko nije izdvojen, a vi u jednom satu dobijete sliku cijelog razreda. Pregledajte rezultate po razinama: djeca koja su stala na I. razini dobivaju dopunsku vježbu, a ona koja su riješila III. razinu zadatke za dodatnu nastavu. Isti test možete ponoviti krajem godine i usporediti napredak.',
     talk: [
@@ -18,26 +18,26 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   testGrade2: {
     learn:
-      'Dijete pokazuje koliko sigurno računa do 100, s prijelazom i bez prijelaza desetice, prepoznaje vrste riječi i rečenice i zna redoslijed godišnjih doba. Na III. razini rješava zadatke u dva koraka i piše kratak opis.',
+      'Dijete pokazuje koliko sigurno računa do 100, s prijelazom i bez prijelaza desetice, prepoznaje imenice i vrste rečenica, razlikuje domaće i divlje životinje i zna strane svijeta. Na III. razini rješava zadatak u dva koraka i ispravlja rečenicu u kojoj nedostaju velika slova.',
     classroom:
-      'Test je dobar za provjeru na kraju teme ili polugodišta. Unaprijed objasnite djeci da razine idu od lakšeg prema težem i da je u redu ne završiti sve. Djeci koja sporije čitaju pročitajte upute naglas. Nakon pregleda složite skupine za ponavljanje prema razini do koje su djeca stigla, a kratak opis s III. razine iskoristite kao početak razgovora o pisanju.',
+      'Test je dobar za provjeru na kraju teme ili polugodišta. Unaprijed objasnite djeci da razine idu od lakšeg prema težem i da je u redu ne završiti sve. Djeci koja sporije čitaju pročitajte upute naglas. Nakon pregleda složite skupine za ponavljanje prema razini do koje su djeca stigla, a rečenicu s III. razine ispravite zajedno na ploči i uz svako veliko slovo recite pravilo.',
     talk: [
       'Kako računaš kad prelaziš desetici?',
       'Po čemu znaš da je neka riječ imenica?',
-      'Što si napisao u opisu i zašto si odabrao baš to?',
+      'Koje si riječi napisao velikim slovom i zašto?',
     ],
-    links: 'Matematika (brojevi do 100), hrvatski jezik (vrste riječi, rečenica) te priroda i društvo (godišnja doba) u 2. razredu.',
+    links: 'Matematika (brojevi do 100), hrvatski jezik (imenice, vrste rečenica, veliko slovo) te priroda i društvo (životinje, strane svijeta) u 2. razredu.',
     related: ['mathAddSub100', 'mathPyramids', 'testLanguageGrammar'],
   },
   testGrade3: {
     learn:
-      'Provjerava tablicu množenja i dijeljenja, izraze sa zagradama, imenice, glagole i pridjeve, snalaženje u prostoru i čitanje plana naselja. Na III. razini dijete rješava problemske zadatke s nepoznatim faktorom, gdje mora razumjeti odnos množenja i dijeljenja.',
+      'Provjerava tablicu množenja i dijeljenja, izraze sa zagradama, glagole, rod i broj imenica, oblike reljefa i vode u zavičaju. Na III. razini dijete rješava jednadžbu i tekstualni zadatak, gdje mora razumjeti odnos množenja i dijeljenja, i objašnjava kako se snalazi u prirodi bez kompasa.',
     classroom:
-      'Iskoristite ga za ponavljanje na kraju polugodišta. Dobro je da djeca prije testa jednom zajedno riješe sličan zadatak sa zagradama i pročitaju plan naselja, jer tu najčešće griješe. Nakon pregleda vratite list i zamolite svako dijete da samo ispravi jednu pogrešku drugom bojom. Rezultati III. razine pokazuju tko je spreman za zahtjevnije problemske zadatke.',
+      'Iskoristite ga za ponavljanje na kraju polugodišta. Dobro je da djeca prije testa jednom zajedno riješe sličan zadatak sa zagradama, jer tu najčešće griješe. Nakon pregleda vratite list i zamolite svako dijete da samo ispravi jednu pogrešku drugom bojom. Rezultati III. razine pokazuju tko je spreman za zahtjevnije problemske zadatke.',
     talk: [
       'Zašto prvo računamo ono što je u zagradi?',
       'Kako množenjem možeš provjeriti dijeljenje?',
-      'Kako bi prijatelju objasnio put od škole do svoje kuće?',
+      'Koji oblik reljefa vidiš u svom zavičaju?',
     ],
     links: 'Matematika, hrvatski jezik te priroda i društvo u 3. razredu.',
     related: ['mathMultiply', 'mathDivide', 'mathWordProblems', 'testMultiplicationDivision'],
@@ -269,22 +269,22 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   testGrade4: {
     learn:
-      'Test pokazuje koliko je dijete sigurno u gradivu četvrtog razreda: višeznamenkasti brojevi, pisano množenje i dijeljenje, pravopis, subjekt i predikat, organi čovjeka i ekosustavi. Na III. razini računa površinu, analizira tekst i objašnjava veze u prirodi, pa se vidi tko gradivo primjenjuje, a tko ga samo prepoznaje.',
+      'Test pokazuje koliko je dijete sigurno u gradivu četvrtog razreda: višeznamenkasti brojevi, pisano množenje i dijeljenje, opseg i površina pravokutnika, subjekt i predikat, organi čovjeka i fotosinteza. Na III. razini računa površinu i cijenu poda i objašnjava pouku basne, pa se vidi tko gradivo primjenjuje, a tko ga samo prepoznaje.',
     classroom:
-      'Dajte isti list cijelom razredu i dovoljno vremena, jer pisano dijeljenje traži pažnju. Upute za III. razinu pročitajte naglas, da djeca znaju što se traži u analizi teksta. Nakon pregleda vratite radove i neka svako dijete pronađe i ispravi jednu svoju pogrešku. Rezultati su dobra osnova za skupine na dopunskoj i dodatnoj nastavi u drugom polugodištu.',
+      'Dajte isti list cijelom razredu i dovoljno vremena, jer pisano dijeljenje traži pažnju. Upute za III. razinu pročitajte naglas, da djeca znaju što se traži u pouci basne. Nakon pregleda vratite radove i neka svako dijete pronađe i ispravi jednu svoju pogrešku. Rezultati su dobra osnova za skupine na dopunskoj i dodatnoj nastavi u drugom polugodištu.',
     talk: [
       'Kako provjeravaš rezultat pisanog dijeljenja?',
       'Kako u rečenici pronalaziš subjekt i predikat?',
-      'Što bi se dogodilo kad bi iz šume nestale sve ptice?',
+      'Što biljke daju ljudima i životinjama?',
     ],
     links: 'Matematika, hrvatski jezik te priroda i društvo u 4. razredu.',
     related: ['testGrade3', 'testGrade5', 'testReadingComprehension', 'mathRomanNumerals'],
   },
   testGrade5: {
     learn:
-      'Provjera gradiva petog razreda: razlomci i računanje s njima, kutovi i geometrijski zadaci, vrste riječi i službe riječi u rečenici, padeži, stilska izražajna sredstva i snalaženje na geografskoj karti. Pokazuje koliko je dijete spremno za predmetnu nastavu, gdje svaki predmet predaje drugi učitelj.',
+      'Provjera gradiva petog razreda: razlomci i decimalni brojevi, kutovi, padeži, služba riječi u rečenici, stilska izražajna sredstva, mjerilo zemljovida i građa Zemlje. Pokazuje koliko je dijete spremno za predmetnu nastavu, gdje svaki predmet predaje drugi učitelj.',
     classroom:
-      'Najbolje služi kao završna provjera razredne nastave, krajem svibnja ili u lipnju. Zadatke s geografskom kartom i stilskim sredstvima prije testa jednom zajedno ponovite. Rezultate po razinama možete prenijeti roditeljima kao kratku povratnu informaciju: što dijete sigurno zna, a što da ponovi preko ljeta, prije šestog razreda.',
+      'Najbolje služi kao završna provjera razredne nastave, krajem svibnja ili u lipnju. Mjerilo zemljovida i stilska sredstva prije testa jednom zajedno ponovite. Rezultate po razinama možete prenijeti roditeljima kao kratku povratnu informaciju: što dijete sigurno zna, a što da ponovi preko ljeta, prije šestog razreda.',
     talk: [
       'Kako znaš koji je od dvaju razlomaka veći?',
       'Koje si stilsko sredstvo prepoznao i po čemu?',
@@ -295,13 +295,13 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   testMathOperations: {
     learn:
-      'Dijete pokazuje koliko sigurno zbraja i oduzima: na I. razini do 20, na II. razini do 100, sa zagradama i nepoznatim brojem, a na III. razini rješava složen problemski zadatak i čarobni kvadrat, gdje mora isprobavati i provjeravati.',
+      'Dijete pokazuje koliko sigurno zbraja i oduzima: na I. razini do 20, na II. razini do 100, sa zagradama i nepoznatim brojem, a na III. razini rješava složen problemski zadatak i pronalazi tri uzastopna broja sa zadanim zbrojem, gdje mora isprobavati i provjeravati.',
     classroom:
-      'Test je dovoljno kratak za pola sata, pa ostatak sata možete iskoristiti za zajedničku provjeru. Čarobni kvadrat s III. razine dobar je i kao izazov za cijeli razred nakon testa: tko nađe rješenje, objašnjava kako je razmišljao. List može poslužiti i kao domaća zadaća za ponavljanje prije provjere.',
+      'Test je dovoljno kratak za pola sata, pa ostatak sata možete iskoristiti za zajedničku provjeru. Zagonetka o tri uzastopna broja dobra je i kao izazov za cijeli razred nakon testa: tko nađe rješenje, objašnjava kako je razmišljao. List može poslužiti i kao domaća zadaća za ponavljanje prije provjere.',
     talk: [
       'Što prvo računaš kada u zadatku ima zagrada?',
       'Kako si pronašao nepoznati broj?',
-      'Kako si riješio čarobni kvadrat?',
+      'Kako si pronašao tri uzastopna broja?',
     ],
     links: 'Matematika, 1. i 2. razred: zbrajanje i oduzimanje do 20 i do 100.',
     related: ['mathAddSub20', 'mathAddSub100', 'mathMissing', 'mathPyramids'],
@@ -321,9 +321,9 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   testNatureSociety: {
     learn:
-      'Provjerava znanje o biljkama, životinjama i prirodi: dijelove biljke, staništa i korist domaćih životinja, godišnja doba, hranidbeni lanac i zaštitu vode i šuma. Na III. razini dijete objašnjava svojim riječima, pa se vidi razumije li veze u prirodi ili samo pamti pojmove.',
+      'Provjerava znanje o biljkama, životinjama i prirodi: dijelove biljke, staništa i korist domaćih životinja, godišnja doba, hranidbeni lanac i čuvanje vode i prirode od plastike. Na III. razini dijete objašnjava svojim riječima, pa se vidi razumije li veze u prirodi ili samo pamti pojmove.',
     classroom:
-      'Test je dobar na kraju teme o živoj prirodi ili kao ponavljanje pred kraj godine. Mlađoj djeci pitanja pročitajte naglas. Odgovore s III. razine iskoristite za razgovor: što možemo učiniti da sačuvamo vodu i šumu u svom mjestu. Dobar nastavak je kratka šetnja u kojoj djeca traže biljke i životinje s testa.',
+      'Test je dobar na kraju teme o živoj prirodi ili kao ponavljanje pred kraj godine. Mlađoj djeci pitanja pročitajte naglas. Odgovore s III. razine iskoristite za razgovor: što možemo učiniti da sačuvamo vodu i imamo manje otpada u svom mjestu. Dobar nastavak je kratka šetnja u kojoj djeca traže biljke i životinje s testa.',
     talk: [
       'Koji su dijelovi biljke i čemu služe?',
       'Kakvu korist imamo od krave, kokoši i ovce?',
@@ -334,7 +334,7 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   testReadingComprehension: {
     learn:
-      'Uz kratku basnu dijete pokazuje koliko razumije pročitano: na I. razini pronalazi likove i mjesto radnje, na II. razini redoslijed događaja i uzroke, a na III. razini pouku basne i svoj stav. To je razlika između tečnog čitanja i čitanja s razumijevanjem.',
+      'Uz kratku basnu dijete pokazuje koliko razumije pročitano: na I. razini pronalazi likove, godišnje doba i činjenice, na II. razini redoslijed događaja i uzroke, a na III. razini pouku basne i svoj stav. To je razlika između tečnog čitanja i čitanja s razumijevanjem.',
     classroom:
       'Neka djeca prvo samostalno pročitaju basnu dvaput, pa tek onda odgovaraju. Djeci koja sporo čitaju možete basnu pročitati naglas, ako želite provjeriti samo razumijevanje. Nakon testa razgovarajte o pouci: slažu li se svi i zašto. Ista vrsta pitanja može se koristiti i uz basne iz čitanke.',
     talk: [
@@ -347,7 +347,7 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   testMultiplicationDivision: {
     learn:
-      'Provjerava množenje i dijeljenje na tri razine: tablicu do 5, tablicu do 10 s redoslijedom računskih radnji i uspoređivanjem, pa jednadžbe s nepoznatim faktorom i problemski zadatak. Pokazuje razumije li dijete vezu između množenja i dijeljenja.',
+      'Provjerava množenje i dijeljenje na tri razine: osnovne primjere iz tablice, zatim redoslijed računskih radnji, uspoređivanje i nepoznati broj, pa problemski zadatak u dva koraka i logički zadatak. Pokazuje razumije li dijete vezu između množenja i dijeljenja.',
     classroom:
       'Dajte test kada je tablica množenja obrađena i uvježbana, ne odmah nakon obrade. Djeca koja stanu na I. razini trebaju više vježbe s listovima za tablicu, a ona koja riješe III. razinu mogu dobiti zahtjevnije problemske zadatke. Redoslijed računskih radnji čest je izvor pogrešaka, pa ga prije testa jednom ponovite na ploči.',
     talk: [
@@ -386,7 +386,7 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   mathFractions: {
     learn:
-      'Dijete upoznaje razlomke bojanjem dijelova lika: polovine, trećine, četvrtine i osmine. Zapisuje razlomak i uspoređuje razlomke istog nazivnika. Uči da razlomak znači jednake dijelove cjeline i da više dijelova znači manji svaki dio.',
+      'Dijete upoznaje razlomke bojanjem dijelova lika: polovine, trećine, četvrtine i šestine. Zapisuje razlomak i uspoređuje razlomke istog nazivnika. Uči da razlomak znači jednake dijelove cjeline i da više dijelova znači manji svaki dio.',
     classroom:
       'Prije lista podijelite s djecom jabuku, palačinku ili list papira na polovine i četvrtine. Pitajte što je veće: polovina ili četvrtina iste jabuke. Na listu neka djeca prvo boje, pa tek onda zapisuju razlomak. Bržim učenicima dodajte zadatak da nacrtaju svoj lik i podijele ga na osmine. Kod uspoređivanja neka dijete gleda obojene dijelove, a ne samo brojeve: tako samo zaključi da je 3/8 manje od 5/8 jer je obojeno manje dijelova istog lika.',
     talk: [
@@ -438,7 +438,7 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   mathRomanNumerals: {
     learn:
-      'Dijete upoznaje rimske brojke do XX: povezuje ih s arapskim znamenkama, zapisuje brojeve i datume rimskim znakovima i rješava jednostavno zbrajanje i oduzimanje. Uči pravilo da manji znak ispred većeg znači oduzimanje (IV, IX).',
+      'Dijete upoznaje rimske brojke do XX: povezuje ih s arapskim znamenkama, zapisuje brojeve rimskim znakovima i rješava jednostavno zbrajanje i oduzimanje. Uči pravilo da manji znak ispred većeg znači oduzimanje (IV, IX).',
     classroom:
       'Počnite od mjesta gdje djeca vide rimske brojke: sat na zgradi, poglavlja u knjizi, oznake razreda. Na ploči napišite I, V i X i pustite djecu da pogađaju kako se pišu ostale. Na listu neka prvo povežu brojeve, pa tek onda zapisuju. Kao igra, djeca mogu napisati datum svog rođenja rimskim brojkama. Djeci kojoj je teško dopustite malu tablicu s I, V i X pored lista, dok ne zapamte vrijednost znakova. Kod kuće potražite rimske brojke na satu ili u knjizi.',
     talk: [
@@ -685,7 +685,7 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   coloringWinter: {
     learn:
-      'Dijete boja zimske igre: sanjke koje jure niz brdo, kapu i šal, pahulje i veselog psa u snijegu. Razgovara o tome kako se odijevamo kada je hladno i koje se igre igraju samo zimi.',
+      'Dijete boja snjegovića s kapom i šalom, sanjke, jelke i pahulje. Razgovara o tome kako se odijevamo kada je hladno i koje se igre igraju samo zimi.',
     classroom:
       'Bojanka je pravi izbor za prosinac i posljednje dane pred zimske praznike. Prije bojanja neka djeca nabroje što oblače kada pada snijeg. Ako pada snijeg, izađite u dvorište i promatrajte pahulje na tamnom rukavu. Bojanka je i prvi dan paketa za zimske praznike, pa je možete koristiti zajedno s njim. Kod kuće dijete može prije izlaska na snijeg samo odabrati odjeću, a roditelj provjeri je li uzelo kapu, šal i rukavice.',
     talk: [
@@ -711,12 +711,12 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   coloringSafari: {
     learn:
-      'Dijete upoznaje divlje životinje afričke savane: lava s grivom, žirafu, slona sa surlom i majmuna na drvetu. Uči po čemu se divlje životinje razlikuju od domaćih i da žive u toplim krajevima, daleko od nas.',
+      'Dijete upoznaje divlje životinje afričke savane: lava s grivom, žirafu i majmuna na drvetu. Uči po čemu se divlje životinje razlikuju od domaćih i da žive u toplim krajevima, daleko od nas.',
     classroom:
       'Prije bojanja pokažite Afriku na karti svijeta ili globusu. Pitajte djecu koje dijelove tijela imaju samo ove životinje: grivu, surlu, dugi vrat. Nakon bojanja usporedite bojanku s farmom i razvrstajte životinje na domaće i divlje. Stariji mogu napisati po jednu rečenicu o svakoj životinji. Kod kuće pogledajte zajedno kratak dokumentarni film o savani i neka dijete prepozna životinje s bojanke.',
     talk: [
       'Zašto žirafa ima dug vrat?',
-      'Gdje žive lav i slon?',
+      'Gdje žive lav i žirafa?',
       'Po čemu se divlje životinje razlikuju od domaćih?',
       'Koja je životinja sa slike najveća, a koja najmanja?',
     ],
@@ -849,7 +849,7 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   coloringSports: {
     learn:
-      'Dijete boja nogometnu i košarkašku loptu, bicikl, tenisice za trčanje i zlatni pehar. Razgovara o sportovima koje voli, o kretanju kao dijelu zdravog života i o tome da je u igri važno i pobijediti i izgubiti pošteno.',
+      'Dijete boja djevojčicu na biciklu, dječaka s nogometnom loptom, vijaču i pehar. Razgovara o sportovima koje voli, o kretanju kao dijelu zdravog života i o tome da je u igri važno i pobijediti i izgubiti pošteno.',
     classroom:
       'Bojanka je dobra nakon sata tjelesne i zdravstvene kulture ili kao uvod u temu zdravlja. Neka djeca kažu koji sport treniraju ili bi voljela trenirati. Razgovarajte što znači poštena igra i kako se čestita protivniku. Stariji mogu napraviti grafikon omiljenih sportova u razredu. Kod kuće dijete s roditeljem može odabrati jednu sportsku aktivnost za vikend: šetnju, vožnju bicikla ili igru loptom.',
     talk: [
@@ -863,7 +863,7 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   coloringMusic: {
     learn:
-      'Dijete upoznaje glazbala: gitaru, klavir, bubnjeve i violinu, i note koje lebde u zraku. Imenuje glazbala, pokazuje kako se na kojem svira i uči ih razlikovati po zvuku. Uči i da glazba nastaje od ritma, a note su njezin zapis.',
+      'Dijete upoznaje glazbala: gitaru, klavir i bubanj, i note koje lebde u zraku. Imenuje glazbala, pokazuje kako se na kojem svira i uči ih razlikovati po zvuku. Uči i da glazba nastaje od ritma, a note su njezin zapis.',
     classroom:
       'Uz bojanku pustite kratke snimke svakog glazbala i neka djeca pogode koje svira. Zatim neka pokretom pokažu kako se svira gitara, a kako bubanj. Bojanka se lijepo uklapa u glazbenu kulturu i pripremu priredbe. Djeca koja sviraju neko glazbalo mogu ga donijeti i pokazati. Kod kuće napravite glazbala od svakodnevnih stvari: lonac je bubanj, kutija s gumicama gitara. Dijete svira, a vi pogađate glazbalo.',
     talk: [
@@ -877,7 +877,7 @@ export const worksheetGuidesHr: WorksheetGuides = {
   },
   coloringBakery: {
     learn:
-      'Torta sa svjećicama, krafne s posipom, mafini i sladoledi čine veselu bojanku za proslave. Dijete bira boje po svom ukusu i uči riječi za slatkiše, a uz bojanje može brojati svjećice i ukrase. Brojanjem svjećica i krafni usput vježba brojanje do deset.',
+      'Torta sa svjećicama, krafna s posipom i kolačić s trešnjom čine veselu bojanku za proslave. Dijete bira boje po svom ukusu i uči riječi za slatkiše, a uz bojanje može brojati svjećice i ukrase. Usput može prebrojati svjećice i katove torte.',
     classroom:
       'Bojanka je dobra za rođendane u vrtiću ili razredu: slavljenik dobiva svoju, a ostali je boje kao čestitku. Pitajte koliko svjećica treba staviti na tortu za njihov rođendan. Uz bojanku zdrave hrane možete razgovarati o tome kada jedemo slatkiše. Stariji mogu napisati čestitku ispod slike. Kod kuće dijete može pomoći u pravljenju kolača: odmjeriti sastojke, prebrojati jaja i ukrasiti kolač, a zatim ga nacrtati.',
     talk: [

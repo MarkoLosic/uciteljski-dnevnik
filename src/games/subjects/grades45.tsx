@@ -590,7 +590,7 @@ function VerbTenses({ tr }: TrProps) {
       {INFINITIVES.map(([w], i) => (
         <g key={w}>
           <Txt x={6 + i * 151} y={630} size={14.5} weight={600}>{tr(w)} –</Txt>
-          <Rule x1={66 + i * 151} x2={142 + i * 151} y={638} />
+          <Rule x1={76 + i * 151} x2={142 + i * 151} y={638} />
         </g>
       ))}
     </Page>

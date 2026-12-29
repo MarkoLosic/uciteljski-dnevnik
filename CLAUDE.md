@@ -101,7 +101,9 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
 │   ├── generisi-og-listove.mjs # generiše 1200×630 JPG og:image kartice za radne listove koji je nemaju u public/slike/og-listovi/ (`-- --sve` pravi sve iznova)
 │   ├── generisi-slicice.mjs   # sličice listova za katalog: public/slike/listovi/<id>.webp (samo koje nedostaju; `-- --sve` ili `-- <id>`)
 │   ├── generisi-slike-clanaka.mjs # WebP verzije slika iz članaka: public/slike/clanci/ + dimenzije u src/lib/postImages.json (samo nove i zamijenjene; `-- --sve`; traži `cwebp`)
+│   ├── izvezi-pripreme.mjs    # spisak svih priprema → docs/plan/pripreme.csv (`npm run izvezi:pripreme`, posle izmjene podaci.js)
 │   └── indexnow.mjs           # šalje URL-ove iz dist/sitemap-*.xml na IndexNow API (Bing, ChatGPT Search, Copilot)
+├── docs/plan/                 # plan unapređenja: spisak grešaka (a3-greske.md), pripreme.csv, prijedlog mjerenja (nije dio sajta)
 ├── vercel.json                # SPA rewrite: sve rute → index.html
 ├── api/
 │   └── contact.ts             # Vercel funkcija: kontakt forma → mejl preko Resend-a (sekcija 10.11)
@@ -180,6 +182,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── Country.tsx        # jedna zemlja: činjenice, tekst, izvori
     │   ├── Lektire.tsx        # lektire 1–5. razred (RS i FBiH) + preporuke i savjeti (sekcija 10.9)
     │   ├── Copyright.tsx      # Autorska prava: šta je dozvoljeno, šta nije, navođenje izvora (sekcija 10.10)
+    │   ├── Privacy.tsx        # Privatnost (sekcija 10.13)
     │   ├── Contact.tsx        # Kontakt forma (sekcija 10.11)
     │   └── NotFound.tsx       # 404
     ├── games/                 # igre za predškolce (sekcija 10.5)
@@ -511,6 +514,7 @@ Koristi `react-router-dom`:
 | `/skole-u-svetu/:countryId` | `<Country />` | Jedna zemlja |
 | `/lektire` | `<Lektire />` | Lektire 1–5. razred (samo sr i bs: `/lektire`, `/bs/lektire`) |
 | `/kontakt` | `<Contact />` | Kontakt forma (en `/en/contact`, de `/de/kontakt`); `?tema=<id>` bira temu |
+| `/privatnost` | `<Privacy />` | Privatnost (en `/en/privacy`, de `/de/datenschutz`) |
 | `/autorska-prava` | `<Copyright />` | Autorska prava i pravila korišćenja (en `/en/copyright`, de `/de/urheberrecht`) |
 | `*` | `<NotFound />` | 404 stranica |
 
@@ -751,6 +755,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 - **Katalog listova** (`WorksheetsPage`): pretraga (naslov, uputstvo, „O ovom listu“, grupa, predmet; prvo pogoci u naslovu), filter po razredu i po oblasti. Izbor je u adresi (`?trazi=`, `?razred=`, `?oblast=`). Razred se čita iz `age` u „O ovom listu“ (`levelsOf`), pa uzrast piši kao „2–4. razred“ ili „4–7 godina“ (en „Grades 2–4“, de „2.–4. Klasse“), isto na svim jezicima. Kartica prikazuje sličicu pravog lista: **posle novog ili izmijenjenog crteža pokreni `npm run generisi:slicice`** (za izmijenjen list `-- <id>`); build pada ako sličica nedostaje.
 - **Rješenja uz listove** (`src/games/answers/`, `answersFor(id, ws)`): grupe po zadatku, sa istim brojem kolona kao na listu (`cols`). Što se može, računa se iz istih podataka iz kojih se crta list (zato su te konstante izvezene iz `worksheets.tsx` i `subjects/`); testovi i tekst upisan u crtež imaju ručno pisana rješenja, pa se pri izmjeni zadatka mijenja i rješenje. Prikazuju se ispod lista, zatvorena (`<details>`) da ih dijete ne vidi odmah, i nikad se ne štampaju uz list: dugme „Štampaj rješenja“ štampa samo stranu sa rješenjima (mora stati na jedan A4). Ulaze i u statični HTML i u otisak za `lastmod`. Bojanke, crtanje, pisanje slova i slobodni zadaci nemaju rješenja; paket ih skuplja iz svojih listova, a vježbanka ima svoju stranu. **Novi ili izmijenjen list sa zadacima → dodaj rješenja i pokreni `npm run provjeri:rjesenja`.**
 - **Tematske stranice** (`src/games/categories.ts`): `WORKSHEET_CATEGORIES` (životinje, godišnja doba, predškolci i razredi od 1. do 5.; list može biti u više tema), slugovi po jeziku u `WORKSHEET_CATEGORY_SLUGS` (sa crticom, pa se ne poklapaju sa camelCase id-jevima listova; u `App.tsx` statične rute imaju prednost nad `:sheetId`). Naslov, meta opis i uvodni pasusi su u `src/i18n/worksheetCategories/<jezik>.ts`. **4. i 5. razred postoje samo na sr, bs i hr** (`CATEGORY_LOCALES`), jer na en i de ima svega nekoliko listova za taj uzrast; zato teme jezika uvijek uzimaj kroz `categoriesFor(locale)`, a tekst kroz `categoryText()`. Izbor jezika sa teme koje na drugom jeziku nema vodi na katalog listova. Uvod ne smije pominjati list kojeg na tom jeziku nema. Nova tema: id + spisak u `WORKSHEET_CATEGORIES`, slug u svih 5 jezika, tekst na svim jezicima na kojima tema postoji — sitemap, hreflang, statični HTML, JSON-LD (`CollectionPage`) i breadcrumb nastaju sami iz `pageGroups()`.
+- **Pravila za testove i zadatke:** opis (uputstvo, „O ovom listu“, prošireni tekst) navodi samo teme koje su na listu; rješenje se ne smije vidjeti u zadatku (parovi za spajanje su izmiješani, dat je najviše jedan primjer); ime i datum su samo u zaglavlju lista, ne i u `TestFrame`; decimalni brojevi se pišu zarezom, a tačka odvaja hiljade.
 - Grupa `books` („Priručnici i vježbanke“) je prva na stranici radnih listova i drži izdanja od više strana (vježbanka i priručnik); nova takva izdanja idu u nju, a ne u tematske grupe.
 - **Paketi** (`packs.tsx`, `WORKSHEET_PACKS`): izdanje složeno od prve strane postojećih listova, jedan list = jedan dan. `Worksheet.tsx` daje svakoj takvoj strani zaglavlje njenog lista (naslov, uputstvo, eyebrow „Dan N“), pa staje na A4 isto kao sam list. Vlastite strane paketa: prva (plan) ide na početak, ostale (diploma) na kraj. U paket idu samo listovi od jedne strane koji postoje na svim jezicima paketa. „Paket za zimski raspust“ (`winterBreakPack`) = plan + 12 dana + diploma; tekst je u `t.games.worksheet.labels.winterPack`.
 - **Bojanka „Divlje životinje“** (`coloringWildAnimals`, `wildAnimals.tsx`, grupa `books`): naslovna strana, 12 životinja (svaka: scena + životinja + ime u slovima za bojenje + zanimljivost ispod) i strana za crtanje. Crteži su naši (SVG u kodu) — **ne precrtavati tuđe bojanke**. Bez vodenog žiga (autor ga ne želi); u donjem desnom uglu svake slike je mali potpis. Imena i zanimljivosti su u `t.games.worksheet.labels.wildAnimals`. Nova životinja: id u `WILD_ANIMALS`, komponenta u `ANIMALS`, scena u `SCENES`, tekst u svih pet rječnika.
@@ -781,6 +786,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 - **Statične stranice priprema** (`plugins/pripremeStranice.ts`, poziva ga `seo-files`): biblioteka otvara pripremu preko `#priprema=<slug>`, a pretraživači sve iza `#` odbacuju. Zato build pravi `/pripreme/<slug>` (cijela priprema u HTML-u + zadaci za 3 nivoa bez rješenja + JSON-LD `LearningResource` i `BreadcrumbList`; dugme vodi u biblioteku), `/pripreme/<r>-razred` i `/pripreme/<r>-razred/<predmet>` (sve pripreme po cjelinama), i dodaje ih u sitemap. Zaglavlje i skriptu teme uzima iz `pripreme/index.html`. U dev serveru se prave na zahtjev. Linkovi na razred u Reactu idu na `/pripreme/<r>-razred`.
 - **Veze priprema i radnih listova** su na jednom mjestu, u `plugins/vezeListova.ts`: `PRAVILA` (predmet → razredi + regex nad **nazivom časa** → listovi baš za tu temu) i `OPSTE` (ide uz svaki čas predmeta). Iz toga nastaju: blok „Radni listovi za ovaj čas“ na stranici pripreme i u prozoru biblioteke (`/pripreme/veze.js`), i sekcija „Pripreme za čas uz ovaj list“ na radnom listu (`SheetLessons.tsx`, podaci `/pripreme/listovi/<id>.json`, tekst u `t.games.worksheet.lessons`; samo sr, bs i hr, najviše 8 časova, samo iz `PRAVILA`). Oba fajla pravi build (dev server na zahtjev), ne komituju se. Čas bez pravog lista ostaje bez teme — ne dodavati približne veze. Build pada ako pravilo ne nađe nijedan čas ili ako list po uzrastu („N–M. razred“ u „O ovom listu“) nije za taj razred. Veze se ne štampaju i ne ulaze u otisak za `lastmod`. **Nov radni list ili tema časa → dodaj pravilo.**
 - **Naslov i opis pripreme za pretraživače** (`naslovi`, `opisPripreme`): naziv časa ide prvi, skraćen, pa razred i plan, bez imena sajta; u opisu je naziv ispred cilja (cilj je često isti za cijeli predmet). Build pada ako dvije stranice priprema imaju isti naslov ili opis.
+- **Ne tvrditi da pripreme pokrivaju cijelu školsku godinu, godišnji fond časova ili da su potpuno usklađene sa programom**; tačan opis je „pripreme za ključne nastavne jedinice“.
 - **Slug pripreme mora biti jedinstven** (adresa stranice i ključ za `#priprema=`); build i `provjeri:zadatke` padaju na duplikat. Slova koja se bez dijakritika poklope razlikuju se ovako: š → `sh`, ž → `zh`, č → `ch`, ć → `cj`. Nov predmet → dodaj ga u `PREDMETI` u `pripremeStranice.ts`.
 - Zadaci za I, II i III nivo **nisu šablon po predmetu**, nego dolaze iz banke `pripreme/zadaci/` (`osnova.js` + `matematika.js`, `jezik.js`, `priroda.js`, `ostalo.js`): svaka tema časa ima svoje pravilo (`t:` regex nad nazivom časa, `r:` razredi). Prvo pravilo koje odgovara se koristi — specifičnija pravila idu ispred opštijih.
 - **Word izvoz** učitava `docx` i `FileSaver` sa CDN-a tek na klik, sa zaključanom verzijom i `integrity` otiskom (`ucitajDocxBiblioteke` u `app.js`); nova verzija traži i nov otisak, inače izvoz ne radi.
@@ -814,6 +820,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 - Zaštita od spama: skriveno polje `website` (zamka), minimalno vrijeme popunjavanja (`CONTACT_LIMITS.minFillMs`), provjera `Origin` = isti host. Bot dobija „uspjeh“ da ne pokušava ponovo.
 - U `npm run dev` plugin `contact-api-dev` (u `vite.config.ts`) poziva istu funkciju; bez `RESEND_API_KEY` poruka se samo ispiše u terminal.
 - Linkovi na formu: footer, „O meni“ (ikona i dugme), „Autorska prava“ (`?tema=collaboration` i `?tema=copyright`). Linkovi šalju `state={{ from: pathname }}`, pa u mejlu piše sa koje je stranice poruka poslata.
+- **„Prijavi grešku“** je na svakoj stranici pripreme (`prijavaGreske` u `pripremeStranice.ts`) i u prozoru biblioteke (`app.js`): `/kontakt?tema=bug&stranica=/pripreme/<slug>`. `internalPage()` prihvata samo putanju na ovom sajtu; forma je prikazuje i šalje kao `page`, a u mejlu stiže puna adresa.
 - Nova tema: id u `CONTACT_TOPICS`, oznaka u `t.contact.topics` (svih pet rječnika) i u `TOPIC_LABELS` u `api/contact.ts`.
 
 ### 10.12. `MathGenerator.tsx` — generator listića iz matematike
@@ -825,6 +832,11 @@ Redosled sekcija (lično predstavljanje pa blog):
 - Radi na svih pet jezika (en: × i ÷). `GENERATOR_LINKS` u `Worksheet.tsx` povezuje stalne listove iz računanja sa istim izborom u generatoru.
 - `npm run provjeri:rjesenja` provjerava svaki dozvoljen izbor: tačnost, raspon, prelaz i ponavljanje.
 - `MathGenerator.tsx` ne smije uvoziti `games/answers` ni `worksheets.tsx` (tipovi su u `answers/types.ts`), inače stranica učitava crteže svih listova.
+
+### 10.13. `Privacy.tsx` — privatnost
+
+- Tekst je u `t.privacy` (svih pet rječnika, `sections`), slug u `localeInfo[locale].privacySlug`, datum u `siteConfig.privacyUpdated`; statični HTML pravi `prerender` (`kind: 'privacy'`).
+- **Tekst mora odgovarati onome što sajt stvarno radi.** Novi servis, kolačić, `localStorage` ključ ili mjerenje posjeta → prvo promijeni ovu stranicu na svih pet jezika i datum.
 
 ### 10.6. `NotFound.tsx`
 

@@ -134,8 +134,8 @@ export const basicAnswers: Partial<Record<WorksheetId, AnswerSheet>> = {
   ],
   mathGeometry: () => [
     { task: 1, items: ['kvadrat: 4 stranice, 4 tjemena', 'trougao: 3 stranice, 3 tjemena', 'pravougaonik: 4 stranice, 4 tjemena', 'krug: 0 stranica, 0 tjemena'] },
-    { task: 2, items: ['kocka – drvena kockica za igru', 'lopta (kugla) – fudbalska lopta', 'valjak – konzerva soka', 'kvadar – kutija za cipele'] },
-    { task: 3, items: ['duž, prava, poluprava, kriva linija'] },
+    { task: 2, items: ['kocka – drvena kockica za igru', 'kugla – fudbalska lopta', 'valjak – konzerva soka', 'kvadar – kutija za cipele'] },
+    { task: 3, items: ['redom: duž AB, prava p, poluprava Oa, kriva linija'] },
   ],
   mathEvenOdd: () => [
     { task: 1, items: ['plavo (parni): 4, 12, 18, 26, 40, 52, 78, 94', 'žuto (neparni): 7, 15, 21, 33, 47, 65, 81, 99'] },

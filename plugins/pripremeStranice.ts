@@ -235,7 +235,7 @@ ${s.sadrzaj}
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>© ${new Date().getFullYear()} ${esc(siteConfig.name)} — Biblioteka nastavnih priprema za osnovne škole u BiH. Autor: <a href="/o-meni">${esc(siteConfig.author.name)}</a></p>
-        <p><a href="${BIBLIOTEKA}">Biblioteka priprema</a> · ${RAZREDI.map((r) => `<a href="${razredPutanja(r)}">${r}. razred</a>`).join(' · ')}</p>
+        <p><a href="${BIBLIOTEKA}">Biblioteka priprema</a> · ${RAZREDI.map((r) => `<a href="${razredPutanja(r)}">${r}. razred</a>`).join(' · ')} · <a href="/privatnost">Privatnost</a></p>
       </div>
     </footer>
     <script>
@@ -299,6 +299,9 @@ function listaListova(naslov: string, listovi: Veza[]): string {
         <ul class="lesson-links">${listovi.map((l) => `<li><a href="${l.url}">${esc(l.naslov)}</a></li>`).join('')}</ul>
       </section>`;
 }
+
+// Kontakt forma sa temom „greška“ i adresom pripreme (Contact.tsx čita oba parametra). Isti link pravi i app.js.
+const prijavaGreske = (j: Priprema) => `/kontakt?tema=bug&amp;stranica=${pripremaPutanja(j)}`;
 
 function stranicaPripreme(j: Priprema, zadaci: Zadaci | null, cjelina: Priprema[], predmetNiz: Priprema[], naslov: string): Stranica {
   const sis = sistemOf(j);
@@ -377,7 +380,9 @@ ${nivoi}
 
 ${povezaniBlok}
 
-${ostale}`;
+${ostale}
+
+      <p class="report-error"><a href="${prijavaGreske(j)}" rel="nofollow">⚠️ Prijavi grešku u ovoj pripremi</a></p>`;
 
   return {
     putanja: pripremaPutanja(j),
@@ -488,7 +493,7 @@ function stranicaRazreda(r: string, jedinice: Priprema[]): Stranica {
         <div>
           <span class="hero-eyebrow">Razredna nastava · RPZ (RS) i ZJNPP (FBiH)</span>
           <h1 class="hero-title">Pripreme za ${r}. razred osnovne škole</h1>
-          <p class="hero-desc">${jedinice.length} dnevnih priprema za cijelu školsku godinu, po nastavnim planovima Republike Srpske (RPZ) i Federacije BiH (ZJNPP). Izaberite predmet.</p>
+          <p class="hero-desc">${jedinice.length} dnevnih priprema za ključne nastavne jedinice, po nastavnim planovima Republike Srpske (RPZ) i Federacije BiH (ZJNPP). Izaberite predmet.</p>
           <div class="static-actions">
             <a class="btn btn-primary" href="${BIBLIOTEKA}?razred=${r}">Otvori biblioteku za ${r}. razred</a>
             <a class="btn btn-outline" href="/radni-listovi/testGrade${r}">Diferencirani test za ${r}. razred</a>

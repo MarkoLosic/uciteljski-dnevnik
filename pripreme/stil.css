@@ -2198,3 +2198,20 @@ textarea {
     transform: none;
   }
 }
+
+/* Prijava greške u pripremi (stranica pripreme i prozor biblioteke) */
+.report-error {
+  margin-top: 28px;
+  font-size: 14.5px;
+}
+.report-error a {
+  display: inline-block;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media print {
+  .report-error {
+    display: none;
+  }
+}

@@ -59,6 +59,9 @@ export default function Footer() {
           <Link to={paths.copyright} className={linkClass}>
             {t.copyright.footerLink}
           </Link>
+          <Link to={paths.privacy} className={linkClass}>
+            {t.privacy.footerLink}
+          </Link>
           {external.map(({ label, href }) => (
             <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
               {label}

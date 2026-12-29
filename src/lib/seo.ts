@@ -29,6 +29,7 @@ export const pageMeta = {
   world: (t: CoreDictionary): PageMetaText => ({ title: t.world.title, description: t.world.description }),
   lektire: (t: CoreDictionary): PageMetaText => ({ title: t.lektire.title, description: t.lektire.description }),
   copyright: (t: CoreDictionary): PageMetaText => ({ title: t.copyright.title, description: t.copyright.description }),
+  privacy: (t: CoreDictionary): PageMetaText => ({ title: t.privacy.title, description: t.privacy.description }),
   contact: (t: CoreDictionary): PageMetaText => ({ title: t.contact.title, description: t.contact.description }),
   country: (t: CoreDictionary, country: Pick<CountryFrontmatter, 'name' | 'excerpt'>): PageMetaText => ({
     title: `${country.name} — ${t.world.title}`,

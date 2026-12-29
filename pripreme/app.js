@@ -745,6 +745,11 @@
     elModalGlavni.textContent = preslovi(jedinica.glavniDio);
     elModalZavrsni.textContent = preslovi(jedinica.zavrsniDio);
     prikaziListove(jedinica);
+    const elPrijavaGreske = document.getElementById('modalPrijavaGreske');
+    if (elPrijavaGreske) {
+      elPrijavaGreske.href = '/kontakt?tema=bug&stranica=/pripreme/' + jedinica.slug;
+      elPrijavaGreske.textContent = preslovi('⚠️ Prijavi grešku u ovoj pripremi');
+    }
 
     // Ako je sekcija za 3 nivoa već bila uključena, osvježi je za novu pripremu; inače prikaži CTA baner
     if (triNivoaAktivno) {

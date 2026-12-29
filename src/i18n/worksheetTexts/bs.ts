@@ -325,27 +325,27 @@ export const worksheetTextsBs: WorksheetTexts = {
   sheets: {
     testGrade1: {
       title: 'Diferencirani test za 1. razred (3 nivoa znanja)',
-      text: 'Provjera za učenike prvog razreda: I nivo (brojevi do 10, prepoznavanje slova i glasova), II nivo (sabiranje i oduzimanje do 20, spajanje slogova i riječi), III nivo (tekstualni zadatak i sastavljanje rečenice).',
+      text: 'Provjera za učenike prvog razreda: I nivo (računanje do 10, prvo slovo riječi, živa priroda), II nivo (sabiranje i oduzimanje do 20, rastavljanje riječi na slogove, godišnja doba), III nivo (tekstualni zadatak i sastavljanje rečenice od datih riječi).',
     },
     testGrade2: {
       title: 'Diferencirani test za 2. razred (3 nivoa znanja)',
-      text: 'Provjera za učenike drugog razreda: I nivo (račun do 100 bez prelaza, imenice i rečenice), II nivo (sabiranje i oduzimanje sa prelazom, vrste riječi i godišnja doba), III nivo (zadaci u dva koraka i kratak opis).',
+      text: 'Provjera za učenike drugog razreda: I nivo (račun do 100 bez prelaza, imenice, domaće i divlje životinje), II nivo (račun sa prelazom, vrste rečenica, strane svijeta), III nivo (tekstualni zadatak u dva koraka i ispravljanje rečenice).',
     },
     testGrade3: {
       title: 'Diferencirani test za 3. razred (3 nivoa znanja)',
-      text: 'Provjera za učenike trećeg razreda: I nivo (tablica množenja i dijeljenja, imenice i glagoli), II nivo (izrazi sa zagradama, pridjevi, orijentacija u prostoru), III nivo (tekstualni zadaci sa nepoznatim činiocem i plan naselja).',
+      text: 'Provjera za učenike trećeg razreda: I nivo (tablica množenja i dijeljenja, glagoli, oblici reljefa), II nivo (izrazi sa zagradama, rod i broj imenica, tekuće i stajaće vode), III nivo (jednačina, tekstualni zadatak i orijentacija u prirodi).',
     },
     testGrade4: {
       title: 'Diferencirani test za 4. razred (3 nivoa znanja)',
-      text: 'Provjera za učenike četvrtog razreda: I nivo (višecifreni brojevi, pravopis i rečenice), II nivo (pisano množenje i dijeljenje, subjekat i predikat, organi i čovjek), III nivo (površina geometrijskih tijela, analiza teksta i ekosistemi).',
+      text: 'Provjera za učenike četvrtog razreda: I nivo (višecifreni brojevi, subjekat i predikat, organi čovjeka), II nivo (pisano množenje i dijeljenje, obim i površina pravougaonika, fotosinteza), III nivo (površina i cijena poda, pouka basne).',
     },
     testGrade5: {
       title: 'Diferencirani test za 5. razred (3 nivoa znanja)',
-      text: 'Provjera za učenike petog razreda: I nivo (osnovni razlomci, vrste riječi i padeži), II nivo (računanje sa razlomcima, služba riječi, geografska karta), III nivo (uglovi i geometrijski zadaci, stilske figure i interpretacija).',
+      text: 'Provjera za učenike petog razreda: I nivo (razlomci jednakih imenilaca, padeži, razmjernik), II nivo (razlomci i decimalni brojevi, služba riječi, građa Zemlje), III nivo (računanje uglova, stilske figure i kratko mišljenje).',
     },
     testMathOperations: {
       title: 'Diferencirani test: Sabiranje i oduzimanje (3 nivoa znanja)',
-      text: 'Diferencirana kontrolna vježba iz matematike: I nivo (osnovni račun do 20), II nivo (računanje do 100 sa zagradama i nepoznatim brojem), III nivo (složeni tekstualni zadatak i magični kvadrat).',
+      text: 'Diferencirana kontrolna vježba iz matematike: I nivo (osnovni račun do 20), II nivo (računanje do 100 sa zagradama i nepoznatim brojem), III nivo (složeni tekstualni zadatak i logički zadatak o tri uzastopna broja).',
     },
     testLanguageGrammar: {
       title: 'Diferencirani test: Bosanski/Srpski/Hrvatski jezik i gramatika (3 nivoa znanja)',
@@ -353,16 +353,16 @@ export const worksheetTextsBs: WorksheetTexts = {
     },
     testNatureSociety: {
       title: 'Diferencirani test: Moja okolina — Priroda i društvo (3 nivoa znanja)',
-      text: 'Diferencirani test o prirodi: I nivo (dijelovi biljke i staništa životinja), II nivo (korist domaćih životinja i godišnja doba), III nivo (lanac ishrane i zaštita čiste vode i šuma).',
+      text: 'Diferencirani test o prirodi: I nivo (staništa, neživa priroda i dijelovi biljke), II nivo (domaće i divlje životinje, kretanje Zemlje i godišnja doba), III nivo (lanac ishrane i štednja vode i manje plastičnog otpada).',
     },
     testReadingComprehension: {
       title: 'Diferencirani test: Čitanje sa razumijevanjem (3 nivoa znanja)',
-      text: 'Diferencirani test razumijevanja pročitanog teksta: I nivo (glavni likovi i mjesto radnje), II nivo (hronološki redoslijed događaja i uzroci), III nivo (glavna poruka basne i lični stav).',
+      text: 'Diferencirani test razumijevanja pročitanog teksta: I nivo (glavni likovi, godišnje doba i činjenice iz priče), II nivo (hronološki redoslijed događaja i uzroci), III nivo (glavna poruka basne i lični stav).',
     },
     ...subjectSheets,
     testMultiplicationDivision: {
       title: 'Diferencirani test: Množenje i dijeljenje (3 nivoa znanja)',
-      text: 'Diferencirana provjera operacija: I nivo (osnovna tablica do 5), II nivo (tablica do 10, redoslijed operacija i poređenje), III nivo (jednačine sa nepoznatim činiocem i tekstualni zadatak).',
+      text: 'Diferencirana provjera operacija: I nivo (osnovni primjeri iz tablice i zbir jednakih sabiraka), II nivo (redoslijed operacija, poređenje i nepoznati broj), III nivo (tekstualni zadatak u dva koraka i logički zadatak).',
     },
     coloringClassroom: {
       title: 'Bojanka: Moja učionica i škola',
@@ -386,7 +386,7 @@ export const worksheetTextsBs: WorksheetTexts = {
     },
     coloringWinter: {
       title: 'Bojanka: Zimske radosti i sankanje',
-      text: 'Oboji zimske igre na snijegu, dječije sanke koje jure niz brdo, toplu kapu i šal, pahulje i veselog psa na snijegu.',
+      text: 'Oboji Sneška Bjelića sa kapom i šalom, sanke na snijegu, jelke i pahulje.',
     },
     coloringAnimals: {
       title: 'Bojanka: Domaće životinje na farmi',
@@ -394,7 +394,7 @@ export const worksheetTextsBs: WorksheetTexts = {
     },
     coloringSafari: {
       title: 'Bojanka: Safari i divlje životinje',
-      text: 'Upoznaj divlji svijet afričke savane: oboji hrabrog lavića sa grivom, visoku žirafu, slonče sa surlom i majmunčića na drvetu.',
+      text: 'Upoznaj divlji svijet afričke savane: oboji hrabrog lavića sa grivom, visoku žirafu, majmunčića na drvetu i afričko sunce.',
     },
     coloringPets: {
       title: 'Bojanka: Kućni ljubimci',
@@ -434,15 +434,15 @@ export const worksheetTextsBs: WorksheetTexts = {
     },
     coloringSports: {
       title: 'Bojanka: Sport i rekreacija za djecu',
-      text: 'Oboji sportski duh i igru: fudbalsku i košarkašku loptu, dječiji bicikl, patike za trčanje i zlatni pobjednički pehar.',
+      text: 'Oboji sportski dan u parku: djevojčicu na biciklu, dječaka koji šutira fudbalsku loptu, gol, vijaču i pobjednički pehar.',
     },
     coloringMusic: {
       title: 'Bojanka: Muzički orkestar i instrumenti',
-      text: 'Zasviraj u bojama: oboji akustičnu gitaru, dirke klavira, bubnjeve, violinu i raspjevane note koje lebde u vazduhu.',
+      text: 'Zasviraj u bojama: oboji akustičnu gitaru, dirke klavira, bubanj i raspjevane note koje lebde u vazduhu.',
     },
     coloringBakery: {
       title: 'Bojanka: Slatka pekara i kolačići',
-      text: 'Oboji najslađe đakonije iz pekare: rođendansku tortu sa svjećicama, krofne sa posipom, mafine i ukusne sladolede.',
+      text: 'Oboji najslađe đakonije iz pekare: rođendansku tortu sa svjećicama, krofnu sa posipom i kolačić sa trešnjom.',
     },
     coloringLatin: {
       title: 'Bojanka slova — latinica (A–Ž)',
@@ -686,11 +686,11 @@ export const worksheetTextsBs: WorksheetTexts = {
     },
     mathFractions: {
       title: 'Matematika: Razlomci i dijelovi cjeline',
-      text: 'Učimo razlomke kroz igru i bojenje: oboji polovine (1/2), trećine (1/3), četvrtine (1/4) i osmine (1/8) na geometrijskim oblicima, zapiši razlomke i uporedi ih.',
+      text: 'Učimo razlomke kroz igru i bojenje: oboji polovine (1/2), trećine (1/3), četvrtine (1/4) i šestine (1/6) na geometrijskim oblicima, zapiši razlomke i uporedi ih.',
     },
     mathGeometry: {
       title: 'Matematika: Geometrijske figure i tijela',
-      text: 'Upoznaj oblike i tijela: prebroj stranice i tjemena trougla, kvadrata i pravougaonika, prepoznaj kocku, kvadar, valjak i loptu i spoji ih sa predmetima iz života.',
+      text: 'Upoznaj oblike i tijela: prebroj stranice i tjemena trougla, kvadrata i pravougaonika, prepoznaj kocku, kvadar, valjak i kuglu i spoji ih sa predmetima iz života.',
     },
     mathEvenOdd: {
       title: 'Matematika: Parni i neparni brojevi',
@@ -702,7 +702,7 @@ export const worksheetTextsBs: WorksheetTexts = {
     },
     mathRomanNumerals: {
       title: 'Matematika: Rimski brojevi (I–XX)',
-      text: 'Nauči rimske cifre: poveži arapske i rimske brojeve, prepiši datume rimskim brojevima i riješi jednostavne matematičke zadatke sa rimskim ciframa.',
+      text: 'Nauči rimske cifre: poveži arapske i rimske brojeve, zapiši brojeve rimskim ciframa i riješi jednostavne matematičke zadatke sa rimskim ciframa.',
     },
     mathMultiplicationGrid: {
       title: 'Matematika: Množenje i pravougaona mreža',

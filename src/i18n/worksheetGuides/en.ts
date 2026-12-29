@@ -76,7 +76,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
   },
   coloringWinter: {
     learn:
-      'Children color winter fun: a sled racing downhill, a hat and scarf, snowflakes and a happy dog in the snow. They talk about how we dress when it is cold and which games belong only to winter.',
+      'Children color a snowman with a hat and scarf, a sled, fir trees and snowflakes. They talk about how we dress when it is cold and which games belong only to winter.',
     classroom:
       'The page fits December and the last days before winter break. Ask children to list what they put on when it snows. If it is snowing, go outside and look at snowflakes on a dark sleeve. The page is also day one of the winter break pack, so the two work well together. At home, let your child choose their own outdoor clothes and just check for the hat, scarf and gloves.',
     talk: [
@@ -104,12 +104,12 @@ export const worksheetGuidesEn: WorksheetGuides = {
   },
   coloringSafari: {
     learn:
-      'Children meet animals of the African savanna: a lion with a mane, a giraffe, an elephant with a trunk and a monkey in a tree. They learn how wild animals differ from farm animals and that these ones live in warm places.',
+      'Children meet animals of the African savanna: a lion with a mane, a giraffe and a monkey in a tree. They learn how wild animals differ from farm animals and that these ones live in warm places.',
     classroom:
       'Show Africa on a map or globe first. Ask which body parts only these animals have: the mane, the trunk, the very long neck. After coloring, put this page next to the farm page and sort the animals into two groups. Older children can write one sentence about each animal. At home, watch a short nature film about the savanna and spot the animals from the page.',
     talk: [
       'Why does a giraffe have a long neck?',
-      'Where do lions and elephants live?',
+      'Where do lions and giraffes live?',
       'How are wild animals different from farm animals?',
     ],
     links:
@@ -244,7 +244,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
   },
   coloringSports: {
     learn:
-      'Children color balls, a bicycle, running shoes and a trophy. They talk about sports they enjoy, about movement as part of a healthy life, and about winning and losing fairly.',
+      'Children color a girl on a bicycle, a boy with a soccer ball, a jump rope and a trophy. They talk about sports they enjoy, about movement as part of a healthy life, and about winning and losing fairly.',
     classroom:
       'The page works after PE class or as an introduction to a health topic. Let children say which sport they play or would like to try. Talk about fair play and how to congratulate the other team. Older children can survey the class and draw a chart of favorite sports. At home, choose one activity for the weekend together: a walk, a bike ride or a ball game.',
     talk: [
@@ -258,7 +258,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
   },
   coloringMusic: {
     learn:
-      'Children get to know a guitar, a piano, drums and a violin, with notes floating in the air. They name the instruments, show how each is played and learn to tell them apart by sound.',
+      'Children get to know a guitar, a piano and a drum, with notes floating in the air. They name the instruments, show how each is played and learn to tell them apart by sound.',
     classroom:
       'Play a short recording of each instrument and let children guess which one it is, then mime playing it. The page fits music class and preparations for a school show. A child who plays an instrument could bring it in. At home, make instruments from everyday things: a pot becomes a drum, a box with rubber bands a guitar. Your child plays and you guess.',
     talk: [
@@ -272,7 +272,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
   },
   coloringBakery: {
     learn:
-      'A cake with candles, donuts with sprinkles, cupcakes and ice cream make a page for celebrations. Children choose their own colors, learn words for treats and can practice counting the candles and decorations.',
+      'A cake with candles, a donut with sprinkles and a cupcake make a page for celebrations. Children choose their own colors, learn words for treats and can practice counting the candles and decorations.',
     classroom:
       'Keep it for birthdays: the birthday child gets a copy and classmates color theirs as a card. Ask how many candles each child will need on their next cake. Together with the healthy food page, it opens a talk about when we eat sweets. Older children can write a greeting underneath. At home, let your child help with baking: measuring, counting eggs and decorating.',
     talk: [
@@ -1071,7 +1071,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
   },
   mathFractions: {
     learn:
-      'Children meet fractions by coloring parts of shapes: halves, thirds, quarters and eighths. They write the fraction and compare fractions with the same denominator, learning that a fraction means equal parts and that more parts make each part smaller.',
+      'Children meet fractions by coloring parts of shapes: halves, thirds, quarters and sixths. They write the fraction and compare fractions with the same denominator, learning that a fraction means equal parts and that more parts make each part smaller.',
     classroom:
       'Share an apple, a pancake or a sheet of paper into halves and quarters first, and ask which piece is bigger. On the sheet, children color before they write. When comparing, ask them to look at the colored parts and not just the numbers: 3/8 is less than 5/8 because less of the same shape is colored. Note that the text on this sheet is printed in Serbian.',
     talk: [
@@ -1533,7 +1533,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
   },
   testGrade2: {
     learn:
-      'Children show how confidently they calculate to 100, with and without regrouping, and whether they recognize word types and sentence types and know basic facts about nature. Level III asks for problems in two steps and a short piece of writing.',
+      'Children show how confidently they calculate to 100, with and without regrouping, and whether they recognize nouns and sentence types and know farm and wild animals and compass directions. Level III has a two-step problem and a sentence to correct.',
     classroom:
       'Use it at the end of a topic or term. Explain beforehand that the levels go from easier to harder and that it is fine not to finish. Read instructions aloud to slower readers. Afterwards, form review groups by the level children reached. Note that the text on this sheet is printed in Serbian. The number tasks work in any language; the language part is meant for learners of Serbian, Bosnian or Croatian.',
     talk: [
@@ -1561,7 +1561,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
   },
   testGrade4: {
     learn:
-      'The test shows how secure children are with multi-digit numbers, long multiplication and division, perimeter and area, subject and predicate, the human body and ecosystems. Level III shows who can apply the material and not just recognize it.',
+      'The test shows how secure children are with multi-digit numbers, long multiplication and division, perimeter and area, subject and predicate, human organs and photosynthesis. Level III shows who can apply the material and not just recognize it.',
     classroom:
       'Give the whole class the same sheet and enough time, because long division takes concentration. Read the Level III instructions aloud. When you return the tests, each child finds and corrects one of their own mistakes. The results help you plan support and extension groups. Note that the text on this sheet is printed in Serbian. The number and geometry tasks are easy to use in any language.',
     talk: [
@@ -1589,13 +1589,13 @@ export const worksheetGuidesEn: WorksheetGuides = {
   },
   testMathOperations: {
     learn:
-      'Children show how confidently they add and subtract: to 20 at Level I, to 100 with parentheses and an unknown number at Level II, and with a longer word problem and a magic square at Level III, where they have to try and check.',
+      'Children show how confidently they add and subtract: to 20 at Level I, to 100 with parentheses and an unknown number at Level II, and with a longer word problem and a puzzle about three consecutive numbers at Level III, where they have to try and check.',
     classroom:
-      'Use the rest of the lesson to go over the answers together. The magic square is also a good challenge for the whole class: whoever solves it explains how they were thinking. The sheet can be homework before a class test. Note that the text on this sheet is printed in Serbian. Most tasks are pure calculation; read out a translation of the word problem.',
+      'Use the rest of the lesson to go over the answers together. The number puzzle is also a good challenge for the whole class: whoever solves it explains how they were thinking. The sheet can be homework before a class test. Note that the text on this sheet is printed in Serbian. Most tasks are pure calculation; read out a translation of the word problem.',
     talk: [
       'What do you calculate first when there are parentheses?',
       'How did you find the unknown number?',
-      'How did you solve the magic square?',
+      'How did you find the three consecutive numbers?',
     ],
     links:
       'Math, Grades 1–2: addition and subtraction to 20 and 100.',
@@ -1631,7 +1631,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
   },
   testReadingComprehension: {
     learn:
-      'Using a short fable about a hard-working bee and a carefree ant, the test shows how much a child understands: characters and setting at Level I, the order of events and causes at Level II, the moral and an opinion at Level III.',
+      'Using a short fable about a hard-working bee and a carefree ant, the test shows how much a child understands: characters, season and facts at Level I, the order of events and causes at Level II, the moral and an opinion at Level III.',
     classroom:
       'Children read the fable twice on their own before answering. If you only want to check understanding, read it aloud to slow readers. Afterwards, talk about the moral: does everyone agree, and why? Note that the text on this sheet is printed in Serbian. The fable itself is in Serbian too, so the sheet suits children who learn Serbian, Bosnian or Croatian.',
     talk: [

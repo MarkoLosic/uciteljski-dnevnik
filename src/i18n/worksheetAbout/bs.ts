@@ -8,27 +8,27 @@ export const worksheetAboutBs: WorksheetAbout = {
   // Diferencirani testovi
   testGrade1: {
     age: '1. razred',
-    text: 'Isti test u tri težine: svako dijete radi zadatke koji odgovaraju njegovom znanju, a učitelj odmah vidi ko je usvojio osnovno, a ko je spreman za više. Obuhvata brojeve, slova i glasove, sabiranje i oduzimanje do 20 i prve rečenice. Pogodan za provjeru na kraju polugodišta ili ponavljanje kod kuće.',
+    text: 'Isti test u tri težine: svako dijete radi zadatke koji odgovaraju njegovom znanju, a učitelj odmah vidi ko je usvojio osnovno, a ko je spreman za više. Obuhvata računanje do 20, prvo slovo i slogove, živu prirodu, godišnja doba i sastavljanje rečenice. Pogodan za provjeru na kraju polugodišta ili ponavljanje kod kuće.',
   },
   testGrade2: {
     age: '2. razred',
-    text: 'Diferencirana provjera za drugi razred: račun do 100 sa prelazom i bez njega, vrste riječi, rečenica i godišnja doba. Svaki nivo ima svoje zadatke, pa list dobija cijelo odjeljenje, a svaki učenik radi dio koji može savladati. Koristan za kontrolni, ponavljanje pred kraj godine ili rad kod kuće.',
+    text: 'Diferencirana provjera za drugi razred: račun do 100 sa prelazom i bez njega, imenice, vrste rečenica, veliko slovo, domaće i divlje životinje i strane svijeta. Svaki nivo ima svoje zadatke, pa list dobija cijelo odjeljenje, a svaki učenik radi dio koji može savladati. Koristan za kontrolni, ponavljanje pred kraj godine ili rad kod kuće.',
   },
   testGrade3: {
     age: '3. razred',
-    text: 'Provjera za treći razred na tri nivoa: tablica množenja i dijeljenja, izrazi sa zagradama, imenice, glagoli i pridjevi, orijentacija u prostoru i plan naselja. Prvi nivo provjerava osnovu, a treći traži tekstualne zadatke sa nepoznatim činiocem. Dobar za kontrolni ili sistematizaciju gradiva.',
+    text: 'Provjera za treći razred na tri nivoa: tablica množenja i dijeljenja, izrazi sa zagradama, glagoli, rod i broj imenica, oblici reljefa, vode i orijentacija u prirodi. Prvi nivo provjerava osnovu, a treći traži jednačinu, tekstualni zadatak u dva koraka i objašnjenje svojim riječima. Dobar za kontrolni ili sistematizaciju gradiva.',
   },
   testGrade4: {
     age: '4. razred',
-    text: 'Diferencirani test za četvrti razred: višecifreni brojevi, pisano množenje i dijeljenje, pravopis, subjekat i predikat, čovjek i ekosistemi. Zadaci su raspoređeni u tri nivoa, pa se iz rezultata lako vidi kome treba dodatna podrška, a kome veći izazov.',
+    text: 'Diferencirani test za četvrti razred: višecifreni brojevi, pisano množenje i dijeljenje, obim i površina pravougaonika, subjekat i predikat, organi čovjeka, fotosinteza i pouka basne. Zadaci su raspoređeni u tri nivoa, pa se iz rezultata lako vidi kome treba dodatna podrška, a kome veći izazov.',
   },
   testGrade5: {
     age: '5. razred',
-    text: 'Provjera za peti razred na tri nivoa: razlomci, uglovi i geometrijski zadaci, vrste i služba riječi, padeži, stilske figure i rad sa geografskom kartom. Pogodna za završnu provjeru razredne nastave i ponavljanje pred prelazak u predmetnu nastavu.',
+    text: 'Provjera za peti razred na tri nivoa: razlomci i decimalni brojevi, uglovi, padeži, služba riječi, stilske figure, razmjernik na karti i građa Zemlje. Pogodan za završnu provjeru razredne nastave i ponavljanje pred prelazak u predmetnu nastavu.',
   },
   testMathOperations: {
     age: '1–2. razred',
-    text: 'Kontrolna vježba iz sabiranja i oduzimanja u tri nivoa: od osnovnog računa do 20, preko računa do 100 sa zagradama i nepoznatim brojem, do tekstualnog zadatka i magičnog kvadrata. Može poslužiti kao kontrolni, domaća zadaća ili ponavljanje.',
+    text: 'Kontrolna vježba iz sabiranja i oduzimanja u tri nivoa: od osnovnog računa do 20, preko računa do 100 sa zagradama i nepoznatim brojem, do tekstualnog zadatka i zagonetke o tri uzastopna broja. Može poslužiti kao kontrolni, domaća zadaća ili ponavljanje.',
   },
   testLanguageGrammar: {
     age: '2–3. razred',
@@ -36,15 +36,15 @@ export const worksheetAboutBs: WorksheetAbout = {
   },
   testNatureSociety: {
     age: '1–3. razred',
-    text: 'Diferencirani test iz Moje okoline (prirode i društva): dijelovi biljke, staništa i korist domaćih životinja, godišnja doba, lanac ishrane i zaštita vode i šuma. Treći nivo traži objašnjenje svojim riječima, pa dobro pokazuje ko gradivo razumije, a ko ga samo pamti.',
+    text: 'Diferencirani test iz Moje okoline (prirode i društva): dijelovi biljke, staništa i korist domaćih životinja, godišnja doba, lanac ishrane i čuvanje vode i prirode od plastike. Treći nivo traži objašnjenje svojim riječima, pa dobro pokazuje ko gradivo razumije, a ko ga samo pamti.',
   },
   testReadingComprehension: {
     age: '2–4. razred',
-    text: 'Test čitanja sa razumijevanjem uz kratku basnu: glavni likovi i mjesto radnje, redoslijed događaja i uzroci, pa poruka basne i lični stav. Pomaže da se vidi da li dijete samo čita ili i razumije pročitano.',
+    text: 'Test čitanja sa razumijevanjem uz kratku basnu: glavni likovi i činjenice iz priče, redoslijed događaja i uzroci, pa poruka basne i lični stav. Pomaže da se vidi da li dijete samo čita ili i razumije pročitano.',
   },
   testMultiplicationDivision: {
     age: '2–3. razred',
-    text: 'Provjera množenja i dijeljenja na tri nivoa: tablica do 5, tablica do 10 sa redoslijedom računskih operacija i poređenjem, pa jednačine sa nepoznatim činiocem i tekstualni zadatak. Dobra za kontrolni poslije učenja tablice množenja.',
+    text: 'Provjera množenja i dijeljenja na tri nivoa: osnovni primjeri iz tablice, zatim redoslijed računskih operacija, poređenje i nepoznati broj, pa tekstualni zadatak u dva koraka i logički zadatak. Dobra za kontrolni poslije učenja tablice množenja.',
   },
 
   // Priručnici i vježbanke
@@ -168,7 +168,7 @@ export const worksheetAboutBs: WorksheetAbout = {
   },
   coloringWinter: {
     age: '3–7 godina',
-    text: 'Zimska bojanka sa sankanjem, pahuljama, kapom i šalom. Pogodna za decembar, zimski raspust i razgovor o tome kako se oblačimo kad je hladno.',
+    text: 'Zimska bojanka sa Sneškom Bjelićem, sankama, jelkama i pahuljama. Pogodna za decembar, zimski raspust i razgovor o tome kako se oblačimo kad je hladno.',
   },
   coloringAnimals: {
     age: '3–6 godina',
@@ -176,7 +176,7 @@ export const worksheetAboutBs: WorksheetAbout = {
   },
   coloringSafari: {
     age: '4–7 godina',
-    text: 'Divlje životinje afričke savane: lav, žirafa, slon i majmun. Dobar povod za razgovor o tome po čemu se divlje životinje razlikuju od domaćih i gdje žive.',
+    text: 'Divlje životinje afričke savane: lav, žirafa i majmun. Dobar povod za razgovor o tome po čemu se divlje životinje razlikuju od domaćih i gdje žive.',
   },
   coloringPets: {
     age: '3–6 godina',
@@ -216,15 +216,15 @@ export const worksheetAboutBs: WorksheetAbout = {
   },
   coloringSports: {
     age: '4–7 godina',
-    text: 'Lopte, bicikl, patike i pobjednički pehar. Pogodna uz temu sporta i zdravog života ili kao nagrada poslije časa tjelesnog i zdravstvenog odgoja.',
+    text: 'Fudbal, vožnja bicikla, vijača i pobjednički pehar. Pogodna uz temu sporta i zdravog života ili kao nagrada poslije časa tjelesnog i zdravstvenog odgoja.',
   },
   coloringMusic: {
     age: '4–7 godina',
-    text: 'Gitara, klavir, bubnjevi, violina i note. Dobra uz muzičku kulturu: dijete imenuje instrumente i pokazuje kako se na kojem svira.',
+    text: 'Gitara, klavir, bubanj i note. Dobra uz muzičku kulturu: dijete imenuje instrumente i pokazuje kako se na kojem svira.',
   },
   coloringBakery: {
     age: '3–7 godina',
-    text: 'Torta sa svjećicama, krofne, mafini i sladoled. Vesela bojanka za rođendane i proslave u vrtiću ili odjeljenju.',
+    text: 'Torta sa svjećicama, krofna i kolačić sa trešnjom. Vesela bojanka za rođendane i proslave u vrtiću ili odjeljenju.',
   },
   coloringLatin: {
     age: '5–7 godina, 1. razred',

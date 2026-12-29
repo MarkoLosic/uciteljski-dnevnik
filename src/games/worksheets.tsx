@@ -1,6 +1,8 @@
 import { isValidElement, useLayoutEffect, useRef, useState, type ReactNode, type SVGProps } from 'react';
 import {
   AlarmClock,
+  Amphora,
+  Armchair,
   Backpack,
   Bath,
   Bean,
@@ -11,12 +13,17 @@ import {
   Cookie,
   Croissant,
   CupSoda,
+  Donut,
   Droplets,
+  Ear,
   Egg,
+  Flame,
   GlassWater,
   Hand,
+  Helicopter,
   IceCreamCone,
   Milk,
+  Monitor,
   Newspaper,
   Package,
   PersonStanding,
@@ -30,6 +37,8 @@ import {
   Sunrise,
   Sunset,
   Toothbrush,
+  ToyBrick,
+  TreeDeciduous,
   Utensils,
   Apple,
   ArrowRight,
@@ -63,6 +72,7 @@ import {
   Sun,
   Turtle,
   Umbrella,
+  Wheat,
   type LucideIcon,
 } from 'lucide-react';
 import type { Shape, ToyColor, WorksheetId } from './ids';
@@ -815,66 +825,66 @@ const LATIN_COLOR_CARDS: LetterColorCard[] = [
   { pair: 'A a', word: 'AVION', Icon: Plane },
   { pair: 'B b', word: 'BANANA', Icon: Banana },
   { pair: 'C c', word: 'CVIJET', Icon: Flower2 },
-  { pair: 'Č č', word: 'ČAŠA / Čaj', Icon: Bell },
-  { pair: 'Ć ć', word: 'ĆILIM / Kuća', Icon: House },
-  { pair: 'D d', word: 'DRVO / List', Icon: Leaf },
-  { pair: 'Dž dž', word: 'DŽip / Auto', Icon: Car },
-  { pair: 'Đ đ', word: 'ĐAK', Icon: Key },
-  { pair: 'E e', word: 'EKRAN / Zvijezda', Icon: Star },
-  { pair: 'F f', word: 'FENJER / Cvijet', Icon: Flower },
+  { pair: 'Č č', word: 'ČAŠA', Icon: CupSoda },
+  { pair: 'Ć ć', word: 'ĆUP', Icon: Amphora },
+  { pair: 'D d', word: 'DRVO', Icon: TreeDeciduous },
+  { pair: 'Dž dž', word: 'DŽIP', Icon: Car },
+  { pair: 'Đ đ', word: 'ĐEVREK', Icon: Donut },
+  { pair: 'E e', word: 'EKRAN', Icon: Monitor },
+  { pair: 'F f', word: 'FOTELJA', Icon: Armchair },
   { pair: 'G g', word: 'GROŽĐE', Icon: Grape },
-  { pair: 'H h', word: 'HELIKOPTER', Icon: Plane },
-  { pair: 'I i', word: 'IGRAČKA', Icon: Heart },
+  { pair: 'H h', word: 'HELIKOPTER', Icon: Helicopter },
+  { pair: 'I i', word: 'IGRAČKA', Icon: ToyBrick },
   { pair: 'J j', word: 'JABUKA', Icon: Apple },
   { pair: 'K k', word: 'KUĆA', Icon: House },
   { pair: 'L l', word: 'LIST', Icon: Leaf },
   { pair: 'Lj lj', word: 'LJUBAV', Icon: Heart },
   { pair: 'M m', word: 'MAČKA', Icon: Cat },
-  { pair: 'N n', word: 'NOĆ / Mjesec', Icon: Moon },
-  { pair: 'Nj nj', word: 'NJIVA / Sunce', Icon: Sun },
+  { pair: 'N n', word: 'NOĆ', Icon: Moon },
+  { pair: 'Nj nj', word: 'NJIVA', Icon: Wheat },
   { pair: 'O o', word: 'OBLAK', Icon: Cloud },
   { pair: 'P p', word: 'PTICA', Icon: Bird },
   { pair: 'R r', word: 'RIBA', Icon: Fish },
   { pair: 'S s', word: 'SUNCE', Icon: Sun },
-  { pair: 'Š š', word: 'ŠARGAREPA', Icon: Carrot },
+  { pair: 'Š š', word: 'ŠKOLA', Icon: School },
   { pair: 'T t', word: 'TREŠNJA', Icon: Cherry },
-  { pair: 'U u', word: 'ULICA / Bus', Icon: Bus },
-  { pair: 'V v', word: 'VOZ / Bicikl', Icon: Bike },
+  { pair: 'U u', word: 'UHO', Icon: Ear },
+  { pair: 'V v', word: 'VATRA', Icon: Flame },
   { pair: 'Z z', word: 'ZEC', Icon: Rabbit },
-  { pair: 'Ž zz'.replace('zz', 'ž'), word: 'ŽELVA / Kornjača', Icon: Turtle },
+  { pair: 'Ž ž', word: 'ŽELVA (KORNJAČA)', Icon: Turtle },
 ];
 
 const CYRILLIC_COLOR_CARDS: LetterColorCard[] = [
   { pair: 'А а', word: 'АВИОН', Icon: Plane },
   { pair: 'Б б', word: 'БАНАНА', Icon: Banana },
-  { pair: 'В в', word: 'ВОЗ / БИЦИКЛ', Icon: Bike },
+  { pair: 'В в', word: 'ВАТРА', Icon: Flame },
   { pair: 'Г г', word: 'ГРОЖЂЕ', Icon: Grape },
-  { pair: 'Д д', word: 'ДРВО / ЛИСТ', Icon: Leaf },
-  { pair: 'Ђ ђ', word: 'ЂАК / КЉУЧ', Icon: Key },
-  { pair: 'Е е', word: 'ЕКРАН / ЗВИЈЕЗДА', Icon: Star },
-  { pair: 'Ж ж', word: 'ЖЕЛВА / КОРЊАЧА', Icon: Turtle },
+  { pair: 'Д д', word: 'ДРВО', Icon: TreeDeciduous },
+  { pair: 'Ђ ђ', word: 'ЂЕВРЕК', Icon: Donut },
+  { pair: 'Е е', word: 'ЕКРАН', Icon: Monitor },
+  { pair: 'Ж ж', word: 'ЖЕЛВА (КОРЊАЧА)', Icon: Turtle },
   { pair: 'З з', word: 'ЗЕЦ', Icon: Rabbit },
-  { pair: 'И и', word: 'ИГРАЧКА', Icon: Heart },
+  { pair: 'И и', word: 'ИГРАЧКА', Icon: ToyBrick },
   { pair: 'Ј ј', word: 'ЈАБУКА', Icon: Apple },
   { pair: 'К к', word: 'КУЋА', Icon: House },
   { pair: 'Л л', word: 'ЛИСТ', Icon: Leaf },
   { pair: 'Љ љ', word: 'ЉУБАВ', Icon: Heart },
   { pair: 'М м', word: 'МАЧКА', Icon: Cat },
-  { pair: 'Н н', word: 'НОЋ / МЈЕСЕЦ', Icon: Moon },
-  { pair: 'Њ њ', word: 'ЊИВА / СУНЦЕ', Icon: Sun },
+  { pair: 'Н н', word: 'НОЋ', Icon: Moon },
+  { pair: 'Њ њ', word: 'ЊИВА', Icon: Wheat },
   { pair: 'О о', word: 'ОБЛАК', Icon: Cloud },
   { pair: 'П п', word: 'ПТИЦА', Icon: Bird },
   { pair: 'Р р', word: 'РИБА', Icon: Fish },
   { pair: 'С с', word: 'СУНЦЕ', Icon: Sun },
   { pair: 'Т т', word: 'ТРЕШЊА', Icon: Cherry },
-  { pair: 'Ћ ћ', word: 'ЋИЛИМ / КУЋА', Icon: House },
-  { pair: 'У у', word: 'УЛИЦА / БУС', Icon: Bus },
-  { pair: 'Ф ф', word: 'ФЕНЈЕР / ЦВИЈЕТ', Icon: Flower },
-  { pair: 'Х х', word: 'ХЕЛИКОПТЕР', Icon: Plane },
+  { pair: 'Ћ ћ', word: 'ЋУП', Icon: Amphora },
+  { pair: 'У у', word: 'УХО', Icon: Ear },
+  { pair: 'Ф ф', word: 'ФОТЕЉА', Icon: Armchair },
+  { pair: 'Х х', word: 'ХЕЛИКОПТЕР', Icon: Helicopter },
   { pair: 'Ц ц', word: 'ЦВИЈЕТ', Icon: Flower2 },
-  { pair: 'Ч ч', word: 'ЧАША / ЗВОНО', Icon: Bell },
-  { pair: 'Џ џ', word: 'ЏИП / АУТО', Icon: Car },
-  { pair: 'Ш ш', word: 'ШАРГАРЕПА', Icon: Carrot },
+  { pair: 'Ч ч', word: 'ЧАША', Icon: CupSoda },
+  { pair: 'Џ џ', word: 'ЏИП', Icon: Car },
+  { pair: 'Ш ш', word: 'ШКОЛА', Icon: School },
 ];
 
 function coloringLetterPages(cards: readonly LetterColorCard[]): ReactNode[] {
@@ -894,7 +904,7 @@ function coloringLetterPages(cards: readonly LetterColorCard[]): ReactNode[] {
               y={y + 66}
               textAnchor="middle"
               dominantBaseline="central"
-              fontSize="66"
+              fontSize={pair.length > 3 ? 54 : 66}
               fontWeight="900"
               fontFamily={FONT}
               fill="#ffffff"
@@ -927,12 +937,15 @@ function coloringLetterPages(cards: readonly LetterColorCard[]): ReactNode[] {
             <text x={x + 22} y={y + 182} fontSize="28" fontFamily={FONT} fontWeight="700" fill={INK}>
               {pair}
             </text>
-            <text x={x + 104} y={y + 182} fontSize="28" fontFamily={FONT} fontWeight="700" fill={TRACE_GRAY}>
+            <text x={x + (pair.length > 3 ? 132 : 104)} y={y + 182} fontSize="28" fontFamily={FONT} fontWeight="700" fill={TRACE_GRAY}>
               {pair}
             </text>
-            <text x={x + 186} y={y + 182} fontSize="28" fontFamily={FONT} fontWeight="700" fill={TRACE_GRAY}>
-              {pair}
-            </text>
+            {/* Dvoslov (Dž, Lj, Nj) je širi, pa staje samo jedna siva kopija manje */}
+            {pair.length <= 3 && (
+              <text x={x + 186} y={y + 182} fontSize="28" fontFamily={FONT} fontWeight="700" fill={TRACE_GRAY}>
+                {pair}
+              </text>
+            )}
           </g>
         );
       })}
@@ -962,7 +975,7 @@ function ColorByNumberSheet({ colorNames }: SheetContext) {
               {num}
             </text>
             <text x={x} y="64" textAnchor="middle" fontSize="13.5" fontWeight="700" fontFamily={FONT} fill={INK}>
-              {num} = {colorNames[color]}
+              {colorNames[color]}
             </text>
           </g>
         );
@@ -1535,9 +1548,9 @@ function MissingNumbersSheet() {
 function MathFractionsSheet() {
   return (
     <Page height={650}>
-      {/* 1. Osenči zadati dio */}
+      {/* 1. Osjenči zadati dio */}
       <text x={300} y={28} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={15} fontWeight="700">
-        1. Osenči ili oboji zadati dio na svakoj figuri:
+        1. Osjenči ili oboji zadati dio na svakoj figuri:
       </text>
 
       {/* 4 figure za bojenje */}
@@ -1579,13 +1592,13 @@ function MathFractionsSheet() {
 
       <Divider y={195} />
 
-      {/* 2. Zapiši razlomak za osenčeni dio */}
+      {/* 2. Zapiši razlomak za osjenčeni dio */}
       <text x={300} y={222} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={15} fontWeight="700">
-        2. Upiši razlomak koji odgovara osenčenom dijelu figure:
+        2. Upiši razlomak koji odgovara osjenčenom dijelu figure:
       </text>
 
-      {/* 4 figure sa osenčenim delovima */}
-      {/* Krug 1/4 osenčen */}
+      {/* 4 figure sa osjenčenim dijelovima */}
+      {/* Krug 1/4 osjenčen */}
       <g transform="translate(60, 240)">
         <circle cx={40} cy={40} r={38} fill="#fff" stroke={INK} strokeWidth={2.5} />
         <path d="M 40 40 L 40 2 A 38 38 0 0 1 78 40 Z" fill="#93c5fd" stroke={INK} strokeWidth={2.5} />
@@ -1598,7 +1611,7 @@ function MathFractionsSheet() {
         </g>
       </g>
 
-      {/* Pravougaonik 2/4 osenčen */}
+      {/* Pravougaonik 2/4 osjenčen */}
       <g transform="translate(195, 240)">
         <rect x={0} y={15} width={90} height={50} rx={4} fill="#fff" stroke={INK} strokeWidth={2.5} />
         <rect x={0} y={15} width={45} height={50} rx={0} fill="#93c5fd" stroke={INK} strokeWidth={2.5} />
@@ -1612,7 +1625,7 @@ function MathFractionsSheet() {
         </g>
       </g>
 
-      {/* Krug podeljen na 8 (3 osenčena) */}
+      {/* Krug podijeljen na 8 (3 osjenčena) */}
       <g transform="translate(330, 240)">
         <circle cx={40} cy={40} r={38} fill="#fff" stroke={INK} strokeWidth={2.5} />
         <path d="M 40 40 L 40 2 A 38 38 0 0 1 78 40 L 40 40 L 67 67 A 38 38 0 0 1 40 78 Z" fill="#93c5fd" stroke={INK} strokeWidth={2.5} />
@@ -1627,7 +1640,7 @@ function MathFractionsSheet() {
         </g>
       </g>
 
-      {/* Pravougaonik podeljen na 5 (3 osenčena) */}
+      {/* Pravougaonik podijeljen na 5 (3 osjenčena) */}
       <g transform="translate(465, 240)">
         <rect x={0} y={15} width={90} height={50} rx={4} fill="#fff" stroke={INK} strokeWidth={2.5} />
         <rect x={0} y={15} width={54} height={50} fill="#93c5fd" stroke={INK} strokeWidth={2} />
@@ -1693,21 +1706,21 @@ function MathGeometrySheet() {
 
         <g transform="translate(140, 0)">
           <polygon points="47,5 15,70 80,70" fill="#f9fafb" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
-          <text x={47} y={92} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={13} fontWeight="bold">TROUGAO</text>
+          <line x1={0} y1={95} x2={94} y2={95} stroke={INK} strokeWidth={1.5} />
           <text x={47} y={112} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={11}>Stranica: [ &nbsp;&nbsp; ]</text>
           <text x={47} y={128} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={11}>Tjemena: [ &nbsp;&nbsp; ]</text>
         </g>
 
         <g transform="translate(280, 0)">
           <rect x={5} y={15} width={85} height={50} rx={2} fill="#f9fafb" stroke={INK} strokeWidth={2.5} />
-          <text x={47} y={92} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={12} fontWeight="bold">PRAVOUGAONIK</text>
+          <line x1={0} y1={95} x2={94} y2={95} stroke={INK} strokeWidth={1.5} />
           <text x={47} y={112} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={11}>Stranica: [ &nbsp;&nbsp; ]</text>
           <text x={47} y={128} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={11}>Tjemena: [ &nbsp;&nbsp; ]</text>
         </g>
 
         <g transform="translate(435, 0)">
           <circle cx={47} cy={38} r={33} fill="#f9fafb" stroke={INK} strokeWidth={2.5} />
-          <text x={47} y={92} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={13} fontWeight="bold">KRUG</text>
+          <line x1={0} y1={95} x2={94} y2={95} stroke={INK} strokeWidth={1.5} />
           <text x={47} y={112} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={11}>Stranica: [ &nbsp;&nbsp; ]</text>
           <text x={47} y={128} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={11}>Tjemena: [ &nbsp;&nbsp; ]</text>
         </g>
@@ -1732,7 +1745,7 @@ function MathGeometrySheet() {
         <g transform="translate(0, 55)">
           <circle cx={35} cy={28} r={22} fill="#fff" stroke={INK} strokeWidth={2.2} />
           <ellipse cx={35} cy={28} rx={22} ry={7} fill="none" stroke={INK} strokeWidth={1.5} strokeDasharray="4 3" />
-          <text x={110} y={32} fill={INK} fontFamily={FONT} fontSize={14} fontWeight="bold">LOPTA / KUGLA</text>
+          <text x={110} y={32} fill={INK} fontFamily={FONT} fontSize={14} fontWeight="bold">KUGLA</text>
           <circle cx={185} cy={28} r={5} fill={INK} />
         </g>
 
@@ -1793,7 +1806,6 @@ function MathGeometrySheet() {
           <line x1={5} y1={25} x2={115} y2={25} stroke={INK} strokeWidth={3} />
           <text x={110} y={15} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={11} fontWeight="bold">p</text>
           <rect x={0} y={45} width={120} height={28} rx={6} fill="#fff" stroke={INK} strokeWidth={1.5} />
-          <text x={60} y={63} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={12}>PRAVA</text>
         </g>
 
         <g transform="translate(270, 0)">
@@ -1802,13 +1814,11 @@ function MathGeometrySheet() {
           <text x={15} y={15} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={11} fontWeight="bold">O</text>
           <text x={110} y={15} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={11} fontWeight="bold">a</text>
           <rect x={0} y={45} width={120} height={28} rx={6} fill="#fff" stroke={INK} strokeWidth={1.5} />
-          <text x={60} y={63} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={12}>POLUPRAVA</text>
         </g>
 
         <g transform="translate(405, 0)">
           <path d="M 10 35 Q 40 5 65 30 T 115 15" fill="none" stroke={INK} strokeWidth={3} />
           <rect x={0} y={45} width={120} height={28} rx={6} fill="#fff" stroke={INK} strokeWidth={1.5} />
-          <text x={60} y={63} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={12}>KRIVA LINIJA</text>
         </g>
       </g>
     </Page>
@@ -1906,8 +1916,8 @@ function MathEvenOddSheet() {
           </g>
           <rect x={315} y={3} width={90} height={28} rx={6} fill="#fff" stroke={INK} strokeWidth={1.5} />
           <text x={360} y={22} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={13}>PARAN</text>
-          <rect x={415} y={3} width={90} height={28} rx={6} fill="#fef3c7" stroke="#d97706" strokeWidth={2} />
-          <text x={460} y={22} textAnchor="middle" fill="#92400e" fontFamily={FONT} fontSize={13} fontWeight="bold">NEPARAN</text>
+          <rect x={415} y={3} width={90} height={28} rx={6} fill="#fff" stroke={INK} strokeWidth={1.5} />
+          <text x={460} y={22} textAnchor="middle" fill={INK} fontFamily={FONT} fontSize={13}>NEPARAN</text>
         </g>
 
         <g transform="translate(0, 84)">
@@ -2166,7 +2176,7 @@ function MathRomanNumeralsSheet() {
               <text x={20} y={22} fill={INK} fontFamily={FONT} fontSize={15} fontWeight="bold">
                 {item.n} =
               </text>
-              <rect x={48} y={2} width={50} height={28} rx={6} fill="#fff" stroke={INK} strokeWidth={1.8} />
+              <rect x={66} y={2} width={50} height={28} rx={6} fill="#fff" stroke={INK} strokeWidth={1.8} />
             </g>
           );
         })}
@@ -2346,7 +2356,7 @@ function ImageColoringSheet({ src, alt, prompt }: { src: string; alt: string; pr
           style={{ width: '100%', height: 'auto', maxHeight: '740px', objectFit: 'contain' }}
         />
       </div>
-      <p className="mt-3.5 text-center text-sm font-medium text-muted print:text-[#374151]">
+      <p className="mt-3.5 text-center text-sm font-medium text-[#374151]">
         💡 {prompt}
       </p>
     </div>
@@ -2372,17 +2382,16 @@ function TestFrame({
 }) {
   return (
     <div className="test-frame w-full text-[#111827] flex flex-col gap-3.5 print:gap-3 text-sm">
-      {/* Zaglavlje za podatke o učeniku i ocjenjivanje */}
+      {/* Ime i datum su u zaglavlju lista (SheetPaper) */}
       <div className="rounded-xl border-2 border-[#111827] bg-[#f9fafb] p-3 print:bg-white">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-semibold pb-2 border-b border-gray-300">
-          <div><span className="text-gray-500 print:text-black">Učenik:</span> _________________</div>
-          <div><span className="text-gray-500 print:text-black">Razred:</span> _____ <span className="text-gray-500 print:text-black">Datum:</span> _____</div>
+        <div className="grid grid-cols-3 gap-2 text-xs font-semibold pb-2 border-b border-gray-300">
+          <div><span className="text-gray-500 print:text-black">Razred:</span> __________</div>
           <div><span className="text-gray-500 print:text-black">Bodovi:</span> _____ / 30</div>
           <div><span className="text-gray-500 print:text-black">Ocjena:</span> _________________</div>
         </div>
         <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1">
           <div>
-            <span className="text-[10.5px] font-mono uppercase tracking-wider text-accent font-bold">
+            <span className="text-[10.5px] font-mono uppercase tracking-wider text-emerald-800 print:text-black font-bold">
               DIFERENCIRANA PROVJERA ZNANJA · {subject}
             </span>
             <h2 className="text-base font-extrabold leading-tight">{title}</h2>
@@ -2497,7 +2506,7 @@ function DifferentiatedMathTestSheet() {
           <p className="font-semibold text-[13px]">6. Složeni tekstualni zadatak (6 b):</p>
           <div className="bg-white p-2.5 rounded border border-gray-200 text-xs sm:text-sm leading-relaxed">
             <p>
-              U školskoj biblioteci na prvoj polici ima 46 knjiga. Na drugoj polici ima za 18 knjiga manje nego na prvoj, a na trećoj polici onoliko koliko na prve dvije police zajedno. Koliko ukupno knjiga ima na sve tri police?
+              U školskoj biblioteci na prvoj polici ima 23 knjige. Na drugoj polici ima za 8 knjiga manje nego na prvoj, a na trećoj polici onoliko koliko na prve dvije police zajedno. Koliko ukupno knjiga ima na sve tri police?
             </p>
             <div className="mt-2 text-xs font-mono text-gray-500">
               Račun: __________________________________________________________________<br />
@@ -2518,7 +2527,7 @@ function DifferentiatedGrammarTestSheet() {
   return (
     <TestFrame
       subject="SRPSKI / MATERNJI JEZIK"
-      title="Vrste riječi, rečenice, pravopis i čitanje sa razumijevanjem"
+      title="Vrste riječi, rečenice i pravopis"
       level1={
         <div className="space-y-2">
           <p className="font-semibold text-[13px]">1. Na kraju svake rečenice upiši tačku (.), upitnik (?) ili uzvičnik (!) (5 b):</p>
@@ -2577,7 +2586,7 @@ function DifferentiatedGrammarTestSheet() {
 function DifferentiatedNatureTestSheet() {
   return (
     <TestFrame
-      subject="PRIRODA I DRUŠTVO / SVET OKO NAS"
+      subject="PRIRODA I DRUŠTVO / SVIJET OKO NAS"
       title="Živa i neživa priroda, godišnja doba, biljke i životinjski svijet"
       level1={
         <div className="space-y-2">
@@ -2602,15 +2611,15 @@ function DifferentiatedNatureTestSheet() {
       }
       level2={
         <div className="space-y-2">
-          <p className="font-semibold text-[13px]">4. Razvrstaj životinje na domaće i divlje i napiši korist domaćih za čovjeka (5 b):</p>
+          <p className="font-semibold text-[13px]">4. Razvrstaj životinje: krava, lisica, ovca, medvjed, divlja svinja, kokoška (5 b):</p>
           <div className="grid grid-cols-2 gap-2 bg-white p-2 rounded border border-gray-200 text-xs">
             <div>
-              <strong>Domaće životinje:</strong> krava, ovca, kokoška<br />
-              <span className="text-gray-500">Korist: _______________________________</span>
+              <strong>Domaće:</strong> _______________________________<br />
+              <span className="text-gray-500 print:text-black">Korist za čovjeka: _____________________</span>
             </div>
             <div>
-              <strong>Divlje životinje:</strong> lisica, medvjed, divlja svinja<br />
-              <span className="text-gray-500">Gdje pronalaze hranu: __________________</span>
+              <strong>Divlje:</strong> ________________________________<br />
+              <span className="text-gray-500 print:text-black">Gdje pronalaze hranu: __________________</span>
             </div>
           </div>
           <p className="font-semibold text-[13px] pt-1">5. Dopuni rečenice o kretanju Zemlje i vremenu (5 b):</p>
@@ -2623,15 +2632,12 @@ function DifferentiatedNatureTestSheet() {
       }
       level3={
         <div className="space-y-2">
-          <p className="font-semibold text-[13px]">6. Lanac ishrane — poredaj brojevima od 1 do 4 (5 b):</p>
+          <p className="font-semibold text-[13px]">6. Lanac ishrane — poredaj brojevima od 1 do 4, počni od biljke (5 b):</p>
           <div className="bg-white p-2.5 rounded border border-gray-200 text-xs sm:text-sm">
             <div className="flex justify-between items-center mb-2 font-semibold">
               <span>[ &nbsp; ] Žaba</span>
-              <span>➔</span>
               <span>[ &nbsp; ] Roda</span>
-              <span>➔</span>
               <span>[ &nbsp; ] Zelena trava</span>
-              <span>➔</span>
               <span>[ &nbsp; ] Skakavac</span>
             </div>
             <p className="text-xs text-gray-600">
@@ -2691,7 +2697,7 @@ function DifferentiatedReadingTestSheet() {
         <div className="space-y-2">
           <p className="font-semibold text-[13px]">4. Poruka priče i pouka (5 b):</p>
           <div className="bg-white p-2 rounded border border-gray-200 text-xs sm:text-sm">
-            Koja je glavna pouka ove priče za djecu? Koju narodnu poslovicu možeš povezati sa ovom pričom? (npr. „Ko radi, ne boji se gladi”) __________________________________________________________________________________
+            Koja je glavna pouka ove priče za djecu? Koju narodnu poslovicu možeš povezati sa ovom pričom? __________________________________________________________________________________
           </div>
           <p className="font-semibold text-[13px] pt-1">5. Tvoje mišljenje i empatija (5 b):</p>
           <div className="bg-white p-2 rounded border border-gray-200 text-xs sm:text-sm">
@@ -2747,8 +2753,8 @@ function DifferentiatedMultiplicationTestSheet() {
           </div>
           <p className="font-semibold text-[13px] pt-1">5. Odredi nepoznati broj x (3 b):</p>
           <div className="grid grid-cols-2 gap-2 font-mono text-sm bg-white p-2 rounded border border-gray-200">
-            <div>a) x × 6 = 42 ➔ x = 42 : 6 ➔ x = ____</div>
-            <div>b) 56 : x = 7 ➔ x = 56 : 7 ➔ x = ____</div>
+            <div>a) x × 6 = 42 ➔ x = _______ = ____</div>
+            <div>b) 56 : x = 7 ➔ x = _______ = ____</div>
           </div>
         </div>
       }
@@ -2789,17 +2795,17 @@ function Grade1TestSheet() {
             <div>9 - 5 = ____</div>
             <div>10 - 6 = ____</div>
           </div>
-          <p className="font-semibold text-[13px] pt-1">2. Spoj riječ sa njenim početnim glasom i slovom (3 b):</p>
+          <p className="font-semibold text-[13px] pt-1">2. Pogledaj sličicu i napiši prvo slovo koje nedostaje (3 b):</p>
           <div className="grid grid-cols-3 gap-2 text-sm bg-white p-2 rounded border border-gray-200 text-center font-medium">
-            <div>🍎 JABUKA &nbsp;➔&nbsp; [ &nbsp;<strong>J</strong>&nbsp; ]</div>
-            <div>🌞 SUNCE &nbsp;➔&nbsp; [ &nbsp;<strong>S</strong>&nbsp; ]</div>
-            <div>🐟 RIBA &nbsp;➔&nbsp; [ &nbsp;<strong>R</strong>&nbsp; ]</div>
+            <div>🍎 ____ ABUKA</div>
+            <div>🌞 ____ UNCE</div>
+            <div>🐟 ____ IBA</div>
           </div>
           <p className="font-semibold text-[13px] pt-1">3. Zaokruži ono što pripada živoj prirodi (3 b):</p>
           <div className="grid grid-cols-4 gap-2 text-sm bg-white p-2 rounded border border-gray-200 text-center font-medium">
             <div className="border border-dashed border-gray-300 rounded p-1">Hrastovo drvo</div>
             <div className="border border-dashed border-gray-300 rounded p-1">Sivi kamen</div>
-            <div className="border border-dashed border-gray-300 rounded p-1">Pas štene</div>
+            <div className="border border-dashed border-gray-300 rounded p-1">Malo štene</div>
             <div className="border border-dashed border-gray-300 rounded p-1">Plastična lopta</div>
           </div>
         </div>
@@ -2942,13 +2948,12 @@ function Grade3TestSheet() {
           </div>
           <p className="font-semibold text-[13px] pt-1">2. Podvuci sve glagole (riječi koje označavaju radnju) u rečenici (3 b):</p>
           <div className="bg-white p-2 rounded border border-gray-200 text-sm font-medium">
-            "Djeca veselo trče po parku, pjevaju pjesme i igraju fudbal sa loptom."
+            „Djeca veselo trče po parku, pjevaju pjesme i igraju fudbal.“
           </div>
-          <p className="font-semibold text-[13px] pt-1">3. Poveži oblik reljefa sa odgovarajućim opisom (3 b):</p>
-          <div className="grid grid-cols-3 gap-2 text-xs bg-white p-2 rounded border border-gray-200 text-center">
-            <div><strong>Ravnica</strong> ➔ Plodno ravno tlo</div>
-            <div><strong>Brdo</strong> ➔ Uzvišenje do 500 m</div>
-            <div><strong>Planina</strong> ➔ Uzvišenje preko 500 m</div>
+          <p className="font-semibold text-[13px] pt-1">3. Poveži linijom oblik reljefa sa njegovim opisom (3 b):</p>
+          <div className="grid grid-cols-2 gap-2 text-xs bg-white p-2 rounded border border-gray-200">
+            <div><strong>Ravnica</strong> •<br /><strong>Brdo</strong> •<br /><strong>Planina</strong> •</div>
+            <div>• uzvišenje preko 500 m<br />• ravno i plodno tlo<br />• uzvišenje do 500 m</div>
           </div>
         </div>
       }
@@ -3016,13 +3021,13 @@ function Grade4TestSheet() {
           </div>
           <p className="font-semibold text-[13px] pt-1">2. Podvuci subjekat (jednom crtom) i predikat (dvije crte) (3 b):</p>
           <div className="bg-white p-2 rounded border border-gray-200 text-sm font-medium">
-            "Vrijedni učenici četvrtog razreda pažljivo rješavaju kontrolni zadatak."
+            „Vrijedni učenici četvrtog razreda pažljivo rješavaju kontrolni zadatak.“
           </div>
           <p className="font-semibold text-[13px] pt-1">3. Organi u ljudskom tijelu — napiši njihovu glavnu ulogu (3 b):</p>
           <div className="grid grid-cols-3 gap-2 text-xs bg-white p-2 rounded border border-gray-200">
-            <div><strong>Srce:</strong> pumpa krv</div>
-            <div><strong>Pluća:</strong> disanje i kiseonik</div>
-            <div><strong>Mozak:</strong> upravlja tijelom</div>
+            <div><strong>Srce:</strong> __________________</div>
+            <div><strong>Pluća:</strong> _________________</div>
+            <div><strong>Mozak:</strong> _________________</div>
           </div>
         </div>
       }
@@ -3074,7 +3079,7 @@ function Grade5TestSheet() {
   return (
     <TestFrame
       subject="5. RAZRED · KOMPLEKSNA DIFERENCIRANA PROVJERA"
-      title="Razlomci i uglovi, Padeži i sintaksa, Geografska karta i biosfera"
+      title="Razlomci i uglovi, Padeži i služba riječi, Karta i građa Zemlje"
       level1={
         <div className="space-y-2">
           <p className="font-semibold text-[13px]">1. Saberi i oduzmi razlomke jednakih imenilaca (4 b):</p>
@@ -3083,7 +3088,7 @@ function Grade5TestSheet() {
             <div>9/10 - 3/10 = ____</div>
             <div>1 - 4/7 = ____</div>
           </div>
-          <p className="font-semibold text-[13px] pt-1">2. Odredi padež podvučenih riječi (pitanje i naziv padeža) (3 b):</p>
+          <p className="font-semibold text-[13px] pt-1">2. Odredi padež podvučenih riječi (3 b):</p>
           <div className="bg-white p-2 rounded border border-gray-200 text-xs sm:text-sm space-y-1">
             <div>a) Vidim <u>lijepu pticu</u> na grani ➔ Koga/šta vidim? ➔ Padež: __________________</div>
             <div>b) Idemo prema <u>školskom dvorištu</u> ➔ Kome/čemu idemo? ➔ Padež: ____________</div>
@@ -3100,12 +3105,12 @@ function Grade5TestSheet() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-sm bg-white p-2 rounded border border-gray-200">
             <div>a) 1/2 + 1/4 = ____/4 + 1/4 = ____</div>
             <div>b) 5/6 - 1/3 = 5/6 - ____/6 = ____</div>
-            <div>c) 3.65 + 4.8 = ___________</div>
-            <div>d) 10 - 3.45 = ___________</div>
+            <div>c) 3,65 + 4,8 = ___________</div>
+            <div>d) 10 - 3,45 = ___________</div>
           </div>
           <p className="font-semibold text-[13px] pt-1">5. Služba riječi u rečenici (3 b):</p>
           <div className="bg-white p-2 rounded border border-gray-200 text-xs sm:text-sm">
-            U rečenici: <em>"Učenici su juče u biblioteci tiho čitali zanimljive knjige."</em> odredi:<br />
+            U rečenici: <em>„Učenici su juče u biblioteci tiho čitali zanimljive knjige.“</em> odredi:<br />
             - Priloška odredba za vrijeme: ___________________ &nbsp;|&nbsp; Priloška odredba za mjesto: ___________________<br />
             - Pravi objekat: __________________________________
           </div>
@@ -3122,16 +3127,16 @@ function Grade5TestSheet() {
           <div className="bg-white p-2.5 rounded border border-gray-200 text-xs sm:text-sm leading-relaxed">
             <p>
               a) Dva ugla su komplementna (njihov zbir je 90°). Ako je ugao α = 38°, izračunaj ugao β.<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;β = 90° - 38° = _______°<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;β = ______________ = _______°<br />
               b) Zbir unutrašnjih uglova u svakom trouglu je 180°. Ako su dva ugla trougla α = 65° i β = 45°, izračunaj treći ugao γ.<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;γ = 180° - (65° + 45°) = 180° - _______° = _______°
+              &nbsp;&nbsp;&nbsp;&nbsp;γ = ______________________ = _______°
             </p>
           </div>
           <p className="font-semibold text-[13px] pt-1">8. Književnost i stilske figure (5 b):</p>
           <div className="bg-white p-2 rounded border border-gray-200 text-xs sm:text-sm">
             Prepoznaj stilske figure u sljedećim primjerima:<br />
-            a) <em>"Zlatno sunce se tiho nasmijalo planinskim vrhovima."</em> ➔ ___________________________<br />
-            b) <em>"Bistar kao gorsko jezero."</em> ➔ ___________________________<br />
+            a) <em>„Zlatno sunce se tiho nasmijalo planinskim vrhovima.“</em> ➔ ___________________________<br />
+            b) <em>„Bistar kao gorsko jezero.“</em> ➔ ___________________________<br />
             Napiši u 2 rečenice zašto je čitanje knjiga važno za bogaćenje rječnika i mišljenje:<br />
             ____________________________________________________________________________________________________
           </div>
@@ -4505,7 +4510,7 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
       key="coloringWinter"
       src="/slike/bojanke/zimske-radosti.svg"
       alt="Zimske radosti i sankanje"
-      prompt="Oboji sanke koje jure niz brdo, Sneška Bjelića, toplu zimsku odjeću i pahulje."
+      prompt="Oboji Sneška Bjelića sa šalom, sanke, jelke i pahulje."
     />,
   ],
   coloringAnimals: () => [
@@ -4601,7 +4606,7 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
       key="coloringSports"
       src="/slike/bojanke/sport-i-igra.jpg"
       alt="Sport i rekreacija za djecu"
-      prompt="Oboji bicikl, fudbalsku loptu, djecu u pokretu i pobjedničke pehare."
+      prompt="Oboji bicikl, fudbalsku loptu, djecu u pokretu i pobjednički pehar."
     />,
   ],
   coloringMusic: () => [
@@ -4642,7 +4647,7 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
       key="coloringJungle"
       src="/slike/bojanke/tropska-dzungla.svg"
       alt="Tropska prašuma i papagaj"
-      prompt="Oboji tukana sa velikim kljunom, šarenog papagaja aru, tropske cvetove i lijane u živim bojama prirode."
+      prompt="Oboji tukana sa velikim kljunom, šarenog papagaja aru, tropske cvjetove i lijane u živim bojama prirode."
     />,
   ],
   coloringRobot: () => [
@@ -4650,7 +4655,7 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
       key="coloringRobot"
       src="/slike/bojanke/prijateljski-robot.svg"
       alt="Prijateljski robot i svemirski drugari"
-      prompt="Oboji prijateljskog robota sa ekranom i antenom, malog letećeg drona, zvezdice i planetu Saturn."
+      prompt="Oboji prijateljskog robota sa ekranom i antenom, malog letećeg drona, zvjezdice i planetu Saturn."
     />,
   ],
   coloringGarden: () => [
@@ -4658,7 +4663,7 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
       key="coloringGarden"
       src="/slike/bojanke/veseli-vrt.svg"
       alt="Veseli vrt i povrtnjak"
-      prompt="Oboji nasmejano baštensko strašilo, leje sa šargarepom i bundevom, suncokret i kantu za zalivanje."
+      prompt="Oboji nasmijano baštensko strašilo, leje sa šargarepom i bundevom, suncokret i kantu za zalivanje."
     />,
   ],
   coloringPirates: () => [
@@ -4674,7 +4679,7 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
       key="coloringFair"
       src="/slike/bojanke/zabavni-park.svg"
       alt="Zabavni park i vrteška"
-      prompt="Oboji panoramski točak sa kabinama za posetioce, šarenu vrtešku sa konjićima i kolica sa balonima."
+      prompt="Oboji panoramski točak sa kabinama za posjetioce, šarenu vrtešku sa konjićima i kolica sa balonima."
     />,
   ],
   timeDayParts: ({ labels }) => [<DayPartsSheet key="timeDayParts" labels={labels} />],

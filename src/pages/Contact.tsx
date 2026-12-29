@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { CircleCheck, Send, ShieldCheck } from 'lucide-react';
 import { useLocale } from '../i18n/LocaleContext';
 import { pageMeta } from '../lib/seo';
@@ -7,6 +7,7 @@ import { usePageMeta } from '../lib/usePageMeta';
 import {
   CONTACT_LIMITS,
   CONTACT_TOPICS,
+  internalPage,
   invalidContactFields,
   type ContactField,
   type ContactPayload,
@@ -22,7 +23,7 @@ const isTopic = (value: string | null): value is ContactTopic =>
   value !== null && (CONTACT_TOPICS as readonly string[]).includes(value);
 
 export default function Contact() {
-  const { locale, t } = useLocale();
+  const { locale, t, paths } = useLocale();
   const c = t.contact;
   usePageMeta(pageMeta.contact(t));
   const { state } = useLocation();
@@ -40,6 +41,7 @@ export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
+  const aboutPage = internalPage(params.get('stranica'));
   const fromPage = typeof state === 'object' && state !== null && 'from' in state ? String(state.from) : '';
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -58,7 +60,7 @@ export default function Contact() {
       topic,
       message,
       locale,
-      page: fromPage,
+      page: aboutPage || fromPage,
       website,
       elapsedMs: Date.now() - startedAt.current,
     };
@@ -103,7 +105,12 @@ export default function Contact() {
           <p className="text-lg text-muted sm:text-xl">{c.intro}</p>
           <p className="mt-8 flex items-start gap-3 text-[15px] text-muted">
             <ShieldCheck aria-hidden="true" className="mt-0.5 h-5 w-5 flex-none text-accent" />
-            <span>{c.privacy}</span>
+            <span>
+              {c.privacy}{' '}
+              <Link to={paths.privacy} className="focus-ring rounded text-ink underline underline-offset-4 hover:text-accent">
+                {c.privacyLink}
+              </Link>
+            </span>
           </p>
         </header>
 
@@ -119,6 +126,11 @@ export default function Contact() {
             </div>
           ) : (
             <form ref={formRef} onSubmit={submit} noValidate className="grid gap-5">
+              {aboutPage && (
+                <p className="rounded-xl border border-line-strong px-4 py-3 text-[14.5px] text-muted">
+                  {c.aboutPage} <strong className="font-medium break-words text-ink">{aboutPage}</strong>
+                </p>
+              )}
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="name" className="mb-1.5 block text-[14.5px] font-medium">
