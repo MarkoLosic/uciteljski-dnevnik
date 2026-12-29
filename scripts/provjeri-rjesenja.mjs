@@ -11,7 +11,11 @@ const { outputFiles } = await build({
     contents: `
       import { createElement, Fragment } from 'react';
       import { renderToStaticMarkup } from 'react-dom/server';
-      import { worksheets } from './src/games/worksheets';
+      import { treeSheets, worksheets } from './src/games/worksheets';
+      import { treeTexts } from './src/games/translateTree';
+      import { treeKey } from './src/i18n/subjectText/types';
+      import { subjectTextEn } from './src/i18n/subjectText/en';
+      import { subjectTextDe } from './src/i18n/subjectText/de';
       import { dictionaries } from './src/i18n/dictionaries';
       import { WORD_PROBLEM_ANSWERS } from './src/games/answers/basic';
       import { solveColumn } from './src/games/answers/subjects';
@@ -23,7 +27,7 @@ const { outputFiles } = await build({
       import * as generator from './src/games/mathGenerator';
       export { generator };
       export { LOCALES } from './src/i18n/config';
-      export { subjectTextHr, worksheets, worksheetsFor, answersFor, groupTitle, dictionaries, WORD_PROBLEM_ANSWERS, solveColumn, COLUMN_PUZZLES, HOUSE_MAP, RESULT_COLORS, WORKSHEET_PACKS };
+      export { subjectTextHr, subjectTextEn, subjectTextDe, treeSheets, treeTexts, treeKey, worksheets, worksheetsFor, answersFor, groupTitle, dictionaries, WORD_PROBLEM_ANSWERS, solveColumn, COLUMN_PUZZLES, HOUSE_MAP, RESULT_COLORS, WORKSHEET_PACKS };
       export const render = (id, locale) => {
         const t = dictionaries[locale];
         const ws = t.games.worksheet;
@@ -52,7 +56,7 @@ console.error = (...args) => String(args[0]).includes('useLayoutEffect does noth
 const problems = [];
 const GLYPHS = { '½': '1/2', '¼': '1/4', '¾': '3/4', '⅔': '2/3', '⅓': '1/3', '⅖': '2/5', '⅘': '4/5', '⅙': '1/6', '⅚': '5/6', '⅜': '3/8', '⅞': '7/8' };
 // „24 708“ (neprelomivi razmak) → 24708, „2,5“ → 2.5
-const plain = (s) => s.replace(/(\d)\u00a0(?=\d{3})/g, '$1').replace(/(\d),(\d)/g, '$1.$2');
+const plain = (s) => s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/(\d)\u00a0(?=\d{3})/g, '$1').replace(/(\d),(\d)/g, '$1.$2');
 // „x + 5 = 8;  x = 3“ → rješenje uvršteno u jednačinu, a „1 i 3/4“ → 1 + 3/4
 const withSolution = (s) => {
   const x = s.match(/;\s+x = (\d+)/)?.[1];
@@ -61,18 +65,18 @@ const withSolution = (s) => {
 const text = (html) => plain(html).replace(/[½¼¾⅔⅓⅖⅘⅙⅚⅜⅞]/g, (g) => GLYPHS[g]).replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
 const NUM = String.raw`\d+(?:[.,]\d+)*`;
-const UNIT = String.raw`(?:\s?(?:KM|€|cm²|cm|m²|m|h|°|knjiga)(?![\p{L}²]))?`;
+const UNIT = String.raw`(?:\s?(?:KM|€|cm²|cm|m²|m|h|°|knjiga|books|Bücher)(?![\p{L}²]))?`;
 const TERM = String.raw`\(?${NUM}\)?${UNIT}\)?`;
-const EXPR = String.raw`\(?${TERM}(?:\s*[+−·×:/]\s*\(?${TERM})*`;
+const EXPR = String.raw`\(?${TERM}(?:\s*[+−·×:÷/]\s*\(?${TERM})*`;
 const RELATION = new RegExp(`${EXPR}(?:\\s*[=<>]\\s*${EXPR})+`, 'gu');
-const numeric = (s) => s.replace(new RegExp(String.raw`(\d)\s?(?:KM|€|cm²|cm|m²|m|h|°|knjiga)(?![\p{L}²])`, 'gu'), '$1').replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2').replace(/°/g, '');
+const numeric = (s) => s.replace(new RegExp(String.raw`(\d)\s?(?:KM|€|cm²|cm|m²|m|h|°|knjiga|books|Bücher)(?![\p{L}²])`, 'gu'), '$1').replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2').replace(/°/g, '');
 
 // „2 dm 5 cm“ → 250
 const MM = { mm: 1, cm: 10, dm: 100, m: 1000, km: 1000000 };
 const inMillimetres = (s) => [...s.matchAll(/(\d+)\s?(mm|cm|dm|km|m)/g)].reduce((sum, [, n, unit]) => sum + n * MM[unit], 0);
 
 function evaluate(raw) {
-  let s = numeric(raw).replace(/−/g, '-').replace(/[·×]/g, '*').replace(/:/g, '/').trim();
+  let s = numeric(raw).replace(/−/g, '-').replace(/[·×]/g, '*').replace(/[:÷]/g, '/').trim();
   const open = (s.match(/\(/g) ?? []).length;
   const close = (s.match(/\)/g) ?? []).length;
   if (open > close) s = s.replace('(', '');
@@ -111,7 +115,7 @@ for (const locale of m.LOCALES) {
         if (a !== b) problems.push(`${where}: netačno pretvaranje „${item}“`);
         continue;
       }
-      const rest = item.match(/^(?:\w\) )?.*?(\d+) : (\d+) = (\d+) +\(ost\. (\d+)\)/);
+      const rest = item.match(/^(?:\w\) )?.*?(\d+) [:÷] (\d+) = (\d+) +\(ost\. (\d+)\)/);
       if (rest) {
         const [a, b, q, r] = rest.slice(1).map(Number);
         equations++;
@@ -186,13 +190,28 @@ for (const locale of m.LOCALES) {
 }
 
   const source = (id) => unescape(m.render(id, 'sr')) + '\n' + m.answersFor(id, m.dictionaries.sr.games.worksheet).flatMap((g) => [g.title ?? '', ...g.items]).join('\n');
-  const { common, sheets } = m.subjectTextHr;
+  const cache = new Map();
+  const sourceOf = (id) => {
+    if (!cache.has(id)) cache.set(id, `${source(id)}\n${m.treeKey(source(id))}`);
+    return cache.get(id);
+  };
+  for (const [locale, { common, sheets }] of Object.entries({ hr: m.subjectTextHr, en: m.subjectTextEn, de: m.subjectTextDe })) {
   for (const [id, table] of Object.entries(sheets)) {
-    const all = source(id);
-    for (const key of Object.keys(table)) if (!all.includes(key)) problems.push(`subjectTextHr.${id}: teksta „${key}“ nema na listu`);
+    const all = sourceOf(id);
+    for (const key of Object.keys(table)) if (!all.includes(key)) problems.push(`subjectText/${locale}.${id}: teksta „${key}“ nema na listu`);
   }
-  const everything = Object.keys(sheets).map(source).join('\n');
-  for (const key of Object.keys(common)) if (!everything.includes(key)) problems.push(`subjectTextHr.common: teksta „${key}“ nema ni na jednom listu`);
+  const everything = [...new Set([...Object.keys(sheets), ...Object.keys(m.treeSheets)])].map(sourceOf).join('\n');
+  for (const key of Object.keys(common)) if (!everything.includes(key)) problems.push(`subjectText/${locale}.common: teksta „${key}“ nema ni na jednom listu`);
+  }
+
+  // Na engleskom i njemačkom sav tekst testova i slikovnih bojanki mora biti preveden.
+  for (const [locale, text] of Object.entries({ en: m.subjectTextEn, de: m.subjectTextDe })) {
+    for (const [id, pages] of Object.entries(m.treeSheets)) {
+      for (const key of m.treeTexts(pages())) {
+        if (!/^[IVXLC\d+\-= ]+$/.test(key) && !(key in { ...text.common, ...text.sheets[id] })) problems.push(`${locale}/${id}: nije prevedeno „${key}“`);
+      }
+    }
+  }
 }
 
 // Generator listića: svaki dozvoljen izbor, sa više brojeva listića — tačan račun, raspon, prelaz i ponavljanje zadataka.

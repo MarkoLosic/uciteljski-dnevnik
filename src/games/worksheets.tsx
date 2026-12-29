@@ -78,6 +78,7 @@ import {
 import type { Shape, ToyColor, WorksheetId } from './ids';
 import type { Dictionary } from '../i18n/fullDictionary';
 import { sheetTranslation } from '../i18n/subjectText/types';
+import { translateTree } from './translateTree';
 import { shapePaths, toyHex } from './shared';
 import { Divider, FONT, GUIDE, INK, Label, MUTED, Page, Pic, SheetTranslationContext, TRACE_GRAY, W, polar, randInt, seeded, type Rnd } from './sheetParts';
 import { artSheets } from './subjects/art';
@@ -2048,7 +2049,7 @@ function MathMoneySheet() {
         <g transform="translate(0, 104)">
           <rect x={0} y={0} width={530} height={42} rx={8} fill="#fff" stroke={INK} strokeWidth={1.8} />
           <text x={20} y={26} fill={INK} fontFamily={FONT} fontSize={13.5}>
-            c) Dvije sveske + Pernica = <tspan fontWeight="700">(2 × 3) + 8 = 6 + 8 =</tspan>
+            c) Dvije sveske + Pernica = <tspan fontWeight="700">(2 · 3) + 8 = 6 + 8 =</tspan>
           </text>
           <rect x={380} y={7} width={65} height={28} rx={6} fill="#fff" stroke={INK} strokeWidth={1.8} />
           <text x={455} y={26} fill={INK} fontFamily={FONT} fontSize={13.5} fontWeight="bold">KM</text>
@@ -2224,10 +2225,10 @@ function MathMultiplicationGridSheet() {
 
       <g transform="translate(40, 42)">
         {[
-          { text: '4 + 4 + 4 =', mult: '3 × 4 =' },
-          { text: '6 + 6 + 6 + 6 =', mult: '4 × 6 =' },
-          { text: '7 + 7 =', mult: '2 × 7 =' },
-          { text: '5 + 5 + 5 + 5 + 5 =', mult: '5 × 5 =' },
+          { text: '4 + 4 + 4 =', mult: '3 · 4 =' },
+          { text: '6 + 6 + 6 + 6 =', mult: '4 · 6 =' },
+          { text: '7 + 7 =', mult: '2 · 7 =' },
+          { text: '5 + 5 + 5 + 5 + 5 =', mult: '5 · 5 =' },
         ].map((item, i) => {
           const y = i * 36;
           return (
@@ -2261,7 +2262,7 @@ function MathMultiplicationGridSheet() {
           </g>
           <text x={125} y={25} fill={INK} fontFamily={FONT} fontSize={13}>3 reda po 4 tačke</text>
           <text x={125} y={48} fill={INK} fontFamily={FONT} fontSize={14} fontWeight="bold">
-            3 × 4 = [ &nbsp;&nbsp;&nbsp;&nbsp; ]
+            3 · 4 = [ &nbsp;&nbsp;&nbsp;&nbsp; ]
           </text>
         </g>
 
@@ -2275,7 +2276,7 @@ function MathMultiplicationGridSheet() {
           </g>
           <text x={155} y={25} fill={INK} fontFamily={FONT} fontSize={13}>2 reda po 6 kockica</text>
           <text x={155} y={48} fill={INK} fontFamily={FONT} fontSize={14} fontWeight="bold">
-            2 × 6 = [ &nbsp;&nbsp;&nbsp;&nbsp; ]
+            2 · 6 = [ &nbsp;&nbsp;&nbsp;&nbsp; ]
           </text>
         </g>
 
@@ -2289,7 +2290,7 @@ function MathMultiplicationGridSheet() {
           </g>
           <text x={150} y={30} fill={INK} fontFamily={FONT} fontSize={13}>4 reda po 5 tačaka</text>
           <text x={150} y={54} fill={INK} fontFamily={FONT} fontSize={14} fontWeight="bold">
-            4 × 5 = [ &nbsp;&nbsp;&nbsp;&nbsp; ]
+            4 · 5 = [ &nbsp;&nbsp;&nbsp;&nbsp; ]
           </text>
         </g>
       </g>
@@ -2307,7 +2308,7 @@ function MathMultiplicationGridSheet() {
             const isCorner = r === 0 && c === 0;
             const x = c * 46;
             const y = r * 30;
-            const val = isCorner ? '×' : r === 0 ? c : c === 0 ? r : '';
+            const val = isCorner ? '·' : r === 0 ? c : c === 0 ? r : '';
             return (
               <g key={`${r}-${c}`}>
                 <rect
@@ -2720,10 +2721,10 @@ function DifferentiatedMultiplicationTestSheet() {
         <div className="space-y-2">
           <p className="font-semibold text-[13px]">1. Izračunaj osnovne proizvode i količnike (6 b):</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-sm bg-white p-2 rounded border border-gray-200">
-            <div>3 × 4 = ____</div>
-            <div>5 × 6 = ____</div>
-            <div>2 × 9 = ____</div>
-            <div>4 × 7 = ____</div>
+            <div>3 · 4 = ____</div>
+            <div>5 · 6 = ____</div>
+            <div>2 · 9 = ____</div>
+            <div>4 · 7 = ____</div>
             <div>12 : 3 = ____</div>
             <div>20 : 5 = ____</div>
             <div>18 : 2 = ____</div>
@@ -2731,8 +2732,8 @@ function DifferentiatedMultiplicationTestSheet() {
           </div>
           <p className="font-semibold text-[13px] pt-1">2. Zapiši zbir jednakih sabiraka kao proizvod (4 b):</p>
           <div className="grid grid-cols-2 gap-2 font-mono text-sm bg-white p-2 rounded border border-gray-200">
-            <div>a) 4 + 4 + 4 + 4 + 4 = ____ × ____ = ____</div>
-            <div>b) 6 + 6 + 6 = ____ × ____ = ____</div>
+            <div>a) 4 + 4 + 4 + 4 + 4 = ____ · ____ = ____</div>
+            <div>b) 6 + 6 + 6 = ____ · ____ = ____</div>
           </div>
         </div>
       }
@@ -2740,20 +2741,20 @@ function DifferentiatedMultiplicationTestSheet() {
         <div className="space-y-2">
           <p className="font-semibold text-[13px]">3. Izračunaj pazeći na redoslijed operacija (množenje i dijeljenje imaju prednost) (4 b):</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-sm bg-white p-2 rounded border border-gray-200">
-            <div>a) 64 - 6 × 7 = 64 - ____ = ____</div>
-            <div>b) 8 × 8 + 26 = ____ + 26 = ____</div>
-            <div>c) 54 : 6 + 7 × 5 = ____ + ____ = ____</div>
+            <div>a) 64 - 6 · 7 = 64 - ____ = ____</div>
+            <div>b) 8 · 8 + 26 = ____ + 26 = ____</div>
+            <div>c) 54 : 6 + 7 · 5 = ____ + ____ = ____</div>
             <div>d) 90 - (45 : 9) = 90 - ____ = ____</div>
           </div>
           <p className="font-semibold text-[13px] pt-1">4. Uporedi izraze upisivanjem znaka &lt;, &gt; ili = (3 b):</p>
           <div className="grid grid-cols-3 gap-2 font-mono text-sm bg-white p-2 rounded border border-gray-200">
-            <div>7 × 8 &nbsp;[ &nbsp; ]&nbsp; 6 × 9</div>
+            <div>7 · 8 &nbsp;[ &nbsp; ]&nbsp; 6 · 9</div>
             <div>72 : 8 &nbsp;[ &nbsp; ]&nbsp; 63 : 7</div>
-            <div>9 × 4 &nbsp;[ &nbsp; ]&nbsp; 40 - 5</div>
+            <div>9 · 4 &nbsp;[ &nbsp; ]&nbsp; 40 - 5</div>
           </div>
           <p className="font-semibold text-[13px] pt-1">5. Odredi nepoznati broj x (3 b):</p>
           <div className="grid grid-cols-2 gap-2 font-mono text-sm bg-white p-2 rounded border border-gray-200">
-            <div>a) x × 6 = 42 ➔ x = _______ = ____</div>
+            <div>a) x · 6 = 42 ➔ x = _______ = ____</div>
             <div>b) 56 : x = 7 ➔ x = _______ = ____</div>
           </div>
         </div>
@@ -2941,8 +2942,8 @@ function Grade3TestSheet() {
         <div className="space-y-2">
           <p className="font-semibold text-[13px]">1. Izračunaj osnovne produkte i količnike (4 b):</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono text-sm bg-white p-2 rounded border border-gray-200">
-            <div>7 × 6 = ____</div>
-            <div>8 × 9 = ____</div>
+            <div>7 · 6 = ____</div>
+            <div>8 · 9 = ____</div>
             <div>48 : 6 = ____</div>
             <div>63 : 7 = ____</div>
           </div>
@@ -2961,10 +2962,10 @@ function Grade3TestSheet() {
         <div className="space-y-2">
           <p className="font-semibold text-[13px]">4. Izračunaj pazeći na redoslijed operacija i zagrade (4 b):</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 font-mono text-sm bg-white p-2 rounded border border-gray-200">
-            <div>a) 82 - 7 × 8 = 82 - ____ = ____</div>
-            <div>b) 9 × 6 + 36 : 4 = ____ + ____ = ____</div>
+            <div>a) 82 - 7 · 8 = 82 - ____ = ____</div>
+            <div>b) 9 · 6 + 36 : 4 = ____ + ____ = ____</div>
             <div>c) (45 + 18) : 7 = ____ : 7 = ____</div>
-            <div>d) 100 - (24 : 3 × 5) = 100 - ____ = ____</div>
+            <div>d) 100 - (24 : 3 · 5) = 100 - ____ = ____</div>
           </div>
           <p className="font-semibold text-[13px] pt-1">5. Odredi rod i broj imenica (3 b):</p>
           <div className="grid grid-cols-3 gap-2 font-mono text-xs bg-white p-2 rounded border border-gray-200">
@@ -2987,7 +2988,7 @@ function Grade3TestSheet() {
           <p className="font-semibold text-[13px]">7. Riješi jednačinu i tekstualni zadatak (5 b):</p>
           <div className="bg-white p-2.5 rounded border border-gray-200 text-xs sm:text-sm leading-relaxed">
             <p>
-              Jednačina: <strong>x × 8 = 72</strong> ➔ x = ________________ = _____<br />
+              Jednačina: <strong>x · 8 = 72</strong> ➔ x = ________________ = _____<br />
               Zadatak: Pekar je ispekao 9 tepsija po 8 kiflica. Ako je prodao 58 kiflica, koliko mu je kiflica ostalo?
             </p>
             <div className="mt-2 text-xs font-mono text-gray-500">
@@ -2996,10 +2997,11 @@ function Grade3TestSheet() {
               Odgovor: _________________________________________________________________
             </div>
           </div>
-          <p className="font-semibold text-[13px] pt-1">8. Orijentacija u prirodi bez kompasa (5 b):</p>
+          <p className="font-semibold text-[13px] pt-1">8. Orijentacija u prirodi pomoću Sunca (5 b):</p>
           <div className="bg-white p-2 rounded border border-gray-200 text-xs sm:text-sm leading-normal">
-            Objasni kako pomoću mahovine na stablima drveća i pomoću godova na panju možemo odrediti gdje se nalazi sjever:<br />
-            ____________________________________________________________________________________________________
+            a) Jutro je. Stojiš licem prema Suncu koje izlazi. Upiši strane svijeta:<br />
+            ispred tebe: ____________ &nbsp; iza tebe: ____________ &nbsp; lijevo: ____________ &nbsp; desno: ____________<br />
+            b) U podne se okreneš leđima prema Suncu. Na koju stranu svijeta gledaš i kuda pada tvoja sjenka? ____________________
           </div>
         </div>
       }
@@ -3035,14 +3037,14 @@ function Grade4TestSheet() {
         <div className="space-y-2">
           <p className="font-semibold text-[13px]">4. Pisano množenje i dijeljenje (4 b):</p>
           <div className="grid grid-cols-2 gap-2 font-mono text-sm bg-white p-2 rounded border border-gray-200">
-            <div>342 × 15 = _____________________</div>
+            <div>342 · 15 = _____________________</div>
             <div>896 : 4 = ______________________</div>
           </div>
           <p className="font-semibold text-[13px] pt-1">5. Geometrija — Obim i površina pravougaonika (3 b):</p>
           <div className="bg-white p-2 rounded border border-gray-200 text-xs sm:text-sm font-mono">
             Pravougaonik ima stranice a = 9 cm i b = 6 cm.<br />
-            Obim: O = 2 × (a + b) = 2 × (____ + ____) = ______ cm<br />
-            Površina: P = a × b = ____ × ____ = ______ cm²
+            Obim: O = 2 · (a + b) = 2 · (____ + ____) = ______ cm<br />
+            Površina: P = a · b = ____ · ____ = ______ cm²
           </div>
           <p className="font-semibold text-[13px] pt-1">6. Ekosistem i fotosinteza (3 b):</p>
           <div className="bg-white p-2 rounded border border-gray-200 text-xs sm:text-sm">
@@ -3059,8 +3061,8 @@ function Grade4TestSheet() {
               Pod dječije sobe ima oblik pravougaonika dužine 5 m i širine 4 m. Kolika je površina poda te sobe? Ako jedan kvadratni metar parketa košta 25 KM, koliko košta parket za cijelu sobu?
             </p>
             <div className="mt-2 text-xs font-mono text-gray-500">
-              1) Površina sobe: P = a × b = _____ × _____ = _____ m²<br />
-              2) Ukupna cijena parketa: _____ m² × 25 KM = _____ KM<br />
+              1) Površina sobe: P = a · b = _____ · _____ = _____ m²<br />
+              2) Ukupna cijena parketa: _____ m² · 25 KM = _____ KM<br />
               Odgovor: _________________________________________________________________
             </div>
           </div>
@@ -4463,8 +4465,9 @@ function translatable<K extends WorksheetId>(sheets: Record<K, () => ReactNode[]
   return result;
 }
 
-// Svaki list vraća svoje strane; stranica radnog lista oko svake dodaje zaglavlje i prelom strane.
-export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]> = {
+// Listovi čiji je tekst upisan pravo u JSX (na srpskom); na drugim jezicima ga prevodi translateTree po istoj tabeli.
+// `provjeri:rjesenja` javlja tekst bez engleskog ili njemačkog prevoda.
+export const treeSheets = {
   coloringClassroom: () => [
     <ImageColoringSheet
       key="coloringClassroom"
@@ -4625,15 +4628,6 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
       prompt="Oboji rođendansku tortu sa svjećicama, krofne sa posipom i mafine."
     />,
   ],
-  coloringLatin: () => coloringLetterPages(LATIN_COLOR_CARDS),
-  coloringCyrillic: () => coloringLetterPages(CYRILLIC_COLOR_CARDS),
-  colorByNumber: (ctx) => [<ColorByNumberSheet key="colorByNumber" {...ctx} />],
-  coloringScenes: () => ColoringScenesPages(),
-  coloringHandWash: ({ labels }) => [<HandWashSheet key="coloringHandWash" labels={labels} />],
-  coloringTraffic: ({ labels, colorNames }) => [<TrafficSheet key="coloringTraffic" labels={labels} colorNames={colorNames} />],
-  coloringFood: ({ labels }) => [<FoodSheet key="coloringFood" labels={labels} />],
-  coloringRecycle: ({ labels }) => [<RecycleSheet key="coloringRecycle" labels={labels} />],
-  coloringFeelings: ({ labels }) => [<FeelingsSheet key="coloringFeelings" labels={labels} />],
   coloringCircus: () => [
     <ImageColoringSheet
       key="coloringCircus"
@@ -4682,6 +4676,48 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
       prompt="Oboji panoramski točak sa kabinama za posjetioce, šarenu vrtešku sa konjićima i kolica sa balonima."
     />,
   ],
+  mathMultiply: () => drillPages('mathMultiply', DRILL_SETS.mathMultiply),
+  mathDivide: () => drillPages('mathDivide', DRILL_SETS.mathDivide),
+  mathFractions: () => [<MathFractionsSheet key="mathFractions" />],
+  mathGeometry: () => [<MathGeometrySheet key="mathGeometry" />],
+  mathEvenOdd: () => [<MathEvenOddSheet key="mathEvenOdd" />],
+  mathMoney: () => [<MathMoneySheet key="mathMoney" />],
+  mathRomanNumerals: () => [<MathRomanNumeralsSheet key="mathRomanNumerals" />],
+  mathMultiplicationGrid: () => [<MathMultiplicationGridSheet key="mathMultiplicationGrid" />],
+  testGrade1: () => [<Grade1TestSheet key="testGrade1" />],
+  testGrade2: () => [<Grade2TestSheet key="testGrade2" />],
+  testGrade3: () => [<Grade3TestSheet key="testGrade3" />],
+  testGrade4: () => [<Grade4TestSheet key="testGrade4" />],
+  testGrade5: () => [<Grade5TestSheet key="testGrade5" />],
+  testMathOperations: () => [<DifferentiatedMathTestSheet key="testMathOperations" />],
+  testLanguageGrammar: () => [<DifferentiatedGrammarTestSheet key="testLanguageGrammar" />],
+  testNatureSociety: () => [<DifferentiatedNatureTestSheet key="testNatureSociety" />],
+  testReadingComprehension: () => [<DifferentiatedReadingTestSheet key="testReadingComprehension" />],
+  testMultiplicationDivision: () => [<DifferentiatedMultiplicationTestSheet key="testMultiplicationDivision" />],
+} satisfies Partial<Record<WorksheetId, () => ReactNode[]>>;
+
+function translatedTree<K extends WorksheetId>(sheets: Record<K, () => ReactNode[]>): Record<K, (ctx: SheetContext) => ReactNode[]> {
+  const result = {} as Record<K, (ctx: SheetContext) => ReactNode[]>;
+  for (const id of Object.keys(sheets) as K[]) {
+    result[id] = ({ ws }) => {
+      const translation = sheetTranslation(ws.subjectText, id);
+      return translation ? translateTree(sheets[id](), translation) : sheets[id]();
+    };
+  }
+  return result;
+}
+
+// Svaki list vraća svoje strane; stranica radnog lista oko svake dodaje zaglavlje i prelom strane.
+export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]> = {
+  coloringLatin: () => coloringLetterPages(LATIN_COLOR_CARDS),
+  coloringCyrillic: () => coloringLetterPages(CYRILLIC_COLOR_CARDS),
+  colorByNumber: (ctx) => [<ColorByNumberSheet key="colorByNumber" {...ctx} />],
+  coloringScenes: () => ColoringScenesPages(),
+  coloringHandWash: ({ labels }) => [<HandWashSheet key="coloringHandWash" labels={labels} />],
+  coloringTraffic: ({ labels, colorNames }) => [<TrafficSheet key="coloringTraffic" labels={labels} colorNames={colorNames} />],
+  coloringFood: ({ labels }) => [<FoodSheet key="coloringFood" labels={labels} />],
+  coloringRecycle: ({ labels }) => [<RecycleSheet key="coloringRecycle" labels={labels} />],
+  coloringFeelings: ({ labels }) => [<FeelingsSheet key="coloringFeelings" labels={labels} />],
   timeDayParts: ({ labels }) => [<DayPartsSheet key="timeDayParts" labels={labels} />],
   timeSequence: () => [<SequenceSheet key="timeSequence" />],
   timeClock: () => clockPages(),
@@ -4700,15 +4736,7 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
   mathAddSub20: () => drillPages('mathAddSub20', DRILL_SETS.mathAddSub20),
   mathPyramids: () => pyramidPages(),
   mathAddSub100: () => drillPages('mathAddSub100', DRILL_SETS.mathAddSub100),
-  mathMultiply: () => drillPages('mathMultiply', DRILL_SETS.mathMultiply),
-  mathDivide: () => drillPages('mathDivide', DRILL_SETS.mathDivide),
   mathWordProblems: ({ labels }) => wordProblemPages(labels),
-  mathFractions: () => [<MathFractionsSheet key="mathFractions" />],
-  mathGeometry: () => [<MathGeometrySheet key="mathGeometry" />],
-  mathEvenOdd: () => [<MathEvenOddSheet key="mathEvenOdd" />],
-  mathMoney: () => [<MathMoneySheet key="mathMoney" />],
-  mathRomanNumerals: () => [<MathRomanNumeralsSheet key="mathRomanNumerals" />],
-  mathMultiplicationGrid: () => [<MathMultiplicationGridSheet key="mathMultiplicationGrid" />],
   homeWorkbookMath2: () => homeWorkbookMath2Pages(),
   winterBreakPack: ({ ws }) => winterBreakPackPages(ws),
   coloringWildAnimals: ({ labels }) => wildAnimalsPages(labels),
@@ -4722,11 +4750,11 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
   coloringBasketball: ({ labels }) => basketballPages(labels),
   coloringSummerDays: ({ labels }) => summerPages(labels),
   coloringFamily: ({ labels }) => familyPages(labels),
-  coloringFathersDay: ({ labels }) => fathersDayPages(labels),
+  coloringFathersDay: ({ labels, ws }) => fathersDayPages(labels, ws.subjectText?.blankSigns),
   coloringEarth: ({ labels }) => earthPages(labels),
   coloringBicycle: ({ labels }) => bicyclePages(labels),
   coloringWeather: ({ labels }) => weatherPages(labels),
-  coloringManners: ({ labels }) => mannersPages(labels),
+  coloringManners: ({ labels, ws }) => mannersPages(labels, ws.subjectText?.blankSigns),
   coloringTools: ({ labels }) => toolsPages(labels),
   coloringFlowers: ({ labels }) => flowersPages(labels),
   coloringInsects: ({ labels }) => insectsPages(labels),
@@ -4770,15 +4798,6 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
   differences: () => [<DifferencesSheet key="differences" />],
   symmetry: () => [<SymmetrySheet key="symmetry" />],
   copy: () => [<CopySheet key="copy" />],
-  testGrade1: () => [<Grade1TestSheet key="testGrade1" />],
-  testGrade2: () => [<Grade2TestSheet key="testGrade2" />],
-  testGrade3: () => [<Grade3TestSheet key="testGrade3" />],
-  testGrade4: () => [<Grade4TestSheet key="testGrade4" />],
-  testGrade5: () => [<Grade5TestSheet key="testGrade5" />],
-  testMathOperations: () => [<DifferentiatedMathTestSheet key="testMathOperations" />],
-  testLanguageGrammar: () => [<DifferentiatedGrammarTestSheet key="testLanguageGrammar" />],
-  testNatureSociety: () => [<DifferentiatedNatureTestSheet key="testNatureSociety" />],
-  testReadingComprehension: () => [<DifferentiatedReadingTestSheet key="testReadingComprehension" />],
-  testMultiplicationDivision: () => [<DifferentiatedMultiplicationTestSheet key="testMultiplicationDivision" />],
+  ...translatedTree(treeSheets),
   ...translatable({ ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets, ...grades45Sheets }),
 };

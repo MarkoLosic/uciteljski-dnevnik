@@ -7,7 +7,7 @@ import {
 import { CROSS_HINTS, CROSS_PICTURES, OPPOSITES } from '../subjects/language';
 import { BARS, HIDDEN, MELODY, NOTE_SUMS, READ_NOTES, RHYTHMS, TONES, TONE_PAIRS, WORD_GRID, wordSearch } from '../subjects/music';
 import { YOUNG } from '../subjects/world';
-import { sheetTranslation } from '../../i18n/subjectText/types';
+import { sheetTranslation, translateText } from '../../i18n/subjectText/types';
 import type { AnswerSheet } from './types';
 
 // Površina i obim figure iz njene putanje („M1 1h5v3h-5z“): vodoravni i uspravni pomaci po kvadratićima.
@@ -250,7 +250,7 @@ export const subjectAnswers: Partial<Record<WorksheetId, AnswerSheet>> = {
   musicKeyboard: () => [{ task: 2, items: ['Melodija je „Blistaj, blistaj, zvijezdo mala“.', 'Peti red je isti kao prvi, a šesti kao drugi.'] }],
   musicWords: (ws) => {
     const translation = sheetTranslation(ws.subjectText, 'musicWords');
-    const tr = (s: string) => translation?.[s] ?? s;
+    const tr = (s: string) => (translation ? translateText(s, translation) : s);
     const { found } = wordSearch(WORD_GRID, HIDDEN.map(tr));
     return [
       { task: 1, cols: 2, items: found.map(({ word, row, col, across }) => `${word} ${across ? '→' : '↓'}  ${row}. red, ${col}. ${tr('kolona')}`) },

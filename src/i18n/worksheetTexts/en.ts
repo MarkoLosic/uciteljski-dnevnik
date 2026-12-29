@@ -1,3 +1,4 @@
+import { subjectTextEn } from '../subjectText/en';
 import { mathGeneratorEn } from '../mathGenerator/en';
 import { worksheetGuidesEn } from '../worksheetGuides/en';
 import { subjectSheets } from '../subjectSheets';
@@ -13,7 +14,7 @@ export const worksheetTextsEn: WorksheetTexts = {
   // Proširen tekst ispod lista.
   guides: worksheetGuidesEn,
   // Prevod teksta u crtežima listova po predmetima; null = tekst ostaje na srpskom.
-  subjectText: null,
+  subjectText: subjectTextEn,
   // Generator listića iz matematike.
   generator: mathGeneratorEn,
   labels: {
@@ -230,7 +231,7 @@ export const worksheetTextsEn: WorksheetTexts = {
       school: { title: 'Off to school', note: 'The parents wave to their child going to school. What do you carry in your school bag?' },
     },
     fathersDay: {
-      banner: { title: 'We love Dad', note: "What does your dad like best? Colour the banner in his favourite colour." },
+      banner: { title: 'We love Dad', note: "What does your dad like best? Write a message on the banner and colour it." },
       ball: { title: 'Playing catch with Dad', note: 'Which game do you like playing with your dad most?' },
       bedtime: { title: 'Bedtime story', note: 'Dad is reading a bedtime story. What is your favourite story?' },
       bike: { title: 'Cycling with Dad', note: 'Dad and the child are wearing helmets. Why is a helmet important when we ride a bike?' },
@@ -271,7 +272,7 @@ export const worksheetTextsEn: WorksheetTexts = {
       elderly: { title: 'Helping older people', note: 'The boy is helping his grandad walk. How can we help older people?' },
       kitchen: { title: 'Helping in the kitchen', note: 'The boy is washing the dishes. What can you do in the kitchen?' },
       study: { title: 'Learning and tidiness', note: 'Everything on the desk is in its place. What do you keep on your desk?' },
-      words: { title: 'Kind words', note: 'Sorry, thank you and please are magic words. When do we say them?' },
+      words: { title: 'Kind words', note: 'Write “sorry”, “thank you” and “please” on the signs. When do we say them?' },
       sharing: { title: 'Sharing toys', note: 'Playing is more fun when we share. Who do you share your toys with?' },
     },
     tools: {
@@ -333,7 +334,7 @@ export const worksheetTextsEn: WorksheetTexts = {
     },
     testGrade3: {
       title: 'Differentiated Test for Grade 3 (3 Levels)',
-      text: 'Grade 3 evaluation: Level I (multiplication and division facts, verbs, landforms), Level II (expressions with parentheses, gender and number of nouns, flowing and still waters), Level III (an equation, a word problem and finding directions in nature).',
+      text: 'Grade 3 evaluation: Level I (multiplication and division facts, verbs, landforms), Level II (expressions with parentheses, singular and plural nouns, flowing and still waters), Level III (an equation, a word problem and finding directions in nature).',
     },
     testGrade4: {
       title: 'Differentiated Test for Grade 4 (3 Levels)',
@@ -341,7 +342,7 @@ export const worksheetTextsEn: WorksheetTexts = {
     },
     testGrade5: {
       title: 'Differentiated Test for Grade 5 (3 Levels)',
-      text: 'Grade 5 evaluation: Level I (fractions with like denominators, grammatical cases, map scale), Level II (fractions and decimals, parts of the sentence, layers of the Earth), Level III (calculating angles, figurative language and a short opinion).',
+      text: 'Grade 5 evaluation: Level I (fractions with like denominators, objects and adverbials, map scale), Level II (fractions and decimals, parts of the sentence, layers of the Earth), Level III (calculating angles, figurative language and a short opinion).',
     },
     testMathOperations: {
       title: 'Differentiated test: Addition & subtraction (3 levels)',
@@ -349,7 +350,7 @@ export const worksheetTextsEn: WorksheetTexts = {
     },
     testLanguageGrammar: {
       title: 'Differentiated test: Language & grammar (3 levels)',
-      text: 'Differentiated language test: Level I (sentence types and capital letters), Level II (nouns, verbs, adjectives, gender and number), Level III (error correction and short descriptive paragraph).',
+      text: 'Differentiated language test: Level I (sentence types and capital letters), Level II (nouns, verbs, adjectives, singular and plural), Level III (error correction and short descriptive paragraph).',
     },
     testNatureSociety: {
       title: 'Differentiated test: Science & Nature (3 levels)',

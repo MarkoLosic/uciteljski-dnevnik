@@ -1073,7 +1073,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Kinder lernen Brüche kennen, indem sie Teile von Figuren ausmalen: Hälften, Drittel, Viertel und Sechstel. Sie schreiben Brüche auf und vergleichen solche mit gleichem Nenner. Dabei verstehen sie, dass ein Bruch gleich große Teile meint.',
     classroom:
-      'Teilen Sie zuerst einen Apfel, einen Pfannkuchen oder ein Blatt Papier in Hälften und Viertel und fragen Sie, welches Stück größer ist. Auf dem Blatt wird erst ausgemalt, dann geschrieben. Beim Vergleichen zählen die gefärbten Teile, nicht nur die Zahlen: 3/8 ist weniger als 5/8, weil weniger von derselben Figur gefärbt ist. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt.',
+      'Teilen Sie zuerst einen Apfel, einen Pfannkuchen oder ein Blatt Papier in Hälften und Viertel und fragen Sie, welches Stück größer ist. Auf dem Blatt wird erst ausgemalt, dann geschrieben. Beim Vergleichen zählen die gefärbten Teile, nicht nur die Zahlen: 3/8 ist weniger als 5/8, weil weniger von derselben Figur gefärbt ist.',
     talk: [
       'Was ist größer: 1/2 oder 1/4 derselben Pizza?',
       'In wie viele gleiche Teile ist die Figur geteilt?',
@@ -1087,7 +1087,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Kinder zählen Seiten und Ecken von Dreieck, Quadrat und Rechteck, erkennen Würfel, Quader, Zylinder und Kugel und ordnen ihnen Alltagsdinge zu. Außerdem unterscheiden sie Gerade, Strecke, Strahl und Kurve.',
     classroom:
-      'Bringen Sie eine Schachtel, eine Dose, einen Ball und einen Würfel mit. Die Kinder ertasten und benennen die Körper, bevor sie beginnen. Gut funktioniert eine Suche im Klassenzimmer: Wer findet die meisten Quader oder Zylinder? Linien zeigen Sie mit einer Schnur: gespannt ist sie eine Strecke, locker eine Kurve. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt.',
+      'Bringen Sie eine Schachtel, eine Dose, einen Ball und einen Würfel mit. Die Kinder ertasten und benennen die Körper, bevor sie beginnen. Gut funktioniert eine Suche im Klassenzimmer: Wer findet die meisten Quader oder Zylinder? Linien zeigen Sie mit einer Schnur: gespannt ist sie eine Strecke, locker eine Kurve.',
     talk: [
       'Wie viele Ecken hat ein Dreieck?',
       'Was im Klassenzimmer sieht aus wie ein Quader?',
@@ -1101,7 +1101,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Kinder sortieren Zahlen bis 100 nach gerade und ungerade: Sie malen Ballons aus, bilden Paare und setzen Reihen fort. Sie lernen, dass eine Zahl gerade ist, wenn alles einen Partner hat, und dass die Einerstelle entscheidet.',
     classroom:
-      'Lassen Sie die Kinder sich zuerst zu zweit aufstellen: Bleibt eines übrig, ist die Zahl ungerade. Zeigen Sie dann einige Zahlen mit Plättchen. Auf dem Blatt beginnen die Kinder mit den Paaren und malen danach die Ballons aus. Schnelle prüfen, ob die Summe zweier gerader Zahlen immer gerade ist. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt.',
+      'Lassen Sie die Kinder sich zuerst zu zweit aufstellen: Bleibt eines übrig, ist die Zahl ungerade. Zeigen Sie dann einige Zahlen mit Plättchen. Auf dem Blatt beginnen die Kinder mit den Paaren und malen danach die Ballons aus. Schnelle prüfen, ob die Summe zweier gerader Zahlen immer gerade ist.',
     talk: [
       'Woher weißt du, dass 38 gerade ist?',
       'Wenn wir 23 Kinder sind, hat dann jedes einen Partner?',
@@ -1115,7 +1115,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Kinder zählen Scheine und Münzen, addieren Preise von Schulsachen und berechnen das Wechselgeld. Die Beträge stehen in konvertiblen Mark (KM), der Währung von Bosnien und Herzegowina, gerechnet wird aber wie mit jeder anderen Währung.',
     classroom:
-      'Richten Sie im Klassenzimmer einen kleinen Laden mit Preisschildern und Papiergeld ein. Die Kinder kaufen und bezahlen zu zweit, bevor sie das Blatt lösen. Zeigen Sie, wie man an der Kasse herausgibt: vom Preis bis zum bezahlten Betrag hochzählen. Wer früher fertig ist, plant, möglichst viele Dinge für 10 KM zu kaufen. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt.',
+      'Richten Sie im Klassenzimmer einen kleinen Laden mit Preisschildern und Papiergeld ein. Die Kinder kaufen und bezahlen zu zweit, bevor sie das Blatt lösen. Zeigen Sie, wie man an der Kasse herausgibt: vom Preis bis zum bezahlten Betrag hochzählen. Wer früher fertig ist, plant, möglichst viele Dinge für 10 KM zu kaufen.',
     talk: [
       'Wie kannst du genau 3 KM bezahlen?',
       'Wie viel bekommst du auf 5 zurück, wenn etwas 3 kostet?',
@@ -1129,7 +1129,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Kinder lernen römische Zahlen bis XX: Sie ordnen sie unseren Ziffern zu, schreiben Zahlen mit I, V und X und lösen leichte Aufgaben. Sie entdecken, dass ein kleineres Zeichen vor einem größeren abgezogen wird, wie bei IV und IX.',
     classroom:
-      'Beginnen Sie dort, wo Kinder römischen Zahlen begegnen: an einer Turmuhr oder bei Kapiteln im Buch. Schreiben Sie I, V und X an die Tafel und lassen Sie die übrigen erraten. Erst wird zugeordnet, dann geschrieben. Als Spiel schreiben die Kinder ihr Geburtsdatum mit römischen Zahlen. Eine kleine Tabelle mit den drei Zeichen hilft am Anfang. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt.',
+      'Beginnen Sie dort, wo Kinder römischen Zahlen begegnen: an einer Turmuhr oder bei Kapiteln im Buch. Schreiben Sie I, V und X an die Tafel und lassen Sie die übrigen erraten. Erst wird zugeordnet, dann geschrieben. Als Spiel schreiben die Kinder ihr Geburtsdatum mit römischen Zahlen. Eine kleine Tabelle mit den drei Zeichen hilft am Anfang.',
     talk: [
       'Warum schreibt man 4 als IV und nicht als IIII?',
       'Wo hast du schon römische Zahlen gesehen?',
@@ -1143,7 +1143,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Kinder verstehen, was Malnehmen bedeutet, bevor sie es auswendig lernen: 3 · 4 ist dasselbe wie 4 + 4 + 4. Sie zählen Punkte in Reihen und Spalten, arbeiten mit Bildgruppen und füllen eine kleine Tabelle bis 5 aus.',
     classroom:
-      'Das Blatt gehört ganz an den Anfang des Einmaleins. Die Kinder legen zuerst Steine oder Plättchen in Reihen und schreiben Summe und Produkt auf. Drehen Sie ein Punktefeld um 90 Grad und fragen Sie, ob sich die Zahl der Punkte geändert hat. So entdecken die Kinder selbst, dass man die Faktoren vertauschen darf. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt.',
+      'Das Blatt gehört ganz an den Anfang des Einmaleins. Die Kinder legen zuerst Steine oder Plättchen in Reihen und schreiben Summe und Produkt auf. Drehen Sie ein Punktefeld um 90 Grad und fragen Sie, ob sich die Zahl der Punkte geändert hat. So entdecken die Kinder selbst, dass man die Faktoren vertauschen darf.',
     talk: [
       'Wie kann man 5 + 5 + 5 kürzer schreiben?',
       'Wie viele Punkte sind es in 3 Reihen zu je 4?',
@@ -1521,7 +1521,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Der Test vermittelt nichts Neues, sondern zeigt, was ein Kind bei Zahlen, Buchstaben und Lauten, beim Rechnen bis 20 und bei ersten Sätzen beherrscht. Er übt auch selbstständiges Arbeiten: Aufgabe lesen, zu Ende lösen und prüfen.',
     classroom:
-      'Geben Sie allen dasselbe Blatt; jedes Kind beginnt bei Stufe I und geht so weit, wie es kann. Niemand wird herausgestellt, und Sie sehen in einer Stunde, wo die Klasse steht. Wer bei Stufe I stehen bleibt, bekommt Übungen, wer Stufe III schafft, schwerere Aufgaben. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Die Rechenaufgaben lassen sich in jeder Sprache nutzen, die Leseaufgaben passen zu Kindern, die Serbisch, Bosnisch oder Kroatisch lernen.',
+      'Geben Sie allen dasselbe Blatt; jedes Kind beginnt bei Stufe I und geht so weit, wie es kann. Niemand wird herausgestellt, und Sie sehen in einer Stunde, wo die Klasse steht. Wer bei Stufe I stehen bleibt, bekommt Übungen, wer Stufe III schafft, schwerere Aufgaben.',
     talk: [
       'Welche Aufgabe war am leichtesten, welche am schwersten?',
       'Wie hast du deine Rechnung geprüft?',
@@ -1535,7 +1535,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Kinder zeigen, wie sicher sie bis 100 rechnen, mit und ohne Zehnerübergang, ob sie Nomen und Satzarten erkennen und Nutz- und Wildtiere sowie die Himmelsrichtungen kennen. Stufe III verlangt eine Aufgabe in zwei Schritten und das Verbessern eines Satzes.',
     classroom:
-      'Nutzen Sie den Test am Ende eines Themas oder Halbjahres. Erklären Sie vorher, dass die Stufen schwerer werden und nicht alle fertig werden müssen. Lesen Sie langsamen Lesern die Anweisungen vor. Bilden Sie danach Übungsgruppen nach erreichter Stufe. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Die Zahlenaufgaben funktionieren in jeder Sprache, der Sprachteil richtet sich an Lernende des Serbischen, Bosnischen oder Kroatischen.',
+      'Nutzen Sie den Test am Ende eines Themas oder Halbjahres. Erklären Sie vorher, dass die Stufen schwerer werden und nicht alle fertig werden müssen. Lesen Sie langsamen Lesern die Anweisungen vor. Bilden Sie danach Übungsgruppen nach erreichter Stufe.',
     talk: [
       'Wie rechnest du über den Zehner?',
       'Woran erkennst du ein Nomen?',
@@ -1549,7 +1549,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Der Test umfasst Malnehmen und Teilen, Ausdrücke mit Klammern, Verben, Nomen und Landschaftsformen. Stufe III enthält Sachaufgaben, bei denen Kinder verstehen müssen, wie Mal und Geteilt zusammenhängen.',
     classroom:
-      'Der Test eignet sich als Wiederholung am Ende des Halbjahres. Lösen Sie vorher gemeinsam eine ähnliche Aufgabe mit Klammern, denn dort passieren die meisten Fehler. Bei der Rückgabe verbessert jedes Kind einen Fehler in einer anderen Farbe. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Die Rechenaufgaben sind ohne Text lösbar, für den Rest übersetzen Sie die Anweisungen oder nutzen das Blatt mit Kindern, die die Sprache lernen.',
+      'Der Test eignet sich als Wiederholung am Ende des Halbjahres. Lösen Sie vorher gemeinsam eine ähnliche Aufgabe mit Klammern, denn dort passieren die meisten Fehler. Bei der Rückgabe verbessert jedes Kind einen Fehler in einer anderen Farbe.',
     talk: [
       'Warum rechnen wir zuerst, was in der Klammer steht?',
       'Wie prüfst du Geteilt mit Mal?',
@@ -1563,7 +1563,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Der Test zeigt, wie sicher Kinder bei mehrstelligen Zahlen, schriftlichem Malnehmen und Teilen, Umfang und Fläche, Subjekt und Prädikat, den Organen des Menschen und der Fotosynthese sind. Stufe III zeigt, wer Wissen anwendet und nicht nur wiedererkennt.',
     classroom:
-      'Geben Sie der ganzen Klasse dasselbe Blatt und genug Zeit, denn schriftliches Teilen braucht Konzentration. Lesen Sie die Anweisungen der Stufe III vor. Nach der Rückgabe findet und verbessert jedes Kind einen eigenen Fehler. Die Ergebnisse helfen bei der Planung von Förder- und Fordergruppen. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Zahlen- und Geometrieaufgaben lassen sich leicht in jeder Sprache nutzen.',
+      'Geben Sie der ganzen Klasse dasselbe Blatt und genug Zeit, denn schriftliches Teilen braucht Konzentration. Lesen Sie die Anweisungen der Stufe III vor. Nach der Rückgabe findet und verbessert jedes Kind einen eigenen Fehler. Die Ergebnisse helfen bei der Planung von Förder- und Fordergruppen.',
     talk: [
       'Wie prüfst du das Ergebnis einer schriftlichen Division?',
       'Wie findest du Subjekt und Prädikat?',
@@ -1577,7 +1577,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Eine Überprüfung des Stoffs der 5. Klasse: Brüche mit gleichen und verschiedenen Nennern, Dezimalzahlen, Winkel, Fälle, Satzglieder und Kartenmaßstab. Sie zeigt, wie gut ein Kind auf die nächste Schulstufe vorbereitet ist.',
     classroom:
-      'Am besten passt der Test als Abschluss in die letzten Schulwochen. Wiederholen Sie vorher einmal den Kartenmaßstab. Die Ergebnisse können Sie den Eltern nach Stufen mitgeben: was sicher sitzt und was über den Sommer wiederholt werden sollte. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Brüche, Dezimalzahlen und Maßstab funktionieren in jeder Sprache, die Aufgabe zu den Fällen gehört zur serbischen Grammatik.',
+      'Am besten passt der Test als Abschluss in die letzten Schulwochen. Wiederholen Sie vorher einmal den Kartenmaßstab. Die Ergebnisse können Sie den Eltern nach Stufen mitgeben: was sicher sitzt und was über den Sommer wiederholt werden sollte.',
     talk: [
       'Woher weißt du, welcher von zwei Brüchen größer ist?',
       'Was sagt dir der Maßstab einer Karte?',
@@ -1591,7 +1591,7 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Kinder zeigen, wie sicher sie addieren und subtrahieren: auf Stufe I bis 20, auf Stufe II bis 100 mit Klammern und unbekannter Zahl, auf Stufe III mit einer längeren Sachaufgabe und einem Rätsel zu drei aufeinanderfolgenden Zahlen, bei dem man probieren und prüfen muss.',
     classroom:
-      'Nutzen Sie den Rest der Stunde, um die Lösungen gemeinsam durchzugehen. Das Zahlenrätsel ist auch eine gute Herausforderung für alle: Wer es löst, erklärt den Gedankengang. Das Blatt kann Hausaufgabe vor einer Klassenarbeit sein. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Die meisten Aufgaben sind reine Rechnungen, die Sachaufgabe lesen Sie übersetzt vor.',
+      'Nutzen Sie den Rest der Stunde, um die Lösungen gemeinsam durchzugehen. Das Zahlenrätsel ist auch eine gute Herausforderung für alle: Wer es löst, erklärt den Gedankengang. Das Blatt kann Hausaufgabe vor einer Klassenarbeit sein.',
     talk: [
       'Was rechnest du zuerst, wenn Klammern dastehen?',
       'Wie hast du die unbekannte Zahl gefunden?',
@@ -1603,23 +1603,23 @@ export const worksheetGuidesDe: WorksheetGuides = {
   },
   testLanguageGrammar: {
     learn:
-      'Der Test prüft Grammatik auf drei Stufen: Satzzeichen und Großschreibung, dann Nomen, Verben und Adjektive mit Geschlecht und Zahl, schließlich Fehler verbessern und eine kurze Beschreibung schreiben. Er behandelt die serbische, nicht die deutsche Grammatik.',
+      'Der Test prüft Grammatik auf drei Stufen: Satzzeichen und Großschreibung, dann Nomen, Verben und Adjektive sowie Einzahl und Mehrzahl und Verneinung, schließlich Fehler verbessern und eine kurze Beschreibung schreiben.',
     classroom:
-      'Gedacht ist er für Kinder, die Serbisch, Bosnisch oder Kroatisch lernen, im herkunftssprachlichen Unterricht oder zu Hause. Wiederholen Sie vorher zu jeder Satzart ein Beispiel und lassen Sie genug Zeit für die Beschreibung auf Stufe III. Lesen Sie danach mit Zustimmung der Kinder einige Texte vor und suchen Sie die schönsten Adjektive. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt.',
+      'Wiederholen Sie vorher zu jeder Satzart ein Beispiel und lassen Sie genug Zeit für die Beschreibung auf Stufe III. Lesen Sie danach mit Zustimmung der Kinder einige Texte vor und suchen Sie die schönsten Adjektive.',
     talk: [
       'Woran erkennst du einen Fragesatz?',
-      'Wann schreiben wir im Serbischen groß?',
+      'Welche Wörter schreiben wir groß?',
       'Mit welchen Adjektiven würdest du dein Klassenzimmer beschreiben?',
     ],
     links:
-      'Serbisch als Erst- oder Herkunftssprache, 2.–3. Klasse: Satz, Wortarten und Rechtschreibung.',
+      'Deutsch, 2.–3. Klasse: Satz, Wortarten und Rechtschreibung.',
     related: ['testGrade2', 'testGrade3', 'testReadingComprehension'],
   },
   testNatureSociety: {
     learn:
       'Der Test behandelt belebte und unbelebte Natur, Lebensräume, Pflanzenteile, Nutz- und Wildtiere sowie Tag, Nacht und Zeit. Auf Stufe III erklären Kinder mit eigenen Worten. So zeigt sich, ob sie verstehen oder nur Begriffe kennen.',
     classroom:
-      'Setzen Sie ihn am Ende eines Themas über Lebewesen oder zur Wiederholung am Jahresende ein. Jüngeren lesen Sie die Fragen vor. Die Antworten der Stufe III sind ein guter Gesprächsanlass: Was können wir tun, um die Natur bei uns zu schützen? Danach passt ein kurzer Spaziergang, bei dem die Kinder Pflanzen und Tiere aus dem Test suchen. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt.',
+      'Setzen Sie ihn am Ende eines Themas über Lebewesen oder zur Wiederholung am Jahresende ein. Jüngeren lesen Sie die Fragen vor. Die Antworten der Stufe III sind ein guter Gesprächsanlass: Was können wir tun, um die Natur bei uns zu schützen? Danach passt ein kurzer Spaziergang, bei dem die Kinder Pflanzen und Tiere aus dem Test suchen.',
     talk: [
       'Welche Teile hat eine Pflanze, und wozu dienen sie?',
       'Was geben uns Kuh, Huhn und Schaf?',
@@ -1633,21 +1633,21 @@ export const worksheetGuidesDe: WorksheetGuides = {
     learn:
       'Anhand einer kurzen Fabel über eine fleißige Biene und eine sorglose Ameise zeigt der Test, wie viel ein Kind versteht: Figuren, Jahreszeit und Fakten auf Stufe I, Reihenfolge und Ursachen auf Stufe II, die Lehre und eine eigene Meinung auf Stufe III.',
     classroom:
-      'Die Kinder lesen die Fabel zweimal still, bevor sie antworten. Geht es Ihnen nur um das Verstehen, lesen Sie sie langsamen Lesern vor. Sprechen Sie danach über die Lehre: Sind alle einverstanden, und warum? Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Auch die Fabel selbst ist serbisch, das Blatt eignet sich also für Kinder, die Serbisch, Bosnisch oder Kroatisch lernen.',
+      'Die Kinder lesen die Fabel zweimal still, bevor sie antworten. Geht es Ihnen nur um das Verstehen, lesen Sie sie langsamen Lesern vor. Sprechen Sie danach über die Lehre: Sind alle einverstanden, und warum?',
     talk: [
       'Wer sind die Hauptfiguren?',
       'Warum ist es so ausgegangen?',
       'Stimmst du der Lehre der Fabel zu?',
     ],
     links:
-      'Serbisch als Erst- oder Herkunftssprache, 2.–4. Klasse: Leseverständnis.',
+      'Deutsch, 2.–4. Klasse: Leseverständnis.',
     related: ['testLanguageGrammar', 'syllablesLatin', 'testGrade2'],
   },
   testMultiplicationDivision: {
     learn:
       'Der Test hat drei Stufen: einfaches Malnehmen und Teilen, dann Rechenreihenfolge, Vergleiche und unbekannte Zahlen, schließlich schwierigere Aufgaben. Er zeigt, ob ein Kind versteht, wie Mal und Geteilt zusammengehören.',
     classroom:
-      'Geben Sie ihn erst, wenn das Einmaleins geübt ist, nicht direkt nach der Einführung. Wer bei Stufe I stehen bleibt, braucht mehr Übung mit den Einmaleins-Blättern, wer Stufe III schafft, ist bereit für schwerere Sachaufgaben. Die Rechenreihenfolge ist eine häufige Fehlerquelle, wiederholen Sie sie vorher an der Tafel. Beachten Sie: Der Text auf diesem Blatt ist auf Serbisch gedruckt. Die meisten Aufgaben sind reine Rechnungen.',
+      'Geben Sie ihn erst, wenn das Einmaleins geübt ist, nicht direkt nach der Einführung. Wer bei Stufe I stehen bleibt, braucht mehr Übung mit den Einmaleins-Blättern, wer Stufe III schafft, ist bereit für schwerere Sachaufgaben. Die Rechenreihenfolge ist eine häufige Fehlerquelle, wiederholen Sie sie vorher an der Tafel.',
     talk: [
       'Welche zwei Geteiltaufgaben ergeben sich aus 4 · 6 = 24?',
       'Was rechnen wir zuerst, Mal oder Plus?',

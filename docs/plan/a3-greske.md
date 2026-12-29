@@ -52,12 +52,12 @@ Greške koje imaju **svi** testovi: ime i datum traže se dva puta (u zaglavlju 
 |---|---|---|
 | Grafomotoričke predvježbe, 1. razred (FBiH) | „linijeudesno“ u nazivu časa | ispravljeno |
 
-## Za odluku čovjeka (ne mijenja se bez potvrde)
+## Riješeno poslije potvrde (29. 12. 2026.)
 
-- **Test za 3. razred, 8. zadatak:** mahovina i godovi nisu pouzdan način određivanja sjevera. Potvrditi da li zadatak ostaje, jer ga udžbenici često navode.
-- **Natpisi na engleskom** na dijelu ilustracija (BARN, STATION, FINISH, SCHOOL, 1st PLACE…). Za izmjenu treba nova slika.
-- **Engleski i njemački:** tekst u crtežima testova i dijela matematike je na srpskom. To je navedeno u uputstvu za čas. I na hrvatskom testovi koriste srpske izraze (npr. „saberi“, „sabiranje“).
-- **Znakovi × i ·:** testovi koriste „×“, a većina ostalih listova „·“.
+- **Test za 3. razred, 8. zadatak:** mahovina i godovi nisu pouzdan način određivanja sjevera. Zadatak je zamijenjen: strane svijeta pomoću izlaska Sunca i sjenke u podne.
+- **Natpisi na engleskom** na dijelu ilustracija (BARN, STATION, FINISH, SCHOOL, 1st PLACE…): uklonjeni sa deset slika, table su prazne. Ostaju STOP na saobraćajnom znaku i natpisi na srpskom („Volimo tatu“; „Izvini, hvala, molim“), koji su na engleskom i njemačkom prazni.
+- **Engleski i njemački:** tekst testova, matematike i slikovnih bojanki je preveden, a zadaci iz jezika prilagođeni engleskoj i njemačkoj gramatici. Na hrvatskom su zamijenjeni srpski izrazi. `provjeri:rjesenja` javlja tekst bez prevoda.
+- **Znakovi × i ·:** svuda je „·“, a na engleskom „×“ i „÷“. „×“ ostaje samo u dimenzijama (6 cm × 4 cm).
 
 ## Pregledani listovi (205)
 

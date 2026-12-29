@@ -2,7 +2,7 @@
 // Koriste ih worksheets.tsx i src/games/subjects/. Izvršava se i u Node-u (lastmod), pa ne smije uvoziti LocaleContext.
 import { Children, createContext, useContext, type ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
-import type { SheetTranslation } from '../i18n/subjectText/types';
+import { translateText, type SheetTranslation } from '../i18n/subjectText/types';
 
 // Papir je uvijek bijel, pa su boje fiksne (ne prate temu sajta) i dovoljno svijetle da se štampaju i crno-bijelo.
 export const INK = '#111827';
@@ -83,7 +83,7 @@ interface TextProps {
 
 export function Txt({ x, y, size = 14, weight = 500, anchor = 'start', fill = INK, children }: TextProps) {
   const translation = useContext(SheetTranslationContext);
-  const text = translation ? Children.toArray(children).map((c) => (typeof c === 'string' ? (translation[c] ?? c) : c)) : children;
+  const text = translation ? Children.toArray(children).map((c) => (typeof c === 'string' ? translateText(c, translation) : c)) : children;
   return (
     <text x={x} y={y} textAnchor={anchor} dominantBaseline="central" fontSize={size} fontWeight={weight} fontFamily={FONT} fill={fill}>
       {text}

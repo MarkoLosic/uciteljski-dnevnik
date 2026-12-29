@@ -1,3 +1,4 @@
+import { subjectTextDe } from '../subjectText/de';
 import { mathGeneratorDe } from '../mathGenerator/de';
 import { worksheetGuidesDe } from '../worksheetGuides/de';
 import { subjectSheets } from '../subjectSheets';
@@ -13,7 +14,7 @@ export const worksheetTextsDe: WorksheetTexts = {
   // Proširen tekst ispod lista.
   guides: worksheetGuidesDe,
   // Prevod teksta u crtežima listova po predmetima; null = tekst ostaje na srpskom.
-  subjectText: null,
+  subjectText: subjectTextDe,
   // Generator listića iz matematike.
   generator: mathGeneratorDe,
   labels: {
@@ -230,7 +231,7 @@ export const worksheetTextsDe: WorksheetTexts = {
       school: { title: 'Auf dem Weg zur Schule', note: 'Die Eltern winken ihrem Kind auf dem Schulweg. Was hast du in deinem Schulranzen?' },
     },
     fathersDay: {
-      banner: { title: 'Wir lieben Papa', note: 'Was mag dein Papa am liebsten? Male das Banner in seiner Lieblingsfarbe an.' },
+      banner: { title: 'Wir lieben Papa', note: 'Was mag dein Papa am liebsten? Schreibe etwas auf das Banner und male es an.' },
       ball: { title: 'Ballspiel mit Papa', note: 'Welches Spiel spielst du am liebsten mit Papa?' },
       bedtime: { title: 'Gutenachtgeschichte', note: 'Papa liest eine Gutenachtgeschichte vor. Was ist deine Lieblingsgeschichte?' },
       bike: { title: 'Radfahren mit Papa', note: 'Papa und das Kind tragen Helme. Warum ist ein Helm beim Radfahren wichtig?' },
@@ -271,7 +272,7 @@ export const worksheetTextsDe: WorksheetTexts = {
       elderly: { title: 'Älteren helfen', note: 'Der Junge hilft seinem Opa beim Gehen. Wie können wir älteren Menschen helfen?' },
       kitchen: { title: 'Helfen in der Küche', note: 'Der Junge spült das Geschirr. Was kannst du in der Küche tun?' },
       study: { title: 'Lernen und Ordnung', note: 'Auf dem Schreibtisch hat alles seinen Platz. Was liegt auf deinem Tisch?' },
-      words: { title: 'Freundliche Worte', note: 'Entschuldigung, danke und bitte sind Zauberwörter. Wann sagen wir sie?' },
+      words: { title: 'Freundliche Worte', note: 'Schreibe „Entschuldigung“, „Danke“ und „Bitte“ auf die Schilder. Wann sagen wir das?' },
       sharing: { title: 'Spielzeug teilen', note: 'Wenn wir teilen, macht das Spielen mehr Spaß. Mit wem teilst du dein Spielzeug?' },
     },
     tools: {
@@ -333,7 +334,7 @@ export const worksheetTextsDe: WorksheetTexts = {
     },
     testGrade3: {
       title: 'Differenzierter Test für 3. Klasse (3 Stufen)',
-      text: 'Probe für die 3. Klasse: Stufe I (Einmaleins und Division, Verben, Landschaftsformen), Stufe II (Klammerausdrücke, Geschlecht und Zahl der Nomen, fließende und stehende Gewässer), Stufe III (Gleichung, Textaufgabe und Orientierung in der Natur).',
+      text: 'Probe für die 3. Klasse: Stufe I (Einmaleins und Division, Verben, Landschaftsformen), Stufe II (Klammerausdrücke, Artikel und Zahl der Nomen, fließende und stehende Gewässer), Stufe III (Gleichung, Textaufgabe und Orientierung in der Natur).',
     },
     testGrade4: {
       title: 'Differenzierter Test für 4. Klasse (3 Stufen)',
@@ -349,7 +350,7 @@ export const worksheetTextsDe: WorksheetTexts = {
     },
     testLanguageGrammar: {
       title: 'Differenzierter Test: Sprache & Grammatik (3 Stufen)',
-      text: 'Differenzierter Sprachtest: Stufe I (Satzarten und Großschreibung), Stufe II (Nomen, Verben, Adjektive, Geschlecht und Zahl), Stufe III (Fehlerkorrektur und kurzer beschreibender Text).',
+      text: 'Differenzierter Sprachtest: Stufe I (Satzarten und Großschreibung), Stufe II (Nomen, Verben, Adjektive, Einzahl und Mehrzahl), Stufe III (Fehlerkorrektur und kurzer beschreibender Text).',
     },
     testNatureSociety: {
       title: 'Differenzierter Test: Sachunterricht & Natur (3 Stufen)',

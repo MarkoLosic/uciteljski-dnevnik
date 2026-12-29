@@ -12,7 +12,7 @@ export const worksheetAboutDe: WorksheetAbout = {
   },
   testGrade3: {
     age: '3. Klasse',
-    text: 'Lernkontrolle für die 3. Klasse in drei Lernstufen: Einmaleins und Division, Klammerausdrücke, Verben, Geschlecht und Zahl der Nomen, Landschaftsformen, Gewässer und Orientierung in der Natur. Stufe I prüft die Grundlagen, Stufe III verlangt eine Gleichung, eine Sachaufgabe in zwei Schritten und eine Erklärung in eigenen Worten. Gut einsetzbar als Lernzielkontrolle oder zur gezielten Wiederholung.',
+    text: 'Lernkontrolle für die 3. Klasse in drei Lernstufen: Einmaleins und Division, Klammerausdrücke, Verben, Artikel und Zahl der Nomen, Landschaftsformen, Gewässer und Orientierung in der Natur. Stufe I prüft die Grundlagen, Stufe III verlangt eine Gleichung, eine Sachaufgabe in zwei Schritten und eine Aufgabe zu den Himmelsrichtungen. Gut einsetzbar als Lernzielkontrolle oder zur gezielten Wiederholung.',
   },
   testGrade4: {
     age: '4. Klasse',
@@ -28,7 +28,7 @@ export const worksheetAboutDe: WorksheetAbout = {
   },
   testLanguageGrammar: {
     age: '2.–3. Klasse',
-    text: 'Sprach- und Grammatiktest in drei Lernstufen: Satzarten und Großschreibung, Nomen, Verben und Adjektive (Geschlecht und Zahl) sowie Fehlersuche und eine kurze Beschreibung. Die gesamte Klasse arbeitet am selben Blatt, jedes Kind auf seiner passenden Stufe.',
+    text: 'Sprach- und Grammatiktest in drei Lernstufen: Satzarten und Großschreibung, Nomen, Verben und Adjektive (Einzahl und Mehrzahl) sowie Fehlersuche und eine kurze Beschreibung. Die gesamte Klasse arbeitet am selben Blatt, jedes Kind auf seiner passenden Stufe.',
   },
   testNatureSociety: {
     age: '1.–3. Klasse',

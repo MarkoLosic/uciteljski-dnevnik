@@ -263,7 +263,7 @@ function sheetPreviewGraphic(id, group, svgThumbPath) {
         <line x1="6" y1="46" x2="86" y2="46" stroke="#111827" stroke-width="2.5" />
         <line x1="46" y1="6" x2="46" y2="86" stroke="#111827" stroke-width="2.5" />
         <text x="128" y="42" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">14 + 28 = ___</text>
-        <text x="128" y="80" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">7 × 8 = ___</text>
+        <text x="128" y="80" font-family="Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="700" fill="#111827">7 · 8 = ___</text>
       </g>
       <line x1="20" y1="138" x2="324" y2="138" stroke="#e5e7eb" stroke-width="2" />
       <g transform="translate(68, 162)">

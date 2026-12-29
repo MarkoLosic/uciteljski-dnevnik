@@ -27,7 +27,7 @@ export function answersFor(id: WorksheetId, ws: SheetTexts): AnswerGroup[] {
   const pack = WORKSHEET_PACKS[id];
   if (!pack) return translated(ANSWERS[id]?.(ws) ?? [], sheetTranslation(ws.subjectText, id));
   return pack.flatMap((sid, i) =>
-    (ANSWERS[sid]?.(ws) ?? []).map((group) => ({
+    translated(ANSWERS[sid]?.(ws) ?? [], sheetTranslation(ws.subjectText, sid)).map((group) => ({
       cols: group.cols,
       items: group.items,
       title: [`${ws.labels.winterPack.day} ${i + 1} — ${ws.sheets[sid].title}`, groupTitle(ws, group)].filter(Boolean).join(', '),

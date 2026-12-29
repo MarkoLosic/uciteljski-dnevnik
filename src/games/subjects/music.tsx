@@ -2,6 +2,7 @@
 import { useContext, type ReactNode } from 'react';
 import { Bell, Bird, Car, Cat, Clock, Drum, Guitar, Leaf, Piano, Plane, Snowflake, Volume2, type LucideIcon } from 'lucide-react';
 import { Cell, Divider, Grid, INK, MUTED, Page, Pic, Rule, Rules, SheetTranslationContext, Task, TRACE_GRAY, Txt, randInt, seeded } from '../sheetParts';
+import { translateText } from '../../i18n/subjectText/types';
 
 const line = { fill: 'none', stroke: INK, strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 const shape = { ...line, fill: '#fff' } as const;
@@ -460,7 +461,7 @@ export function wordSearch(size: number, words: readonly string[] = HIDDEN): { g
 
 function MusicWords() {
   const translation = useContext(SheetTranslationContext);
-  const words = HIDDEN.map((w) => translation?.[w] ?? w);
+  const words = HIDDEN.map((w) => (translation ? translateText(w, translation) : w));
   const size = WORD_GRID;
   const cell = 34;
   return (

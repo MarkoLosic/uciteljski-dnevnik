@@ -1,11 +1,14 @@
+import { testsHr } from './hrTests';
 import type { SubjectText } from './types';
 
 // `npm run provjeri:rjesenja` javlja ključ kojeg više nema ni na jednom listu (izvorni tekst je promijenjen).
 export const subjectTextHr: SubjectText = {
   common: {
+    ...testsHr.common,
     narandžasta: 'narančasta',
   },
   sheets: {
+    ...testsHr.sheets,
     mathTensOnes: {
       'Imaš cifre 3, 8 i 5. Napravi dvocifrene brojeve od dvije različite cifre.': 'Imaš znamenke 3, 8 i 5. Napravi dvoznamenkaste brojeve od dviju različitih znamenki.',
     },

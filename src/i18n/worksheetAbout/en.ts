@@ -14,7 +14,7 @@ export const worksheetAboutEn: WorksheetAbout = {
   },
   testGrade3: {
     age: 'Grade 3',
-    text: 'A three-level Grade 3 assessment: times tables and division, parentheses, verbs, gender and number of nouns, landforms, bodies of water, and finding directions in nature. Level I checks core skills, while Level III adds an equation, a two-step word problem, and a written explanation. Great for unit tests or end-of-topic review.',
+    text: 'A three-level Grade 3 assessment: times tables and division, parentheses, verbs, singular and plural nouns, landforms, bodies of water, and finding directions in nature. Level I checks core skills, while Level III adds an equation, a two-step word problem, and a task on using the Sun to find directions. Great for unit tests or end-of-topic review.',
   },
   testGrade4: {
     age: 'Grade 4',
@@ -22,7 +22,7 @@ export const worksheetAboutEn: WorksheetAbout = {
   },
   testGrade5: {
     age: 'Grade 5',
-    text: 'A three-level Grade 5 check covering fractions and decimals, angles, grammatical cases, parts of the sentence, figurative language, map scale, and the layers of the Earth. Ideal as an end-of-primary review before pupils move on to subject-based middle grades.',
+    text: 'A three-level Grade 5 check covering fractions and decimals, angles, objects and adverbials, parts of the sentence, figurative language, map scale, and the layers of the Earth. Ideal as an end-of-primary review before pupils move on to subject-based middle grades.',
   },
   testMathOperations: {
     age: 'Grades 1–2',
@@ -30,7 +30,7 @@ export const worksheetAboutEn: WorksheetAbout = {
   },
   testLanguageGrammar: {
     age: 'Grades 2–3',
-    text: 'A three-level language and grammar check: sentence types and capital letters, nouns, verbs and adjectives (gender and number), then error correction and a short descriptive paragraph. The whole class uses the same sheet, each child working at their own level.',
+    text: 'A three-level language and grammar check: sentence types and capital letters, nouns, verbs and adjectives (singular and plural), then error correction and a short descriptive paragraph. The whole class uses the same sheet, each child working at their own level.',
   },
   testNatureSociety: {
     age: 'Grades 1–3',

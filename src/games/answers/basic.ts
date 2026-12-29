@@ -153,8 +153,8 @@ export const basicAnswers: Partial<Record<WorksheetId, AnswerSheet>> = {
     { task: 3, cols: 2, items: ['V + II = VII', 'X + IV = XIV', 'IX − IV = V', 'XV − VI = IX', 'VIII + VII = XV', 'XX − XI = IX'] },
   ],
   mathMultiplicationGrid: () => [
-    { task: 1, cols: 2, items: ['3 × 4 = 12', '4 × 6 = 24', '2 × 7 = 14', '5 × 5 = 25'] },
-    { task: 2, cols: 3, items: ['3 × 4 = 12', '2 × 6 = 12', '4 × 5 = 20'] },
+    { task: 1, cols: 2, items: ['3 · 4 = 12', '4 · 6 = 24', '2 · 7 = 14', '5 · 5 = 25'] },
+    { task: 2, cols: 3, items: ['3 · 4 = 12', '2 · 6 = 12', '4 · 5 = 20'] },
     { task: 3, cols: 5, items: [1, 2, 3, 4, 5].flatMap((r) => [1, 2, 3, 4, 5].map((c) => `${r * c}`)) },
   ],
 };

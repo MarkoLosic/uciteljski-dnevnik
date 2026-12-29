@@ -1073,7 +1073,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
     learn:
       'Children meet fractions by coloring parts of shapes: halves, thirds, quarters and sixths. They write the fraction and compare fractions with the same denominator, learning that a fraction means equal parts and that more parts make each part smaller.',
     classroom:
-      'Share an apple, a pancake or a sheet of paper into halves and quarters first, and ask which piece is bigger. On the sheet, children color before they write. When comparing, ask them to look at the colored parts and not just the numbers: 3/8 is less than 5/8 because less of the same shape is colored. Note that the text on this sheet is printed in Serbian.',
+      'Share an apple, a pancake or a sheet of paper into halves and quarters first, and ask which piece is bigger. On the sheet, children color before they write. When comparing, ask them to look at the colored parts and not just the numbers: 3/8 is less than 5/8 because less of the same shape is colored.',
     talk: [
       'Which is bigger, 1/2 or 1/4 of the same pizza?',
       'How many equal parts is this shape divided into?',
@@ -1087,7 +1087,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
     learn:
       'Children count the sides and vertices of triangles, squares and rectangles, recognize the cube, cuboid, cylinder and sphere, and match them with everyday things. They also tell apart a line, a segment, a ray and a curve.',
     classroom:
-      'Bring a box, a can, a ball and a die. Children feel and name the solids before they start. A classroom hunt works well: who finds the most objects shaped like a cuboid or a cylinder? Show lines with a string: pulled tight it is a segment, loose it is a curve. Note that the text on this sheet is printed in Serbian.',
+      'Bring a box, a can, a ball and a die. Children feel and name the solids before they start. A classroom hunt works well: who finds the most objects shaped like a cuboid or a cylinder? Show lines with a string: pulled tight it is a segment, loose it is a curve.',
     talk: [
       'How many vertices does a triangle have?',
       'What in the classroom is shaped like a cuboid?',
@@ -1101,7 +1101,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
     learn:
       'Children sort numbers to 100 into even and odd: they color balloons, join objects in pairs and continue sequences. They learn that a number is even when everything can be paired, and that the ones digit decides.',
     classroom:
-      'Let children stand in pairs first: if one is left over, the number of children is odd. Then show a few numbers with counters. On the sheet, start with the pairs and color the balloons afterwards. Quick children can test whether the sum of two even numbers is always even. Note that the text on this sheet is printed in Serbian.',
+      'Let children stand in pairs first: if one is left over, the number of children is odd. Then show a few numbers with counters. On the sheet, start with the pairs and color the balloons afterwards. Quick children can test whether the sum of two even numbers is always even.',
     talk: [
       'How do you know that 38 is even?',
       'If there are 23 of us, can everyone have a partner?',
@@ -1115,7 +1115,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
     learn:
       'Children count bills and coins, add up prices of school supplies and work out change. The amounts are in convertible marks (KM), the currency of Bosnia and Herzegovina, but the calculations work the same way with any currency.',
     classroom:
-      'Set up a small shop in the classroom with price tags and paper money. Children buy and pay in pairs before they do the sheet. Show how shopkeepers give change, by counting up from the price to the amount paid. Early finishers can plan how to buy as many things as possible for 10 KM. Note that the text on this sheet is printed in Serbian.',
+      'Set up a small shop in the classroom with price tags and paper money. Children buy and pay in pairs before they do the sheet. Show how shopkeepers give change, by counting up from the price to the amount paid. Early finishers can plan how to buy as many things as possible for 10 KM.',
     talk: [
       'How could you pay exactly 3 KM?',
       'How much change do you get from 5 if something costs 3?',
@@ -1129,7 +1129,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
     learn:
       'Children learn Roman numerals to XX: they match them with ordinary numbers, write numbers with I, V and X and solve easy sums. They discover that a smaller sign before a larger one means subtraction, as in IV and IX.',
     classroom:
-      'Begin where children meet Roman numerals: a clock on a building, chapters in a book. Write I, V and X on the board and let them guess the others. Match first, write later. As a game, children write their date of birth in Roman numerals. A small table with the three signs helps until the values stick. Note that the text on this sheet is printed in Serbian.',
+      'Begin where children meet Roman numerals: a clock on a building, chapters in a book. Write I, V and X on the board and let them guess the others. Match first, write later. As a game, children write their date of birth in Roman numerals. A small table with the three signs helps until the values stick.',
     talk: [
       'Why is 4 written IV and not IIII?',
       'Where have you seen Roman numerals?',
@@ -1143,7 +1143,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
     learn:
       'Children find out what multiplication means before learning it by heart: 3 · 4 is the same as 4 + 4 + 4. They count dots in rows and columns, work with picture groups and fill in a small table up to 5.',
     classroom:
-      'The sheet belongs at the very start of multiplication. Let children lay blocks or counters in rows and write both the sum and the product. Turn a dot grid by 90 degrees and ask whether the number of dots has changed; that way they discover for themselves that the factors can be swapped. Note that the text on this sheet is printed in Serbian.',
+      'The sheet belongs at the very start of multiplication. Let children lay blocks or counters in rows and write both the sum and the product. Turn a dot grid by 90 degrees and ask whether the number of dots has changed; that way they discover for themselves that the factors can be swapped.',
     talk: [
       'How can you write 5 + 5 + 5 in a shorter way?',
       'How many dots are there in 3 rows of 4?',
@@ -1521,7 +1521,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
     learn:
       'The test does not teach anything new; it shows what a child has mastered in numbers, letters and sounds, calculating to 20 and first sentences. It also practices working alone: reading a task, finishing it and checking it.',
     classroom:
-      'Give everyone the same sheet and let each child start at Level I and go as far as they can. Nobody is singled out, and in one lesson you see where the whole class stands. Children who stop at Level I get extra practice, those who finish Level III harder tasks. Note that the text on this sheet is printed in Serbian. The math tasks can be used in any language; the reading ones suit children who learn Serbian, Bosnian or Croatian.',
+      'Give everyone the same sheet and let each child start at Level I and go as far as they can. Nobody is singled out, and in one lesson you see where the whole class stands. Children who stop at Level I get extra practice, those who finish Level III harder tasks.',
     talk: [
       'Which task was the easiest, and which the hardest?',
       'How did you check your calculation?',
@@ -1535,7 +1535,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
     learn:
       'Children show how confidently they calculate to 100, with and without regrouping, and whether they recognize nouns and sentence types and know farm and wild animals and compass directions. Level III has a two-step problem and a sentence to correct.',
     classroom:
-      'Use it at the end of a topic or term. Explain beforehand that the levels go from easier to harder and that it is fine not to finish. Read instructions aloud to slower readers. Afterwards, form review groups by the level children reached. Note that the text on this sheet is printed in Serbian. The number tasks work in any language; the language part is meant for learners of Serbian, Bosnian or Croatian.',
+      'Use it at the end of a topic or term. Explain beforehand that the levels go from easier to harder and that it is fine not to finish. Read instructions aloud to slower readers. Afterwards, form review groups by the level children reached.',
     talk: [
       'How do you calculate when you cross a ten?',
       'How do you know that a word is a noun?',
@@ -1549,7 +1549,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
     learn:
       'The test covers multiplication and division, expressions with parentheses, verbs, nouns and landforms. Level III has word problems in which children must understand how multiplication and division are related.',
     classroom:
-      'Use it as an end-of-term review. Solve one similar problem with parentheses together beforehand, because that is where most mistakes happen. When you return the test, ask each child to correct one mistake in a different color. Note that the text on this sheet is printed in Serbian. The math tasks can be solved without the text; for the rest, translate the instructions or use the sheet with children who learn the language.',
+      'Use it as an end-of-term review. Solve one similar problem with parentheses together beforehand, because that is where most mistakes happen. When you return the test, ask each child to correct one mistake in a different color.',
     talk: [
       'Why do we calculate the part in parentheses first?',
       'How can multiplication help you check division?',
@@ -1563,7 +1563,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
     learn:
       'The test shows how secure children are with multi-digit numbers, long multiplication and division, perimeter and area, subject and predicate, human organs and photosynthesis. Level III shows who can apply the material and not just recognize it.',
     classroom:
-      'Give the whole class the same sheet and enough time, because long division takes concentration. Read the Level III instructions aloud. When you return the tests, each child finds and corrects one of their own mistakes. The results help you plan support and extension groups. Note that the text on this sheet is printed in Serbian. The number and geometry tasks are easy to use in any language.',
+      'Give the whole class the same sheet and enough time, because long division takes concentration. Read the Level III instructions aloud. When you return the tests, each child finds and corrects one of their own mistakes. The results help you plan support and extension groups.',
     talk: [
       'How do you check the result of a long division?',
       'How do you find the subject and the predicate?',
@@ -1575,9 +1575,9 @@ export const worksheetGuidesEn: WorksheetGuides = {
   },
   testGrade5: {
     learn:
-      'A check of Grade 5 material: fractions with like and unlike denominators, decimals, angles, grammatical cases, parts of the sentence and map scale. It shows how ready a child is for the next stage of school.',
+      'A check of Grade 5 material: fractions with like and unlike denominators, decimals, angles, objects and adverbials, parts of the sentence and map scale. It shows how ready a child is for the next stage of school.',
     classroom:
-      'It works best as a final review in the last weeks of the school year. Go over map scale once before the test. You can pass the results on to parents level by level: what is secure and what to repeat over the summer. Note that the text on this sheet is printed in Serbian. The fraction, decimal and map scale tasks work in any language, while the task on cases belongs to Serbian grammar.',
+      'It works best as a final review in the last weeks of the school year. Go over map scale once before the test. You can pass the results on to parents level by level: what is secure and what to repeat over the summer.',
     talk: [
       'How do you know which of two fractions is greater?',
       'What does the scale on a map tell you?',
@@ -1591,7 +1591,7 @@ export const worksheetGuidesEn: WorksheetGuides = {
     learn:
       'Children show how confidently they add and subtract: to 20 at Level I, to 100 with parentheses and an unknown number at Level II, and with a longer word problem and a puzzle about three consecutive numbers at Level III, where they have to try and check.',
     classroom:
-      'Use the rest of the lesson to go over the answers together. The number puzzle is also a good challenge for the whole class: whoever solves it explains how they were thinking. The sheet can be homework before a class test. Note that the text on this sheet is printed in Serbian. Most tasks are pure calculation; read out a translation of the word problem.',
+      'Use the rest of the lesson to go over the answers together. The number puzzle is also a good challenge for the whole class: whoever solves it explains how they were thinking. The sheet can be homework before a class test.',
     talk: [
       'What do you calculate first when there are parentheses?',
       'How did you find the unknown number?',
@@ -1603,23 +1603,23 @@ export const worksheetGuidesEn: WorksheetGuides = {
   },
   testLanguageGrammar: {
     learn:
-      'The test checks grammar on three levels: punctuation and capital letters, then nouns, verbs and adjectives with gender and number, and finally correcting mistakes and writing a short description. It covers Serbian grammar, not English.',
+      'The test checks grammar on three levels: punctuation and capital letters, then nouns, verbs and adjectives, singular and plural, and negative forms, and finally correcting mistakes and writing a short description.',
     classroom:
-      'It is meant for children who learn Serbian, Bosnian or Croatian, at school abroad or at home. Go over one example of each sentence type beforehand and leave enough time for the description at Level III. Afterwards, read a few descriptions aloud if the children agree, and look for the best adjectives. Note that the text on this sheet is printed in Serbian.',
+      'Go over one example of each sentence type beforehand and leave enough time for the description at Level III. Afterwards, read a few descriptions aloud if the children agree, and look for the best adjectives.',
     talk: [
       'How do you know that a sentence is a question?',
       'When do we use a capital letter?',
       'Which adjectives would you use for your classroom?',
     ],
     links:
-      'Serbian as a first or heritage language, Grades 2–3: sentences, word types and spelling.',
+      'Language arts, Grades 2–3: sentences, word types and spelling.',
     related: ['testGrade2', 'testGrade3', 'testReadingComprehension'],
   },
   testNatureSociety: {
     learn:
       'The test covers living and non-living nature, habitats, parts of a plant, farm and wild animals, and day, night and time. At Level III children explain in their own words, which shows whether they understand or only remember terms.',
     classroom:
-      'Use it at the end of a topic on living things or as an end-of-year review. Read the questions aloud to younger children. Take the Level III answers as a starting point for a talk: what can we do to protect nature where we live? A short walk to look for plants and animals from the test is a good follow-up. Note that the text on this sheet is printed in Serbian.',
+      'Use it at the end of a topic on living things or as an end-of-year review. Read the questions aloud to younger children. Take the Level III answers as a starting point for a talk: what can we do to protect nature where we live? A short walk to look for plants and animals from the test is a good follow-up.',
     talk: [
       'What are the parts of a plant, and what do they do?',
       'What do we get from cows, hens and sheep?',
@@ -1633,21 +1633,21 @@ export const worksheetGuidesEn: WorksheetGuides = {
     learn:
       'Using a short fable about a hard-working bee and a carefree ant, the test shows how much a child understands: characters, season and facts at Level I, the order of events and causes at Level II, the moral and an opinion at Level III.',
     classroom:
-      'Children read the fable twice on their own before answering. If you only want to check understanding, read it aloud to slow readers. Afterwards, talk about the moral: does everyone agree, and why? Note that the text on this sheet is printed in Serbian. The fable itself is in Serbian too, so the sheet suits children who learn Serbian, Bosnian or Croatian.',
+      'Children read the fable twice on their own before answering. If you only want to check understanding, read it aloud to slow readers. Afterwards, talk about the moral: does everyone agree, and why?',
     talk: [
       'Who are the main characters?',
       'Why did it end the way it did?',
       'Do you agree with the moral of the fable?',
     ],
     links:
-      'Serbian as a first or heritage language, Grades 2–4: reading comprehension.',
+      'Language arts, Grades 2–4: reading comprehension.',
     related: ['testLanguageGrammar', 'syllablesLatin', 'testGrade2'],
   },
   testMultiplicationDivision: {
     learn:
       'The test has three levels: basic multiplication and division, then order of operations, comparing and unknown numbers, and finally harder problems. It shows whether a child understands how multiplication and division belong together.',
     classroom:
-      'Give it once the tables have been practiced, not right after they are introduced. Children who stop at Level I need more practice with the times tables sheets; those who finish Level III are ready for harder word problems. Order of operations is a common source of mistakes, so review it on the board first. Note that the text on this sheet is printed in Serbian. Most tasks are pure calculation.',
+      'Give it once the tables have been practiced, not right after they are introduced. Children who stop at Level I need more practice with the times tables sheets; those who finish Level III are ready for harder word problems. Order of operations is a common source of mistakes, so review it on the board first.',
     talk: [
       'Which two divisions can you make from 4 · 6 = 24?',
       'Which comes first, multiplication or addition?',

@@ -305,11 +305,14 @@ const PIZZA_FILES = {
 export const basketballPages = (labels: Labels) => pagesFrom('kosarka', BASKETBALL_FILES, labels.basketball);
 export const summerPages = (labels: Labels) => pagesFrom('ljeto', SUMMER_FILES, labels.summer);
 export const familyPages = (labels: Labels) => pagesFrom('porodica', FAMILY_FILES, labels.family);
-export const fathersDayPages = (labels: Labels) => pagesFrom('dan-oceva', FATHERS_DAY_FILES, labels.fathersDay);
+// Dvije slike imaju natpis na srpskom („Volimo tatu“; „Izvini, hvala, molim“); na engleskom i njemačkom table su prazne (`blankSigns`).
+export const fathersDayPages = (labels: Labels, blankSigns = false) =>
+  pagesFrom('dan-oceva', blankSigns ? { ...FATHERS_DAY_FILES, banner: '01-volimo-tatu-prazno' } : FATHERS_DAY_FILES, labels.fathersDay);
 export const earthPages = (labels: Labels) => pagesFrom('planeta-zemlja', EARTH_FILES, labels.earth);
 export const bicyclePages = (labels: Labels) => pagesFrom('bicikl', BICYCLE_FILES, labels.bicycle);
 export const weatherPages = (labels: Labels) => pagesFrom('vrijeme', WEATHER_FILES, labels.weather);
-export const mannersPages = (labels: Labels) => pagesFrom('lijepo-ponasanje', MANNERS_FILES, labels.manners);
+export const mannersPages = (labels: Labels, blankSigns = false) =>
+  pagesFrom('lijepo-ponasanje', blankSigns ? { ...MANNERS_FILES, words: '06-lijepe-rijeci-prazno' } : MANNERS_FILES, labels.manners);
 export const toolsPages = (labels: Labels) => pagesFrom('alati', TOOLS_FILES, labels.tools);
 export const flowersPages = (labels: Labels) => pagesFrom('cvijece', FLOWERS_FILES, labels.flowers);
 export const insectsPages = (labels: Labels) => pagesFrom('insekti', INSECTS_FILES, labels.insects);
