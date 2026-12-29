@@ -115,6 +115,12 @@ export const sr = {
     heroTitleHighlight: 'svakodnevni rad u školi',
     heroLead:
       'Svaki školski dan traži dobru pripremu, strpljenje i prilagođavanje svakom djetetu u učionici. Zato je „učiteljskidnevnik.online“ osmišljen kao praktična baza alata za učitelje: od 1.436 gotovih dnevnih priprema za čas, diferenciranih očekivanja za tri nivoa postignuća učenika i radnih listova za A4 štampu, do edukativnih igara i savjeta iz prakse koji štede sate administracije.',
+    // dva ulaza u heroju; roditeljski vodi na katalog listova dok nema stranice za roditelje
+    entriesLabel: 'Izaberite ulaz',
+    entries: {
+      teacher: { title: 'Ja sam učitelj', text: 'Pripreme, radni listovi i Word' },
+      parent: { title: 'Ja sam roditelj', text: 'Listovi i bojanke za vježbu kod kuće' },
+    },
     ctaPripreme: 'Biblioteka priprema (1.436)',
     ctaWorksheets: `Bojanke i radni listovi (${SHEETS})`,
     stats: [

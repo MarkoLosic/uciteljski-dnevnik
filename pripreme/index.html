@@ -137,7 +137,7 @@
         >
           АБВ / ABC
         </button>
-        <a href="/pripreme/admin.html" rel="nofollow" class="tool-link">⚙️ Generator priprema</a>
+        <a href="/pripreme/moja-priprema" class="tool-link">✏️ Moja priprema</a>
       </div>
     </div>
 
@@ -263,7 +263,7 @@
                 ⭐ Sačuvane (<span id="brojSacuvanih">0</span>)
               </button>
               <button type="button" id="dugmeResetujFiltere" class="btn btn-subtle">↺ Resetuj filtere</button>
-              <a href="/pripreme/admin.html" rel="nofollow" class="btn btn-outline">+ Dodaj novu pripremu</a>
+              <a href="/pripreme/moja-priprema" class="btn btn-outline">✏️ Napiši svoju pripremu</a>
             </div>
           </div>
         </div>
@@ -338,41 +338,33 @@
         </div>
 
         <!-- Traka sa akcijama (skriva se na štampi) -->
-        <div class="modal-actions-bar">
-          <button type="button" id="akcijaKopirajEDnevnik" class="btn btn-primary">
-            📋 Kopiraj za e-Dnevnik
-          </button>
-          <button
-            type="button"
-            id="akcijaTriNivoa"
-            class="btn btn-levels-cta"
-            title="Kreiraj diferenciranu pripremu sa različitim očekivanjima za 3 nivoa učenika (Osnovni, Srednji i Napredni nivo)"
-          >
-            📊 Kreiraj pripremu za 3 nivoa učenika
-          </button>
-          <button type="button" id="akcijaStampa" class="btn btn-outline">
-            🖨 Odštampaj pripremu
-          </button>
-          <button type="button" id="akcijaPreuzmiDocx" class="btn btn-secondary">
-            ⬇ Preuzmi Word (.docx)
-          </button>
-          <button type="button" id="akcijaPreuzmiPdf" class="btn btn-outline">
-            📝 Radni listić za učenike (A4)
-          </button>
-          <button type="button" id="akcijaSacuvaj" class="btn btn-subtle" title="Sačuvaj pripremu u omiljene">
-            ☆ Sačuvaj
-          </button>
-          <button
-            type="button"
-            id="akcijaPismoModal"
-            class="btn btn-subtle"
-            title="Prebaci pismo pripreme između latinice i ćirilice"
-          >
-            АБВ ↔ ABC
-          </button>
-          <button type="button" id="akcijaKopirajLink" class="btn btn-subtle">
-            🔗 Kopiraj link
-          </button>
+        <div class="modal-actions-bar lesson-actions">
+          <button type="button" id="akcijaKopirajEDnevnik" class="btn btn-primary">📋 Kopiraj<span class="wide-only"> za e-Dnevnik</span></button>
+          <button type="button" id="akcijaPreuzmiDocx" class="btn btn-secondary">⬇ Word<span class="wide-only"> (.docx)</span></button>
+          <button type="button" id="akcijaStampa" class="btn btn-outline">🖨 Odštampaj</button>
+          <button type="button" id="akcijaVise" class="btn btn-subtle more-toggle" aria-expanded="false" aria-controls="modalViseRadnji">Više <span aria-hidden="true">▾</span></button>
+          <div id="modalViseRadnji" class="more-actions more-actions-wide">
+            <button
+              type="button"
+              id="akcijaTriNivoa"
+              class="btn btn-levels-cta"
+              title="Dodaj očekivanja i zadatke za tri nivoa učenika (osnovni, srednji i napredni)"
+            >
+              📊 Zadaci za 3 nivoa
+            </button>
+            <button type="button" id="akcijaPreuzmiPdf" class="btn btn-outline">📝 Radni listić za učenike (A4)</button>
+            <button type="button" id="akcijaSacuvaj" class="btn btn-subtle" title="Sačuvaj pripremu u omiljene">☆ Sačuvaj</button>
+            <button
+              type="button"
+              id="akcijaPismoModal"
+              class="btn btn-subtle"
+              title="Prebaci pismo pripreme između latinice i ćirilice"
+            >
+              АБВ ↔ ABC
+            </button>
+            <button type="button" id="akcijaKopirajLink" class="btn btn-subtle">🔗 Kopiraj link</button>
+            <a id="akcijaPrilagodi" class="btn btn-subtle" href="/pripreme/moja-priprema">✏️ Prilagodi pripremu</a>
+          </div>
         </div>
 
         <!-- Tijelo modala / Dokument za A4 štampu -->
@@ -548,7 +540,7 @@
           <a href="/radni-listovi">Radni listovi za štampu</a>
           <a href="/lektire">Školske lektire</a>
           <a href="/privatnost">Privatnost</a>
-          <a href="/pripreme/admin.html" rel="nofollow">Generator novih priprema (Admin)</a>
+          <a href="/pripreme/moja-priprema">Moja priprema</a>
         </div>
       </div>
     </footer>
@@ -556,7 +548,6 @@
     <!-- Biblioteke docx i FileSaver učitavaju se po potrebi u app.js tek kada učitelj klikne na Word (.docx) preuzimanje -->
 
     <!-- Podaci i aplikaciona logika -->
-    <!-- spisak.js i podaci/<slug>.json pravi plugins/podaciPriprema.ts iz podaci.js -->
     <script src="/pripreme/spisak.js"></script>
     <script src="/pripreme/zadaci/osnova.js"></script>
     <script src="/pripreme/zadaci/matematika.js"></script>

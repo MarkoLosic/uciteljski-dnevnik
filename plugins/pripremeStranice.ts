@@ -4,7 +4,8 @@
 // nastaju:
 //   /pripreme/<razred>-razred                 — predmeti razreda
 //   /pripreme/<razred>-razred/<predmet>       — sve pripreme predmeta po cjelinama (RS i FBiH)
-//   /pripreme/<slug>                          — jedna priprema; dugme vodi u biblioteku (štampa, Word, e-Dnevnik)
+//   /pripreme/<slug>                          — jedna priprema sa kopiranjem, Wordom i štampom (pripreme/stranica.js)
+//   /pripreme/moja-priprema                   — obrazac za vlastitu pripremu (pripreme/moja-priprema.js)
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -76,6 +77,10 @@ const BIBLIOTEKA = '/pripreme';
 const razredPutanja = (r: string) => `${BIBLIOTEKA}/${r}-razred`;
 export const predmetPutanja = (r: string, predmet: string) => `${razredPutanja(r)}/${PREDMETI[predmet].slug}`;
 export const pripremaPutanja = (j: Priprema) => `${BIBLIOTEKA}/${j.slug}`;
+export const MOJA_PRIPREMA = `${BIBLIOTEKA}/moja-priprema`;
+// Biblioteka sa već izabranim razredom i predmetom; bez programa važi onaj koji je učitelj ranije izabrao (app.js).
+const bibliotekaPutanja = (r: string, predmet?: string, sistem?: string) =>
+  `${BIBLIOTEKA}?razred=${r}${predmet ? `&amp;predmet=${PREDMETI[predmet].slug}` : ''}${sistem ? `&amp;sistem=${sistem}` : ''}`;
 
 export function ucitajPripreme(dir: string): { jedinice: Priprema[]; banka: Banka } {
   const kontekst = vm.createContext({ console });
@@ -95,6 +100,7 @@ export function ucitajPripreme(dir: string): { jedinice: Priprema[]; banka: Bank
     const prije = vidjeni.get(j.slug);
     if (prije !== undefined) throw new Error(`pripreme: slug "${j.slug}" imaju i #${prije} i #${j.id} — mora biti jedinstven`);
     vidjeni.set(j.slug, j.id);
+    if (j.slug === 'moja-priprema') throw new Error(`pripreme: #${j.id} ima rezervisan slug "${j.slug}"`);
     if (!/^[a-z0-9-]+$/.test(j.slug)) throw new Error(`pripreme: #${j.id} ima neispravan slug "${j.slug}"`);
     if (!PREDMETI[j.predmet]) throw new Error(`pripreme: #${j.id} ima nepoznat predmet "${j.predmet}" (dodaj ga u PREDMETI)`);
     if (!SISTEMI[j.sistem[0]]) throw new Error(`pripreme: #${j.id} ima nepoznat sistem "${j.sistem[0]}"`);
@@ -175,6 +181,7 @@ interface Stranica {
   sadrzaj: string;
   zaLastmod?: unknown; // bez ovoga: tekst iz sadrzaj
   ld?: unknown;
+  skripte?: string; // HTML ispred zaglavlje.js
 }
 
 function stranicaHtml(okvir: Okvir, s: Stranica): string {
@@ -249,7 +256,7 @@ ${s.sadrzaj}
         });
       })();
     </script>
-    <script src="/pripreme/zaglavlje.js"></script>
+    <script src="/pripreme/zaglavlje.js"></script>${s.skripte ? `\n${s.skripte}` : ''}
   </body>
 </html>
 `;
@@ -303,6 +310,57 @@ function listaListova(naslov: string, listovi: Veza[]): string {
 // Kontakt forma sa temom „greška“ i adresom pripreme (Contact.tsx čita oba parametra). Isti link pravi i app.js.
 const prijavaGreske = (j: Priprema) => `/kontakt?tema=bug&amp;stranica=${pripremaPutanja(j)}`;
 
+const TOAST = '    <div id="toastKontejner" class="toast-container" aria-live="polite"></div>';
+const NASLOV_DOKUMENTA = 'PISMENA PRIPREMA ZA REALIZACIJU NASTAVNOG ČASA';
+const POTPISI = `      <div class="print-signatures">
+        <div class="signature-line">Pregledao / Pedagog ili direktor škole</div>
+        <div class="signature-line">Potpis realizatora (učitelja/ice)</div>
+      </div>
+      <p class="print-credit">© ${new Date().getFullYear()} ${esc(siteConfig.author.name)} · www.učiteljskidnevnik.online · Zabranjeno objavljivanje i prodaja bez dozvole autora.</p>`;
+
+// Tri glavne radnje i „Više“: isti raspored kao u prozoru biblioteke (index.html). Radnje izvodi pripreme/stranica.js.
+function radnjePripreme(j: Priprema): string {
+  return `<div class="lesson-actions" id="radnjePripreme" data-slug="${j.slug}">
+            <button type="button" class="btn btn-primary" data-radnja="kopiraj">📋 Kopiraj<span class="wide-only"> za e-Dnevnik</span></button>
+            <button type="button" class="btn btn-secondary" data-radnja="word">⬇ Word<span class="wide-only"> (.docx)</span></button>
+            <button type="button" class="btn btn-outline" data-radnja="stampa">🖨 Odštampaj</button>
+            <button type="button" class="btn btn-subtle more-toggle" aria-expanded="false" aria-controls="viseRadnji">Više <span aria-hidden="true">▾</span></button>
+            <div class="more-actions" id="viseRadnji">
+              <button type="button" class="btn btn-outline" data-radnja="listic">📝 Radni listić za učenike (A4)</button>
+              <button type="button" class="btn btn-subtle" data-radnja="sacuvaj">☆ Sačuvaj</button>
+              <a class="btn btn-subtle" href="${MOJA_PRIPREMA}?od=${j.slug}" rel="nofollow">✏️ Prilagodi pripremu</a>
+              <button type="button" class="btn btn-subtle" data-radnja="pismo">🔤 Prebaci na ćirilicu</button>
+              <button type="button" class="btn btn-subtle" data-radnja="link">🔗 Kopiraj link</button>
+              <a class="btn btn-subtle" href="${bibliotekaPutanja(j.razred, j.predmet, j.sistem[0])}">📚 ${esc(PREDMETI[j.predmet].kratko)} u biblioteci</a>
+            </div>
+          </div>`;
+}
+
+const poljeSkole = (id: string, oznaka: string, placeholder: string) =>
+  `<label class="school-meta-item"><span class="school-meta-label">${oznaka}</span><input id="${id}" class="school-meta-input" placeholder="${placeholder}" autocomplete="off" /></label>`;
+
+const PODACI_SKOLE = `      <details id="podaciSkole" class="school-details">
+        <summary>Škola, učitelj i datum (za štampu i Word)</summary>
+        <div class="print-school-header">
+          <div class="print-doc-title">${NASLOV_DOKUMENTA}</div>
+          <div class="school-meta-grid">
+            ${poljeSkole('poljeSkola', 'Osnovna škola:', 'Upišite naziv škole')}
+            ${poljeSkole('poljeDatum', 'Datum održavanja:', 'Upišite datum')}
+            ${poljeSkole('poljeUcitelj', 'Realizator (učitelj/ica):', 'Upišite ime i prezime')}
+            ${poljeSkole('poljeOdjeljenje', 'Odjeljenje:', 'npr. III-2')}
+          </div>
+        </div>
+      </details>`;
+
+function skriptePripreme(j: Priprema): string {
+  const { id, slug, sistem, razred, predmet, cjelina, naziv, tipCasa, cilj, ishodi } = j;
+  const osnovno = { id, slug, sistem, razred, predmet, cjelina, naziv, tipCasa, cilj, ishodi };
+  const fajlovi = [...['osnova', 'matematika', 'jezik', 'priroda', 'ostalo'].map((f) => `zadaci/${f}`), 'app'];
+  return `    <script type="application/json" id="osnovnoPripreme">${JSON.stringify(osnovno).replace(/</g, '\\u003c')}</script>
+    <template id="skriptePripreme">${fajlovi.map((f) => `<script src="/pripreme/${f}.js"></script>`).join('')}</template>
+    <script src="/pripreme/stranica.js"></script>`;
+}
+
 function stranicaPripreme(j: Priprema, zadaci: Zadaci | null, cjelina: Priprema[], predmetNiz: Priprema[], naslov: string): Stranica {
   const sis = sistemOf(j);
   const predmet = PREDMETI[j.predmet];
@@ -346,12 +404,11 @@ ${listaLinkova(cjelina, j)}
           <div class="card-badges">${bedzevi(j)}</div>
           <h1 class="hero-title">${esc(j.naziv)}</h1>
           <p class="hero-desc">Dnevna priprema za čas — ${esc(j.predmet)}, ${j.razred}. razred osnovne škole, nastavni plan: ${esc(sis.puno)}.</p>
-          <div class="static-actions">
-            <a class="btn btn-primary" href="${otvori}">📋 Otvori pripremu: e-Dnevnik, štampa, Word</a>
-            <a class="btn btn-outline" href="${predmetPutanja(j.razred, j.predmet)}">Sve pripreme: ${esc(predmet.kratko)}, ${j.razred}. razred</a>
-          </div>
+          ${radnjePripreme(j)}
         </div>
       </header>
+
+${PODACI_SKOLE}
 
       <table class="method-table" aria-label="Metodički podaci o času">
         <tbody>
@@ -370,6 +427,7 @@ ${sekcija('✅ Očekivani ishodi učenja', j.ishodi)}
 ${sekcija('1. Uvodni dio časa', j.uvodniDio, '7–10 min')}
 ${sekcija('2. Glavni dio časa', j.glavniDio, '25–30 min')}
 ${sekcija('3. Završni dio časa', j.zavrsniDio, '8–10 min')}
+${POTPISI}
 
 ${nivoi}
 
@@ -382,7 +440,8 @@ ${povezaniBlok}
 
 ${ostale}
 
-      <p class="report-error"><a href="${prijavaGreske(j)}" rel="nofollow">⚠️ Prijavi grešku u ovoj pripremi</a></p>`;
+      <p class="report-error"><a href="${prijavaGreske(j)}" rel="nofollow">⚠️ Prijavi grešku u ovoj pripremi</a></p>
+${TOAST}`;
 
   return {
     putanja: pripremaPutanja(j),
@@ -396,6 +455,7 @@ ${ostale}
       [j.naziv, pripremaPutanja(j)],
     ],
     sadrzaj,
+    skripte: skriptePripreme(j),
     // Bez linkova na susjedne časove i prateće listove: njihova izmjena nije izmjena ove pripreme.
     zaLastmod: [j, zadaci && NIVOI.map(([k]) => zadaci[k].lista)],
     ld: {
@@ -426,6 +486,7 @@ function stranicaPredmeta(r: string, predmet: string, jedinice: Priprema[]): Str
     for (const j of niz) cjeline.set(j.cjelina, [...(cjeline.get(j.cjelina) ?? []), j]);
     return `      <section class="static-block">
         <h2 class="static-title">${esc(SISTEMI[sis].puno)} <span class="static-count">${niz.length} priprema</span></h2>
+        <p><a href="${bibliotekaPutanja(r, predmet, sis)}">Pretraži ove pripreme u biblioteci →</a></p>
 ${[...cjeline]
   .map(([cjelina, lista]) => `        <h3 class="static-subtitle">${esc(cjelina)}</h3>\n${listaLinkova(lista)}`)
   .join('\n')}
@@ -446,7 +507,7 @@ ${[...cjeline]
           <h1 class="hero-title">${esc(predmet)} — pripreme za ${r}. razred</h1>
           <p class="hero-desc">Sve dnevne pripreme iz predmeta ${esc(predmet)} za ${r}. razred, poredane po nastavnim cjelinama, kako idu kroz školsku godinu. Svaku pripremu možete kopirati za e-Dnevnik, odštampati ili preuzeti u Wordu.</p>
           <div class="static-actions">
-            <a class="btn btn-primary" href="${BIBLIOTEKA}?razred=${r}">Pretraži u biblioteci</a>
+            <a class="btn btn-primary" href="${bibliotekaPutanja(r, predmet)}">Pretraži u biblioteci</a>
             <a class="btn btn-outline" href="${razredPutanja(r)}">Svi predmeti za ${r}. razred</a>
             <a class="btn btn-outline" href="/radni-listovi/testGrade${r}">Diferencirani test za ${r}. razred</a>
           </div>
@@ -495,7 +556,7 @@ function stranicaRazreda(r: string, jedinice: Priprema[]): Stranica {
           <h1 class="hero-title">Pripreme za ${r}. razred osnovne škole</h1>
           <p class="hero-desc">${jedinice.length} dnevnih priprema za ključne nastavne jedinice, po nastavnim planovima Republike Srpske (RPZ) i Federacije BiH (ZJNPP). Izaberite predmet.</p>
           <div class="static-actions">
-            <a class="btn btn-primary" href="${BIBLIOTEKA}?razred=${r}">Otvori biblioteku za ${r}. razred</a>
+            <a class="btn btn-primary" href="${bibliotekaPutanja(r)}">Otvori biblioteku za ${r}. razred</a>
             <a class="btn btn-outline" href="/radni-listovi/testGrade${r}">Diferencirani test za ${r}. razred</a>
             <a class="btn btn-outline" href="/lektire#razred-${r}">Lektira za ${r}. razred</a>
           </div>
@@ -521,11 +582,115 @@ ${kartice}
   };
 }
 
+// ---- Moja priprema: obrazac za učitelje ----
+
+const opcije = (stavke: [string, string][]) => stavke.map(([v, naziv]) => `<option value="${esc(v)}">${esc(naziv)}</option>`).join('');
+const OPCIJE_RAZREDA = opcije(RAZREDI.map((r) => [r, `${r}. razred`]));
+const OPCIJE_PREDMETA = opcije(Object.keys(PREDMETI).map((p) => [p, p]));
+
+const poljeObrasca = (ime: string, oznaka: string, unos: string) =>
+  `<div class="form-field"><label for="moja-${ime}">${oznaka}</label>${unos}</div>`;
+const red = (ime: string, oznaka: string, placeholder = '') =>
+  poljeObrasca(ime, oznaka, `<input id="moja-${ime}" name="${ime}" class="form-input" placeholder="${esc(placeholder)}" autocomplete="off" />`);
+const tekst = (ime: string, oznaka: string, placeholder: string, redova: number) =>
+  poljeObrasca(ime, oznaka, `<textarea id="moja-${ime}" name="${ime}" class="form-textarea" rows="${redova}" placeholder="${esc(placeholder)}"></textarea>`);
+const izbor = (ime: string, oznaka: string, stavke: string) =>
+  poljeObrasca(ime, oznaka, `<select id="moja-${ime}" name="${ime}" class="form-select">${stavke}</select>`);
+
+function stranicaMojaPriprema(): Stranica {
+  const redTabele = (natpis: string, polje: string) => `<tr><th data-natpis="${natpis}"></th><td data-polje="${polje}"></td></tr>`;
+  const dio = (natpis: string, polje: string) =>
+    `<section class="lesson-section"><h2 class="lesson-section-header" data-natpis="${natpis}"></h2><div class="lesson-section-content" data-polje="${polje}"></div></section>`;
+  const meta = (natpis: string, polje: string) =>
+    `<div class="school-meta-item"><span class="school-meta-label" data-natpis="${natpis}"></span><span class="school-meta-value" data-polje="${polje}"></span></div>`;
+
+  return {
+    putanja: MOJA_PRIPREMA,
+    naslov: 'Moja priprema za čas: obrazac za Word i štampu',
+    opis: 'Napišite svoju pripremu za čas ili prilagodite gotovu: popunite polja, pa je preuzmite u Wordu, odštampajte ili kopirajte za e-Dnevnik. Bez naloga.',
+    mrvice: [...mrviceBiblioteke, ['Moja priprema', MOJA_PRIPREMA]],
+    sadrzaj: `      <header class="hero-card static-hero">
+        <div>
+          <span class="hero-eyebrow">Za učitelje · bez naloga</span>
+          <h1 class="hero-title">Moja priprema za čas</h1>
+          <p class="hero-desc">Popunite polja ili počnite od gotove pripreme, pa je preuzmite u Wordu, odštampajte ili kopirajte za e-Dnevnik. Tekst ostaje samo na vašem uređaju.</p>
+        </div>
+      </header>
+
+      <form id="mojaPriprema" class="form-card" onsubmit="return false">
+        <details id="gotovaPriprema" class="school-details">
+          <summary>Počni od gotove pripreme</summary>
+          <div class="form-grid-2">
+            <div class="form-field"><label for="gotovaRazred">Razred</label><select id="gotovaRazred" class="form-select">${OPCIJE_RAZREDA}</select></div>
+            <div class="form-field"><label for="gotovaPredmet">Predmet</label><select id="gotovaPredmet" class="form-select">${OPCIJE_PREDMETA}</select></div>
+          </div>
+          <div class="form-field"><label for="gotovaCas">Čas</label><select id="gotovaCas" class="form-select" disabled></select><small>Prikazani su časovi za nastavni program izabran ispod.</small></div>
+          <button type="button" id="gotovaUcitaj" class="btn btn-outline" disabled>Učitaj u obrazac</button>
+        </details>
+
+        <h2 class="form-section-title">Osnovni podaci</h2>
+        ${red('naziv', 'Naziv časa (nastavna jedinica)', 'npr. Dijeljenje brojem 5')}
+        <div class="form-grid-2">
+          ${izbor('razred', 'Razred', OPCIJE_RAZREDA)}
+          ${izbor('predmet', 'Predmet', OPCIJE_PREDMETA)}
+          ${izbor('program', 'Nastavni program', opcije(Object.entries(SISTEMI).map(([k, v]) => [k, v.puno])))}
+          ${izbor('tipCasa', 'Tip časa', opcije(['Obrada', 'Utvrđivanje', 'Ponavljanje', 'Sistematizacija'].map((x) => [x, x])))}
+        </div>
+        ${red('cjelina', 'Nastavna tema / cjelina', 'npr. Množenje i dijeljenje do 100')}
+        ${red('metodeOblici', 'Oblici i metode rada', 'npr. frontalni, rad u paru; razgovor, demonstracija')}
+        ${red('korelacija', 'Povezanost sa drugim predmetima', 'npr. Likovna kultura')}
+
+        <h2 class="form-section-title">Cilj i ishodi</h2>
+        ${tekst('cilj', 'Cilj časa', 'Šta želite postići na ovom času?', 3)}
+        ${tekst('ishodi', 'Očekivani ishodi', 'Učenik će moći da: …', 3)}
+
+        <h2 class="form-section-title">Tok časa</h2>
+        ${tekst('uvodniDio', 'Uvodni dio', 'npr. (8 min) Ponavljanje kroz igru …', 4)}
+        ${tekst('glavniDio', 'Glavni dio', 'npr. (27 min) Obrada i vježba …', 7)}
+        ${tekst('zavrsniDio', 'Završni dio', 'npr. (10 min) Provjera i domaći zadatak …', 4)}
+
+        <h2 class="form-section-title">Zaglavlje dokumenta</h2>
+        <div class="form-grid-2">
+          ${red('skola', 'Osnovna škola')}
+          ${red('ucitelj', 'Učitelj/ica')}
+          ${red('odjeljenje', 'Odjeljenje', 'npr. III-2')}
+          ${red('datum', 'Datum održavanja')}
+          ${izbor('pismo', 'Pismo dokumenta', opcije([['lat', 'Kako je napisano'], ['cir', 'Prebaci u ćirilicu']]))}
+        </div>
+
+        <div class="lesson-actions own-actions">
+          <button type="button" id="mojaWord" class="btn btn-primary">⬇ Word<span class="wide-only"> (.docx)</span></button>
+          <button type="button" id="mojaStampa" class="btn btn-outline">🖨 Odštampaj</button>
+          <button type="button" id="mojaKopiraj" class="btn btn-outline">📋 Kopiraj<span class="wide-only"> za e-Dnevnik</span></button>
+          <button type="button" id="mojaObrisi" class="btn btn-subtle">Obriši sve</button>
+        </div>
+        <p id="stanjeNacrta" class="draft-state" aria-live="polite"></p>
+      </form>
+
+      <div id="stampaPripreme" class="print-only">
+        <div class="print-school-header"><div class="print-doc-title" data-natpis="${NASLOV_DOKUMENTA}"></div>
+          <div class="school-meta-grid">${meta('Osnovna škola:', 'skola')}${meta('Datum održavanja:', 'datum')}${meta('Realizator (učitelj/ica):', 'ucitelj')}${meta('Razred i odjeljenje:', 'razred')}</div>
+        </div>
+        <table class="method-table"><tbody>${redTabele('Nastavni predmet:', 'predmet')}${redTabele('Nastavni plan:', 'program')}${redTabele('Nastavna tema / cjelina:', 'cjelina')}${redTabele('Nastavna jedinica:', 'naziv')}${redTabele('Tip časa:', 'tipCasa')}${redTabele('Oblici i metode rada:', 'metodeOblici')}${redTabele('Međupredmetna korelacija:', 'korelacija')}</tbody></table>
+        ${dio('Cilj časa', 'cilj')}${dio('Očekivani ishodi učenja', 'ishodi')}${dio('1. Uvodni dio časa', 'uvodniDio')}${dio('2. Glavni dio časa', 'glavniDio')}${dio('3. Završni dio časa', 'zavrsniDio')}
+        <div class="print-signatures"><div class="signature-line" data-natpis="Pregledao / Pedagog ili direktor škole"></div><div class="signature-line" data-natpis="Potpis realizatora (učitelja/ice)"></div></div>
+        <p id="mojPotpis" class="print-only draft-credit"></p>
+      </div>
+${TOAST}`,
+    zaLastmod: 'moja-priprema 1', // povećaj broj kad se obrazac primjetno promijeni
+    // učiteljev tekst ne nosi potpis autora sajta u podnožju strane (stil.css)
+    skripte: `    <style>@page { @bottom-center { content: none; } }</style>
+    <template id="skriptaSpiska"><script src="/pripreme/spisak.js"></script></template>
+    <script src="/pripreme/app.js"></script>
+    <script src="/pripreme/moja-priprema.js"></script>`,
+  };
+}
+
 export function napraviStranicePriprema(dir: string): StranicaPripreme[] {
   const { jedinice, banka } = ucitajPripreme(dir);
   const okvir = okvirIz(dir);
   const naslovPoCasu = naslovi(jedinice);
-  const stranice: Stranica[] = [];
+  const stranice: Stranica[] = [stranicaMojaPriprema()];
 
   for (const r of RAZREDI) {
     const razred = jedinice.filter((j) => j.razred === r);

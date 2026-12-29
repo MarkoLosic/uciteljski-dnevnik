@@ -185,17 +185,17 @@
 
   function uCirilicu(tekst) {
     if (!tekst) return '';
-    let rez = String(tekst);
-    // Sačuvaj poznate skraćenice koje ostaju u izvornom obliku ili se prirodno preslovljavaju
-    for (let i = 0; i < mapaDigrafa.length; i++) {
-      rez = rez.split(mapaDigrafa[i][0]).join(mapaDigrafa[i][1]);
-    }
-    let izlaz = '';
-    for (let j = 0; j < rez.length; j++) {
-      const znak = rez[j];
-      izlaz += mapaSlovaLatUCir[znak] || znak;
-    }
-    return izlaz;
+    // Rimski brojevi (II nivo, XIX vijek) i jedinice u kojima je slovo oznaka ostaju u latinici.
+    return String(tekst)
+      .split(/((?<![\p{L}\p{N}])(?:[IVX]{2,}|[IVX](?= (?:nivo|NIVO|razred))|e-|A4|Word|PDF|docx|www\.\S+)(?!\p{N}))/u)
+      .map(function (dio, i) {
+        if (i % 2 === 1) return dio === 'e-' ? 'е-' : dio;
+        for (const [lat, cir] of mapaDigrafa) dio = dio.split(lat).join(cir);
+        let izlaz = '';
+        for (let j = 0; j < dio.length; j++) izlaz += mapaSlovaLatUCir[dio[j]] || dio[j];
+        return izlaz;
+      })
+      .join('');
   }
 
   function uLatinicu(tekst) {
@@ -750,6 +750,8 @@
       elPrijavaGreske.href = '/kontakt?tema=bug&stranica=/pripreme/' + jedinica.slug;
       elPrijavaGreske.textContent = preslovi('⚠️ Prijavi grešku u ovoj pripremi');
     }
+    const elPrilagodi = document.getElementById('akcijaPrilagodi');
+    if (elPrilagodi) elPrilagodi.href = '/pripreme/moja-priprema?od=' + jedinica.slug;
 
     // Ako je sekcija za 3 nivoa već bila uključena, osvježi je za novu pripremu; inače prikaži CTA baner
     if (triNivoaAktivno) {
@@ -809,19 +811,31 @@
         }
       }
 
-      const sistemParam = params.get('sistem');
+      let zapamcen = null;
+      try {
+        zapamcen = localStorage.getItem('pripreme_program');
+      } catch (e) {}
+      const sistemParam = params.get('sistem') || zapamcen;
       if (sistemParam) {
         const sNorm = sistemParam.trim().toUpperCase();
         if (sNorm === 'RS' || sNorm === 'FBIH') {
           stanjeFiltera.sistem = sNorm === 'RS' ? 'RS' : 'FBiH';
           if (elFilterSistem) elFilterSistem.value = stanjeFiltera.sistem;
+          zapamtiProgram(stanjeFiltera.sistem);
         }
       }
 
       const predmetParam = params.get('predmet');
       if (predmetParam && elFilterPredmet) {
-        stanjeFiltera.predmet = predmetParam.trim();
-        elFilterPredmet.value = stanjeFiltera.predmet;
+        // Adresa nosi oznaku predmeta („moja-okolina-priroda-i-drustvo“) ili naziv; oba vode na stavku iz filtera.
+        const trazeni = predmetParam.trim().replace(/-/g, ' ');
+        const stavka = Array.from(elFilterPredmet.options).find(function (o) {
+          return o.value !== 'Svi' && poklapanjePredmeta(trazeni, o.value);
+        });
+        if (stavka) {
+          stanjeFiltera.predmet = stavka.value;
+          elFilterPredmet.value = stavka.value;
+        }
       }
 
       const qParam = params.get('pretraga') || params.get('q');
@@ -861,6 +875,7 @@
     if (elPoljePretraga) elPoljePretraga.value = '';
     if (elObrisiPretragu) elObrisiPretragu.classList.remove('visible');
     if (elFilterSistem) elFilterSistem.value = 'Svi';
+    zapamtiProgram('Svi');
     if (elFilterPredmet) elFilterPredmet.value = 'Svi';
     if (elFilterTipCasa) elFilterTipCasa.value = 'Svi';
 
@@ -1341,8 +1356,8 @@
 
   // Sastavljanje teksta pripreme za e-Dnevnik (poštuje izabrano pismo i uključuje 3 nivoa učenika)
   function sastaviTekstZaEDnevnik(jedinica, prisiliTriNivoa) {
-    const nivoi = generisiTriNivoaZaJedinicu(jedinica);
     const ukljuciNivoe = prisiliTriNivoa || triNivoaAktivno;
+    const nivoi = ukljuciNivoe ? generisiTriNivoaZaJedinicu(jedinica) : null;
 
     const dijelovi = [
       'NASTAVNA JEDINICA: ' + jedinica.naziv,
@@ -1534,7 +1549,7 @@
       const oznakaSistema = Array.isArray(jedinica.sistem)
         ? jedinica.sistem.join(' / ')
         : String(jedinica.sistem || '');
-      const nivoi = generisiTriNivoaZaJedinicu(jedinica);
+      const nivoi = opcije.bezNivoa ? null : generisiTriNivoaZaJedinicu(jedinica);
 
       const doc = new Document({
         sections: [
@@ -1547,11 +1562,14 @@
                     alignment: AlignmentType.CENTER,
                     children: [
                       new TextRun({
+                        // Učiteljeva vlastita priprema (moja-priprema.js) nosi svoj potpis ili nijedan.
                         text:
-                          '© ' +
-                          new Date().getFullYear() +
-                          ' Marko Lošić · www.učiteljskidnevnik.online · ' +
-                          preslovi('Zabranjeno objavljivanje i prodaja bez dozvole autora.'),
+                          opcije.potpis !== undefined
+                            ? preslovi(opcije.potpis)
+                            : '© ' +
+                              new Date().getFullYear() +
+                              ' Marko Lošić · www.učiteljskidnevnik.online · ' +
+                              preslovi('Zabranjeno objavljivanje i prodaja bez dozvole autora.'),
                         size: 15,
                         font: 'Calibri',
                         color: '6B7280',
@@ -1940,6 +1958,7 @@
     if (elFilterSistem) {
       const promjenaSistema = function (e) {
         stanjeFiltera.sistem = e.target.value;
+        zapamtiProgram(stanjeFiltera.sistem);
         trenutniLimit = KORAK_PRIKAZA;
         prikaziKartice();
       };
@@ -2084,13 +2103,13 @@
         const tekst = sastaviTekstZaEDnevnik(trenutnoOtvorenaJedinica);
         kopirajUClipboard(tekst, function (uspjesno) {
           if (uspjesno) {
-            const izvorniTekst = elAkcijaKopirajEDnevnik.textContent;
+            const izvorniTekst = elAkcijaKopirajEDnevnik.innerHTML;
             elAkcijaKopirajEDnevnik.textContent = preslovi('✓ Kopirano!');
             prikaziObavjestenje(
               preslovi('Kopirano! Sadržaj pripreme je spreman za lijepljenje u e-Dnevnik.')
             );
             setTimeout(function () {
-              elAkcijaKopirajEDnevnik.textContent = izvorniTekst;
+              elAkcijaKopirajEDnevnik.innerHTML = izvorniTekst;
             }, 2200);
           } else {
             prikaziObavjestenje(preslovi('Kopiranje nije uspjelo. Pokušajte ručno označiti tekst.'));
@@ -2120,6 +2139,16 @@
             }, 2200);
           }
         });
+      });
+    }
+
+    // Na telefonu su vidljive tri glavne radnje, a ostale otvara dugme „Više“ (stil.css).
+    const elDugmeVise = document.getElementById('akcijaVise');
+    const elViseRadnji = document.getElementById('modalViseRadnji');
+    if (elDugmeVise && elViseRadnji) {
+      elDugmeVise.addEventListener('click', function () {
+        const otvoreno = elViseRadnji.classList.toggle('open');
+        elDugmeVise.setAttribute('aria-expanded', String(otvoreno));
       });
     }
 
@@ -2171,6 +2200,26 @@
     // Praćenje promjene URL hash-a
     window.addEventListener('hashchange', provjeriUrlHash);
   }
+
+  // Program (RS ili FBiH) koji je učitelj izabrao pamti se na uređaju i važi za sljedeću posjetu.
+  function zapamtiProgram(sistem) {
+    try {
+      if (sistem === 'Svi') localStorage.removeItem('pripreme_program');
+      else localStorage.setItem('pripreme_program', sistem);
+    } catch (e) {}
+  }
+
+  // Za stranicu jedne pripreme (stranica.js) i obrazac za vlastitu pripremu (moja-priprema.js).
+  window.AlatiPripreme = {
+    tekstZaDnevnik: sastaviTekstZaEDnevnik,
+    word: window.generisiDocxPripremu,
+    listic: preuzmiRadniListicPdf,
+    obavijest: prikaziObavjestenje,
+    preslovi: preslovi,
+    postaviPismo: function (pismo) {
+      trenutnoPismo = pismo === 'cir' ? 'cir' : 'lat';
+    },
+  };
 
   // Pokretanje pri učitavanju stranice
   if (elMrezaKartica) {

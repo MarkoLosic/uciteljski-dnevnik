@@ -985,6 +985,48 @@ html.has-motion .hero-halo {
   text-transform: uppercase;
   color: var(--muted);
 }
+@media (max-width: 767px) {
+  /* Oba ulaza moraju stati iznad preloma i kad preglednik drži svoje trake (~600px). */
+  .hero {
+    min-height: 0;
+    padding-top: 92px;
+  }
+}
+/* Dva ulaza u heroju: učitelj i roditelj */
+.hero-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.hero-entry:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.hero-entry-main {
+  border-color: var(--accent);
+}
+.hero-entry svg {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 4px;
+  color: var(--accent);
+}
+.hero-entry strong {
+  font-family: var(--font-head);
+  font-size: clamp(16px, 4.4vw, 21px);
+  line-height: 1.2;
+  color: var(--text);
+}
+.hero-entry span {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
 .hero-hint {
   font: 500 12px var(--font-mono);
   letter-spacing: 0.08em;

@@ -7,6 +7,7 @@
       "permanent": true
     },
     { "source": "/pripreme/index.html", "destination": "/pripreme", "permanent": true },
+    { "source": "/pripreme/admin.html", "destination": "/pripreme/moja-priprema", "permanent": true },
     { "source": "/igre/radni-listovi/:id", "destination": "/radni-listovi/:id", "permanent": true },
     { "source": "/:lang(hr|bs)/igre/radni-listovi/:id", "destination": "/:lang/radni-listovi/:id", "permanent": true },
     { "source": "/en/games/worksheets/:id", "destination": "/en/worksheets/:id", "permanent": true },
@@ -37,17 +38,13 @@
       ]
     },
     {
-      "source": "/pripreme/admin.html",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
-    },
-    {
       "source": "/slike/:path*",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=2592000, stale-while-revalidate=86400" }
       ]
     },
     {
-      "source": "/pripreme/:file(podaci\\.js|spisak\\.js|app\\.js|stil\\.css|zaglavlje\\.js)",
+      "source": "/pripreme/:file(spisak\\.js|app\\.js|stil\\.css|zaglavlje\\.js|stranica\\.js|moja-priprema\\.js)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }
       ]

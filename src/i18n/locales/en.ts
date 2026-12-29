@@ -111,6 +111,11 @@ export const en: CoreDictionary = {
     heroTitleHighlight: 'everyday school work',
     heroLead:
       'Every school day calls for thoughtful preparation, patience, and adapting to every child in the classroom. “učiteljskidnevnik.online” is a practical toolkit for primary teachers: from 1,436 ready-to-use daily lesson plans, 3-level differentiated student expectations, and printable A4 worksheets, to ad-free educational games and classroom insights that save hours of paperwork.',
+    entriesLabel: 'Choose where to start',
+    entries: {
+      teacher: { title: 'I’m a teacher', text: 'Lesson plans, worksheets and Word files' },
+      parent: { title: 'I’m a parent', text: 'Worksheets and coloring for home practice' },
+    },
     ctaPripreme: 'Lesson Plans Library (1,436)',
     ctaWorksheets: `Coloring & Worksheets (${SHEETS})`,
     stats: [

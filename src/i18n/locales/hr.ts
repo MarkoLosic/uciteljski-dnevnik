@@ -112,6 +112,11 @@ export const hr: CoreDictionary = {
     heroTitleHighlight: 'svakodnevni rad u školi',
     heroLead:
       'Svaki školski dan traži dobru pripremu, strpljenje i prilagodbu svakom djetetu u učionici. Zato je „učiteljskidnevnik.online“ osmišljen kao praktična baza alata za učitelje: od 1.436 gotovih dnevnih priprema za nastavu, diferenciranih očekivanja za tri razine postignuća učenika i radnih listova za A4 ispis, do edukativnih igara i savjeta iz prakse koji štede sate administracije.',
+    entriesLabel: 'Odaberite ulaz',
+    entries: {
+      teacher: { title: 'Ja sam učitelj', text: 'Pripreme, radni listići i Word' },
+      parent: { title: 'Ja sam roditelj', text: 'Listići i bojanke za vježbu kod kuće' },
+    },
     ctaPripreme: 'Knjižnica priprema (1.436)',
     ctaWorksheets: `Bojanke i radni listići (${SHEETS})`,
     stats: [

@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import {
   BookOpenCheck,
   FileCheck2,
+  GraduationCap,
+  House,
   Layers,
   Printer,
   type LucideIcon,
@@ -55,7 +57,7 @@ export default function Home() {
           <i className="status-dot" />
           {t.home.heroBadge}
         </span>
-        <h1 id="hero-naslov" ref={titleRef} className="hero-title mt-7">
+        <h1 id="hero-naslov" ref={titleRef} className="hero-title mt-4 md:mt-7">
           <MaskWords
             trigger="mount"
             delay={0.1}
@@ -64,7 +66,7 @@ export default function Home() {
           />
         </h1>
 
-        <div className="mt-10 grid items-end gap-7 border-t border-line pt-7 md:grid-cols-[1fr_auto]">
+        <div className="mt-6 grid items-end gap-6 border-line md:mt-10 md:gap-7 md:border-t md:pt-7 md:grid-cols-[1fr_auto]">
           <ul className="hero-tags flex flex-wrap gap-x-6">
             {t.home.heroTags.map((tag, i) => (
               <li key={tag} className="hero-in" style={{ '--i': i + 1 } as CSSProperties}>
@@ -72,15 +74,22 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <div className="hero-in flex flex-wrap gap-3" style={{ '--i': 4 } as CSSProperties}>
-            <a href="/pripreme" className="btn btn-primary focus-ring">
-              {t.home.ctaPripreme}
-              <Icon name="arrow" />
+          <nav
+            aria-label={t.home.entriesLabel}
+            className="hero-in order-first grid grid-cols-2 gap-3 md:order-none md:w-[560px]"
+            style={{ '--i': 1 } as CSSProperties}
+          >
+            <a href="/pripreme" className="hero-entry hero-entry-main focus-ring">
+              <GraduationCap aria-hidden="true" />
+              <strong>{t.home.entries.teacher.title}</strong>
+              <span>{t.home.entries.teacher.text}</span>
             </a>
-            <Link to={paths.worksheets} className="btn btn-ghost focus-ring">
-              {t.home.ctaWorksheets}
+            <Link to={paths.worksheets} className="hero-entry focus-ring">
+              <House aria-hidden="true" />
+              <strong>{t.home.entries.parent.title}</strong>
+              <span>{t.home.entries.parent.text}</span>
             </Link>
-          </div>
+          </nav>
         </div>
         <p className="hero-hint hero-in mt-9 text-center" aria-hidden="true" style={{ '--i': 6 } as CSSProperties}>
           <span>[ {t.home.scrollHint} ↓ ]</span>

@@ -111,6 +111,11 @@ export const de: CoreDictionary = {
     heroTitleHighlight: 'tägliche Arbeit in der Schule erleichtert',
     heroLead:
       'Jeder Schultag erfordert gute Vorbereitung, Geduld und das Eingehen auf jedes einzelne Kind. „učiteljskidnevnik.online“ bündelt praktische Werkzeuge für Lehrkräfte: von 1.436 fertigen täglichen Unterrichtsentwürfen, differenzierten Erwartungen für drei Leistungsniveaus und druckfertigen A4-Arbeitsblättern bis hin zu werbefreien Lernspielen und Praxistipps.',
+    entriesLabel: 'Wählen Sie Ihren Einstieg',
+    entries: {
+      teacher: { title: 'Ich bin Lehrkraft', text: 'Stundenentwürfe, Arbeitsblätter, Word' },
+      parent: { title: 'Ich bin Elternteil', text: 'Blätter und Ausmalbilder für zu Hause' },
+    },
     ctaPripreme: 'Unterrichtspläne (1.436)',
     ctaWorksheets: `Ausmalbilder & Blätter (${SHEETS})`,
     stats: [

@@ -90,6 +90,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
 ├── vite.config.ts             # pluginovi markdown-posts (vidi 6) i seo-files (sitemap.xml, robots.txt, RSS, HTML po ruti — vidi 12)
 ├── lastmod.json               # otisak sadržaja + datum po stranici, za <lastmod> (pravi ga build, komituje se — vidi 12)
 ├── plugins/
+│   ├── mjerenje.ts            # brojanje posjeta bez kolačića (Vercel Web Analytics), samo u objavljenoj verziji (vidi 10.13)
 │   ├── lastmod.ts             # računanje otiska i evidencija datuma
 │   ├── pripremeStranice.ts    # statične stranice priprema: /pripreme/<slug>, po razredu i predmetu (vidi 10.8)
 │   ├── podaciPriprema.ts      # spisak.js i podaci/<slug>.json za biblioteku priprema (vidi 10.8)
@@ -703,7 +704,7 @@ interface EmptyStateProps {
 
 ### 10.1. `Home.tsx`
 
-**Ažurirano (dizajn po uzoru na techx.rs, sekcija 8.9):** hero preko cijelog ekrana (bedž, veliki naslov `heroTitleBefore` + `heroTitleHighlight` riječ po riječ, oznake `heroTags` u zagradama, dugmad, „[ Skroluj ↓ ]“ = `scrollHint`) → traka sa 4 brojke (`stats`, `CountUp`) → izjava `statementBefore` + `statementHighlight` (`WordLight`) uz `heroLead` → stubovi (`pillars`) kao `StackCards`, svaki sa svojom skulpturom (`pillarStatues`, isti redoslijed kao `t.home.pillars`) → razredi → koraci → blog (sve sa `Reveal`/`MaskWords`). Opis ispod je stari raspored.
+**Ažurirano (dizajn po uzoru na techx.rs, sekcija 8.9):** hero preko cijelog ekrana (bedž, veliki naslov `heroTitleBefore` + `heroTitleHighlight` riječ po riječ, dva ulaza `entries` („Ja sam učitelj“ → `/pripreme`, „Ja sam roditelj“ → katalog listova dok ne postoji stranica za roditelje; **na telefonu moraju biti vidljivi bez skrolanja, iznad ~600px, na svih pet jezika**), oznake `heroTags` u zagradama, „[ Skroluj ↓ ]“ = `scrollHint`) → traka sa 4 brojke (`stats`, `CountUp`) → izjava `statementBefore` + `statementHighlight` (`WordLight`) uz `heroLead` → stubovi (`pillars`) kao `StackCards`, svaki sa svojom skulpturom (`pillarStatues`, isti redoslijed kao `t.home.pillars`) → razredi → koraci → blog (sve sa `Reveal`/`MaskWords`). Opis ispod je stari raspored.
 
 Redosled sekcija (lično predstavljanje pa blog):
 - Hero: „Zdravo, ja sam {author.name}" (h1), ispod `author.role`, pa `author.intro`, dugmad „Pročitaj blog" → `/blog` i „Više o meni" → `/o-meni`, fotografija autora u „blob" okviru (`public/slike/marko-losic.jpg`).
@@ -785,6 +786,10 @@ Redosled sekcija (lično predstavljanje pa blog):
 
 - Zaglavlje priprema (`index.html`, `admin.html`, stil u `stil.css`, meni na telefonu u `zaglavlje.js`) je kopija zaglavlja sajta (`Header.tsx`): iste stavke, isti nazivi i iste boje. **Kad se mijenja meni sajta, mijenja se i ovdje.** Alati priprema (LAT/ĆIR, Generator) su u traci ispod zaglavlja, ne u meniju.
 - Biblioteka dnevnih priprema je statična aplikacija u `pripreme/` (`podaci.js` = 1.436 priprema, `app.js` = prikaz); Vite je kopira u `dist/`. Adresa biblioteke je `/pripreme` (ne `/pripreme/index.html`, to preusmjerava `vercel.json`); putanje u njenim HTML fajlovima su apsolutne (`/pripreme/stil.css`), da rade i bez kose crte na kraju.
+- **Radnje na stranici pripreme** (`/pripreme/<slug>`, `pripreme/stranica.js`): Kopiraj, Word, Odštampaj i „Više“ rade na samoj stranici. `app.js` i banka zadataka učitavaju se tek kad zatrebaju (`<template id="skriptePripreme">`, da build označi verziju), a koriste se preko `window.AlatiPripreme`. Isti raspored je u prozoru biblioteke; na telefonu su vidljiva samo četiri dugmeta. Nova radnja ide u „Više“, na oba mjesta.
+- **Program (RS/FBiH) se pamti** u `localStorage.pripreme_program`. Linkovi iz razreda i predmeta nose `?razred=&predmet=<slug predmeta>&sistem=` (`bibliotekaPutanja`).
+- **Moja priprema** (`/pripreme/moja-priprema`, HTML u `pripremeStranice.ts`, logika u `moja-priprema.js`): obrazac za učitelje, od nule ili od gotove pripreme (`?od=<slug>`). Tekst ostaje samo na uređaju (`pripreme_moja`). Učiteljev tekst ne nosi autorski potpis sajta; prilagođena priprema nosi „Prilagođeno prema pripremi sa…“.
+- **`admin.html` i `podaci.js` se ne objavljuju** (rade samo uz `npm run dev`); `/pripreme/admin.html` preusmjerava na „Moja priprema“. Javni tekst ne smije pominjati slug ni nazive fajlova.
 - **Podaci biblioteke** (`plugins/podaciPriprema.ts`): stranica `/pripreme` učitava samo `spisak.js` (kartice, filteri, pretraga), a tok časa stiže iz `/pripreme/podaci/<slug>.json` kad se priprema otvori (`otvoriModalPoSlugu` u `app.js`, zato je `async`). Oba pravi build (dev server na zahtjev) iz `podaci.js`, koji ostaje jedini izvor; cijelog ga učitava samo `admin.html`. Novo polje koje treba kartici ili pretrazi dodaje se u `POLJA_SPISKA`.
 - **Verzije skripti priprema** (`plugins/verzijePriprema.ts`): `/pripreme/*.js` i `*.css` keširaju se 24 sata, pa build u HTML-u na njihove adrese dodaje otisak sadržaja (`?v=…`). Bez toga bi stari `app.js` iz keša radio sa novim podacima (priprema bez toka časa). U izvornim fajlovima adrese se pišu bez verzije.
 - **Statične stranice priprema** (`plugins/pripremeStranice.ts`, poziva ga `seo-files`): biblioteka otvara pripremu preko `#priprema=<slug>`, a pretraživači sve iza `#` odbacuju. Zato build pravi `/pripreme/<slug>` (cijela priprema u HTML-u + zadaci za 3 nivoa bez rješenja + JSON-LD `LearningResource` i `BreadcrumbList`; dugme vodi u biblioteku), `/pripreme/<r>-razred` i `/pripreme/<r>-razred/<predmet>` (sve pripreme po cjelinama), i dodaje ih u sitemap. Zaglavlje i skriptu teme uzima iz `pripreme/index.html`. U dev serveru se prave na zahtjev. Linkovi na razred u Reactu idu na `/pripreme/<r>-razred`.
@@ -794,7 +799,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 - **Slug pripreme mora biti jedinstven** (adresa stranice i ključ za `#priprema=`); build i `provjeri:zadatke` padaju na duplikat. Slova koja se bez dijakritika poklope razlikuju se ovako: š → `sh`, ž → `zh`, č → `ch`, ć → `cj`. Nov predmet → dodaj ga u `PREDMETI` u `pripremeStranice.ts`.
 - Zadaci za I, II i III nivo **nisu šablon po predmetu**, nego dolaze iz banke `pripreme/zadaci/` (`osnova.js` + `matematika.js`, `jezik.js`, `priroda.js`, `ostalo.js`): svaka tema časa ima svoje pravilo (`t:` regex nad nazivom časa, `r:` razredi). Prvo pravilo koje odgovara se koristi — specifičnija pravila idu ispred opštijih.
 - **Word izvoz** učitava `docx` i `FileSaver` sa CDN-a tek na klik, sa zaključanom verzijom i `integrity` otiskom (`ucitajDocxBiblioteke` u `app.js`); nova verzija traži i nov otisak, inače izvoz ne radi.
-- **Autorski potpis na štampi:** priprema (`@page @bottom-center` u `stil.css` + `.print-credit` na kraju), oba listića za učenike iz `app.js` (isto, `.credit`) i Word izvoz (`Footer` u `generisiDocxPripremu`). Novi izvoz ili štampa mora dobiti isti potpis.
+- **Autorski potpis na štampi:** priprema (`@page @bottom-center` u `stil.css` + `.print-credit` na kraju), oba listića za učenike iz `app.js` (isto, `.credit`) i Word izvoz (`Footer` u `generisiDocxPripremu`). Izuzetak je „Moja priprema“. Novi izvoz ili štampa mora dobiti isti potpis.
 - Zadaci su pisani **za učenika** (kratka naredba, jedna radnja, konkretni brojevi i riječi); ishodi iz plana su za učitelja i ne idu na učenički listić.
 - Računi se pišu oznakama (`[[34 + 5]]`, `[[x + 24 = 60 | 36]]`, `[[14 + 3 ? 20 - 2]]`, `[[= 4 + 5]]`, `[[! rješenje]]`…, opis u `osnova.js`); banka ih računa i provjerava, a rješenja vidi samo učitelj.
 - Posle svake izmene banke ili `podaci.js`: **`npm run provjeri:zadatke`** — prolazi kroz sve pripreme i javlja temu bez svojih zadataka, netačan račun, ostatke HTML-a (`&nbsp;`), ćirilicu usred latinice i brojeve prevelike za razred (1: ≤ 20, 2: ≤ 100, 3: ≤ 1000).
@@ -840,6 +845,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 ### 10.13. `Privacy.tsx` — privatnost
 
 - Tekst je u `t.privacy` (svih pet rječnika, `sections`), slug u `localeInfo[locale].privacySlug`, datum u `siteConfig.privacyUpdated`; statični HTML pravi `prerender` (`kind: 'privacy'`).
+- Mjerenje posjeta: `plugins/mjerenje.ts` ubacuje skriptu samo kad je `VERCEL_ENV=production`; iz adrese se uklanja sve iza `?` i `#`, a stranice igara se ne broje.
 - **Tekst mora odgovarati onome što sajt stvarno radi.** Novi servis, kolačić, `localStorage` ključ ili mjerenje posjeta → prvo promijeni ovu stranicu na svih pet jezika i datum.
 
 ### 10.6. `NotFound.tsx`
@@ -868,7 +874,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 - `index.html`: `<title>`, `<meta name="description">`, `<meta name="viewport">`, Open Graph tagovi (`og:title`, `og:description`, `og:type`, `og:url`) — podrazumevane vrednosti i ono što vide pregledi linkova bez JS-a.
 - **Svaka stranica poziva `usePageMeta({ title, description })`** (`src/lib/usePageMeta.ts`, bez dodatne biblioteke): postavlja `document.title` („Naslov — učiteljskidnevnik.online“), description, `og:*` i `<link rel="canonical">`. Članak koristi `type: 'article'`; 404 i nepostojeći članak `noindex: true`. Opisi stranica su u rečnicima (`site.description`, `blog.description`, `about.description`).
 - Naslov i opis stranica su u `src/lib/seo.ts` (`pageMeta.home(t)`, `pageMeta.game(t, id)`…) i koriste ih i stranice i `vite.config.ts`. Nova stranica → dodaj `pageMeta.*` i grupu u `pageGroups()`.
-- Radni listovi su na `paths.worksheet(id)` (`/radni-listovi/<id>`, en `/en/worksheets/<id>`…); stare adrese `/igre/radni-listovi/*` i `/bojanke/*` trajno (301) preusmjerava `vercel.json`. `/pripreme/admin.html` ima `noindex` (meta + `X-Robots-Tag`).
+- Radni listovi su na `paths.worksheet(id)` (`/radni-listovi/<id>`, en `/en/worksheets/<id>`…); stare adrese `/igre/radni-listovi/*` i `/bojanke/*` trajno (301) preusmjerava `vercel.json`.
 - Plugin `seo-files` u `vite.config.ts` pri `npm run build` iz `pageGroups()` (jezici, slugovi, igre, radni listovi, članci, zemlje) pravi:
   - `sitemap.xml` (Sitemap Index koji ukazuje na `sitemap-stranice.xml`, `sitemap-radni-listovi.xml` sa `<image:image>` oznakama za Google Slike i `sitemap-pripreme.xml`), `robots.txt`, te `llms.txt` i `llms-full.txt` (GEO indeks sajta za AI pretraživače);
   - RSS po jeziku: `/rss.xml`, `/en/rss.xml`… (samo jezici sa člancima);
@@ -906,7 +912,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 5. **Posle većih izmena, pokreni `npm run build`** (uključuje `tsc -b && vite build`) da proveriš da nema grešaka, a posle izmena listova ili priprema i `npm run provjeri:rjesenja` / `provjeri:zadatke`. Isto to pokreće GitHub na svaki push na `main` i svaki pull request (`.github/workflows/provjere.yml`). Ako build padne, popravi pre nego što nastaviš.
 6. **Kada menjaš strukturu fajlova, ažuriraj ovaj CLAUDE.md** (sekcija 3 i relevantne sekcije).
 7. **Ne instaliraj nove biblioteke bez eksplicitnog odobrenja korisnika.** Ako predlažeš novu zavisnost, objasni zašto.
-8. **Ne postavljaj analitiku, kolačiće, niti bilo kakvo praćenje** bez eksplicitnog zahteva.
+8. **Ne postavljaj analitiku, kolačiće, niti bilo kakvo praćenje** bez eksplicitnog zahteva. Odobreno je samo brojanje posjeta bez kolačića (`plugins/mjerenje.ts`), i to bez stranica igara i bez teksta pretrage.
 9. **Sav tekst interfejsa ide kroz rečnike** (`src/i18n/locales/*.ts`, sekcija 7.1) — srpski (latinica) je izvor, uz prevode na engleski, hrvatski, bosanski i njemački.
 10. **Commit poruke i komentari u kodu** mogu biti na srpskom ili engleskom — konzistentno unutar fajla.
 11. **Koristi `siteConfig`** za ime sajta, opis, autora — ne hardkoduj stringove.

@@ -1242,7 +1242,7 @@ textarea {
 }
 
 /* ==========================================================================
-   ADMIN GENERATOR (pripreme/admin.html)
+   OBRASCI ZA UNOS PRIPREME
    ========================================================================== */
 .admin-layout {
   display: grid;
@@ -1412,6 +1412,7 @@ textarea {
     width: 100%;
   }
   .stat-box {
+    min-width: 0;
     padding: 10px 8px;
     text-align: center;
   }
@@ -1982,7 +1983,8 @@ textarea {
   margin-bottom: 12px;
 }
 
-.static-actions {
+.static-actions,
+.static-page .lesson-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -2213,5 +2215,139 @@ textarea {
 @media print {
   .report-error {
     display: none;
+  }
+}
+
+/* Radnje nad pripremom: tri glavna dugmeta i „Više“ (prozor biblioteke i stranica pripreme) */
+.more-actions {
+  display: none;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.more-actions.open {
+  display: flex;
+}
+#stampaPripreme [data-polje] {
+  white-space: pre-line;
+}
+.lesson-actions .wide-only {
+  margin-left: -4px;
+}
+.lesson-actions .btn[aria-busy='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+@media (min-width: 641px) {
+  /* U prozoru biblioteke na računaru ima mjesta za sve. */
+  .more-actions-wide,
+  .more-actions-wide.open {
+    display: contents;
+  }
+  .modal-actions-bar .more-toggle {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .lesson-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .modal-actions-bar {
+    padding: 12px 16px;
+  }
+  .lesson-actions > .btn {
+    width: 100%;
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+  .lesson-actions .wide-only {
+    display: none;
+  }
+  .more-actions {
+    grid-column: 1 / -1;
+  }
+  .more-actions .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+/* Škola, učitelj i datum na stranici pripreme */
+.school-details {
+  margin-bottom: 20px;
+}
+.school-details > summary {
+  padding: 10px 0;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.school-meta-input {
+  flex: 1 1 140px;
+  min-width: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 500;
+}
+.school-meta-input::placeholder {
+  color: var(--muted);
+  font-style: italic;
+}
+.school-meta-input:focus-visible {
+  background: var(--surface);
+  outline: 2px solid var(--primary);
+}
+
+/* Moja priprema */
+.draft-credit {
+  margin-top: 18px;
+  font-size: 8pt;
+  text-align: center;
+}
+.own-actions {
+  margin-top: 8px;
+}
+.draft-state {
+  margin-top: 12px;
+  min-height: 1.5em;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.print-only {
+  display: none;
+}
+
+@media print {
+  .crumbs,
+  .static-hero,
+  .static-levels,
+  .static-pager,
+  .static-block,
+  .school-details > summary,
+  .form-card {
+    display: none !important;
+  }
+  .static-page {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+  }
+  .print-only {
+    display: block;
+  }
+  .school-details {
+    margin: 0;
+  }
+  .school-meta-input {
+    padding: 0;
+    color: #000000 !important;
+  }
+  .school-meta-input::placeholder {
+    color: transparent;
   }
 }

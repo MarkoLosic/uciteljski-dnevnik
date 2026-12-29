@@ -542,8 +542,8 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
       )
       .join('');
     const extraLinks = [
-      `<a href="/pripreme">${escapeXml(h.ctaPripreme)}</a>`,
-      `<a href="${worksheetsPath(locale)}">${escapeXml(h.ctaWorksheets)}</a>`,
+      `<a href="/pripreme">${escapeXml(`${h.entries.teacher.title}: ${h.ctaPripreme}`)}</a>`,
+      `<a href="${worksheetsPath(locale)}">${escapeXml(`${h.entries.parent.title}: ${h.ctaWorksheets}`)}</a>`,
       `<a href="${gamesPath(locale)}">${escapeXml(t.nav.games)}</a>`,
       `<a href="${base(locale)}/blog">${escapeXml(h.readBlog)}</a>`,
       ...(localeCountries.length > 0 ? [`<a href="${worldPath(locale)}">${escapeXml(t.nav.world)}</a>`] : []),
@@ -1248,7 +1248,6 @@ function seoFiles(): Plugin {
       const robots = [
         'User-agent: *',
         'Allow: /',
-        'Disallow: /pripreme/admin.html',
         '',
         '# Eksplicitna dozvola za AI pretraživače koji citiraju i linkuju izvor',
         'User-agent: OAI-SearchBot',
@@ -1331,7 +1330,11 @@ function seoFiles(): Plugin {
         }
       }
       if (fs.existsSync(pripremeSrc)) {
-        fs.cpSync(pripremeSrc, path.join(options.dir, 'pripreme'), { recursive: true });
+        // admin.html i podaci.js su samo za rad na računaru; javno su spisak.js i podaci/<slug>.json.
+        fs.cpSync(pripremeSrc, path.join(options.dir, 'pripreme'), {
+          recursive: true,
+          filter: (src) => !['admin.html', 'podaci.js', path.join('fajlovi', 'README.md')].includes(path.relative(pripremeSrc, src)),
+        });
         for (const stranica of pripreme) {
           const file = path.join(options.dir, stranica.path, 'index.html');
           fs.mkdirSync(path.dirname(file), { recursive: true });
