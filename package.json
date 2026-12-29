@@ -10,6 +10,7 @@
     "provjeri:zadatke": "node scripts/provjeri-zadatke.mjs",
     "provjeri:rjesenja": "node scripts/provjeri-rjesenja.mjs",
     "generisi:slicice": "node scripts/generisi-slicice.mjs",
+    "generisi:slike": "node scripts/generisi-slike-clanaka.mjs",
     "generisi:og": "node scripts/generisi-og-listove.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "indexnow:dry": "node scripts/indexnow.mjs --dry-run"

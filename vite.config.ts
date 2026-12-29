@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import matter from 'gray-matter';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readingMinutes, validateFrontmatter } from './src/lib/frontmatter';
@@ -38,6 +39,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { formatDate } from './src/lib/formatDate';
+import { POST_IMAGES, postImageFiles, postImageProps } from './src/lib/postImages';
 import { worksheetOgImage, worksheetPreview } from './src/games/thumbnails';
 import { LEKTIRE } from './src/lektire';
 import { LEKTIRE_LOCALES, LEKTIRE_RAZREDI, LEKTIRE_SISTEMI, LEKTIRE_SLUG, type Djelo } from './src/lektire/types';
@@ -46,6 +48,7 @@ import { answersFor, groupTitle } from './src/games/answers';
 import { WORKSHEET_PACKS } from './src/games/packs';
 import { crtezZaOtisak, tekstIzHtml, ucitajLastmod } from './plugins/lastmod';
 import { napraviStranicePriprema, predmetPutanja, pripremaPutanja, ucitajPripreme, type Priprema, type StranicaPripreme } from './plugins/pripremeStranice';
+import { detaljiPripreme, detaljiPutanja, spisakSkripta } from './plugins/podaciPriprema';
 import { pripremeZaListove, vezeSkripta } from './plugins/vezeListova';
 import { hasSheetLessons, sheetLessonsUrl, type SheetLessons } from './src/lib/sheetLessons';
 
@@ -372,8 +375,20 @@ function rssXml(locale: Locale, posts: SourcePost[]): string {
   ].join('\n');
 }
 
-const markdownHtml = (markdown: string) =>
-  renderToStaticMarkup(createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, markdown));
+const markdownHtml = (markdown: string, firstImage?: string) =>
+  renderToStaticMarkup(
+    createElement(
+      ReactMarkdown,
+      {
+        remarkPlugins: [remarkGfm],
+        components: {
+          img: ({ node: _node, ...props }) =>
+            createElement('img', { ...props, ...postImageProps(props.src ?? '', props.src === firstImage) }),
+        },
+      },
+      markdown,
+    ),
+  );
 
 const ldScript = (data: unknown) =>
   `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
@@ -443,7 +458,7 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
       .join('');
     const byline = `<p>${escapeXml(t.blog.byline)} <a href="${aboutHref}" rel="author">${escapeXml(siteConfig.author.name)}</a> · ${escapeXml(t.author.role)}</p>`;
     const authorBox = `<aside aria-labelledby="o-autoru"><h2 id="o-autoru">${escapeXml(t.blog.aboutAuthor)}</h2><p><strong>${escapeXml(siteConfig.author.name)}</strong> · ${escapeXml(t.author.role)}</p><p>${escapeXml(t.blog.authorBio)}</p><p><a href="${aboutHref}" rel="author">${escapeXml(t.home.moreAboutMe)}</a>${profileLinks}</p></aside>`;
-    return `<div class="${wrap}"><p><a href="${base(locale)}/blog">← ${escapeXml(t.blog.allPosts)}</a></p><header class="mb-9 border-b border-line pb-8"><div class="${meta}"><span>${escapeXml(t.categories[article.category])}</span><span>${escapeXml(t.blog.published)} <time datetime="${article.date}">${formatDate(article.date, locale)}</time></span>${updatedHtml}<span>${escapeXml(t.blog.readingTime(readingMinutes(article.content)))}</span></div><h1 class="${h1}">${escapeXml(article.title)}</h1><p class="${lead}">${escapeXml(article.excerpt)}</p>${byline}</header><article class="prose">${markdownHtml(article.content)}${authorBox}${relatedHtml}</article></div>`;
+    return `<div class="${wrap}"><p><a href="${base(locale)}/blog">← ${escapeXml(t.blog.allPosts)}</a></p><header class="mb-9 border-b border-line pb-8"><div class="${meta}"><span>${escapeXml(t.categories[article.category])}</span><span>${escapeXml(t.blog.published)} <time datetime="${article.date}">${formatDate(article.date, locale)}</time></span>${updatedHtml}<span>${escapeXml(t.blog.readingTime(readingMinutes(article.content)))}</span></div><h1 class="${h1}">${escapeXml(article.title)}</h1><p class="${lead}">${escapeXml(article.excerpt)}</p>${byline}</header><article class="prose">${markdownHtml(article.content, article.image?.src)}${authorBox}${relatedHtml}</article></div>`;
   }
 
   if (page.country) {
@@ -1158,6 +1173,18 @@ function seoFiles(): Plugin {
       if (bezSlicice.length > 0) {
         throw new Error(`Radni listovi bez sličice za katalog: ${bezSlicice.join(', ')} — pokreni \`npm run generisi:slicice\`.`);
       }
+      const bezWebp = [...new Set(posts.flatMap((p) => [...p.content.matchAll(/!\[[^\]]*\]\((\/slike\/[^\s)]+)/g)].map((m) => m[1])))].filter(
+        (src) => {
+          const { large, small } = postImageFiles(src);
+          const [original, ...webp] = [src, large, small].map((f) => path.join(__dirname, 'public', f));
+          if (!fs.existsSync(original)) throw new Error(`Slika iz članka ne postoji: public${src}`);
+          const hash = crypto.createHash('sha256').update(fs.readFileSync(original)).digest('hex').slice(0, 8);
+          return POST_IMAGES[src]?.[2] !== hash || webp.some((f) => !fs.existsSync(f));
+        },
+      );
+      if (bezWebp.length > 0) {
+        throw new Error(`Slike članaka bez (ispravne) WebP verzije: ${bezWebp.join(', ')} — pokreni \`npm run generisi:slike\`.`);
+      }
       if (fs.existsSync(pripremeSrc)) {
         jedinice = ucitajPripreme(pripremeSrc).jedinice;
         pripreme = napraviStranicePriprema(pripremeSrc);
@@ -1262,6 +1289,9 @@ function seoFiles(): Plugin {
           fs.writeFileSync(file, stranica.html);
         }
         fs.writeFileSync(path.join(options.dir, 'pripreme/veze.js'), vezeSkripta(jedinice));
+        fs.writeFileSync(path.join(options.dir, 'pripreme/spisak.js'), spisakSkripta(jedinice));
+        fs.mkdirSync(path.join(options.dir, 'pripreme/podaci'), { recursive: true });
+        for (const j of jedinice) fs.writeFileSync(path.join(options.dir, detaljiPutanja(j.slug)), detaljiPripreme(j));
         fs.mkdirSync(path.join(options.dir, 'pripreme/listovi'), { recursive: true });
         for (const id of WORKSHEET_IDS) {
           fs.writeFileSync(path.join(options.dir, sheetLessonsUrl(id)), JSON.stringify(sheetLessons[id]));
@@ -1280,6 +1310,21 @@ function pripremeDevRoute(): Plugin {
           const [pathname, search] = req.url.split('?');
           if (pathname === '/pripreme' || pathname === '/pripreme/') {
             req.url = `/pripreme/index.html${search ? `?${search}` : ''}`;
+          }
+          // Podaci biblioteke (plugins/podaciPriprema.ts); u buildu ih piše seo-files.
+          else if (pathname === '/pripreme/spisak.js' || pathname?.startsWith('/pripreme/podaci/')) {
+            const { jedinice } = ucitajPripreme(path.resolve(__dirname, 'pripreme'));
+            if (pathname === '/pripreme/spisak.js') {
+              res.setHeader('Content-Type', 'text/javascript; charset=utf-8');
+              res.end(spisakSkripta(jedinice));
+              return;
+            }
+            const jedinica = jedinice.find((j) => detaljiPutanja(j.slug) === pathname);
+            if (jedinica) {
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.end(detaljiPripreme(jedinica));
+              return;
+            }
           }
           // Veze priprema i radnih listova (plugins/vezeListova.ts); u buildu ih piše seo-files.
           else if (pathname === '/pripreme/veze.js' || pathname?.startsWith('/pripreme/listovi/')) {

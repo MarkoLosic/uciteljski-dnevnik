@@ -92,12 +92,14 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
 ├── plugins/
 │   ├── lastmod.ts             # računanje otiska i evidencija datuma
 │   ├── pripremeStranice.ts    # statične stranice priprema: /pripreme/<slug>, po razredu i predmetu (vidi 10.8)
+│   ├── podaciPriprema.ts      # spisak.js i podaci/<slug>.json za biblioteku priprema (vidi 10.8)
 │   └── vezeListova.ts         # pravila koja povezuju pripreme i radne listove, u oba smjera (vidi 10.8)
 ├── scripts/
 │   ├── provjeri-zadatke.mjs   # validacija zadataka u banci priprema
 │   ├── provjeri-rjesenja.mjs  # provjera rješenja uz radne listove (računi, brojevi na listu, svi jezici)
 │   ├── generisi-og-listove.mjs # generiše 1200×630 JPG og:image kartice za radne listove koji je nemaju u public/slike/og-listovi/ (`-- --sve` pravi sve iznova)
 │   ├── generisi-slicice.mjs   # sličice listova za katalog: public/slike/listovi/<id>.webp (samo koje nedostaju; `-- --sve` ili `-- <id>`)
+│   ├── generisi-slike-clanaka.mjs # WebP verzije slika iz članaka: public/slike/clanci/ + dimenzije u src/lib/postImages.json (samo nove i zamijenjene; `-- --sve`; traži `cwebp`)
 │   └── indexnow.mjs           # šalje URL-ove iz dist/sitemap-*.xml na IndexNow API (Bing, ChatGPT Search, Copilot)
 ├── vercel.json                # SPA rewrite: sve rute → index.html
 ├── api/
@@ -193,7 +195,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── workbook.tsx       # vježbanka „Vježbam kod kuće — matematika, 2. razred“ (16 strana)
     │   ├── writingHandbook.tsx # priručnik „Kako nastaje priča“ za mlade pisce (15 strana, latinica i ćirilica)
     │   └── Balloons.tsx, ColorSort.tsx, ShapeMatch.tsx, Trace.tsx, ConnectDots.tsx,
-    │       Maze.tsx, Memory.tsx, Pattern.tsx, Count.tsx, Sizes.tsx
+    │       Maze.tsx, Memory.tsx, Pattern.tsx, Count.tsx, Sizes.tsx, Coloring.tsx, Letters.tsx
     ├── lektire/               # sadržaj stranice Lektire (sekcija 10.9)
     │   ├── types.ts           # tipovi, LEKTIRE_LOCALES (sr, bs), LEKTIRE_SLUG, hasLektire
     │   ├── spiskovi.ts        # RS_DJELA, FBIH_DJELA — djela iz nastavnih programa
@@ -206,6 +208,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── usePageMeta.ts     # naslov, opis, Open Graph i canonical po stranici
     │   ├── motion.ts          # motionEnabled, useInView, useScrollFrame (jedan listener skrola za sve animacije)
     │   ├── headings.ts        # extractHeadings, slugifyHeading — id-jevi naslova za sadržaj i sidra
+    │   ├── postImages.ts      # WebP adrese, dimenzije i atributi slika iz članaka (deli se sa vite.config.ts); postImages.json pravi skripta
     │   ├── qr.ts              # encodeQr — QR kod bez biblioteke (bajt mod, nivo M, verzije 1–10)
     │   ├── perLocale.ts       # podaci u zasebnom chunk-u po jeziku (Suspense + keš)
     │   ├── useUrlFilters.ts   # pretraga i filteri u adresi (blog, katalog listova)
@@ -381,7 +384,7 @@ Kratak zaključak ili pitanje čitaocima.
 - Liste: `-` za nabrajanje, `1.` za numerisane.
 - Linkovi: `[tekst](https://url)`.
 - Naglašavanje: `**bold**` i `*italic*` štedljivo.
-- Slike: `![alt tekst](/slike/ime.jpg)` — slike idu u `public/slike/`.
+- Slike: `![alt tekst](/slike/ime.jpg)` — slike idu u `public/slike/`. **Posle nove ili zamijenjene slike pokreni `npm run generisi:slike`** i komituj `public/slike/clanci/` i `src/lib/postImages.json`; build pada ako WebP verzija nedostaje ili ne odgovara originalu. U Markdownu ostaje putanja originala (on je i `og:image`).
 - Tabele: GFM tabele su podržane (`remark-gfm`).
 - Liste zadataka: `- [ ]` i `- [x]` su podržane.
 
@@ -711,7 +714,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 - Uzmi `slug` iz `useParams()`.
 - `getPostBySlug(slug)` — ako `null`, prikaži poruku „Članak nije pronađen" + link na `/blog`.
 - Header članka: kategorija (bedž), datum, vreme čitanja, naslov, excerpt — odmah (iz `getPostBySlug`).
-- Sadržaj: `loadPostContent()` u `useEffect`, pa `<ReactMarkdown remarkPlugins={[remarkGfm]} components={…}>` unutar `<article className="prose">`. Slike dobijaju `loading="lazy"`.
+- Sadržaj: `loadPostContent()` u `useEffect`, pa `<ReactMarkdown remarkPlugins={[remarkGfm]} components={…}>` unutar `<article className="prose">`. Slike idu kroz `postImageProps` (WebP u dvije širine, upisane dimenzije da tekst ne skače); prva slika se učitava odmah, ostale sa `loading="lazy"`. Isto važi za statični HTML.
 - Iznad teksta `<TableOfContents />` (iz `extractHeadings(markdown)`). Naslovi `##`/`###` dobijaju `id` (slug bez dijakritika, duplikati `-2`) i sidro `#`; komponenta naslova nalazi svoj id po broju linije (`node.position.start.line`). Pri učitavanju sa `#sekcija` u URL-u stranica skroluje na nju kada stigne tekst.
 - Blokovi koda (`pre`) idu kroz `<CodeBlock />` sa dugmetom „Kopiraj“ (npr. promptovi).
 - **Autor (signal povjerenja za pretraživače):** ispod excerpta potpis — fotografija, `t.blog.byline` + ime (link na „O meni“, `rel="author"`) i `t.author.role`; posle teksta okvir „O autoru“ (`t.blog.aboutAuthor`, `t.blog.authorBio`, link na „O meni“ i profili iz `siteConfig.social` sa `rel="me"`). Isto je i u statičnom HTML-u (`prerender`), uz `<meta name="author">`. Kad se mijenja tekst o autoru, mijenja se i `authorBio` u svih pet rječnika.
@@ -728,9 +731,9 @@ Redosled sekcija (lično predstavljanje pa blog):
 
 ### 10.5. `Games.tsx` i `GamePlay.tsx` — igre za predškolce
 
-- Deset kratkih interaktivnih igara za uzrast 3–6 (fina motorika, oko–ruka, logika, pamćenje, brojanje): baloni, razvrstavanje boja, oblici, praćenje staze, spajanje tačaka, lavirint, parovi, nizovi, brojanje, od malog do velikog.
+- Dvanaest kratkih interaktivnih igara za uzrast 3–6 (fina motorika, oko–ruka, logika, pamćenje, brojanje): baloni, razvrstavanje boja, oblici, praćenje staze, spajanje tačaka, lavirint, parovi, nizovi, brojanje, od malog do velikog, bojanje, slova.
 - Igra je komponenta sa `GameProps` (`onWin`); runde vodi sama, `GamePlay` prikazuje ekran pobede („Igraj ponovo“ = remount preko `key`, „Sledeća“ = sledeći `GAME_IDS`).
-- Nova igra: dodaj id u `GAME_IDS`, komponentu u `registry.ts` i tekst (`title`, `short`, `howTo`) u `t.games.list` u svih pet rečnika.
+- Nova igra: promijeni broj igara u `games.intro` u svih pet rječnika (na početnoj se brojevi igara i listova računaju sami), dodaj id u `GAME_IDS`, komponentu u `registry.ts` i tekst (`title`, `short`, `howTo`) u `t.games.list` u svih pet rečnika.
 - Pravila: velike mete (dečji prst), greška samo „odmahne“ (`useShake`), bez tajmera i kazni. Prevlačenje ide kroz `useDragDrop` — radi i „dodirni predmet, pa dodirni cilj“ i tastatura. Boje igračaka (`toyHex`) su sadržaj i ne menjaju se sa temom.
 - Bez zvuka, reklama i praćenja. Animacije poštuju `prefers-reduced-motion`.
 - Radni listovi (`WORKSHEET_IDS`, 21): list sa istim id kao igra je njena papirna verzija (`trace`, `dots`, `maze`, `shapes`, `colors`, `count`, `pattern`, `sizes`; `GamePlay` linkuje na njih preko `hasWorksheet`); `trace`/`dots`/`maze` dele data sa igrom (`PATHS`, `FIGURES`, `MAZES`). `numbers`, `latin`, `cyrillic` su listovi za pisanje (`WritingRow`: crni uzorak, sive kopije za precrtavanje, linije). Ostali listovi su jedan SVG širine 600 i visine ≤ 660 (`Page`), sa fiksnim (ne nasumičnim) rasporedom da se isto štampaju. Na stranici igara su grupisani po `WORKSHEET_GROUPS` (naslovi u `t.games.worksheet.groups`). `WORKSHEET_LOCALES` ograničava list na jezike (ćirilica: sr, bs); abeceda za `latin` je u `t.games.worksheet.alphabet` (en/de imaju svoju), a list `colors` koristi `t.games.colorNames`. Novi list: id u `WORKSHEET_IDS` i u jednu grupu, komponenta u `worksheets` (`worksheets.tsx`), `title`/`text` u svih pet rečnika.
@@ -765,10 +768,13 @@ Redosled sekcija (lično predstavljanje pa blog):
 
 - Zaglavlje priprema (`index.html`, `admin.html`, stil u `stil.css`, meni na telefonu u `zaglavlje.js`) je kopija zaglavlja sajta (`Header.tsx`): iste stavke, isti nazivi i iste boje. **Kad se mijenja meni sajta, mijenja se i ovdje.** Alati priprema (LAT/ĆIR, Generator) su u traci ispod zaglavlja, ne u meniju.
 - Biblioteka dnevnih priprema je statična aplikacija u `pripreme/` (`podaci.js` = 1.436 priprema, `app.js` = prikaz); Vite je kopira u `dist/`. Adresa biblioteke je `/pripreme` (ne `/pripreme/index.html`, to preusmjerava `vercel.json`); putanje u njenim HTML fajlovima su apsolutne (`/pripreme/stil.css`), da rade i bez kose crte na kraju.
+- **Podaci biblioteke** (`plugins/podaciPriprema.ts`): stranica `/pripreme` učitava samo `spisak.js` (kartice, filteri, pretraga), a tok časa stiže iz `/pripreme/podaci/<slug>.json` kad se priprema otvori (`otvoriModalPoSlugu` u `app.js`, zato je `async`). Oba pravi build (dev server na zahtjev) iz `podaci.js`, koji ostaje jedini izvor; cijelog ga učitava samo `admin.html`. Novo polje koje treba kartici ili pretrazi dodaje se u `POLJA_SPISKA`.
 - **Statične stranice priprema** (`plugins/pripremeStranice.ts`, poziva ga `seo-files`): biblioteka otvara pripremu preko `#priprema=<slug>`, a pretraživači sve iza `#` odbacuju. Zato build pravi `/pripreme/<slug>` (cijela priprema u HTML-u + zadaci za 3 nivoa bez rješenja + JSON-LD `LearningResource` i `BreadcrumbList`; dugme vodi u biblioteku), `/pripreme/<r>-razred` i `/pripreme/<r>-razred/<predmet>` (sve pripreme po cjelinama), i dodaje ih u sitemap. Zaglavlje i skriptu teme uzima iz `pripreme/index.html`. U dev serveru se prave na zahtjev. Linkovi na razred u Reactu idu na `/pripreme/<r>-razred`.
 - **Veze priprema i radnih listova** su na jednom mjestu, u `plugins/vezeListova.ts`: `PRAVILA` (predmet → razredi + regex nad **nazivom časa** → listovi baš za tu temu) i `OPSTE` (ide uz svaki čas predmeta). Iz toga nastaju: blok „Radni listovi za ovaj čas“ na stranici pripreme i u prozoru biblioteke (`/pripreme/veze.js`), i sekcija „Pripreme za čas uz ovaj list“ na radnom listu (`SheetLessons.tsx`, podaci `/pripreme/listovi/<id>.json`, tekst u `t.games.worksheet.lessons`; samo sr, bs i hr, najviše 8 časova, samo iz `PRAVILA`). Oba fajla pravi build (dev server na zahtjev), ne komituju se. Čas bez pravog lista ostaje bez teme — ne dodavati približne veze. Build pada ako pravilo ne nađe nijedan čas ili ako list po uzrastu („N–M. razred“ u „O ovom listu“) nije za taj razred. Veze se ne štampaju i ne ulaze u otisak za `lastmod`. **Nov radni list ili tema časa → dodaj pravilo.**
+- **Naslov i opis pripreme za pretraživače** (`naslovi`, `opisPripreme`): naziv časa ide prvi, skraćen, pa razred i plan, bez imena sajta; u opisu je naziv ispred cilja (cilj je često isti za cijeli predmet). Build pada ako dvije stranice priprema imaju isti naslov ili opis.
 - **Slug pripreme mora biti jedinstven** (adresa stranice i ključ za `#priprema=`); build i `provjeri:zadatke` padaju na duplikat. Slova koja se bez dijakritika poklope razlikuju se ovako: š → `sh`, ž → `zh`, č → `ch`, ć → `cj`. Nov predmet → dodaj ga u `PREDMETI` u `pripremeStranice.ts`.
 - Zadaci za I, II i III nivo **nisu šablon po predmetu**, nego dolaze iz banke `pripreme/zadaci/` (`osnova.js` + `matematika.js`, `jezik.js`, `priroda.js`, `ostalo.js`): svaka tema časa ima svoje pravilo (`t:` regex nad nazivom časa, `r:` razredi). Prvo pravilo koje odgovara se koristi — specifičnija pravila idu ispred opštijih.
+- **Word izvoz** učitava `docx` i `FileSaver` sa CDN-a tek na klik, sa zaključanom verzijom i `integrity` otiskom (`ucitajDocxBiblioteke` u `app.js`); nova verzija traži i nov otisak, inače izvoz ne radi.
 - **Autorski potpis na štampi:** priprema (`@page @bottom-center` u `stil.css` + `.print-credit` na kraju), oba listića za učenike iz `app.js` (isto, `.credit`) i Word izvoz (`Footer` u `generisiDocxPripremu`). Novi izvoz ili štampa mora dobiti isti potpis.
 - Zadaci su pisani **za učenika** (kratka naredba, jedna radnja, konkretni brojevi i riječi); ishodi iz plana su za učitelja i ne idu na učenički listić.
 - Računi se pišu oznakama (`[[34 + 5]]`, `[[x + 24 = 60 | 36]]`, `[[14 + 3 ? 20 - 2]]`, `[[= 4 + 5]]`, `[[! rješenje]]`…, opis u `osnova.js`); banka ih računa i provjerava, a rješenja vidi samo učitelj.
@@ -839,6 +845,9 @@ Redosled sekcija (lično predstavljanje pa blog):
 - **JSON-LD** (`structuredData()` u `vite.config.ts`): početna = `WebSite` (sa `alternateName` za IDN domen i `SearchAction` ka `/pripreme?pretraga=...`) + `Person` (`#autor`), „O meni“ = `ProfilePage`, članak = `BlogPosting` (sa `wordCount`, `timeRequired` i `citation`), zemlja = `Article` (sa `citation` ka zvaničnim izvorima), katalog listova / bloga / lektira / svijeta = `CollectionPage`, radni list i igra = `LearningResource`, uz `BreadcrumbList` na svim unutrašnjim rutama. Pripreme imaju `LearningResource` / `CollectionPage` + `BreadcrumbList` (sekcija 10.8).
 - **og:image po stranici:** članak = prva slika iz teksta; radni list = `worksheetOgImage(id)` iz `src/games/thumbnails.ts` (postojeća JPG ilustracija ili 1200×630 kartica iz `public/slike/og-listovi/<id>.jpg`, generisana pomoću `npm run generisi:og`); ostalo = `og-slika.jpg`. `usePageMeta.ts` sinhronizuje `og:image`, `hreflang` i čisti zastarjeli JSON-LD pri klijentskoj SPA navigaciji.
 - **Pravi 404:** `vercel.json` više nema rewrite „sve → index.html“; svaka ruta ima svoj statični `index.html`, a sve ostalo dobija `dist/404.html` (status 404, `noindex`, SPA prikaže `NotFound`). **Posljedica: nova vrsta stranice MORA ući u `pageGroups()`**, inače pri direktnom otvaranju vraća 404.
+- **Sigurnosna zaglavlja** (`vercel.json`, sve stranice): `nosniff`, `Referrer-Policy`, `X-Frame-Options: SAMEORIGIN` (drugi sajt ne može prikazati naš u okviru) i `Permissions-Policy` (kamera, mikrofon i lokacija isključeni — ako ih neka igra zatreba, promijeniti ovdje). CSP nije postavljen: traži popis svih inline skripti i CDN-a za Word izvoz.
+- **Opis igre za pretraživače** = `short` + `t.games.metaNote`.
+- **Keširanje** (`vercel.json`): `/assets/*` ima hash u imenu, pa se čuva godinu dana (`immutable`); u taj folder ne stavljati fajlove sa stalnim imenom.
 - Semantički HTML (sekcija 11) pomaže SEO.
 
 ---

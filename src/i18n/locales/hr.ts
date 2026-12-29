@@ -1,6 +1,11 @@
+import { GAME_IDS, worksheetsFor } from '../../games/ids';
 import type { WorksheetGroup } from '../../games/ids';
 import { slavicPlural } from '../plural';
 import type { CoreDictionary } from './sr';
+
+// Brojevi na početnoj prate stvarno stanje.
+const SHEETS = worksheetsFor('hr').length;
+const GAMES = GAME_IDS.length;
 
 export const hr: CoreDictionary = {
   site: {
@@ -108,7 +113,7 @@ export const hr: CoreDictionary = {
     heroLead:
       'Svaki školski dan traži dobru pripremu, strpljenje i prilagodbu svakom djetetu u učionici. Zato je „učiteljskidnevnik.online“ osmišljen kao praktična baza alata za učitelje: od 1.436 gotovih dnevnih priprema za nastavu, diferenciranih očekivanja za tri razine postignuća učenika i radnih listova za A4 ispis, do edukativnih igara i savjeta iz prakse koji štede sate administracije.',
     ctaPripreme: 'Knjižnica priprema (1.436)',
-    ctaWorksheets: 'Bojanke i radni listići (55)',
+    ctaWorksheets: `Bojanke i radni listići (${SHEETS})`,
     stats: [
       {
         value: '1.436',
@@ -121,9 +126,9 @@ export const hr: CoreDictionary = {
         detail: 'Jednim klikom kreirajte ishode i zadatke za osnovnu, srednju i naprednu razinu učenika.',
       },
       {
-        value: '55 + 10',
+        value: `${SHEETS} + ${GAMES}`,
         label: 'A4 bojanke, listići i igre',
-        detail: '55 ilustriranih bojanki i radnih listića za A4 ispis, uz 10 edukativnih igara bez reklama.',
+        detail: `${SHEETS} ilustriranih bojanki i radnih listića za A4 ispis, uz ${GAMES} edukativnih igara bez reklama.`,
       },
       {
         value: '1 klik',
@@ -167,7 +172,7 @@ export const hr: CoreDictionary = {
       {
         badge: 'Prvi koraci u školi',
         title: 'Bojanke za ispis, slova, latinica, ćirilica i igre',
-        text: 'Za predškolce i učenike nižih razreda pripremili smo 55 tematskih bojanki i radnih listića za A4 ispis (učionica, 4 godišnja doba, životinje, bageri i strojevi, morski svijet, bajka, svemir, slova na latinici i ćirilici), uz 10 edukativnih igara.',
+        text: `Za predškolce i učenike nižih razreda pripremili smo ${SHEETS} tematskih bojanki i radnih listića za A4 ispis (učionica, 4 godišnja doba, životinje, bageri i strojevi, morski svijet, bajka, svemir, slova na latinici i ćirilici), uz ${GAMES} edukativnih igara.`,
         linkText: 'Otvori bojanke i radne listiće →',
         href: '/hr/radni-listovi',
       },
@@ -292,8 +297,9 @@ export const hr: CoreDictionary = {
     eyebrow: 'Igre · predškolska dob',
     title: 'Igre za male ruke',
     intro:
-      'Deset kratkih igara za djecu od 3 do 6 godina. Svaka vježba ponešto: preciznost prsta, koordinaciju oka i ruke, pažnju, brojanje ili logičko zaključivanje. Najbolje rade na tabletu ili mobitelu, ali mogu i mišem.',
+      'Dvanaest kratkih igara za djecu od 3 do 6 godina. Svaka vježba ponešto: preciznost prsta, koordinaciju oka i ruke, pažnju, brojanje ili logičko zaključivanje. Najbolje rade na tabletu ili mobitelu, ali mogu i mišem.',
     age: 'Dob 3–6 godina · bez reklama i praćenja',
+    metaNote: 'Besplatna igra za djecu od 3 do 6 godina, bez reklama i praćenja.',
     play: 'Igraj',
     back: 'Sve igre',
     again: 'Igraj ponovno',

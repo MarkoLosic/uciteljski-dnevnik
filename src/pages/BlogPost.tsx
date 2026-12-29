@@ -14,6 +14,7 @@ import TableOfContents from '../components/TableOfContents';
 import { siteConfig } from '../config/site';
 import { extractHeadings, type Heading } from '../lib/headings';
 import { useLocale } from '../i18n/LocaleContext';
+import { postImageProps } from '../lib/postImages';
 import { usePageMeta } from '../lib/usePageMeta';
 
 type HeadingTag = 'h2' | 'h3';
@@ -27,7 +28,7 @@ const AUTHOR_PROFILES = (
   ] satisfies { label: string; href: string; icon: IconName }[]
 ).filter(({ href }) => href.length > 0);
 
-function buildComponents(headings: Heading[], anchorLabel: (title: string) => string): Components {
+function buildComponents(headings: Heading[], anchorLabel: (title: string) => string, firstImage?: string): Components {
   const byLine = new Map(headings.map((h) => [h.line, h]));
   const heading =
     (Tag: HeadingTag): Components[HeadingTag] =>
@@ -45,7 +46,7 @@ function buildComponents(headings: Heading[], anchorLabel: (title: string) => st
     };
 
   return {
-    img: ({ node: _node, ...props }) => <img {...props} loading="lazy" decoding="async" />,
+    img: ({ node: _node, ...props }) => <img {...props} {...postImageProps(props.src ?? '', props.src === firstImage)} />,
     pre: ({ node: _node, ...props }) => <CodeBlock {...props} />,
     h2: heading('h2'),
     h3: heading('h3'),
@@ -78,7 +79,7 @@ export default function BlogPost() {
 
   const markdown = content?.key === key ? content.markdown : null;
   const headings = useMemo(() => (markdown ? extractHeadings(markdown) : []), [markdown]);
-  const components = useMemo(() => buildComponents(headings, t.blog.headingLink), [headings, t]);
+  const components = useMemo(() => buildComponents(headings, t.blog.headingLink, post?.image), [headings, t, post?.image]);
 
   // Sadržaj se učitava naknadno, pa browser ne može sam da skroluje na #sekciju iz linka.
   useEffect(() => {

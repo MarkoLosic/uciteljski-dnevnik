@@ -117,6 +117,33 @@ function skrati(tekst: string, max: number): string {
   return `${rez.slice(0, rez.lastIndexOf(' ')).replace(/[,;:.–-]+$/, '')}…`;
 }
 
+// Naslov u rezultatima pretrage: naziv časa ide prvi i skraćuje se, da se vide i razred i nastavni plan (Google prikaže
+// oko 60 znakova). Bez imena sajta. Puni naziv je u <h1>. Ako se dva skraćena naslova poklope, oba dobijaju puni naziv.
+const NAZIV_U_NASLOVU = 48;
+const naslovPripreme = (j: Priprema, naziv: string) => `${naziv} – priprema, ${j.razred}. razred ${SISTEMI[j.sistem[0]].kratko}`;
+
+// Rez usred navodnika ili zagrade („Moja…) izgleda kao greška, pa se odbacuje i započeti dio.
+function skratiNaziv(naziv: string): string {
+  const kratko = skrati(naziv, NAZIV_U_NASLOVU);
+  if (!kratko.endsWith('…') || naziv.endsWith('…')) return kratko;
+  const otvoreno = Math.max(
+    kratko.lastIndexOf('„') > kratko.lastIndexOf('“') ? kratko.lastIndexOf('„') : -1,
+    kratko.lastIndexOf('(') > kratko.lastIndexOf(')') ? kratko.lastIndexOf('(') : -1,
+  );
+  return otvoreno >= 20 ? `${kratko.slice(0, otvoreno).replace(/[\s,;:.–-]+$/, '')}…` : kratko;
+}
+
+function naslovi(jedinice: Priprema[]): Map<Priprema, string> {
+  const kratki = new Map(jedinice.map((j) => [j, naslovPripreme(j, skratiNaziv(j.naziv))]));
+  const broj = new Map<string, number>();
+  for (const n of kratki.values()) broj.set(n, (broj.get(n) ?? 0) + 1);
+  return new Map([...kratki].map(([j, n]) => [j, (broj.get(n) ?? 0) > 1 ? naslovPripreme(j, j.naziv) : n]));
+}
+
+// Naziv časa ide ispred cilja: cilj je često isti za cijeli predmet, pa bi opisi bili jednaki.
+const opisPripreme = (j: Priprema) =>
+  skrati(`Priprema za ${j.razred}. razred (${SISTEMI[j.sistem[0]].kratko}): ${j.naziv}${/[.!?…]$/.test(j.naziv) ? '' : '.'} ${j.cilj}`, 160);
+
 const sistemOf = (j: Priprema) => SISTEMI[j.sistem[0]];
 
 // Zaglavlje i skripta teme se uzimaju iz pripreme/index.html, da sve stranice priprema imaju isti meni.
@@ -142,6 +169,7 @@ function okvirIz(dir: string): Okvir {
 interface Stranica {
   putanja: string;
   naslov: string;
+  bezImenaSajta?: boolean;
   opis: string;
   mrvice: [string, string][]; // [naziv, putanja]; posljednja = trenutna stranica
   sadrzaj: string;
@@ -151,7 +179,7 @@ interface Stranica {
 
 function stranicaHtml(okvir: Okvir, s: Stranica): string {
   const url = `${siteConfig.url}${s.putanja}`;
-  const punNaslov = `${s.naslov} — ${siteConfig.name}`;
+  const punNaslov = s.bezImenaSajta ? s.naslov : `${s.naslov} — ${siteConfig.name}`;
   const mrvice = s.mrvice
     .map(([naziv, p], i) =>
       i === s.mrvice.length - 1
@@ -272,7 +300,7 @@ function listaListova(naslov: string, listovi: Veza[]): string {
       </section>`;
 }
 
-function stranicaPripreme(j: Priprema, zadaci: Zadaci | null, cjelina: Priprema[], predmetNiz: Priprema[]): Stranica {
+function stranicaPripreme(j: Priprema, zadaci: Zadaci | null, cjelina: Priprema[], predmetNiz: Priprema[], naslov: string): Stranica {
   const sis = sistemOf(j);
   const predmet = PREDMETI[j.predmet];
   const otvori = `${BIBLIOTEKA}#priprema=${encodeURIComponent(j.slug)}`;
@@ -353,8 +381,9 @@ ${ostale}`;
 
   return {
     putanja: pripremaPutanja(j),
-    naslov: `${j.naziv} — priprema za čas, ${j.razred}. razred (${sis.kratko})`,
-    opis: skrati(`Priprema za čas (${j.tipCasa.toLowerCase()}), ${predmet.kratko}, ${j.razred}. razred, ${sis.kratko}. ${j.cilj}`, 160),
+    naslov,
+    bezImenaSajta: true,
+    opis: opisPripreme(j),
     mrvice: [
       ...mrviceBiblioteke,
       [`${j.razred}. razred`, razredPutanja(j.razred)],
@@ -490,6 +519,7 @@ ${kartice}
 export function napraviStranicePriprema(dir: string): StranicaPripreme[] {
   const { jedinice, banka } = ucitajPripreme(dir);
   const okvir = okvirIz(dir);
+  const naslovPoCasu = naslovi(jedinice);
   const stranice: Stranica[] = [];
 
   for (const r of RAZREDI) {
@@ -504,9 +534,17 @@ export function napraviStranicePriprema(dir: string): StranicaPripreme[] {
         const predmetNiz = niz.filter((j) => j.sistem[0] === sis).sort((a, b) => a.id - b.id);
         for (const j of predmetNiz) {
           const cjelina = predmetNiz.filter((x) => x.cjelina === j.cjelina);
-          stranice.push(stranicaPripreme(j, banka.zaJedinicu(j), cjelina, predmetNiz));
+          stranice.push(stranicaPripreme(j, banka.zaJedinicu(j), cjelina, predmetNiz, naslovPoCasu.get(j) ?? j.naziv));
         }
       }
+    }
+  }
+  for (const polje of ['naslov', 'opis'] as const) {
+    const vidjeni = new Map<string, string>();
+    for (const s of stranice) {
+      const prije = vidjeni.get(s[polje]);
+      if (prije) throw new Error(`pripreme: ${prije} i ${s.putanja} imaju isti ${polje} za pretraživače: "${s[polje]}"`);
+      vidjeni.set(s[polje], s.putanja);
     }
   }
   return stranice.map((s) => ({

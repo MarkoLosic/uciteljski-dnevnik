@@ -1,5 +1,10 @@
+import { GAME_IDS, worksheetsFor } from '../../games/ids';
 import type { WorksheetGroup } from '../../games/ids';
 import type { CoreDictionary } from './sr';
+
+// Brojevi na početnoj prate stvarno stanje.
+const SHEETS = worksheetsFor('en').length;
+const GAMES = GAME_IDS.length;
 
 export const en: CoreDictionary = {
   site: {
@@ -107,7 +112,7 @@ export const en: CoreDictionary = {
     heroLead:
       'Every school day calls for thoughtful preparation, patience, and adapting to every child in the classroom. “učiteljskidnevnik.online” is a practical toolkit for primary teachers: from 1,436 ready-to-use daily lesson plans, 3-level differentiated student expectations, and printable A4 worksheets, to ad-free educational games and classroom insights that save hours of paperwork.',
     ctaPripreme: 'Lesson Plans Library (1,436)',
-    ctaWorksheets: 'Coloring & Worksheets (55)',
+    ctaWorksheets: `Coloring & Worksheets (${SHEETS})`,
     stats: [
       {
         value: '1,436',
@@ -120,9 +125,9 @@ export const en: CoreDictionary = {
         detail: 'Generate outcomes and tasks for basic, intermediate, and advanced students in one click.',
       },
       {
-        value: '55 + 10',
+        value: `${SHEETS} + ${GAMES}`,
         label: 'A4 Coloring, Worksheets & Games',
-        detail: '55 printable A4 sheets for coloring, letters, numbers, and logic, plus 10 ad-free games.',
+        detail: `${SHEETS} printable A4 sheets for coloring, letters, numbers, and logic, plus ${GAMES} ad-free games.`,
       },
       {
         value: '1 Click',
@@ -166,7 +171,7 @@ export const en: CoreDictionary = {
       {
         badge: 'Early Primary & Preschool',
         title: 'Coloring Books, Early Writing, Numbers & Games',
-        text: '55 printable A4 coloring pages and worksheets (classroom, seasons, animals, construction, castle, space, alphabet), plus 10 interactive games to build attention and coordination.',
+        text: `${SHEETS} printable A4 coloring pages and worksheets (classroom, seasons, animals, construction, castle, space, alphabet), plus ${GAMES} interactive games to build attention and coordination.`,
         linkText: 'Open coloring & worksheets →',
         href: '/en/worksheets',
       },
@@ -291,8 +296,9 @@ export const en: CoreDictionary = {
     eyebrow: 'Games · preschool',
     title: 'Games for little hands',
     intro:
-      'Ten short games for children aged 3 to 6. Each one practises something small: finger precision, hand–eye coordination, attention, counting or logical thinking. They work best on a tablet or phone, but a mouse works too.',
+      'Twelve short games for children aged 3 to 6. Each one practises something small: finger precision, hand–eye coordination, attention, counting or logical thinking. They work best on a tablet or phone, but a mouse works too.',
     age: 'Ages 3–6 · no ads, no tracking',
+    metaNote: 'A free game for children aged 3 to 6, with no ads and no tracking.',
     play: 'Play',
     back: 'All games',
     again: 'Play again',

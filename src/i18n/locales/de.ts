@@ -1,5 +1,10 @@
+import { GAME_IDS, worksheetsFor } from '../../games/ids';
 import type { WorksheetGroup } from '../../games/ids';
 import type { CoreDictionary } from './sr';
+
+// Brojevi na početnoj prate stvarno stanje.
+const SHEETS = worksheetsFor('de').length;
+const GAMES = GAME_IDS.length;
 
 export const de: CoreDictionary = {
   site: {
@@ -107,7 +112,7 @@ export const de: CoreDictionary = {
     heroLead:
       'Jeder Schultag erfordert gute Vorbereitung, Geduld und das Eingehen auf jedes einzelne Kind. „učiteljskidnevnik.online“ bündelt praktische Werkzeuge für Lehrkräfte: von 1.436 fertigen täglichen Unterrichtsentwürfen, differenzierten Erwartungen für drei Leistungsniveaus und druckfertigen A4-Arbeitsblättern bis hin zu werbefreien Lernspielen und Praxistipps.',
     ctaPripreme: 'Unterrichtspläne (1.436)',
-    ctaWorksheets: 'Ausmalbilder & Blätter (55)',
+    ctaWorksheets: `Ausmalbilder & Blätter (${SHEETS})`,
     stats: [
       {
         value: '1.436',
@@ -120,9 +125,9 @@ export const de: CoreDictionary = {
         detail: 'Mit einem Klick Lernziele und Aufgaben für Grund-, Mittel- und fortgeschrittenes Niveau erstellen.',
       },
       {
-        value: '55 + 10',
+        value: `${SHEETS} + ${GAMES}`,
         label: 'A4-Ausmalbilder, Blätter & Spiele',
-        detail: '55 druckbare A4-Ausmalbilder und Vorlagen sowie 10 werbefreie Lernspiele.',
+        detail: `${SHEETS} druckbare A4-Ausmalbilder und Vorlagen sowie ${GAMES} werbefreie Lernspiele.`,
       },
       {
         value: '1 Klick',
@@ -166,7 +171,7 @@ export const de: CoreDictionary = {
       {
         badge: 'Vorschule & Schulanfang',
         title: 'Ausmalbilder, Schreibvorbereitung, Zahlen und Spiele',
-        text: '55 druckbare A4-Ausmalbilder und Vorlagen (Klassenzimmer, 4 Jahreszeiten, Tiere, Bagger und Baustelle, Unterwasserwelt, Weltraum, Buchstaben) und 10 interaktive Lernspiele.',
+        text: `${SHEETS} druckbare A4-Ausmalbilder und Vorlagen (Klassenzimmer, 4 Jahreszeiten, Tiere, Bagger und Baustelle, Unterwasserwelt, Weltraum, Buchstaben) und ${GAMES} interaktive Lernspiele.`,
         linkText: 'Ausmalbilder & Arbeitsblätter öffnen →',
         href: '/de/arbeitsblaetter',
       },
@@ -291,8 +296,9 @@ export const de: CoreDictionary = {
     eyebrow: 'Spiele · Vorschulalter',
     title: 'Spiele für kleine Hände',
     intro:
-      'Zehn kurze Spiele für Kinder von 3 bis 6 Jahren. Jedes übt etwas Kleines: Fingergenauigkeit, Auge-Hand-Koordination, Aufmerksamkeit, Zählen oder logisches Denken. Am besten funktionieren sie auf Tablet oder Handy, aber auch mit der Maus.',
+      'Zwölf kurze Spiele für Kinder von 3 bis 6 Jahren. Jedes übt etwas Kleines: Fingergenauigkeit, Auge-Hand-Koordination, Aufmerksamkeit, Zählen oder logisches Denken. Am besten funktionieren sie auf Tablet oder Handy, aber auch mit der Maus.',
     age: '3–6 Jahre · ohne Werbung und Tracking',
+    metaNote: 'Kostenloses Spiel für Kinder von 3 bis 6 Jahren, ohne Werbung und Tracking.',
     play: 'Spielen',
     back: 'Alle Spiele',
     again: 'Noch einmal',

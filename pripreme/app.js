@@ -649,13 +649,29 @@
     elModalListovi.hidden = elModalListovi.innerHTML === '';
   }
 
-  // Otvaranje modala za izabranu nastavnu jedinicu
-  function otvoriModalPoSlugu(slug, azurirajHash) {
-    if (typeof nastavneJedinice === 'undefined') return;
+  // spisak.js nema tok časa; on stiže iz podaci/<slug>.json kad se priprema prvi put otvori.
+  let redniBrojOtvaranja = 0; // važi samo posljednji klik, ako prethodna priprema još stiže
+  async function otvoriModalPoSlugu(slug, azurirajHash) {
+    if (typeof nastavneJedinice === 'undefined') return false;
     const jedinica = nastavneJedinice.find(function (j) {
       return j.slug === slug;
     });
-    if (!jedinica || !elModalPozadina) return;
+    if (!jedinica || !elModalPozadina) return false;
+
+    const redniBroj = ++redniBrojOtvaranja;
+    if (jedinica.glavniDio === undefined) {
+      try {
+        const odgovor = await fetch('/pripreme/podaci/' + encodeURIComponent(jedinica.slug) + '.json');
+        if (!odgovor.ok) throw new Error(String(odgovor.status));
+        Object.assign(jedinica, await odgovor.json());
+      } catch (e) {
+        if (redniBroj === redniBrojOtvaranja) {
+          prikaziObavjestenje(preslovi('Priprema se nije učitala. Provjerite internet vezu i pokušajte ponovo.'));
+        }
+        return false;
+      }
+      if (redniBroj !== redniBrojOtvaranja) return false;
+    }
 
     trenutnoOtvorenaJedinica = jedinica;
 
@@ -757,11 +773,13 @@
     if (elDugmeZatvoriModal) {
       elDugmeZatvoriModal.focus();
     }
+    return true;
   }
 
   // Zatvaranje modala
   function zatvoriModal(ukloniHash) {
     if (!elModalPozadina) return;
+    redniBrojOtvaranja++;
     elModalPozadina.classList.remove('open');
     elModalPozadina.hidden = true;
     document.body.style.overflow = '';
@@ -820,7 +838,7 @@
       if (slug) {
         otvoriModalPoSlugu(slug, false);
       }
-    } else if (elModalPozadina && !elModalPozadina.hidden) {
+    } else if (elModalPozadina) {
       zatvoriModal(false);
     }
   }
@@ -1370,9 +1388,13 @@
 
   // Odloženo učitavanje `docx` i `FileSaver` biblioteka tek na prvi klik za Word (.docx) izvoz
   let docxUcitavanjePromise = null;
-  function ucitajSkriptu(src) {
+  // `integrity`: browser odbija fajl sa CDN-a ako nije bajt u bajt isti kao provjerena verzija.
+  // Nova verzija biblioteke traži i nov otisak: openssl dgst -sha512 -binary fajl.js | base64
+  function ucitajSkriptu(src, integrity) {
     return new Promise(function (resolve, reject) {
       const s = document.createElement('script');
+      s.integrity = integrity;
+      s.crossOrigin = 'anonymous';
       s.src = src;
       s.async = true;
       s.onload = function () { resolve(); };
@@ -1388,10 +1410,16 @@
     if (!docxUcitavanjePromise) {
       prikaziObavjestenje(preslovi('Pripremam Word (.docx) dokument...'));
       docxUcitavanjePromise = Promise.all([
-        window.docx ? Promise.resolve() : ucitajSkriptu('https://unpkg.com/docx@8.5.0/build/index.umd.js'),
+        window.docx ? Promise.resolve() : ucitajSkriptu(
+              'https://unpkg.com/docx@8.5.0/build/index.umd.js',
+              'sha512-dwjboOP7Y5dWO/JX7hpTiDaEosw8ycP9q5tRiMBs655ntXCjcIiAVFlbdB3Rxh6w0wMt3BjDxHiEHFZFz1ikgg=='
+            ),
         typeof window.saveAs === 'function'
           ? Promise.resolve()
-          : ucitajSkriptu('https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js'),
+          : ucitajSkriptu(
+              'https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js',
+              'sha512-Qlv6VSKh1gDKGoJbnyA5RMXYcvnpIqhO++MhIM2fStMcGT9i2T//tSwYFlcyoRRDcDZ+TYHpH8azBBCyhpSeqw=='
+            ),
       ])
         .then(function () {
           return Boolean(window.docx && typeof window.saveAs === 'function');
@@ -1997,10 +2025,9 @@
           const levelsSlug = dugmeTriNivoaKartica.getAttribute('data-levels-slug');
           if (levelsSlug) {
             triNivoaAktivno = true;
-            otvoriModalPoSlugu(levelsSlug, true);
-            if (trenutnoOtvorenaJedinica) {
-              prikaziSekcijuTriNivoa(trenutnoOtvorenaJedinica, true);
-            }
+            otvoriModalPoSlugu(levelsSlug, true).then(function (otvoreno) {
+              if (otvoreno) prikaziSekcijuTriNivoa(trenutnoOtvorenaJedinica, true);
+            });
           }
           return;
         }

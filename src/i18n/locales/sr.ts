@@ -1,6 +1,11 @@
+import { GAME_IDS, worksheetsFor } from '../../games/ids';
 import { slavicPlural } from '../plural';
 import type { Category } from '../../types/post';
 import type { GameId, GameText, Shape, Skill, Thing, ToyColor, WorksheetGroup } from '../../games/ids';
+
+// Brojevi na početnoj prate stvarno stanje.
+const SHEETS = worksheetsFor('sr').length;
+const GAMES = GAME_IDS.length;
 
 // KORISNIK: tekstovi o tebi i tekst interfejsa na srpskom. Ostali jezici su u susednim fajlovima
 // i moraju imati iste ključeve (tip `CoreDictionary` se izvodi iz ovog fajla).
@@ -111,7 +116,7 @@ export const sr = {
     heroLead:
       'Svaki školski dan traži dobru pripremu, strpljenje i prilagođavanje svakom djetetu u učionici. Zato je „učiteljskidnevnik.online“ osmišljen kao praktična baza alata za učitelje: od 1.436 gotovih dnevnih priprema za čas, diferenciranih očekivanja za tri nivoa postignuća učenika i radnih listova za A4 štampu, do edukativnih igara i savjeta iz prakse koji štede sate administracije.',
     ctaPripreme: 'Biblioteka priprema (1.436)',
-    ctaWorksheets: 'Bojanke i radni listovi (55)',
+    ctaWorksheets: `Bojanke i radni listovi (${SHEETS})`,
     stats: [
       {
         value: '1.436',
@@ -124,9 +129,9 @@ export const sr = {
         detail: 'Jednim klikom kreirajte ishode i zadatke za osnovni, srednji i napredni nivo učenika.',
       },
       {
-        value: '55 + 10',
+        value: `${SHEETS} + ${GAMES}`,
         label: 'A4 bojanke, listovi i igre',
-        detail: '55 ilustrovanih bojanki i radnih listova za A4 štampu, uz 10 edukativnih igara bez reklama.',
+        detail: `${SHEETS} ilustrovanih bojanki i radnih listova za A4 štampu, uz ${GAMES} edukativnih igara bez reklama.`,
       },
       {
         value: '1 klik',
@@ -170,7 +175,7 @@ export const sr = {
       {
         badge: 'Prvi koraci u školi',
         title: 'Bojanke za štampu, slova, ćirilica, latinica i igre',
-        text: 'Za predškolce i učenike nižih razreda pripremili smo 55 tematskih bojanki i radnih listova za A4 štampu (učionica, 4 doba, životinje, bageri i građevina, morski svijet, bajka, kosmos, slova na ćirilici i latinici), uz 10 edukativnih igara.',
+        text: `Za predškolce i učenike nižih razreda pripremili smo ${SHEETS} tematskih bojanki i radnih listova za A4 štampu (učionica, 4 doba, životinje, bageri i građevina, morski svijet, bajka, kosmos, slova na ćirilici i latinici), uz ${GAMES} edukativnih igara.`,
         linkText: 'Otvori bojanke i radne listove →',
         href: '/radni-listovi',
       },
@@ -295,8 +300,10 @@ export const sr = {
     eyebrow: 'Igre · predškolski uzrast',
     title: 'Igre za male ruke',
     intro:
-      'Deset kratkih igara za djecu od 3 do 6 godina. Svaka vježba po nešto: preciznost prsta, koordinaciju oka i ruke, pažnju, brojanje ili logičko zaključivanje. Najbolje rade na tabletu ili telefonu, ali mogu i mišem.',
+      'Dvanaest kratkih igara za djecu od 3 do 6 godina. Svaka vježba po nešto: preciznost prsta, koordinaciju oka i ruke, pažnju, brojanje ili logičko zaključivanje. Najbolje rade na tabletu ili telefonu, ali mogu i mišem.',
     age: 'Uzrast 3–6 godina · bez reklama i praćenja',
+    // Dodatak kratkom tekstu igre u opisu za pretraživače.
+    metaNote: 'Besplatna igra za djecu od 3 do 6 godina, bez reklama i praćenja.',
     play: 'Igraj',
     back: 'Sve igre',
     again: 'Igraj ponovo',

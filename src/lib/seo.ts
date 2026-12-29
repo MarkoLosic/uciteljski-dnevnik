@@ -24,7 +24,7 @@ export const pageMeta = {
   games: (t: CoreDictionary): PageMetaText => ({ title: t.games.title, description: t.games.intro }),
   game: (t: CoreDictionary, id: GameId): PageMetaText => ({
     title: `${t.games.list[id].title} — ${t.games.title}`,
-    description: t.games.list[id].short,
+    description: `${t.games.list[id].short} ${t.games.metaNote}`,
   }),
   world: (t: CoreDictionary): PageMetaText => ({ title: t.world.title, description: t.world.description }),
   lektire: (t: CoreDictionary): PageMetaText => ({ title: t.lektire.title, description: t.lektire.description }),
