@@ -49,6 +49,7 @@ import { WORKSHEET_PACKS } from './src/games/packs';
 import { crtezZaOtisak, tekstIzHtml, ucitajLastmod } from './plugins/lastmod';
 import { napraviStranicePriprema, predmetPutanja, pripremaPutanja, ucitajPripreme, type Priprema, type StranicaPripreme } from './plugins/pripremeStranice';
 import { detaljiPripreme, detaljiPutanja, spisakSkripta } from './plugins/podaciPriprema';
+import { dodajVerzije } from './plugins/verzijePriprema';
 import { pripremeZaListove, vezeSkripta } from './plugins/vezeListova';
 import { hasSheetLessons, sheetLessonsUrl, type SheetLessons } from './src/lib/sheetLessons';
 
@@ -1296,6 +1297,7 @@ function seoFiles(): Plugin {
         for (const id of WORKSHEET_IDS) {
           fs.writeFileSync(path.join(options.dir, sheetLessonsUrl(id)), JSON.stringify(sheetLessons[id]));
         }
+        dodajVerzije(options.dir);
       }
     },
   };
