@@ -697,8 +697,8 @@ export const de: CoreDictionary = {
     footerLink: 'Datenschutz',
     eyebrow: 'Ihre Daten',
     title: 'Datenschutz',
-    description: 'Welche Daten diese Seite nutzt und welche nicht: kein Konto, keine Cookies, keine Werbung. Wie Besuche gezählt werden, was mit einer Nachricht geschieht und was auf Ihrem Gerät bleibt.',
-    intro: 'Sie können diese Seite ohne Konto und ohne Angabe von Daten nutzen. Es gibt keine Cookies und keine Werbung. Gezählt wird nur, wie oft eine Seite geöffnet wird. Hier steht, was genau verarbeitet wird und warum.',
+    description: 'Welche Daten diese Seite nutzt und welche nicht: kein Konto, keine Cookies, kein Tracking. Was mit einer Nachricht geschieht und was auf Ihrem Gerät bleibt.',
+    intro: 'Sie können diese Seite ohne Konto und ohne Angabe von Daten nutzen. Es gibt keine Cookies, keine Werbung und kein Tracking. Hier steht, was trotzdem verarbeitet wird und warum.',
     cta: 'Frage zu Ihren Daten',
     updated: (date: string) => `Letzte Änderung: ${date}`,
     sections: [
@@ -710,16 +710,6 @@ export const de: CoreDictionary = {
           'Ich nutze diese Daten nur, um Ihnen zu antworten oder einen Fehler zu beheben. Ich veröffentliche und verkaufe sie nicht und verschicke keine Werbung.',
           'Die Nachricht wird nicht in einer Datenbank der Seite gespeichert. Der Dienst Resend stellt sie in mein Postfach zu.',
           'Bitte schreiben Sie keine Namen, Noten oder andere Angaben über Kinder in die Nachricht.',
-        ],
-      },
-      {
-        title: 'Zählung der Besuche',
-        text: 'Damit ich sehe, welche Materialien nützlich sind, zählt der Dienst Vercel Web Analytics die Besuche:',
-        items: [
-          'Er verwendet keine Cookies und verfolgt Sie nicht auf anderen Seiten.',
-          'Gezählt wird, welche Seite wann geöffnet wurde, von welcher Seite Sie kamen, aus welchem Land und mit welcher Art von Gerät, Browser und System.',
-          'Ihr Besuch erhält eine vorläufige Kennung, die nach 24 Stunden gelöscht wird. Ich kann also nicht wissen, wer Sie sind oder ob Sie schon einmal hier waren.',
-          'Was Sie in die Suche eingeben, wird nicht gesendet, und die Spiele für Kinder werden gar nicht gezählt.',
         ],
       },
       {

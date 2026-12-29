@@ -51,7 +51,6 @@ import { napraviStranicePriprema, predmetPutanja, pripremaPutanja, ucitajPriprem
 import { detaljiPripreme, detaljiPutanja, spisakSkripta } from './plugins/podaciPriprema';
 import { dodajVerzije } from './plugins/verzijePriprema';
 import { pripremeZaListove, vezeSkripta } from './plugins/vezeListova';
-import { dodajMjerenje, mjerenjeUkljuceno } from './plugins/mjerenje';
 import { hasSheetLessons, sheetLessonsUrl, type SheetLessons } from './src/lib/sheetLessons';
 
 // gray-matter zavisi od Node-ovog Buffer-a, pa frontmatter parsiramo ovde (u Node-u),
@@ -1350,7 +1349,6 @@ function seoFiles(): Plugin {
         }
         dodajVerzije(options.dir);
       }
-      if (mjerenjeUkljuceno()) dodajMjerenje(options.dir);
     },
   };
 }

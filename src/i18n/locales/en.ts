@@ -695,8 +695,8 @@ export const en: CoreDictionary = {
     footerLink: 'Privacy',
     eyebrow: 'Your data',
     title: 'Privacy',
-    description: 'What data this site uses and what it does not: no accounts, no cookies, no ads. How visits are counted, what happens to a contact form message and what stays on your device.',
-    intro: 'You can use this site without an account and without giving any data. There are no cookies or ads. The site only counts how many times each page is opened. This page explains exactly what is processed, and why.',
+    description: 'What data this site uses and what it does not: no accounts, no cookies, no tracking. What happens to a contact form message and what stays on your device.',
+    intro: 'You can use this site without an account and without giving any data. There are no cookies, ads or visitor tracking. This page explains what is processed anyway, and why.',
     cta: 'Ask about your data',
     updated: (date: string) => `Last updated: ${date}`,
     sections: [
@@ -708,16 +708,6 @@ export const en: CoreDictionary = {
           'I use this only to reply to you or to fix a mistake. I do not publish or sell it, and I do not send advertising.',
           'The message is not stored in a database on the site. A service called Resend delivers it to my inbox.',
           'Please do not include names, grades or other details about children in your message.',
-        ],
-      },
-      {
-        title: 'Counting visits',
-        text: 'To see which materials are useful, visits are counted by a service called Vercel Web Analytics:',
-        items: [
-          'It uses no cookies and does not follow you to other sites.',
-          'It counts which page was opened and when, which site you came from, your country, and the type of device, browser and system.',
-          'Your visit gets a temporary code that is deleted after 24 hours, so I cannot tell who you are or whether you have been here before.',
-          'What you type into search is not sent, and visits to the children’s games are not counted at all.',
         ],
       },
       {

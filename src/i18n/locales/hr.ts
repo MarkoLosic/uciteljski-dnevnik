@@ -694,8 +694,8 @@ export const hr: CoreDictionary = {
     footerLink: 'Privatnost',
     eyebrow: 'Vaši podaci',
     title: 'Privatnost',
-    description: 'Koje podatke stranica koristi, a koje ne: bez računa, kolačića i reklama. Kako se broje posjeti, što se događa s porukom iz kontaktnog obrasca i što ostaje samo na vašem uređaju.',
-    intro: 'Stranicu možete koristiti bez računa i bez davanja podataka. Nema kolačića ni reklama. Broji se samo koliko je puta koja stranica otvorena. Ovdje piše što se točno obrađuje, i zašto.',
+    description: 'Koje podatke stranica koristi, a koje ne: bez računa, kolačića i praćenja. Što se događa s porukom iz kontaktnog obrasca i što ostaje samo na vašem uređaju.',
+    intro: 'Stranicu možete koristiti bez računa i bez davanja podataka. Nema kolačića, reklama ni praćenja posjetitelja. Ovdje piše što se ipak obrađuje, i zašto.',
     cta: 'Pitanje o podacima',
     updated: (date: string) => `Posljednja izmjena: ${date}`,
     sections: [
@@ -707,16 +707,6 @@ export const hr: CoreDictionary = {
           'Podatke koristim samo da vam odgovorim ili ispravim pogrešku. Ne objavljujem ih, ne prodajem i ne šaljem reklame.',
           'Poruka se ne sprema u bazu na stranici. U moj sandučić dostavlja je servis Resend.',
           'Molim vas da u poruku ne upisujete imena, ocjene ni druge podatke o djeci.',
-        ],
-      },
-      {
-        title: 'Brojanje posjeta',
-        text: 'Da bih znao koji su materijali korisni, posjete broji servis Vercel Web Analytics:',
-        items: [
-          'Ne koristi kolačiće i ne prati vas na drugim stranicama.',
-          'Broji se koja je stranica otvorena i kada, s koje ste stranice došli, iz koje zemlje i kojom vrstom uređaja, preglednika i sustava.',
-          'Vaš posjet dobiva privremenu oznaku koja se briše nakon 24 sata, pa ne mogu znati tko ste ni jeste li već bili ovdje.',
-          'Ono što upišete u pretragu ne šalje se, a otvaranje igara za djecu uopće se ne broji.',
         ],
       },
       {

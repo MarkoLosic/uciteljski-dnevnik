@@ -1,15 +1,8 @@
 # P3 — prijedlog mjerenja posjeta
 
-Status: **odobreno 29. 12. 2026.** Kod je spreman u grani `plan/faza-0-1` i počinje da radi tek kad se grana objavi.
+Status: **Vercel Web Analytics odbačen 29. 12. 2026.** Vlasnik želi Google Analytics; kod za Vercel je uklonjen.
 
-Redoslijed za vlasnika:
-
-1. Na Vercelu otvoriti projekat → **Analytics** → **Enable** (Web Analytics).
-2. Objaviti granu. Skripta se dodaje samo u produkcijskom buildu.
-3. Sutradan provjeriti da u Analytics ima posjeta, a da stranica igara među njima nema.
-4. U Search Console prijaviti sitemap (dio 1) i zapisati brojke za prvih 28 dana, kao početno stanje.
-
-Urađeno u kodu: stranica „Privatnost“ na pet jezika, skripta (`plugins/mjerenje.ts`), iz adrese se ne šalje pojam iz pretrage, a igre za djecu se ne broje.
+Google Analytics još nije u kodu ni na sajtu (provjereno 29. 12. 2026). Prije uključivanja treba: oznaka mjerenja (G-…), traka za pristanak, dopunjena stranica „Privatnost“ na pet jezika i odluka da li se izuzimaju stranice igara za djecu.
 
 ## 1. Google Search Console (preporučeno, besplatno)
 
@@ -22,7 +15,7 @@ Na sajtu već postoje dvije potvrde za Google (oznaka u `index.html`), pa je mog
 3. Kliknuti Verify. Zapis mora trajno ostati u DNS-u.
 4. U dijelu Sitemaps prijaviti `https://www.xn--uiteljskidnevnik-s7b.online/sitemap.xml`.
 
-## 2. Broj posjeta: Vercel Web Analytics (preporučeno)
+## 2. Broj posjeta: Vercel Web Analytics (odbačeno)
 
 | Pitanje | Odgovor |
 |---|---|

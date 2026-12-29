@@ -90,7 +90,6 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
 ├── vite.config.ts             # pluginovi markdown-posts (vidi 6) i seo-files (sitemap.xml, robots.txt, RSS, HTML po ruti — vidi 12)
 ├── lastmod.json               # otisak sadržaja + datum po stranici, za <lastmod> (pravi ga build, komituje se — vidi 12)
 ├── plugins/
-│   ├── mjerenje.ts            # brojanje posjeta bez kolačića (Vercel Web Analytics), samo u objavljenoj verziji (vidi 10.13)
 │   ├── lastmod.ts             # računanje otiska i evidencija datuma
 │   ├── pripremeStranice.ts    # statične stranice priprema: /pripreme/<slug>, po razredu i predmetu (vidi 10.8)
 │   ├── podaciPriprema.ts      # spisak.js i podaci/<slug>.json za biblioteku priprema (vidi 10.8)
@@ -845,7 +844,6 @@ Redosled sekcija (lično predstavljanje pa blog):
 ### 10.13. `Privacy.tsx` — privatnost
 
 - Tekst je u `t.privacy` (svih pet rječnika, `sections`), slug u `localeInfo[locale].privacySlug`, datum u `siteConfig.privacyUpdated`; statični HTML pravi `prerender` (`kind: 'privacy'`).
-- Mjerenje posjeta: `plugins/mjerenje.ts` ubacuje skriptu samo kad je `VERCEL_ENV=production`; iz adrese se uklanja sve iza `?` i `#`, a stranice igara se ne broje.
 - **Tekst mora odgovarati onome što sajt stvarno radi.** Novi servis, kolačić, `localStorage` ključ ili mjerenje posjeta → prvo promijeni ovu stranicu na svih pet jezika i datum.
 
 ### 10.6. `NotFound.tsx`
@@ -912,7 +910,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 5. **Posle većih izmena, pokreni `npm run build`** (uključuje `tsc -b && vite build`) da proveriš da nema grešaka, a posle izmena listova ili priprema i `npm run provjeri:rjesenja` / `provjeri:zadatke`. Isto to pokreće GitHub na svaki push na `main` i svaki pull request (`.github/workflows/provjere.yml`). Ako build padne, popravi pre nego što nastaviš.
 6. **Kada menjaš strukturu fajlova, ažuriraj ovaj CLAUDE.md** (sekcija 3 i relevantne sekcije).
 7. **Ne instaliraj nove biblioteke bez eksplicitnog odobrenja korisnika.** Ako predlažeš novu zavisnost, objasni zašto.
-8. **Ne postavljaj analitiku, kolačiće, niti bilo kakvo praćenje** bez eksplicitnog zahteva. Odobreno je samo brojanje posjeta bez kolačića (`plugins/mjerenje.ts`), i to bez stranica igara i bez teksta pretrage.
+8. **Ne postavljaj analitiku, kolačiće, niti bilo kakvo praćenje** bez eksplicitnog zahteva.
 9. **Sav tekst interfejsa ide kroz rečnike** (`src/i18n/locales/*.ts`, sekcija 7.1) — srpski (latinica) je izvor, uz prevode na engleski, hrvatski, bosanski i njemački.
 10. **Commit poruke i komentari u kodu** mogu biti na srpskom ili engleskom — konzistentno unutar fajla.
 11. **Koristi `siteConfig`** za ime sajta, opis, autora — ne hardkoduj stringove.
