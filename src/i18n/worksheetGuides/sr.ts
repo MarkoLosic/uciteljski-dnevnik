@@ -1,3 +1,4 @@
+import { languageLessonGuides } from '../languageLessonTexts';
 import type { WorksheetId } from '../../games/ids';
 
 // Proširen tekst za najvažnije radne listove: šta dijete uči, kako list iskoristiti na času,
@@ -2551,4 +2552,5 @@ export const worksheetGuidesSr: WorksheetGuides = {
     links: 'Priroda i društvo, 4–5. razred: životne zajednice i lanci ishrane.',
     related: ['worldLivingNature', 'coloringForestAnimals', 'testNatureSociety'],
   },
+  ...languageLessonGuides,
 };

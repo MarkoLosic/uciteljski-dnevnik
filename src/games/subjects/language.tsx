@@ -1,14 +1,8 @@
 // Srpski jezik, 1–4. razred: deset listova, svaki ima stranu latinicom i istu stranu ćirilicom.
 // Tekst je pisan latinicom (ijekavica) i preslovljava se funkcijom `toCyrillic`.
-import type { ReactNode } from 'react';
 import { Apple, Car, Cat, Dog, Fish, Pencil, Rabbit, Sun, Turtle, Umbrella, type LucideIcon } from 'lucide-react';
 import { Cell, Divider, INK, Page, Pic, Rule, Rules, Task, TRACE_GRAY, Txt } from '../sheetParts';
-import { toCyrillic } from '../writingHandbook';
-
-type Tr = (s: string) => string;
-interface TrProps {
-  tr: Tr;
-}
+import { inBothScripts, languageLessonSheets, type TrProps } from './languageLessons';
 
 // ---------- slogovi ----------
 
@@ -447,11 +441,6 @@ function Crossword({ tr }: TrProps) {
   );
 }
 
-const inBothScripts = (Sheet: (props: TrProps) => ReactNode) => (): ReactNode[] => [
-  <Sheet key="lat" tr={(s) => s} />,
-  <Sheet key="cyr" tr={toCyrillic} />,
-];
-
 export const languageSheets = {
   langSyllables: inBothScripts(SyllableSheet),
   langWordTypes: inBothScripts(WordTypes),
@@ -463,4 +452,5 @@ export const languageSheets = {
   langReading: inBothScripts(Reading),
   langStoryPlan: inBothScripts(StoryPlan),
   langCrossword: inBothScripts(Crossword),
-} satisfies Record<string, () => ReactNode[]>;
+  ...languageLessonSheets,
+};

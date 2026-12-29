@@ -120,6 +120,27 @@ const PRAVILA: Record<string, Pravilo[]> = {
     [[5], /padeži imenica|deklinacija|sedam padeža/, ['langCases']],
     [[4], /^glagoli/, ['langVerbTenses']],
     [[5], /^glagolski oblici/, ['langVerbTenses']],
+    // Pisana slova: ono pismo koje se na tom času uči.
+    [[2, 3], /pisan(og|a) slov.*latinic|pisanim slovima latinice/, ['langWrittenLatin']],
+    [[2, 3], /pisan(og|a) slov.*ćirilic|pisanim slovima ćirilice/, ['langWrittenCyrillic']],
+    // Obrada teksta: listovi vode kroz bilo koje djelo te vrste, a vrsta se čita iz naziva časa.
+    [[1], /interpretacija (basne|narodne|priče)|obrada (basne|narodne|priče|lektire)|^lektira/, ['langPictureStory']],
+    [[2, 3], /basne/, ['langFable']],
+    [[2, 3, 4], /bajka|braća grim/, ['langFairyTale']],
+    [[2, 3, 4, 5], /pjesm|poezij|poema|sevdalink|lirika/, ['langPoem']],
+    [[3, 4, 5], /^lektira|pripovijetk|sistematizacija književnosti/, ['langBookReport']],
+    // Nazivi u kojima piše samo pisac i djelo.
+    [[2, 3, 4, 5], /dohvati mi, tata|ciganin hvali|domovina se brani|voćka poslije|pokošena livada|vrbaska uspavanka|zimsko jutro|modra rijeka|đački rastanak|ostajte ovdje|opomena|plava zvezda/, ['langPoem']],
+    [[4, 5], /pohod na mjesec|bašta sljezove|magareće godine|velmar-janković|selimović|kroz mećavu/, ['langBookReport']],
+    [[2], /^lektira/, ['langPictureStory']],
+    [[2, 3, 4, 5], /dramski tekst/, ['langDrama']],
+    [[2, 3, 4, 5], /opisivanje|portret/, ['langDescription']],
+    [[2, 3, 4, 5], /medijska kultura/, ['langMedia']],
+    [[2], /samoglasnici/, ['langVowels']],
+    [[2, 3, 4], /riječc[ea] ne /, ['langNegation']],
+    [[3, 4], /dvotačka|upravn(i|og) govor/, ['langDirectSpeech']],
+    [[3], /umanjenice/, ['langDiminutives']],
+    [[4, 5], /komparacij|komparativa/, ['langComparison']],
   ],
   'Moja okolina / Priroda i društvo': [
     [[1], /đak prvak/, ['coloringClassroom']],

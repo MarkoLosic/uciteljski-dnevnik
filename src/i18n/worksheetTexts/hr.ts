@@ -1,3 +1,4 @@
+import { mathGeneratorHr } from '../mathGenerator/hr';
 import { subjectSheetsHr } from '../subjectSheetsHr';
 import { subjectTextHr } from '../subjectText/hr';
 import { worksheetAboutHr } from '../worksheetAbout/hr';
@@ -14,6 +15,8 @@ export const worksheetTextsHr: WorksheetTexts = {
   guides: worksheetGuidesHr,
   // Prevod teksta u crtežima listova po predmetima; null = tekst ostaje na srpskom.
   subjectText: subjectTextHr,
+  // Generator listića iz matematike.
+  generator: mathGeneratorHr,
   labels: {
     dayParts: {
       morning: 'Jutro',

@@ -149,7 +149,7 @@ function readWorldSummaries(): Partial<Record<Locale, string>> {
   return summaries;
 }
 
-type PageKind = 'home' | 'blog' | 'about' | 'lektire' | 'copyright' | 'contact' | 'games' | 'worksheets' | 'world';
+type PageKind = 'home' | 'blog' | 'about' | 'lektire' | 'copyright' | 'contact' | 'games' | 'worksheets' | 'mathGenerator' | 'world';
 
 interface Page {
   path: string;
@@ -169,6 +169,7 @@ type PageGroup = Partial<Record<Locale, Page>>;
 const base = (locale: Locale) => (locale === DEFAULT_LOCALE ? '' : `/${locale}`);
 const gamesPath = (locale: Locale) => `${base(locale)}/${localeInfo[locale].gamesSlug}`;
 const worksheetsPath = (locale: Locale) => `${base(locale)}/${localeInfo[locale].worksheetSlug}`;
+const mathGeneratorPath = (locale: Locale) => `${worksheetsPath(locale)}/${localeInfo[locale].mathGeneratorSlug}`;
 const worldPath = (locale: Locale) => `${base(locale)}/${localeInfo[locale].worldSlug}`;
 
 const worksheetCategoryPath = (locale: Locale, category: WorksheetCategory) =>
@@ -208,6 +209,7 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
       meta: pageMeta.worksheets(t(l)),
       kind: 'worksheets',
     })),
+    everywhere((l) => ({ path: mathGeneratorPath(l), meta: pageMeta.mathGenerator(t(l)), kind: 'mathGenerator' })),
     ...WORKSHEET_CATEGORY_IDS.map((category) =>
       everywhere((l) => ({
         path: worksheetCategoryPath(l, category),
@@ -575,7 +577,14 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
         .join('');
       return `<h2>${escapeXml(ws.groups[group])}</h2><ul>${list}</ul>`;
     }).join('');
-    return `<div class="${wrap}"><header class="mb-9 border-b border-line pb-8"><h1 class="${h1}">${escapeXml(ws.sectionTitle)}</h1><p class="${lead}">${escapeXml(ws.sectionText)}</p><p><a href="${gamesPath(locale)}">${escapeXml(t.nav.games)}</a> · <a href="/pripreme">${escapeXml(t.nav.pripreme)}</a></p></header><nav aria-label="${escapeXml(ws.categoriesTitle)}"><h2>${escapeXml(ws.categoriesTitle)}</h2><ul>${categoryLinks(locale, categoriesFor(locale))}</ul></nav><article class="prose">${sections}</article></div>`;
+    return `<div class="${wrap}"><header class="mb-9 border-b border-line pb-8"><h1 class="${h1}">${escapeXml(ws.sectionTitle)}</h1><p class="${lead}">${escapeXml(ws.sectionText)}</p><p><a href="${gamesPath(locale)}">${escapeXml(t.nav.games)}</a> · <a href="/pripreme">${escapeXml(t.nav.pripreme)}</a> · <a href="${mathGeneratorPath(locale)}">${escapeXml(ws.generator.title)}</a></p></header><nav aria-label="${escapeXml(ws.categoriesTitle)}"><h2>${escapeXml(ws.categoriesTitle)}</h2><ul>${categoryLinks(locale, categoriesFor(locale))}</ul></nav><article class="prose">${sections}</article></div>`;
+  }
+
+  if (page.kind === 'mathGenerator') {
+    const ws = t.games.worksheet;
+    const g = ws.generator;
+    const list = (items: string[]) => `<ul>${items.map((s) => `<li>${escapeXml(s)}</li>`).join('')}</ul>`;
+    return `<div class="${wrap}"><p><a href="${worksheetsPath(locale)}">← ${escapeXml(ws.backToWorksheets)}</a></p><header class="mb-9 border-b border-line pb-8"><p class="${meta}">${escapeXml(g.eyebrow)}</p><h1 class="${h1}">${escapeXml(g.title)}</h1><p class="${lead}">${escapeXml(g.intro)}</p></header><article class="prose"><h2>${escapeXml(g.op)}</h2>${list(Object.values(g.ops))}<h2>${escapeXml(g.howTitle)}</h2>${list(g.how)}</article></div>`;
   }
 
   if (page.worksheetCategory) {
@@ -732,6 +741,8 @@ function breadcrumbLd(locale: Locale, page: Page): unknown | null {
     crumbs.push([t.nav.world, worldPath(locale)], [page.country.name, page.path]);
   } else if (page.worksheetCategory) {
     crumbs.push([t.nav.worksheets, worksheetsPath(locale)], [categoryText(t.games.worksheet.categories, page.worksheetCategory).title, page.path]);
+  } else if (page.kind === 'mathGenerator') {
+    crumbs.push([t.nav.worksheets, worksheetsPath(locale)], [t.games.worksheet.generator.title, page.path]);
   } else if (page.worksheetId) {
     crumbs.push([t.nav.worksheets, worksheetsPath(locale)], [t.games.worksheet.sheets[page.worksheetId].title, page.path]);
   } else if (page.gameId) {
@@ -937,6 +948,24 @@ function structuredData(locale: Locale, page: Page, url: string, ctx: RenderCont
     return items;
   }
 
+  if (page.kind === 'mathGenerator') {
+    items.push({
+      '@context': 'https://schema.org',
+      '@type': ['WebApplication', 'LearningResource'],
+      name: page.meta.title ?? siteConfig.name,
+      description: page.meta.description,
+      url,
+      inLanguage,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'Web',
+      learningResourceType: t.games.worksheet.eyebrow,
+      isAccessibleForFree: true,
+      license: licenseUrl,
+      author: person(locale),
+    });
+    return items;
+  }
+
   if (page.kind === 'worksheets' || page.kind === 'blog' || page.kind === 'games') {
     items.push({
       '@context': 'https://schema.org',
@@ -1070,6 +1099,7 @@ function buildLlmsFiles(posts: SourcePost[], countries: SourceCountry[], jedinic
     `## A4 radni listovi, bojanke, vježbanke i diferencirani testovi (${WORKSHEET_IDS.length} izdanja)`,
     '',
     `- [Svi A4 radni listovi i bojanke za štampu](${siteConfig.url}/radni-listovi): Besplatni materijali za predškolce i učenike od 1. do 5. razreda.`,
+    `- [${t.games.worksheet.generator.title}](${siteConfig.url}${mathGeneratorPath('sr')}): ${t.games.worksheet.generator.description}`,
     ...categoriesFor('sr').map((c) => {
       const cat = categoryText(dictionaries.sr.games.worksheet.categories, c);
       return `- [${cat.title}](${siteConfig.url}${worksheetCategoryPath('sr', c)}): ${cat.description}`;

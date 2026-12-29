@@ -1,6 +1,6 @@
 import { Printer } from 'lucide-react';
 import { siteConfig } from '../config/site';
-import { groupTitle, type AnswerGroup } from '../games/answers';
+import { groupTitle, type AnswerGroup } from '../games/answers/types';
 import { useWorksheetLocale } from '../i18n/useWorksheetLocale';
 
 function AnswerList({ groups, heading: Heading }: { groups: AnswerGroup[]; heading: 'h2' | 'h3' }) {

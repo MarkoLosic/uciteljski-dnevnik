@@ -1,3 +1,4 @@
+import { languageLessonGuidesHr } from '../languageLessonTextsHr';
 import type { WorksheetGuides } from './sr';
 
 // Proširen tekst za najvažnije radne listove (vidi sr.ts).
@@ -2543,4 +2544,5 @@ export const worksheetGuidesHr: WorksheetGuides = {
       'Priroda i društvo, 4–5. razred: životne zajednice i hranidbeni lanci.',
     related: ['worldLivingNature', 'coloringForestAnimals', 'testNatureSociety'],
   },
+  ...languageLessonGuidesHr,
 };

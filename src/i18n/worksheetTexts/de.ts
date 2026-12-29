@@ -1,3 +1,4 @@
+import { mathGeneratorDe } from '../mathGenerator/de';
 import { worksheetGuidesDe } from '../worksheetGuides/de';
 import { subjectSheets } from '../subjectSheets';
 import { worksheetAboutDe } from '../worksheetAbout/de';
@@ -13,6 +14,8 @@ export const worksheetTextsDe: WorksheetTexts = {
   guides: worksheetGuidesDe,
   // Prevod teksta u crtežima listova po predmetima; null = tekst ostaje na srpskom.
   subjectText: null,
+  // Generator listića iz matematike.
+  generator: mathGeneratorDe,
   labels: {
     dayParts: {
       morning: 'Morgen',

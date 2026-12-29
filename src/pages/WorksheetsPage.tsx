@@ -10,6 +10,7 @@ import { useUrlFilters } from '../lib/useUrlFilters';
 import { usePageMeta } from '../lib/usePageMeta';
 import { pageMeta } from '../lib/seo';
 import SearchInput from '../components/SearchInput';
+import GeneratorPromo from '../components/GeneratorPromo';
 import EmptyState from '../components/EmptyState';
 import WorksheetCard from '../components/WorksheetCard';
 import { GROUP_ICONS } from '../components/worksheetGroupIcons';
@@ -89,6 +90,8 @@ export default function WorksheetsPage() {
           ))}
         </ul>
       </nav>
+
+      <GeneratorPromo className="mt-8 sm:mt-10" />
 
       <search className="mt-8 block sm:mt-10">
         <SearchInput value={query} onChange={setQuery} label={filter.search} placeholder={filter.placeholder} />

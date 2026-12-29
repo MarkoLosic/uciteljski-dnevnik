@@ -26,6 +26,7 @@ const GamePlay = lazy(() => import('./pages/GamePlay'));
 const WorksheetsPage = lazy(() => withTexts(import('./pages/WorksheetsPage')));
 const Worksheet = lazy(() => withTexts(import('./pages/Worksheet')));
 const WorksheetCategoryPage = lazy(() => withTexts(import('./pages/WorksheetCategoryPage')));
+const MathGenerator = lazy(() => withTexts(import('./pages/MathGenerator')));
 const World = lazy(() => import('./pages/World'));
 const Country = lazy(() => import('./pages/Country'));
 const Lektire = lazy(() => import('./pages/Lektire'));
@@ -52,6 +53,7 @@ export default function App() {
           <Route path="blog/:slug" element={<BlogPost />} />
           <Route path={localeInfo[locale].aboutSlug} element={<About />} />
           <Route path={localeInfo[locale].worksheetSlug} element={<WorksheetsPage />} />
+          <Route path={`${localeInfo[locale].worksheetSlug}/${localeInfo[locale].mathGeneratorSlug}`} element={<MathGenerator />} />
           {/* Statične rute tema imaju prednost nad :sheetId (slugovi sa crticom, id-jevi listova camelCase). */}
           {categoriesFor(locale).map((category) => (
             <Route

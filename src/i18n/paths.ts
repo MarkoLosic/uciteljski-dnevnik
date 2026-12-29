@@ -19,6 +19,7 @@ export function pathsFor(locale: Locale) {
     games: `${base}/${localeInfo[locale].gamesSlug}`,
     game: (id: string) => `${base}/${localeInfo[locale].gamesSlug}/${id}`,
     worksheets: `${base}/${localeInfo[locale].worksheetSlug}`,
+    mathGenerator: `${base}/${localeInfo[locale].worksheetSlug}/${localeInfo[locale].mathGeneratorSlug}`,
     worksheet: (id: string) => `${base}/${localeInfo[locale].worksheetSlug}/${id}`,
     worksheetCategory: (category: WorksheetCategory) =>
       `${base}/${localeInfo[locale].worksheetSlug}/${WORKSHEET_CATEGORY_SLUGS[locale][category]}`,
@@ -47,6 +48,7 @@ export function switchLocalePath(pathname: string, from: Locale, to: Locale): st
 
   const worksheetSlug = localeInfo[from].worksheetSlug;
   if (rest === `/${worksheetSlug}` || rest === '/bojanke') return target.worksheets;
+  if (rest === `/${worksheetSlug}/${localeInfo[from].mathGeneratorSlug}`) return target.mathGenerator;
   const directSheetMatch = new RegExp(`^/(?:${worksheetSlug}|bojanke)/([^/]+)$`).exec(rest);
   const category = directSheetMatch ? categoryFromSlug(from, directSheetMatch[1]) : null;
   if (category) return categoriesFor(to).includes(category) ? target.worksheetCategory(category) : target.worksheets;
@@ -98,6 +100,7 @@ export function alternatePathForLocale(pathname: string, from: Locale, to: Local
 
   const worksheetSlug = localeInfo[from].worksheetSlug;
   if (rest === `/${worksheetSlug}` || rest === '/bojanke') return target.worksheets;
+  if (rest === `/${worksheetSlug}/${localeInfo[from].mathGeneratorSlug}`) return target.mathGenerator;
   const directSheetMatch = new RegExp(`^/(?:${worksheetSlug}|bojanke)/([^/]+)$`).exec(rest);
   const category = directSheetMatch ? categoryFromSlug(from, directSheetMatch[1]) : null;
   if (category) return categoriesFor(to).includes(category) ? target.worksheetCategory(category) : null;

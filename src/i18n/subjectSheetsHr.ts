@@ -1,3 +1,4 @@
+import { languageLessonTitlesHr } from './languageLessonTextsHr';
 // Naslov i uputa listova po predmetima na hrvatskom (srpski i bosanski: subjectSheets.ts).
 export const subjectSheetsHr = {
   mathTensOnes: {
@@ -252,4 +253,5 @@ export const subjectSheetsHr = {
     title: 'Hranidbeni lanac',
     text: 'Složi hranidbene lance, razvrstaj živa bića i pronađi njihov dom.',
   },
+  ...languageLessonTitlesHr,
 };

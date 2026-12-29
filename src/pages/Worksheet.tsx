@@ -4,9 +4,9 @@ import Icon from '../components/Icon';
 import NotFound from './NotFound';
 import { siteConfig } from '../config/site';
 import { useWorksheetLocale } from '../i18n/useWorksheetLocale';
-import { useEffect, useState, type ReactNode } from 'react';
-import { flushSync } from 'react-dom';
-import QrCode from '../components/QrCode';
+import type { ReactNode } from 'react';
+import GeneratorPromo from '../components/GeneratorPromo';
+import SheetPaper from '../components/SheetPaper';
 import SheetAnswers, { AnswersPage } from '../components/SheetAnswers';
 import SheetLessons from '../components/SheetLessons';
 import { isWorksheetId, worksheetsFor, type WorksheetId } from '../games/ids';
@@ -14,9 +14,22 @@ import { worksheets } from '../games/worksheets';
 import { answersFor } from '../games/answers';
 import { WORKSHEET_PACKS } from '../games/packs';
 import { worksheetOgImage } from '../games/thumbnails';
+import { usePrintAnswers } from '../lib/usePrintAnswers';
 import { usePageMeta } from '../lib/usePageMeta';
 import { pageMeta } from '../lib/seo';
 import { categoriesOf, categoryText } from '../games/categories';
+
+// Listovi sa stalnim zadacima za koje generator pravi nove, sa istim računom i rasponom brojeva.
+const GENERATOR_LINKS: Partial<Record<WorksheetId, string>> = {
+  mathAdd10: 'razred=1&racun=add&do=10',
+  mathSub10: 'razred=1&racun=sub&do=10',
+  mathMissing: 'razred=1&racun=addSub&do=20&trazi=missing',
+  mathAddSub20: 'razred=1&racun=addSub&do=20',
+  mathAddSub100: 'razred=2&racun=addSub&do=100',
+  mathMultiply: 'razred=2&racun=mul&do=100',
+  mathDivide: 'razred=2&racun=div&do=100',
+  mathLongMultiply: 'razred=4&racun=mulDiv&do=10000&zadataka=few',
+};
 
 export default function Worksheet() {
   const { sheetId } = useParams();
@@ -51,19 +64,8 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
       ]
     : own;
   const answers = answersFor(id, ws);
-  // Štampa se ili list ili rješenja, nikad zajedno: list ide djetetu.
-  const [printingAnswers, setPrintingAnswers] = useState(false);
-  useEffect(() => {
-    const reset = () => setPrintingAnswers(false);
-    window.addEventListener('afterprint', reset);
-    return () => window.removeEventListener('afterprint', reset);
-  }, []);
-  const printAnswers = () => {
-    flushSync(() => setPrintingAnswers(true));
-    window.print();
-  };
+  const { printingAnswers, printAnswers } = usePrintAnswers();
   usePageMeta({ ...pageMeta.worksheet(t, id), image: worksheetOgImage(id) });
-  const year = new Date().getFullYear();
   // Odštampan list putuje kući; QR vodi roditelja nazad na ovaj list i ostale.
   const qrUrl = `${siteConfig.url}${paths.worksheet(id)}`;
 
@@ -100,45 +102,22 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
 
       <div className={printingAnswers ? 'print:hidden' : undefined}>
       {pages.map((page, i) => (
-          <article key={i} className="sheet">
-            <header>
-              <div className="flex items-start gap-[5mm]">
-                <div className="min-w-0 flex-1">
-                  <p className="sheet-eyebrow flex justify-between gap-4">
-                    <span>
-                      {siteConfig.name} · {page.eyebrow}
-                    </span>
-                    {pages.length > 1 && <span>{ws.page(i + 1, pages.length)}</span>}
-                  </p>
-                  {i === 0 ? (
-                    <h1 className="mt-1 font-head text-[26px] leading-tight font-bold">{page.title}</h1>
-                  ) : (
-                    <h2 className="mt-1 font-head text-[22px] leading-tight font-bold">{page.title}</h2>
-                  )}
-                  <div className="mt-4 grid grid-cols-[2fr_1fr] gap-6 text-[14px]">
-                    <span className="sheet-line">{ws.name}:</span>
-                    <span className="sheet-line">{ws.date}:</span>
-                  </div>
-                </div>
-                <div className="sheet-qr">
-                  <QrCode value={qrUrl} className="block h-[19mm] w-[19mm]" />
-                  <span>{ws.qr}</span>
-                </div>
-              </div>
-              <p className="mt-4 text-[15px] leading-snug">{page.text}</p>
-            </header>
-            <div className="mt-4 grid gap-[4mm]">{page.content}</div>
-            <footer className="sheet-footer">
-              <span>
-                © {year} {siteConfig.author.name} · www.{siteConfig.name}
-              </span>
-              <span>{ws.copyright}</span>
-            </footer>
-          </article>
+        <SheetPaper
+          key={i}
+          eyebrow={page.eyebrow}
+          title={page.title}
+          text={page.text}
+          corner={pages.length > 1 ? ws.page(i + 1, pages.length) : undefined}
+          main={i === 0}
+          qrUrl={qrUrl}
+        >
+          {page.content}
+        </SheetPaper>
       ))}
       </div>
       {printingAnswers && <AnswersPage title={title} groups={answers} />}
       {answers.length > 0 && <SheetAnswers groups={answers} onPrint={printAnswers} />}
+      {GENERATOR_LINKS[id] && <GeneratorPromo search={GENERATOR_LINKS[id]} className="mt-8" />}
 
       {/* Za učitelje i roditelje: ispod listova, da h1 (naslov na listu) ostane prvi naslov stranice. */}
       {(guide || categories.length > 0) && (

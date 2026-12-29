@@ -20,6 +20,8 @@ const { outputFiles } = await build({
       import { answersFor, groupTitle } from './src/games/answers';
       import { worksheetsFor } from './src/games/ids';
       import { WORKSHEET_PACKS } from './src/games/packs';
+      import * as generator from './src/games/mathGenerator';
+      export { generator };
       export { LOCALES } from './src/i18n/config';
       export { subjectTextHr, worksheets, worksheetsFor, answersFor, groupTitle, dictionaries, WORD_PROBLEM_ANSWERS, solveColumn, COLUMN_PUZZLES, HOUSE_MAP, RESULT_COLORS, WORKSHEET_PACKS };
       export const render = (id, locale) => {
@@ -193,6 +195,40 @@ for (const locale of m.LOCALES) {
   for (const key of Object.keys(common)) if (!everything.includes(key)) problems.push(`subjectTextHr.common: teksta „${key}“ nema ni na jednom listu`);
 }
 
+// Generator listića: svaki dozvoljen izbor, sa više brojeva listića — tačan račun, raspon, prelaz i ponavljanje zadataka.
+let generated = 0;
+{
+  const g = m.generator;
+  const count = (list) => new Set(list).size;
+  for (const grade of g.GRADES) for (const op of g.operationsFor(grade)) for (const max of g.rangesFor(grade, op)) {
+    for (const carry of g.hasCarry({ op, max }) ? g.CARRIES : ['any']) for (const unknown of g.UNKNOWNS) for (const density of g.DENSITIES) {
+      const settings = { grade, op, max, carry, unknown, density, versions: '1' };
+      const where = `generator ${grade}. razred, ${op}, do ${max}, ${carry}, ${unknown}, ${density}`;
+      const query = new URLSearchParams(Object.entries(settings).map(([k, v]) => [g.PARAMS[k], String(v)]));
+      if (JSON.stringify(g.settingsFrom(query)) !== JSON.stringify(settings)) problems.push(`${where}: adresa ne vraća isti izbor`);
+      for (const seed of [0, 1, 777, 48213, 99999, g.versionSeed(5, 3)]) {
+        const list = g.makeProblems(settings, seed);
+        generated += list.length;
+        if (list.length !== g.problemCount(settings)) problems.push(`${where}: ${list.length} zadataka`);
+        if (JSON.stringify(list) !== JSON.stringify(g.makeProblems(settings, seed))) problems.push(`${where}: isti broj listića ne daje iste zadatke`);
+        for (const p of list) {
+          const { a, b, sign, result } = p;
+          const value = sign === '+' ? a + b : sign === '−' ? a - b : sign === '·' ? a * b : a / b;
+          const ok = value === result && [a, b, result].every((n) => Number.isInteger(n) && n > 0 && n <= max);
+          const pair = sign === '+' ? [a, b] : sign === '−' ? [b, result] : null;
+          const carryOk = carry === 'any' || !pair || g.carries(...pair) === (carry === 'with');
+          if (!ok || !carryOk || (unknown === 'result') !== (p.hide === 2)) problems.push(`${where}: neispravan zadatak ${a} ${sign} ${b} = ${result}`);
+        }
+        const signs = count(list.map((p) => p.sign));
+        if (signs !== (op === 'addSub' || op === 'mulDiv' ? 2 : 1)) problems.push(`${where}: pogrešne računske radnje`);
+        const repeated = list.length - count(list.map((p) => `${p.a}${p.sign}${p.b}`));
+        if (repeated > 0 && max > 25) problems.push(`${where}: ${repeated} ponovljenih zadataka`);
+        if (repeated > list.length / 2) problems.push(`${where}: previše ponavljanja (${repeated})`);
+      }
+    }
+  }
+}
+
 // Broj listova u opisu kataloga i na početnoj.
 for (const locale of m.LOCALES) {
   const t = m.dictionaries[locale];
@@ -203,6 +239,7 @@ for (const locale of m.LOCALES) {
 }
 
 console.log(`Listova sa rješenjima: ${withAnswers.size}; provjerenih računa (svi jezici): ${equations}.`);
+console.log(`Generator listića: ${generated} provjerenih zadataka.`);
 console.log(`Bez rješenja (${without.length}): ${without.filter((id) => !id.startsWith('coloring')).join(', ')} i bojanke.`);
 if (problems.length > 0) {
   console.error(`\nProblema: ${problems.length}`);

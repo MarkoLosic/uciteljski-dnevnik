@@ -4,15 +4,14 @@ import type { WorksheetId } from '../ids';
 import { WORKSHEET_PACKS } from '../packs';
 import { basicAnswers } from './basic';
 import { grades45Answers } from './grades45';
+import { languageLessonAnswers } from './languageLessons';
 import { subjectAnswers } from './subjects';
 import { testAnswers } from './tests';
-import type { AnswerGroup, AnswerSheet, SheetTexts } from './types';
+import { groupTitle, type AnswerGroup, type AnswerSheet, type SheetTexts } from './types';
 
-export type { AnswerGroup, SheetTexts };
+export { groupTitle, type AnswerGroup, type SheetTexts };
 
-const ANSWERS: Partial<Record<WorksheetId, AnswerSheet>> = { ...basicAnswers, ...testAnswers, ...subjectAnswers, ...grades45Answers };
-
-export const groupTitle = (ws: SheetTexts, { task, title }: AnswerGroup): string | null => title ?? (task ? ws.answers.task(task) : null);
+const ANSWERS: Partial<Record<WorksheetId, AnswerSheet>> = { ...basicAnswers, ...testAnswers, ...subjectAnswers, ...grades45Answers, ...languageLessonAnswers };
 
 function translated(groups: AnswerGroup[], translation: SheetTranslation | null): AnswerGroup[] {
   if (!translation) return groups;

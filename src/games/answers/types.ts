@@ -10,3 +10,5 @@ export interface AnswerGroup {
 }
 
 export type AnswerSheet = (ws: SheetTexts) => AnswerGroup[];
+
+export const groupTitle = (ws: SheetTexts, { task, title }: AnswerGroup): string | null => title ?? (task ? ws.answers.task(task) : null);

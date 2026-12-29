@@ -38,6 +38,10 @@ export const pageMeta = {
     title: t.games.worksheet.sectionTitle,
     description: t.games.worksheet.sectionText,
   }),
+  mathGenerator: (t: Dictionary): PageMetaText => ({
+    title: t.games.worksheet.generator.title,
+    description: t.games.worksheet.generator.description,
+  }),
   worksheetCategory: (t: Dictionary, category: WorksheetCategory): PageMetaText => ({
     title: categoryText(t.games.worksheet.categories, category).title,
     description: categoryText(t.games.worksheet.categories, category).description,

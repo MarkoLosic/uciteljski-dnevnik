@@ -1,3 +1,4 @@
+import { languageLessonAbout } from '../languageLessonTexts';
 import type { WorksheetAbout } from './sr';
 
 // „O ovom listu“ — opis za roditelje i učitelje: uzrast, šta dijete vježba i kada se list koristi.
@@ -780,4 +781,5 @@ export const worksheetAboutBs: WorksheetAbout = {
     age: '4–5. razred',
     text: 'Tri lanca ishrane, podjela na proizvođače, biljojede, mesojede i svaštojede i životne zajednice u kojima žive.',
   },
+  ...languageLessonAbout,
 };
