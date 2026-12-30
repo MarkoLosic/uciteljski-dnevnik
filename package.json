@@ -14,7 +14,8 @@
     "generisi:slike": "node scripts/generisi-slike-clanaka.mjs",
     "generisi:og": "node scripts/generisi-og-listove.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "indexnow:dry": "node scripts/indexnow.mjs --dry-run"
+    "indexnow:dry": "node scripts/indexnow.mjs --dry-run",
+    "provjeri:interfejs": "node scripts/provjeri-interfejs.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
@@ -31,6 +32,7 @@
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "^4.7.0",
+    "playwright": "1.63.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
     "vite": "^5.4.21"

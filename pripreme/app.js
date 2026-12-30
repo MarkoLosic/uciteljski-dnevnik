@@ -426,6 +426,16 @@
       .replace(/'/g, '&#039;');
   }
 
+  // Tekst pripreme se ne mijenja tokom pretrage. Obradi ga samo pri prvom upitu.
+  const tekstZaPretragu = new WeakMap();
+  function tekstJedinice(jedinica) {
+    if (!tekstZaPretragu.has(jedinica)) {
+      const polja = [jedinica.naziv, jedinica.cjelina, jedinica.cilj, jedinica.ishodi, jedinica.predmet];
+      tekstZaPretragu.set(jedinica, normalizujTekst(polja.join(' ')));
+    }
+    return tekstZaPretragu.get(jedinica);
+  }
+
   // Filtriranje podataka prema aktivnim filterima
   function filtrirajJedinice() {
     if (typeof nastavneJedinice === 'undefined' || !Array.isArray(nastavneJedinice)) {
@@ -465,14 +475,7 @@
       }
 
       // 5. Tekstualna pretraga (naziv, cjelina, cilj, ishodi)
-      if (pojam.length > 0) {
-        const spojenoZaPretragu = normalizujTekst(
-          [jedinica.naziv, jedinica.cjelina, jedinica.cilj, jedinica.ishodi, jedinica.predmet].join(' ')
-        );
-        if (!spojenoZaPretragu.includes(pojam)) {
-          return false;
-        }
-      }
+      if (pojam && !tekstJedinice(jedinica).includes(pojam)) return false;
 
       return true;
     });
@@ -1931,6 +1934,11 @@
 
     // Tekstualna pretraga u realnom vremenu
     if (elPoljePretraga) {
+      elPoljePretraga.form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        elBrojacRezultata.focus({ preventScroll: true });
+        elBrojacRezultata.scrollIntoView({ block: 'start' });
+      });
       elPoljePretraga.addEventListener('input', function (e) {
         stanjeFiltera.pretraga = e.target.value || '';
         trenutniLimit = KORAK_PRIKAZA;
@@ -2064,7 +2072,7 @@
 
       elMrezaKartica.addEventListener('keydown', function (e) {
         if (e.key === 'Enter' || e.key === ' ') {
-          if (e.target.closest('.card-star-btn')) return;
+          if (e.target.closest('button')) return;
           const kartica = e.target.closest('.lesson-card');
           if (!kartica) return;
           e.preventDefault();

@@ -50,7 +50,7 @@ export default function Home() {
       {/* Hero: naslov preko cijelog ekrana, riječi izlaze iz maske jedna za drugom */}
       <section ref={heroRef} className="hero wrap" aria-labelledby="hero-naslov">
         <div ref={haloRef} className="hero-halo" aria-hidden="true" />
-        <Statue name="sova" priority depth={14} sizes="(min-width: 768px) 640px, 90vw" className="hero-statue" />
+        <Statue name="sova" priority depth={14} sizes="(min-width: 768px) 640px, min(64vw, 350px)" className="hero-statue" />
         <span
           className="hero-in inline-flex w-fit items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[13.5px] font-medium text-muted"
           style={{ '--i': 0 } as CSSProperties}

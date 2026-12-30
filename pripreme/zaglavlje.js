@@ -19,7 +19,10 @@
     });
   }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') postavi(false);
+    if (e.key === 'Escape' && zaglavlje.classList.contains('menu-open')) {
+      postavi(false);
+      if (dugme) dugme.focus();
+    }
   });
   document.addEventListener('click', function (e) {
     if (!zaglavlje.contains(e.target)) postavi(false);
