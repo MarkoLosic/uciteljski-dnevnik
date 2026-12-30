@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   Menu,
@@ -25,6 +25,7 @@ export default function Header() {
   const { locale, t, paths } = useLocale();
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const location = useLocation();
 
   // Zatvaranje mobilnog menija prilikom promene rute
@@ -36,7 +37,10 @@ export default function Header() {
   useEffect(() => {
     if (!isMenuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsMenuOpen(false);
+      if (e.key === 'Escape') {
+        setIsMenuOpen(false);
+        menuButton.current?.focus();
+      }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
@@ -124,6 +128,7 @@ export default function Header() {
           <ThemeToggle />
           <button
             type="button"
+            ref={menuButton}
             onClick={() => setIsMenuOpen((prev) => !prev)}
             className={`focus-ring grid h-[38px] w-[38px] place-items-center rounded-full border transition-all nav:hidden ${
               isMenuOpen
@@ -152,7 +157,7 @@ export default function Header() {
       {isMenuOpen && (
         <div
           id="mobile-nav"
-          className="fixed top-[64px] left-1/2 z-50 w-[min(1160px,calc(100%-24px))] -translate-x-1/2 rounded-3xl border border-line-strong bg-surface/95 p-3.5 shadow-2xl backdrop-blur-xl nav:hidden"
+          className="fixed top-[64px] max-h-[calc(100dvh-76px)] overflow-y-auto overscroll-contain left-1/2 z-50 w-[min(1160px,calc(100%-24px))] -translate-x-1/2 rounded-3xl border border-line-strong bg-surface/95 p-3.5 shadow-2xl backdrop-blur-xl nav:hidden"
         >
           <nav aria-label={t.nav.label}>
             <ul className="flex flex-col gap-1">

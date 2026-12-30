@@ -33,3 +33,7 @@ jobs:
       - name: Rješenja uz radne listove
         if: ${{ !cancelled() }}
         run: npm run provjeri:rjesenja
+      - name: Mobilni meni, pretraga i tastatura
+        run: |
+          npx playwright install --with-deps --only-shell chromium
+          npm run provjeri:interfejs

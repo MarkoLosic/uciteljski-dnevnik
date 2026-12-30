@@ -1099,12 +1099,24 @@ html.has-motion .statue.is-in {
   position: absolute;
   z-index: -1;
   top: 84px;
-  right: -6vw;
-  width: min(90vw, 420px);
+  right: -17vw;
+  width: min(64vw, 350px);
   --d: 0.5s;
 }
 .hero-statue img {
   mask-image: linear-gradient(to bottom, #000 50%, transparent 92%);
+}
+@media (width < 768px) {
+  .hero-statue {
+    top: 136px;
+  }
+  .hero-statue img {
+    opacity: 0.55;
+    mask-image: linear-gradient(to bottom, #000 28%, transparent 85%);
+  }
+  .hero-statue::after {
+    display: none;
+  }
 }
 @media (min-width: 768px) {
   .hero-statue {

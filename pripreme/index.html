@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" href="/pripreme/spisak.js" as="script" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Nastavne pripreme i planovi (1–5. razred BiH) — učiteljskidnevnik.online</title>
     <meta
@@ -148,6 +149,28 @@
           <div>
             <span class="hero-eyebrow">Razredna nastava · RPZ (RS) i ZJNPP (FBiH)</span>
             <h1 id="naslovBiblioteke" class="hero-title">Nastavni planovi i dnevne pripreme (1–5. razred)</h1>
+            <form class="search-row" role="search">
+              <div class="search-input-wrap">
+                <span class="search-icon" aria-hidden="true">🔍</span>
+                <input
+                  type="search"
+                  id="poljePretraga"
+                  class="search-input"
+                  placeholder="Pretraži pripreme…"
+                  aria-label="Pretraži pripreme po nazivu, cjelini, cilju, ishodima ili predmetu"
+                  autocomplete="off"
+                />
+                <button
+                  type="button"
+                  id="obrisiPretragu"
+                  class="clear-search-btn"
+                  aria-label="Obriši tekst pretrage"
+                  title="Obriši pretragu"
+                >
+                  ✕
+                </button>
+              </div>
+            </form>
             <p class="hero-desc">
               Gotove, metodički uređene pripreme za čas prilagođene nastavnim planovima i programima u Republici Srpskoj
               i Federaciji BiH. Svaku pripremu možete jednim klikom kopirati za <strong>e-Dnevnik</strong>, odštampati
@@ -172,31 +195,8 @@
       </section>
 
       <!-- Filteri u realnom vremenu -->
-      <section class="filters-section" aria-label="Filteri i pretraga nastavnih priprema">
+      <section class="filters-section" aria-label="Filteri nastavnih priprema">
         <div class="filters-card">
-          <div class="search-row">
-            <div class="search-input-wrap">
-              <span class="search-icon" aria-hidden="true">🔍</span>
-              <input
-                type="search"
-                id="poljePretraga"
-                class="search-input"
-                placeholder="Pretraži po nazivu nastavne jedinice, cjelini, cilju ili ishodima (npr. množenje, imenice, šuma)..."
-                aria-label="Tekstualna pretraga priprema"
-                autocomplete="off"
-              />
-              <button
-                type="button"
-                id="obrisiPretragu"
-                class="clear-search-btn"
-                aria-label="Obriši tekst pretrage"
-                title="Obriši pretragu"
-              >
-                ✕
-              </button>
-            </div>
-          </div>
-
           <div class="filters-grid">
             <!-- Sistem / Plan -->
             <div class="filter-group">
@@ -249,7 +249,7 @@
           </div>
 
           <div class="filters-footer">
-            <p class="results-counter" id="brojacRezultata" aria-live="polite">
+            <p class="results-counter" id="brojacRezultata" tabindex="-1" aria-live="polite">
               Prikazano <strong>0</strong> od <strong>0</strong> priprema
             </p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap">

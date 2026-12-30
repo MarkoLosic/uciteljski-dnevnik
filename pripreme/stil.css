@@ -269,15 +269,16 @@ textarea {
 }
 
 .search-row {
-  display: flex;
-  gap: 12px;
-  margin-bottom: 18px;
-  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.results-counter {
+  scroll-margin-top: 92px;
 }
 
 .search-input-wrap {
   position: relative;
-  flex: 1 1 300px;
+  min-width: 0;
 }
 
 .search-icon {
@@ -298,7 +299,7 @@ textarea {
   border: 1.5px solid var(--border);
   background: var(--bg);
   color: var(--text);
-  font-size: 0.96rem;
+  font-size: 1rem;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -1405,6 +1406,9 @@ textarea {
   .container {
     width: calc(100% - 24px);
   }
+  .hero {
+    padding: 16px 0;
+  }
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1831,6 +1835,9 @@ textarea {
   display: none;
   position: absolute;
   top: calc(100% + 8px);
+  max-height: calc(100dvh - 100% - 36px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   left: 0;
   right: 0;
   flex-direction: column;
