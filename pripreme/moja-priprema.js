@@ -22,7 +22,7 @@
   // Gotova priprema od koje je učitelj krenuo; pisana od nule nema potpis sajta.
   let polaznaPriprema = '';
   const potpis = function () {
-    return polaznaPriprema ? 'Prilagođeno prema pripremi sa www.učiteljskidnevnik.online' : '';
+    return polaznaPriprema ? 'Prilagođeno prema pripremi © Marko Lošić · www.učiteljskidnevnik.online · Zabranjeno objavljivanje i prodaja bez dozvole autora.' : '';
   };
 
   // ---- Nacrt na uređaju ----
@@ -182,7 +182,7 @@
 
   document.getElementById('mojaKopiraj').addEventListener('click', function () {
     if (!provjeri()) return;
-    navigator.clipboard.writeText(alati.tekstZaDnevnik(podaci())).then(
+    navigator.clipboard.writeText(alati.tekstZaDnevnik(podaci(), false, potpis())).then(
       function () {
         alati.obavijest('Kopirano! Tekst je spreman za lijepljenje u e-Dnevnik.');
       },

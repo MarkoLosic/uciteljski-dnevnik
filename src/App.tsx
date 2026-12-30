@@ -31,6 +31,8 @@ const MathGenerator = lazy(() => withTexts(import('./pages/MathGenerator')));
 const World = lazy(() => import('./pages/World'));
 const Country = lazy(() => import('./pages/Country'));
 const Lektire = lazy(() => import('./pages/Lektire'));
+const Tests = lazy(() => import('./pages/Tests'));
+const Classroom = lazy(() => import('./pages/Classroom'));
 const Parents = lazy(() => import('./pages/Parents'));
 const ParentTopic = lazy(() => import('./pages/ParentTopic'));
 const ParentsTonight = lazy(() => import('./pages/ParentsTonight'));
@@ -81,6 +83,8 @@ export default function App() {
           <Route path={localeInfo[locale].copyrightSlug} element={<Copyright />} />
           <Route path={localeInfo[locale].privacySlug} element={<Privacy />} />
           <Route path={localeInfo[locale].contactSlug} element={<Contact />} />
+          {hasRoditelji(locale) && <Route path="provjere" element={<Tests />} />}
+          {hasRoditelji(locale) && <Route path="ucionica" element={<Classroom />} />}
           {hasLektire(locale) && <Route path={LEKTIRE_SLUG} element={<Lektire />} />}
           {hasRoditelji(locale) && (
             <Route path={RODITELJI_SLUG}>

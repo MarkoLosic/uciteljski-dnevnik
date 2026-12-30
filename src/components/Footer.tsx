@@ -24,10 +24,7 @@ export default function Footer() {
     <footer className="wrap mt-24 print:hidden border-t border-line pt-7 pb-6 text-sm text-muted">
       <div className="flex flex-wrap items-center justify-between gap-3 max-sm:flex-col max-sm:text-center">
         <p>
-          © {new Date().getFullYear()} {siteConfig.name}. {t.footer.rights}
-        </p>
-        <p>
-          {t.footer.author}: {siteConfig.author.name}
+          © {new Date().getFullYear()} {siteConfig.author.name} · {siteConfig.displayDomain}. {t.footer.rights}
         </p>
         <nav aria-label={t.footer.label} className="flex flex-wrap justify-center gap-x-4">
           <Link to={paths.home} className={linkClass}>

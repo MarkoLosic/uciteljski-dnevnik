@@ -1,3 +1,4 @@
+import ToolLinks from '../components/ToolLinks';
 import { useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -97,6 +98,7 @@ export default function Home() {
         </p>
       </section>
 
+      <ToolLinks />
       {/* Brojke: odbrojavaju od nule kad uđu u ekran */}
       <section className="wrap border-y border-line">
         <ul className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">

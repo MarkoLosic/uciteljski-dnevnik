@@ -1,3 +1,4 @@
+import MaterialCredit from '../components/MaterialCredit';
 import { Clock, Printer } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import NotFound from './NotFound';
@@ -104,9 +105,7 @@ function TemaStranica({ tema }: { tema: Tema }) {
             </Link>
           </p>
         </div>
-        <p className="potpis-stampa">
-          © {new Date().getFullYear()} {siteConfig.author.name} · {siteConfig.displayDomain}
-        </p>
+        <MaterialCredit className="print:hidden" />
       </div>
     </div>
   );

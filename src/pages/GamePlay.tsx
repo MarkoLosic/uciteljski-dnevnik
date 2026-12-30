@@ -1,3 +1,4 @@
+import MaterialCredit from '../components/MaterialCredit';
 import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Printer, RotateCcw, Star } from 'lucide-react';
@@ -126,6 +127,7 @@ function GameStage({ id }: { id: GameId }) {
           </div>
         )}
       </div>
+      <MaterialCredit className="print:hidden" />
     </div>
   );
 }

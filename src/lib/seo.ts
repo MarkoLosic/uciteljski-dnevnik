@@ -30,6 +30,8 @@ export const pageMeta = {
   }),
   world: (t: CoreDictionary): PageMetaText => ({ title: t.world.title, description: t.world.description }),
   lektire: (t: CoreDictionary): PageMetaText => ({ title: t.lektire.title, description: t.lektire.description }),
+  tests: (): PageMetaText => ({ title: 'Generator provjera znanja', description: 'Napravite provjeru iz matematike za 1–5. razred. Izaberite oblast, težinu i grupe, podesite bodovanje i odštampajte zadatke i rješenja.' }),
+  classroom: (): PageMetaText => ({ title: 'Interaktivna učionica', description: 'Alati za rad na tabli i projektoru. Pokrenite tajmer, podijelite razred u grupe ili vježbajte uz sat, brojevnu pravu i razlomke.' }),
   parents: (): PageMetaText => ({ title: `${TEKST.naslov}: gradivo za roditelje`, description: TEKST.opis }),
   parentsTonight: (): PageMetaText => ({ title: `${TEKST.veceras}: 10 minuta vježbe sa djetetom`, description: TEKST.vecerasOpis }),
   parentTopic: (tema: Tema): PageMetaText => ({ title: tema.naslov, description: tema.opis }),

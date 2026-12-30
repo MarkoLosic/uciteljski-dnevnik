@@ -1,3 +1,4 @@
+import ToolLinks from '../components/ToolLinks';
 import { useMemo, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Gamepad2, Printer } from 'lucide-react';
@@ -91,6 +92,7 @@ export default function WorksheetsPage() {
         </ul>
       </nav>
 
+      <ToolLinks />
       <GeneratorPromo className="mt-8 sm:mt-10" />
 
       <search className="mt-8 block sm:mt-10">

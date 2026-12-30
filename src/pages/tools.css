@@ -1,0 +1,106 @@
+.toolbox label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 15px;
+}
+.toolbox :is(select, textarea, input:not([type='range'])) {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 11px;
+  font-size: 16px;
+}
+.toolbox button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.toolbox input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+  min-height: 40px;
+}
+.test-paper {
+  margin: 24px auto;
+  max-width: 850px;
+  background: white;
+  color: #121720;
+  padding: clamp(16px, 4vw, 50px);
+  border-radius: 16px;
+}
+.test-paper h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 10px 0;
+}
+.test-paper ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px 26px;
+  margin-top: 24px;
+}
+.test-paper li {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(16px, 2vw, 20px);
+  border-bottom: 1px solid #ccc;
+  padding: 10px 0;
+}
+.test-paper li span,
+.test-paper small {
+  font-size: 14px;
+  color: #505666;
+}
+.test-paper small {
+  float: right;
+}
+@media print {
+  .test-paper {
+    margin: 0;
+    padding: 14mm;
+    max-width: none;
+    border-radius: 0;
+    font:
+      12pt/1.5 Arial,
+      sans-serif;
+  }
+  .test-paper + .test-paper {
+    break-before: page;
+  }
+  .test-paper ol {
+    grid-template-columns: 1fr 1fr;
+  }
+  .test-paper li {
+    font-size: 14pt;
+  }
+}
+.board {
+  overflow-wrap: anywhere;
+}
+.board.expanded,
+.board:fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  overflow: auto;
+  padding: clamp(12px, 3vw, 40px);
+  overscroll-behavior: contain;
+}
+.board .btn {
+  margin: 5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.board label {
+  margin-block: 12px;
+  text-align: left;
+}
+.board-number {
+  font: 700 clamp(52px, 13vw, 165px) / 1.3 var(--font-mono, monospace);
+  color: var(--accent);
+}

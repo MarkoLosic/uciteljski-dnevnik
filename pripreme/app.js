@@ -1358,7 +1358,7 @@
   }
 
   // Sastavljanje teksta pripreme za e-Dnevnik (poštuje izabrano pismo i uključuje 3 nivoa učenika)
-  function sastaviTekstZaEDnevnik(jedinica, prisiliTriNivoa) {
+  function sastaviTekstZaEDnevnik(jedinica, prisiliTriNivoa, potpis) {
     const ukljuciNivoe = prisiliTriNivoa || triNivoaAktivno;
     const nivoi = ukljuciNivoe ? generisiTriNivoaZaJedinicu(jedinica) : null;
 
@@ -1406,7 +1406,11 @@
       );
     }
 
-    return preslovi(dijelovi.join('\n'));
+    const izvor = potpis === undefined
+      ? '© ' + new Date().getFullYear() + ' Marko Lošić · www.učiteljskidnevnik.online · ' +
+        preslovi('Zabranjeno objavljivanje i prodaja bez dozvole autora.')
+      : preslovi(potpis);
+    return preslovi(dijelovi.join('\n')) + (izvor ? '\n\n' + izvor : '');
   }
 
   // Odloženo učitavanje `docx` i `FileSaver` biblioteka tek na prvi klik za Word (.docx) izvoz

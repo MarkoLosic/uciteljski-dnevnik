@@ -1,3 +1,4 @@
+import MaterialCredit from './MaterialCredit';
 import { Printer } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import { groupTitle, type AnswerGroup } from '../games/answers/types';
@@ -44,6 +45,7 @@ export default function SheetAnswers({ groups, onPrint }: { groups: AnswerGroup[
         <summary className="focus-ring w-fit cursor-pointer rounded py-1 font-semibold text-accent">{labels.show}</summary>
         <div className="mt-4 text-[15.5px]">
           <AnswerList groups={groups} heading="h3" />
+          <MaterialCredit />
         </div>
       </details>
     </section>

@@ -27,6 +27,8 @@ export function pathsFor(locale: Locale) {
     world: `${base}/${localeInfo[locale].worldSlug}`,
     country: (id: string) => `${base}/${localeInfo[locale].worldSlug}/${id}`,
     lektire: `${base}/${LEKTIRE_SLUG}`,
+    tests: `${base}/provjere`,
+    classroom: `${base}/ucionica`,
     parents: `${base}/${RODITELJI_SLUG}`,
     parentTopic: (slug: string) => `${base}/${RODITELJI_SLUG}/${slug}`,
     parentsTonight: `${base}/${RODITELJI_SLUG}/${VECERAS_SLUG}`,
@@ -85,7 +87,7 @@ export function switchLocalePath(pathname: string, from: Locale, to: Locale): st
 
   if (rest === `/${LEKTIRE_SLUG}`) return hasLektire(to) ? target.lektire : target.home;
   // Teme imaju isti slug na svim jezicima na kojima postoje.
-  if (isParentsPath(rest)) return hasRoditelji(to) ? `${localeBase(to)}${rest}` : target.worksheets;
+  if (isParentsPath(rest) || rest === '/provjere' || rest === '/ucionica') return hasRoditelji(to) ? `${localeBase(to)}${rest}` : target.worksheets;
 
   const postMatch = /^\/blog\/([^/]+)$/.exec(rest);
   if (postMatch) {
@@ -139,7 +141,7 @@ export function alternatePathForLocale(pathname: string, from: Locale, to: Local
   if (countryMatch) return hasCountry(to, countryMatch[1]) ? target.country(countryMatch[1]) : null;
 
   if (rest === `/${LEKTIRE_SLUG}`) return hasLektire(to) ? target.lektire : null;
-  if (isParentsPath(rest)) return hasRoditelji(to) ? `${localeBase(to)}${rest}` : null;
+  if (isParentsPath(rest) || rest === '/provjere' || rest === '/ucionica') return hasRoditelji(to) ? `${localeBase(to)}${rest}` : null;
 
   const postMatch = /^\/blog\/([^/]+)$/.exec(rest);
   if (postMatch) {

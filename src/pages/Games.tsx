@@ -1,3 +1,4 @@
+import ToolLinks from '../components/ToolLinks';
 import { Link } from 'react-router-dom';
 import { Hand, HeartHandshake, Palette, Timer, type LucideIcon } from 'lucide-react';
 import Icon from '../components/Icon';
@@ -36,6 +37,7 @@ export default function Games() {
         </div>
       </header>
 
+      <ToolLinks />
       <ul className="mt-12 grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
         {GAME_IDS.map((id, i) => {
           const { Icon, color, skills } = games[id];

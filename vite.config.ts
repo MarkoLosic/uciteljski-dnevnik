@@ -44,6 +44,7 @@ import { worksheetOgImage, worksheetPreview } from './src/games/thumbnails';
 import { LEKTIRE } from './src/lektire';
 import TemaTekst from './src/roditelji/TemaTekst';
 import { TEKST } from './src/roditelji/tekst';
+import { vjezbe } from './src/roditelji/vjezbe';
 import { TEME, temeZaList } from './src/roditelji/teme';
 import { RODITELJI_LOCALES, RODITELJI_SLUG, VECERAS_SLUG, hasRoditelji, type Tema } from './src/roditelji/types';
 import { LEKTIRE_LOCALES, LEKTIRE_RAZREDI, LEKTIRE_SISTEMI, LEKTIRE_SLUG, type Djelo } from './src/lektire/types';
@@ -153,7 +154,7 @@ function readWorldSummaries(): Partial<Record<Locale, string>> {
   return summaries;
 }
 
-type PageKind = 'home' | 'blog' | 'about' | 'lektire' | 'parents' | 'parentsTonight' | 'copyright' | 'privacy' | 'contact' | 'games' | 'worksheets' | 'mathGenerator' | 'world';
+type PageKind = 'tests' | 'classroom' | 'home' | 'blog' | 'about' | 'lektire' | 'parents' | 'parentsTonight' | 'copyright' | 'privacy' | 'contact' | 'games' | 'worksheets' | 'mathGenerator' | 'world';
 
 interface Page {
   path: string;
@@ -263,6 +264,8 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
       (l) => ({ path: `${base(l)}/${LEKTIRE_SLUG}`, meta: pageMeta.lektire(t(l)), kind: 'lektire', lastmod: LEKTIRE[l]?.checked }),
       LEKTIRE_LOCALES,
     ),
+    everywhere((l) => ({ path: `${base(l)}/provjere`, meta: pageMeta.tests(), kind: 'tests' }), RODITELJI_LOCALES),
+    everywhere((l) => ({ path: `${base(l)}/ucionica`, meta: pageMeta.classroom(), kind: 'classroom' }), RODITELJI_LOCALES),
     everywhere((l) => ({ path: parentsPath(l), meta: pageMeta.parents(), kind: 'parents' }), RODITELJI_LOCALES),
     everywhere((l) => ({ path: `${parentsPath(l)}/${VECERAS_SLUG}`, meta: pageMeta.parentsTonight(), kind: 'parentsTonight' }), RODITELJI_LOCALES),
     ...TEME.map((tema) => everywhere((l) => ({ path: `${parentsPath(l)}/${tema.slug}`, meta: pageMeta.parentTopic(tema), tema }), RODITELJI_LOCALES)),
@@ -553,7 +556,7 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
     const extraLinks = [
       `<a href="/pripreme">${escapeXml(`${h.entries.teacher.title}: ${h.ctaPripreme}`)}</a>`,
       `<a href="${worksheetsPath(locale)}">${escapeXml(hasRoditelji(locale) ? h.ctaWorksheets : `${h.entries.parent.title}: ${h.ctaWorksheets}`)}</a>`,
-      ...(hasRoditelji(locale) ? [`<a href="${parentsPath(locale)}">${escapeXml(`${h.entries.parent.title}: ${TEKST.naslov}`)}</a>`] : []),
+      ...(hasRoditelji(locale) ? [`<a href="${base(locale)}/provjere">Generator provjera</a>`, `<a href="${base(locale)}/ucionica">Interaktivna učionica</a>`, `<a href="${parentsPath(locale)}">${escapeXml(`${h.entries.parent.title}: ${TEKST.naslov}`)}</a>`] : []),
       `<a href="${gamesPath(locale)}">${escapeXml(t.nav.games)}</a>`,
       `<a href="${base(locale)}/blog">${escapeXml(h.readBlog)}</a>`,
       ...(localeCountries.length > 0 ? [`<a href="${worldPath(locale)}">${escapeXml(t.nav.world)}</a>`] : []),
@@ -710,15 +713,20 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
 
   const temeLista = (teme: readonly Tema[]) =>
     `<ul>${teme.map((x) => `<li><a href="${parentsPath(locale)}/${x.slug}">${escapeXml(x.naslov)}</a> (${escapeXml(TEKST.razred(x.razred))}): ${escapeXml(x.uci)}</li>`).join('')}</ul>`;
+  if (page.kind === 'tests' || page.kind === 'classroom') {
+    const meta = pageMeta[page.kind]();
+    return `<div class="${wrap}"><h1 class="${h1}">${escapeXml(meta.title ?? "")}</h1><p>${escapeXml(meta.description)}</p></div>`;
+  }
+  const kucneVjezbe = () => '<ul>' + vjezbe.map(x => `<li><a href="${parentsPath(locale)}/${VECERAS_SLUG}?tema=${x.slug}">${escapeXml(x.kratko)}</a></li>`).join('') + '</ul>';
   if (page.kind === 'parents') {
-    return `<div class="${wrap}"><h1 class="${h1}">${escapeXml(TEKST.naslov)}</h1><p class="${lead}">${escapeXml(TEKST.uvod)}</p><article class="prose">${temeLista(TEME)}<p><a href="${parentsPath(locale)}/${VECERAS_SLUG}">${escapeXml(TEKST.veceras)}</a>: ${escapeXml(TEKST.vecerasTekst)}</p><p><a href="${worksheetsPath(locale)}">${escapeXml(TEKST.listoviLink)}</a></p></article></div>`;
+    return `<div class="${wrap}"><h1 class="${h1}">${escapeXml(TEKST.naslov)}</h1><p class="${lead}">${escapeXml(TEKST.uvod)}</p><article class="prose">${kucneVjezbe()}${temeLista(TEME)}<p><a href="${parentsPath(locale)}/${VECERAS_SLUG}">${escapeXml(TEKST.veceras)}</a>: ${escapeXml(TEKST.vecerasTekst)}</p><p><a href="${worksheetsPath(locale)}">${escapeXml(TEKST.listoviLink)}</a></p></article></div>`;
   }
   if (page.kind === 'parentsTonight') {
     const teme = TEME.map((x) => {
       const v = x.veceras;
       return `<h2><a href="${parentsPath(locale)}/${x.slug}">${escapeXml(x.kratko)}</a> (${escapeXml(TEKST.razred(x.razred))})</h2><p>${escapeXml(TEKST.pitajte)}: ${escapeXml(v.pitaj)}</p><p>${escapeXml(TEKST.pokazite)}: ${escapeXml(v.pokazi)}</p><p>${escapeXml(TEKST.reci)}: „${escapeXml(v.reci)}“</p><ol>${v.zadaci.map((z) => `<li>${escapeXml(z.tekst)}</li>`).join('')}</ol>`;
     }).join('');
-    return `<div class="${wrap}"><h1 class="${h1}">${escapeXml(TEKST.veceras)}</h1><p class="${lead}">${escapeXml(TEKST.vecerasOpis)}</p><article class="prose">${teme}</article></div>`;
+    return `<div class="${wrap}"><h1 class="${h1}">${escapeXml(TEKST.veceras)}</h1><p class="${lead}">${escapeXml(TEKST.vecerasOpis)}</p><article class="prose">${kucneVjezbe()}${teme}</article></div>`;
   }
   if (page.tema) {
     const x = page.tema;
@@ -1107,7 +1115,8 @@ function pageHtml(template: string, locale: Locale, page: Page, group: PageGroup
     ...(hasRss ? [`<link rel="alternate" type="application/rss+xml" title="${escapeXml(siteConfig.name)}" href="${siteConfig.url}${rssPath(locale)}"/>`] : []),
     ...(page.article ? [`<meta property="article:published_time" content="${page.article.date}" />`] : []),
     ...(page.article?.updated ? [`<meta property="article:modified_time" content="${page.article.updated}" />`] : []),
-    ...(page.article ? [`<meta name="author" content="${escapeXml(siteConfig.author.name)}" />`] : []),
+    `<meta name="author" content="${escapeXml(siteConfig.author.name)}" />`,
+    `<meta name="copyright" content="© ${new Date().getFullYear()} ${escapeXml(siteConfig.author.name)} · ${siteConfig.displayDomain}" />`,
   ];
   if (!html.includes('<div id="root"></div>')) throw new Error('seo-files: index.html nema <div id="root"></div>');
   html = html.replace('<div id="root"></div>', `<div id="root">${prerender(locale, page, ctx)}</div>`);
