@@ -31,7 +31,7 @@ export interface Preporuka extends Djelo {
 
 export interface Izvor {
   title: string;
-  url: string;
+  url?: string; // bez linka kad dokument nema javnu adresu
 }
 
 export interface LektireSadrzaj {

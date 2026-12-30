@@ -735,7 +735,7 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
     const pripreme = x.pripreme
       .map((p) => `<li>${escapeXml(p.naziv)}: <a href="/pripreme/${p.rs}">Republika Srpska</a>, <a href="/pripreme/${p.fbih}">Federacija BiH</a></li>`)
       .join('');
-    const program = x.program.map((p) => `<li><a href="${escapeXml(p.url)}">${escapeXml(p.naziv)}</a></li>`).join('');
+    const program = x.program.map((p) => `<li>${p.url ? `<a href="${escapeXml(p.url)}">${escapeXml(p.naziv)}</a>` : escapeXml(p.naziv)}</li>`).join('');
     return `<div class="${wrap}"><p><a href="${parentsPath(locale)}">${escapeXml(TEKST.naslov)}</a></p><h1 class="${h1}">${escapeXml(x.naslov)}</h1><p class="${meta}">${escapeXml(`${TEKST.razred(x.razred)} · ${x.predmet}`)}</p><article class="prose">${tekst}<h2>${escapeXml(TEKST.dalje)}</h2><h3>${escapeXml(TEKST.daljeListovi)}</h3><ul>${listovi}</ul><h3>${escapeXml(TEKST.daljePripreme)}</h3><ul>${pripreme}</ul><h3>${escapeXml(TEKST.program)}</h3><ul>${program}</ul><h2>${escapeXml(TEKST.ostalo)}</h2>${temeLista(TEME.filter((o) => o !== x))}</article></div>`;
   }
 
@@ -755,7 +755,7 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
       return `<h2 id="razred-${r}">${escapeXml(l.grade(r))}</h2><p><a href="/pripreme/${r}-razred">Dnevne pripreme za ${r}. razred →</a></p>${sistemi}<h3>${escapeXml(l.recommendedTitle)}</h3><ul>${preporuke}</ul>`;
     }).join('');
     const savjeti = lektire.savjeti.map((s) => `<h3>${escapeXml(s.title)}</h3><p>${escapeXml(s.text)}</p>`).join('');
-    const izvori = lektire.izvori.map((s) => `<li><a href="${escapeXml(s.url)}">${escapeXml(s.title)}</a></li>`).join('');
+    const izvori = lektire.izvori.map((s) => `<li>${s.url ? `<a href="${escapeXml(s.url)}">${escapeXml(s.title)}</a>` : escapeXml(s.title)}</li>`).join('');
     return `<div class="${wrap}"><header class="mb-9 border-b border-line pb-8"><h1 class="${h1}">${escapeXml(l.title)}</h1><p class="${lead}">${escapeXml(lektire.intro)}</p></header><article class="prose">${razredi}<h2>${escapeXml(l.tipsTitle)}</h2>${savjeti}<h2>${escapeXml(l.sourcesTitle)}</h2><ul>${izvori}</ul></article></div>`;
   }
 
@@ -929,7 +929,7 @@ function structuredData(locale: Locale, page: Page, url: string, ctx: RenderCont
       license: licenseUrl,
       audience: { '@type': 'EducationalAudience', educationalRole: 'parent' },
       author: person(locale),
-      citation: x.program.map((p) => ({ '@type': 'CreativeWork', name: p.naziv, url: p.url })),
+      citation: x.program.map((p) => ({ '@type': 'CreativeWork', name: p.naziv, ...(p.url ? { url: p.url } : {}) })),
     });
     return items;
   }
@@ -1033,7 +1033,7 @@ function structuredData(locale: Locale, page: Page, url: string, ctx: RenderCont
       educationalLevel: '1–5. razred osnovne škole',
       isAccessibleForFree: true,
       author: person(locale),
-      ...(lek ? { citation: lek.izvori.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) } : {}),
+      ...(lek ? { citation: lek.izvori.map((s) => ({ '@type': 'CreativeWork', name: s.title, ...(s.url ? { url: s.url } : {}) })) } : {}),
     });
     return items;
   }

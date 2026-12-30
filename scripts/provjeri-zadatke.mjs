@@ -1,4 +1,4 @@
-// Provjera banke zadataka (pripreme/zadaci) nad svih 1.436 priprema:
+// Provjera banke zadataka (pripreme/zadaci) nad svim pripremama:
 //  - svaka priprema iz matematike, jezika i prirode ima zadatke baš za svoju temu (ne opšte),
 //  - svaki račun je izračunat i provjeren (banka baca grešku na netačno rješenje),
 //  - nema ostataka HTML-a, praznih oznaka, ćirilice usred latinice ni brojeva prevelikih za razred.
@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const koren = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'pripreme');
 const kontekst = vm.createContext({ console });
-const DATOTEKE = ['zadaci/osnova.js', 'zadaci/matematika.js', 'zadaci/jezik.js', 'zadaci/priroda.js', 'zadaci/ostalo.js'];
+const DATOTEKE = ['zadaci/osnova.js', 'zadaci/matematika.js', 'zadaci/jezik.js', 'zadaci/priroda.js', 'zadaci/ostalo.js', 'zadaci/digitalni.js'];
 for (const f of DATOTEKE) vm.runInContext(fs.readFileSync(path.join(koren, f), 'utf8'), kontekst, { filename: f });
 const jedinice = vm.runInContext(fs.readFileSync(path.join(koren, 'podaci.js'), 'utf8') + ';nastavneJedinice', kontekst);
 const banka = kontekst.BankaZadataka;
@@ -23,7 +23,8 @@ for (const j of jedinice) {
   else slugovi.set(j.slug, j.id);
 }
 const koristeno = new Map();
-const OPSEG = { 1: 20, 2: 100, 3: 1000 };
+// Najveći broj u zadacima, po programu i razredu.
+const OPSEG = { RS: { 1: 10, 2: 100, 3: 100, 4: 1000 }, FBiH: { 1: 20, 2: 100, 3: 1000 } };
 
 for (const j of jedinice) {
   const oznaka = `#${j.id} ${j.razred}. r. ${j.predmet}: ${j.naziv}`;
@@ -39,7 +40,7 @@ for (const j of jedinice) {
     continue;
   }
   koristeno.set(r.pravilo, (koristeno.get(r.pravilo) || 0) + 1);
-  if (['matematika', 'jezik', 'priroda'].includes(r.grupa) && r.pravilo.startsWith('opste')) {
+  if (['matematika', 'jezik', 'priroda', 'digitalni'].includes(r.grupa) && r.pravilo.startsWith('opste')) {
     greske.push(`${oznaka}\n    nema zadataka za ovu temu (koristi se opšte pravilo ${r.pravilo})`);
   }
   const dozvoljenaCirilica = /[Ѐ-ӿ]/.test(j.naziv) || /ćirilic/i.test(j.naziv);
@@ -54,7 +55,7 @@ for (const j of jedinice) {
         (z.length > 260 && `predugačak zadatak (${z.length} znakova)`) ||
         (z.length < 12 && 'prekratak zadatak');
       if (problem) greske.push(`${oznaka}\n    ${problem}: ${z}`);
-      const granica = r.grupa === 'matematika' && OPSEG[j.razred];
+      const granica = r.grupa === 'matematika' && OPSEG[j.sistem[0]][j.razred];
       if (granica) {
         const brojevi = (z.match(/\d+(?: \d{3})*/g) || []).map((b) => Number(b.replace(/ /g, '')));
         const veliki = brojevi.filter((b) => b > granica);

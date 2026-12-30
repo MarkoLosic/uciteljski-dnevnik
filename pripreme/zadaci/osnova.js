@@ -109,6 +109,7 @@
 
   function grupaPredmeta(predmet) {
     const p = normalizuj(predmet);
+    if (p.includes('digitalni')) return 'digitalni';
     if (p.includes('matematika')) return 'matematika';
     if (p.includes('jezik') || p.includes('maternji')) return 'jezik';
     if (p.includes('priroda') || p.includes('okolina') || p.includes('drustvo')) return 'priroda';
@@ -117,16 +118,17 @@
     return 'tjelesni';
   }
 
-  const pravila = { matematika: [], jezik: [], priroda: [], likovna: [], muzicka: [], tjelesni: [] };
+  const pravila = { matematika: [], jezik: [], priroda: [], likovna: [], muzicka: [], tjelesni: [], digitalni: [] };
 
   function dodaj(grupa, lista) {
     pravila[grupa].push.apply(pravila[grupa], lista);
   }
 
   // Prvo pravilo čiji obrazac odgovara nazivu časa (i razredu, ako je naveden).
+  // Čas premješten u drugi razred zadržava zadatke svoje teme: razredBanke je razred za koji su pravila pisana.
   function pronadjiPravilo(jedinica) {
     const grupa = grupaPredmeta(jedinica.predmet);
-    const razred = Number(jedinica.razred) || 1;
+    const razred = Number(jedinica.razredBanke || jedinica.razred) || 1;
     const naziv = String(jedinica.naziv || '');
     for (let i = 0; i < pravila[grupa].length; i++) {
       const p = pravila[grupa][i];

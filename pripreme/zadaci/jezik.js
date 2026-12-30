@@ -193,6 +193,112 @@
       s: ['Reci u dvije rečenice šta najviše voliš da se igraš.', 'Ispričaj drugu ko te je dopratio u školu prvog dana.'],
       n: ['Nacrtaj svoju porodicu i ispričaj razredu ko je na crtežu.', 'Postavi drugu jedno pitanje o njegovoj porodici i pažljivo saslušaj odgovor.'],
     },
+    // Časovi pisani po programu RS iz 2024. Naziv je tačan, pa pravila ne hvataju druge časove.
+    {
+      id: 'j-rs-bica-predmeti', r: [2], t: /koje imenuju bića, predmete i pojave/i,
+      o: ['Zaokruži bića: pas, stolica, baka, lopta.  [[! pas, baka]]', 'Napiši 2 predmeta iz svoje torbe.'],
+      s: ['Razvrstaj na bića, predmete i pojave: kiša, zec, sveska, vjetar, ptica, lampa.  [[! bića: zec, ptica; predmeti: sveska, lampa; pojave: kiša, vjetar]]', 'Dopuni pojavom: „Uveče je zagrmio ___.“  [[! grom]]'],
+      n: ['Napiši rečenicu u kojoj su jedno biće i jedna pojava.', 'Koja riječ ne pripada nizu: munja, magla, klupa, snijeg? Zašto?  [[! klupa, jer je predmet, a ostalo su pojave]]'],
+    },
+    {
+      id: 'j-rs-subjekat-2', r: [2], t: /ko vrši radnju i šta radi/i,
+      o: ['Šta radi pas? Podvuci: „Pas laje.“  [[! laje]]', 'Ko pjeva? Podvuci: „Ptica pjeva.“  [[! ptica]]'],
+      s: ['Podvuci subjekat plavom, a predikat crvenom bojom: „Baka plete.“  [[! subjekat baka, predikat plete]]', 'Dopuni predikatom: „Učenici ___.“'],
+      n: ['Dopuni subjektom: „___ kosi travu.“', 'Napiši 3 kratke rečenice i u svakoj podvuci subjekat i predikat.'],
+    },
+    {
+      id: 'j-rs-naziv-skole', r: [2], t: /navodnici u nazivu moje škole/i,
+      o: ['Prepiši: Osnovna škola „Petar Kočić“.', 'Napiši naziv mjesta u kojem je tvoja škola.'],
+      s: ['Napiši puni naziv svoje škole.', 'Napiši pravilno: rijeka vrbas, planina kozara.  [[! rijeka Vrbas, planina Kozara]]'],
+      n: ['Ispravi: „idem u Osnovnu školu sveti sava.“  [[! Idem u Osnovnu školu „Sveti Sava“.]]', 'Napiši 2 rečenice o svojoj školi. Pazi na veliko slovo i navodnike.'],
+    },
+    {
+      id: 'j-rs-nabrajanje', r: [2], t: /dvotačka i zapeta u nabrajanju/i,
+      o: ['Dopiši zapete: „Volim jabuke kruške i šljive.“  [[! jabuke, kruške i šljive]]', 'Zaokruži dvotačku: „U torbi imam: knjigu, svesku i užinu.“'],
+      s: ['Dopiši dvotačku i zapete: „U pernici imam olovku gumicu i lenjir.“  [[! imam: olovku, gumicu i lenjir]]', 'Nabroj 3 voćke u jednoj rečenici.'],
+      n: ['Napiši rečenicu sa dvotačkom u kojoj nabrajaš 4 stvari za izlet.', 'Zašto ispred „i“ u rečenici „Imam psa, mačku i pticu.“ nema zapete?  [[! riječ i već povezuje posljednju nabrojanu riječ]]'],
+    },
+    {
+      id: 'j-rs-slogovi-2', r: [2], t: /^riječ i slog – rastavljanje riječi na slogove$/i,
+      o: ['Podijeli na slogove: lopta, kuća.  [[! lop-ta, ku-ća]]', 'Koliko slogova ima riječ SAT?  [[! 1]]'],
+      s: ['Podijeli na slogove i napiši koliko ih je: livada, učionica.  [[! li-va-da, 3; u-či-o-ni-ca, 5]]', 'Napiši 2 riječi sa dva sloga.'],
+      n: ['Složi riječ od slogova: ni, per, ca.  [[! pernica]]', 'Koji glas nosi prvi slog u riječi DRVO?  [[! r]]'],
+    },
+    {
+      id: 'j-rs-li', r: [2], t: /^pisanje riječce li u upitnim rečenicama$/i,
+      o: ['Prepiši i zaokruži riječcu li: „Da li voliš zimu?“', 'Dopuni: „Hoćeš ___ doći?“  [[! li]]'],
+      s: ['Pretvori u pitanje sa li: „Ti čitaš.“  [[! Čitaš li? ili Da li čitaš?]]', 'Ispravi: „Znašli pjesmu?“  [[! Znaš li pjesmu?]]'],
+      n: ['Napiši 3 pitanja sa li za druga iz klupe.', 'Pretvori u pitanje na dva načina: „Marko pjeva.“  [[! Da li Marko pjeva? Pjeva li Marko?]]'],
+    },
+    {
+      id: 'j-rs-niz-slika-2', r: [2], t: /priče po nizu slika/i,
+      o: ['Poredaj slike po redu i napiši brojeve 1–4.', 'Napiši jednu rečenicu o prvoj slici.'],
+      s: ['Napiši po jednu rečenicu za svaku sliku.', 'Smisli naslov priče.'],
+      n: ['Poveži rečenice riječima: jednog jutra, zatim, na kraju.', 'Napiši 2 rečenice o tome šta se desilo poslije posljednje slike.'],
+    },
+    {
+      id: 'j-rs-opisni', r: [2, 3], t: /^opisni pridjevi \(/i,
+      o: ['Podvuci pridjev: „Hladan vjetar duva.“  [[! hladan]]', 'Dopiši opisni pridjev: ___ sunce, ___ trava.'],
+      s: ['Napiši suprotan pridjev: visok, brz, topao.  [[! nizak, spor, hladan]]', 'Poveži pridjev i imenicu: vrijedan, dubok, sočan – jezero, breskva, mrav.  [[! vrijedan mrav, duboko jezero, sočna breskva]]'],
+      n: ['Opiši svoju torbu sa 4 opisna pridjeva.', 'Napiši 2 rečenice o jeseni i podvuci opisne pridjeve.'],
+    },
+    {
+      id: 'j-rs-prenosenje', r: [3], t: /^prenošenje dijela riječi u novi red$/i,
+      o: ['Podijeli na slogove: mama, škola.  [[! ma-ma, ško-la]]', 'Koji znak pišemo na kraju reda kad riječ ne stane?  [[! crticu]]'],
+      s: ['Kako se riječ PROZOR prenosi u novi red?  [[! pro-zor]]', 'Napiši sve načine da preneseš riječ LIVADA.  [[! li-vada, liva-da]]'],
+      n: ['Može li se riječ „pas“ prenijeti? Zašto?  [[! ne može, ima jedan slog]]', 'Zašto riječ „oblak“ ne prenosimo kao o-blak?  [[! jedno slovo ne ostavljamo samo na kraju reda]]'],
+    },
+    {
+      id: 'j-rs-cestitka', r: [3], t: /pisanje čestitke i pozivnice/i,
+      o: ['Dopuni čestitku: „Draga ___, srećan ti ___! Tvoj/tvoja ___.“', 'Šta mora da piše u pozivnici? Zaokruži: dan, sat, mjesto, boja kose.  [[! dan, sat, mjesto]]'],
+      s: ['Napiši čestitku za Novu godinu članu porodice.', 'Šta nedostaje: „Dođi na moj rođendan u subotu u 5 sati. Mia“?  [[! mjesto i ime onoga koga poziva]]'],
+      n: ['Napiši pozivnicu za školsku priredbu sa svim podacima.', 'Napiši čestitku u kojoj su naziv praznika i jedna lijepa želja.'],
+    },
+    {
+      id: 'j-rs-imenice-4', r: [4], t: /^imenice – zajedničke i vlastite imenice$/i,
+      o: ['Podvuci imenice: „Marko nosi loptu.“  [[! Marko, loptu]]', 'Napiši 2 imenice za bića i 2 za predmete.'],
+      s: ['Razvrstaj na zajedničke i vlastite: Sava, rijeka, Ana, djevojčica, Trebinje, grad.  [[! zajedničke: rijeka, djevojčica, grad; vlastite: Sava, Ana, Trebinje]]', 'Napiši vlastitu imenicu za: planina, dječak, selo.'],
+      n: ['Kad je riječ vuk zajednička, a kad vlastita imenica? Napiši po jednu rečenicu.', 'Napiši 3 rečenice o izletu sa bar 2 vlastite i 4 zajedničke imenice.'],
+    },
+    {
+      id: 'j-rs-pridjevi-4', r: [4], t: /^opisni pridjevi u rečenici/i,
+      o: ['Podvuci opisne pridjeve: „Stara baka ima tople ruke.“  [[! stara, tople]]', 'Dopiši po dva opisna pridjeva: ___ ___ šuma.'],
+      s: ['Zamijeni riječ „lijep“ preciznijim pridjevom: lijep dan, lijepa pjesma.', 'Napiši suprotan pridjev: suv, plitak, mračan.  [[! mokar, dubok, svijetao]]'],
+      n: ['Opiši predmet u 4 rečenice, a da ne kažeš šta je. Upotrijebi 5 opisnih pridjeva.', 'Isti prizor (šumu) opiši jednom rečenicom veselo, a drugom strašno.'],
+    },
+    {
+      id: 'j-rs-subjekat-4', r: [4], t: /^glavni dijelovi rečenice: subjekat i predikat$/i,
+      o: ['Podvuci predikat: „Rijeka teče.“  [[! teče]]', 'Podvuci subjekat: „Vjetar nosi lišće.“  [[! vjetar]]'],
+      s: ['Odredi subjekat i predikat: „Na grani pjeva slavuj.“  [[! slavuj; pjeva]]', 'Dopuni predikatom: „Učenici ___ zadatak.“'],
+      n: ['Koji subjekat se ne vidi u rečenici „Pišem zadaću.“?  [[! ja]]', 'Napiši 3 rečenice u kojima subjekat nije prva riječ.'],
+    },
+    {
+      id: 'j-rs-izvjestavanje', r: [4], t: /izvještavanje o događaju/i,
+      o: ['Napiši odgovore o jednom događaju: Ko? Šta? Gdje? Kada?', 'Činjenica ili mišljenje: „Utakmica je počela u 10 sati.“  [[! činjenica]]'],
+      s: ['Od svojih odgovora napiši 4 povezane rečenice.', 'Činjenica ili mišljenje: „Izlet je bio dosadan.“  [[! mišljenje]]'],
+      n: ['Napiši izvještaj o školskom događaju u 6–8 rečenica.', 'Pročitaj svoj izvještaj i precrtaj svaku rečenicu koja nije činjenica.'],
+    },
+    {
+      id: 'j-rs-skupovi', r: [5], t: /^subjekatski i predikatski skup$/i,
+      o: ['Odvoji crtom skupove: „Mali dječak čita knjigu.“  [[! Mali dječak | čita knjigu]]', 'Podvuci subjekat i predikat: „Stara lipa miriše.“  [[! lipa; miriše]]'],
+      s: ['Napiši subjekatski i predikatski skup: „Moja sestra svira violinu.“  [[! moja sestra; svira violinu]]', 'Proširi rečenicu „Voz stiže.“ sa dvije riječi u svakom skupu.'],
+      n: ['Odredi skupove: „U dvorištu veselo skaču dva vrapca.“  [[! dva vrapca; veselo skaču u dvorištu]]', 'Napiši 2 rečenice u kojima je predikatski skup ispred subjekatskog.'],
+    },
+    {
+      id: 'j-rs-sistematizacija', r: [3, 4], t: /godišnja sistematizacija gradiva iz srpskog/i,
+      f: (m, j, r) =>
+        r === 3
+          ? {
+              o: ['Podvuci imenice: „Mačka spava na stolici.“  [[! mačka, stolica]]', 'Napiši naslov i pisca jedne lektire iz trećeg razreda.'],
+              s: ['Odredi subjekat i predikat: „Ptice lete visoko.“  [[! ptice; lete]]', 'Napiši pravilno: „Neznam gdje je sveska.“  [[! Ne znam gdje je sveska.]]'],
+              n: ['Napiši kratak sastav (6–8 rečenica): „Šta sam naučio/la u trećem razredu“.', 'Podijeli riječ LIVADA za prenošenje u novi red.  [[! li-vada ili liva-da]]'],
+            }
+          : {
+              o: ['Razvrstaj riječi na imenice, glagole i pridjeve: kuća, trči, lijep, škola, piše, zelen.  [[! imenice: kuća, škola; glagoli: trči, piše; pridjevi: lijep, zelen]]', 'Napiši naslov i pisca jedne lektire koju si čitao/la ove godine.'],
+              s: ['Odredi subjekat i predikat: „U parku se igraju djeca.“  [[! djeca; se igraju]]', 'Napiši pravilno: nova godina, rijeka drina, osnovna škola „petar kočić“.  [[! Nova godina, rijeka Drina, Osnovna škola „Petar Kočić“]]'],
+              n: ['Napiši umanjenicu i uvećanicu: ruka, kuća.  [[! ručica, ručerda; kućica, kućerina]]', 'Napiši osvrt (6–8 rečenica) na omiljenu knjigu iz ove godine.'],
+            },
+    },
     {
       id: 'j-recenica-rijec', r: [1], t: /re.enica i rije.|re.enica kao misao/i,
       o: ['Slušaj rečenicu „Mama čita knjigu.“ Pljesni za svaku riječ. Koliko je riječi?  [[! 3]]', 'Nacrtaj onoliko kružića koliko riječi ima rečenica „Pas laje.“  [[! 2]]'],

@@ -11,7 +11,7 @@ export const bs: CoreDictionary = {
   site: {
     tagline: 'Praktična podrška učiteljima u svakodnevnom radu u školi',
     description:
-      'Sajt posvećen učiteljima, razrednoj nastavi i radu u školi — 1.436 dnevnih priprema od 1. do 5. razreda, diferencirana nastava za tri nivoa učenika, radni listovi za štampu, edukativne igre i stručni tekstovi.',
+      'Sajt posvećen učiteljima, razrednoj nastavi i radu u školi — 1.617 dnevnih priprema od 1. do 5. razreda, diferencirana nastava za tri nivoa učenika, radni listovi za štampu, edukativne igre i stručni tekstovi.',
   },
   author: {
     role: 'QA inženjer i profesor razredne nastave',
@@ -58,9 +58,9 @@ export const bs: CoreDictionary = {
   },
   pripremePromo: {
     eyebrow: 'Za učitelje i nastavnike · 1–5. razred (FBiH i RS)',
-    title: 'Biblioteka dnevnih priprema za čas (1.436 priprema)',
+    title: 'Biblioteka dnevnih priprema za čas (1.617 priprema)',
     desc: 'Dnevne pripreme za ključne nastavne jedinice od 1. do 5. razreda osnovne škole, posebno za Federaciju BiH (ZJNPP) i Republiku Srpsku (RPZ). Kopiranje za e-Dnevnik jednim klikom, A4 štampa, radni listići i Word (.docx) preuzimanje.',
-    ctaAll: 'Otvori sve pripreme (1.436)',
+    ctaAll: 'Otvori sve pripreme (1.617)',
     gradeLabel: (r: number) => `${r}. razred`,
   },
   language: {
@@ -111,17 +111,17 @@ export const bs: CoreDictionary = {
     heroTitleBefore: 'Mjesto koje učiteljima olakšava ',
     heroTitleHighlight: 'svakodnevni rad u školi',
     heroLead:
-      'Svaki školski dan traži dobru pripremu, strpljenje i prilagođavanje svakom djetetu u učionici. Zato je „učiteljskidnevnik.online“ osmišljen kao praktična baza alata za učitelje: od 1.436 gotovih dnevnih priprema za čas, diferenciranih očekivanja za tri nivoa postignuća učenika i radnih listova za A4 štampu, do edukativnih igara i savjeta iz prakse koji štede sate administracije.',
+      'Svaki školski dan traži dobru pripremu, strpljenje i prilagođavanje svakom djetetu u učionici. Zato je „učiteljskidnevnik.online“ osmišljen kao praktična baza alata za učitelje: od 1.617 gotovih dnevnih priprema za čas, diferenciranih očekivanja za tri nivoa postignuća učenika i radnih listova za A4 štampu, do edukativnih igara i savjeta iz prakse koji štede sate administracije.',
     entriesLabel: 'Izaberite ulaz',
     entries: {
       teacher: { title: 'Ja sam učitelj', text: 'Pripreme, radni listovi i Word' },
       parent: { title: 'Ja sam roditelj', text: 'Kako objasniti gradivo i vježbati kod kuće' },
     },
-    ctaPripreme: 'Biblioteka priprema (1.436)',
+    ctaPripreme: 'Biblioteka priprema (1.617)',
     ctaWorksheets: `Bojanke i radni listovi (${SHEETS})`,
     stats: [
       {
-        value: '1.436',
+        value: '1.617',
         label: 'Dnevnih priprema (1–5. razred)',
         detail: 'Ključne nastavne jedinice iz 6 predmeta, posebno za FBiH (ZJNPP) i RS (RPZ).',
       },
@@ -149,7 +149,7 @@ export const bs: CoreDictionary = {
       {
         badge: 'Nastavni plan i program',
         title: 'Dnevne pripreme za ključne nastavne jedinice (1–5. razred)',
-        text: 'Razrađene nastavne jedinice za Maternji jezik, Matematiku, Moju okolinu / Prirodu i društvo, Likovnu kulturu, Muzičku kulturu i Tjelesni i zdravstveni odgoj — sa ciljem, ishodima i uvodnim, glavnim i završnim dijelom časa.',
+        text: 'Razrađene nastavne jedinice za Maternji jezik, Matematiku, Moju okolinu / Prirodu i društvo, Likovnu kulturu, Muzičku kulturu, Tjelesni i zdravstveni odgoj i Digitalni svijet (RS) — sa ciljem, ishodima i uvodnim, glavnim i završnim dijelom časa.',
         linkText: 'Pretraži pripreme →',
         href: '/pripreme',
       },

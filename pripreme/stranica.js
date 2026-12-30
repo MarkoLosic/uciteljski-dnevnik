@@ -138,6 +138,13 @@
       return [];
     }
   };
+  // Priprema sačuvana prije premještanja u drugi razred vodi se pod starom adresom.
+  const stariSlug = JSON.parse(document.getElementById('osnovnoPripreme').textContent).stariSlug;
+  if (stariSlug && sacuvane().includes(stariSlug)) {
+    upisi('pripreme_sacuvane', JSON.stringify(sacuvane().map(function (s) {
+      return s === stariSlug ? slug : s;
+    })));
+  }
   function oznaciSacuvano() {
     const jeste = sacuvane().includes(slug);
     const dugme = traka.querySelector('[data-radnja="sacuvaj"]');

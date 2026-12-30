@@ -433,23 +433,23 @@ export const worksheetAboutEn: WorksheetAbout = {
     text: 'Number lines with forward and backward jumps for addition and subtraction. Helps children picture operations as movement along a line, which is especially helpful when bridging ten.',
   },
   mathHouses: {
-    age: 'Grade 1',
+    age: 'Grades 1–2',
     text: 'Number houses for splitting numbers into two addends (number bonds). One of the most effective ways to build fast, confident mental math within 10 and 20.',
   },
   mathAdd10: {
-    age: 'Grade 1',
+    age: 'Grades 1–2',
     text: '96 addition problems within 10 across two clean pages. Designed for steady practice until basic sums within 10 become automatic without counting on fingers.',
   },
   mathSub10: {
-    age: 'Grade 1',
+    age: 'Grades 1–2',
     text: '96 subtraction problems within 10 across two pages. Gives first graders plenty of structured repetition until subtraction facts within 10 come effortlessly.',
   },
   mathMissing: {
-    age: 'Grade 1',
+    age: 'Grades 1–2',
     text: 'Missing-number equations within 10 on page one and within 20 on page two. Strengthens flexible thinking by showing how addition and subtraction undo each other.',
   },
   mathAddSub20: {
-    age: 'Grade 1',
+    age: 'Grades 1–2',
     text: 'Addition and subtraction within 20: page one stays within ten, while page two practices bridging ten. Ideal for Grade 1 homework, review, or extra fluency practice.',
   },
   mathPyramids: {
@@ -457,7 +457,7 @@ export const worksheetAboutEn: WorksheetAbout = {
     text: 'Number pyramids within 20 and within 100 where each brick equals the sum of the two below it. A puzzle-like twist on addition and subtraction because children figure out whether to add or subtract.',
   },
   mathAddSub100: {
-    age: 'Grade 2',
+    age: 'Grades 2–3',
     text: 'Two-digit addition and subtraction within 100: page one without regrouping, page two with regrouping across tens. Tailored for consolidating core Grade 2 arithmetic.',
   },
   mathMultiply: {

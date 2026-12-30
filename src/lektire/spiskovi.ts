@@ -4,8 +4,8 @@ import type { Djelo, LektireRazred } from './types';
 // Isti spisak važi za srpsku i bosansku verziju stranice; napomene uz spisak su u sr.ts / bs.ts.
 // Pri izmjeni programa: promijeni spisak ovdje i datum `checked` u oba jezika.
 
-// Republika Srpska — RPZ RS, Nastavni program Srpski jezik (II–V razred, 2021; Službeni glasnik RS, 2023).
-// Za I razred (predmetno područje „Govor, izražavanje, stvaranje“) program nije objavljen na sajtu RPZ-a.
+// Republika Srpska — Pravilnik o NPP, Službeni glasnik RS, Publikacija br. 3, 30. 8. 2024, str. 25–37.
+// Za I razred (str. 19) program ne propisuje lektiru, samo predlaže tekstove i slikovnice.
 export const RS_DJELA: Record<LektireRazred, Djelo[]> = {
   1: [],
   2: [

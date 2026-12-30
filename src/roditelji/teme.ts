@@ -1,9 +1,8 @@
 import type { WorksheetId } from '../games/ids';
 import type { Tema } from './types';
 
-const RS_PROGRAM = 'https://rpz-rs.org/np-os-redovna-nastava/';
-const RS_2014 =
-  'https://www.ossokolac.edu.ba/wp-content/uploads/2014/12/%D0%9D%D0%B0%D1%81%D1%82%D0%B0%D0%B2%D0%BD%D0%B8-%D0%BF%D0%BB%D0%B0%D0%BD-%D0%B8-%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC-%D0%B7%D0%B0-%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%83-%D1%88%D0%BA%D0%BE%D0%BB%D1%83-2014.pdf';
+// Javne adrese dokumenta nema (RPZ ga je sklonio), pa se RS program navodi bez linka, sa stranom u glasniku.
+const RS_NPP = 'Republika Srpska: Pravilnik o Nastavnom planu i programu (Službeni glasnik RS, Publikacija br. 3, 30. 8. 2024)';
 const KS_MATEMATIKA = 'https://mo.ks.gov.ba/sites/mo.ks.gov.ba/files/2024-08/Matematika.pdf';
 
 const sastavPriprema = (broj: number, rep = `obrada-broja-i-cifre-${broj}-i-sastav-broja-${broj}`) => ({
@@ -22,7 +21,7 @@ const SADRZAJ: Tema[] = [
     opis: 'Kako da djetetu za pet minuta pokažete da je 7 isto što i 5 i 2: šta reći, česta greška i pet zadataka sa rješenjima. Za 1. razred.',
     uci: 'Dijete uči da se svaki broj do 10 može rastaviti na dva manja: 7 je 5 i 2, ali i 4 i 3. Ko to vidi, kasnije lakše sabira i oduzima, jer ne mora svaki put da broji od jedan.',
     program: [
-      { naziv: 'Republika Srpska: Nastavni plan i program (2014), 1. razred, „Prirodni brojevi do 10 i 0“, str. 21', url: RS_2014 },
+      { naziv: `${RS_NPP}, 1. razred, „Prirodni brojevi do 10 i 0“, str. 16–17` },
       { naziv: 'Kanton Sarajevo: Kurikulum za matematiku (2024), 1. razred, „rastavom na zbir ili razliku dva broja“, str. 8', url: KS_MATEMATIKA },
     ],
     provjeri: {
@@ -109,7 +108,7 @@ const SADRZAJ: Tema[] = [
     opis: 'Množenje objašnjeno sa tri tanjira i malo graha: šta reći djetetu, kako se radi u školi, česta greška i pet zadataka sa rješenjima. Za 3. razred.',
     uci: 'Dijete uči da je množenje kraći zapis za sabiranje jednakih brojeva: umjesto 4 + 4 + 4 pišemo 3 · 4. Tablica množenja dolazi poslije, kad mu je ovo jasno.',
     program: [
-      { naziv: 'Republika Srpska: Nastavni program za matematiku, 3. razred, „Množenje – zbir jednakih sabiraka“, str. 6', url: RS_PROGRAM },
+      { naziv: `${RS_NPP}, 3. razred, „Množenje – zbir jednakih sabiraka“, str. 281` },
       { naziv: 'Kanton Sarajevo: Kurikulum za matematiku (2024), 3. razred, „Množenje i dijeljenje do 100“, str. 14', url: KS_MATEMATIKA },
     ],
     provjeri: {
@@ -186,7 +185,7 @@ const SADRZAJ: Tema[] = [
     pripreme: [
       {
         naziv: 'Pojam množenja kao zbira jednakih sabiraka',
-        rs: '2-razred-rs-matematika-pojam-mnozenja-kao-zbira-jednakih-sabiraka-znak-cinioci-faktori-i-pr',
+        rs: '3-razred-rs-matematika-pojam-mnozenja-kao-zbira-jednakih-sabiraka-znak-cinioci-faktori-i-pr',
         fbih: '2-razred-fbih-matematika-pojam-mnozenja-kao-zbira-jednakih-sabiraka-znak-cinioci-faktori-i-pr',
       },
     ],
@@ -200,7 +199,7 @@ const SADRZAJ: Tema[] = [
     opis: 'Dijeljenje s ostatkom objašnjeno sa 17 keksa i 5 tanjira: šta reći djetetu, kako se provjerava račun, česta greška i pet zadataka. Za 4. razred.',
     uci: 'Dijete uči šta da radi kad se nešto ne može podijeliti do kraja: 17 keksa na 5 tanjira je po 3, a 2 ostanu. Prije toga treba da zna tablicu množenja.',
     program: [
-      { naziv: 'Republika Srpska: Nastavni program za matematiku, 4. razred, „Dijeljenje sa ostatkom“, str. 6', url: RS_PROGRAM },
+      { naziv: `${RS_NPP}, „Dijeljenje sa ostatkom“: 3. razred, str. 282, i 4. razred, str. 285` },
       { naziv: 'Kanton Sarajevo: Kurikulum za matematiku (2024), 4. razred, „demonstrirati dijeljenje s ostatkom“, str. 17', url: KS_MATEMATIKA },
     ],
     provjeri: {

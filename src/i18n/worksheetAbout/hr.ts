@@ -435,23 +435,23 @@ export const worksheetAboutHr: WorksheetAbout = {
     text: 'Brojevni pravac sa skokovima naprijed i natrag. Dijete vidi zbrajanje i oduzimanje kao kretanje po brojevnom pravcu, što pomaže kod računa s prijelazom desetice.',
   },
   mathHouses: {
-    age: '1. razred',
+    age: '1–2. razred',
     text: 'Kućice brojeva: rastavljanje broja na dva pribrojnika. Ključna vježba za brzo računanje do 10 i do 20.',
   },
   mathAdd10: {
-    age: '1. razred',
+    age: '1–2. razred',
     text: '96 zadataka zbrajanja do 10 na dvije stranice. Za utvrđivanje i uvježbavanje, dok dijete račun do 10 ne svlada napamet.',
   },
   mathSub10: {
-    age: '1. razred',
+    age: '1–2. razred',
     text: '96 zadataka oduzimanja do 10 na dvije stranice. Za utvrđivanje i uvježbavanje, dok dijete račun do 10 ne svlada napamet.',
   },
   mathMissing: {
-    age: '1. razred',
+    age: '1–2. razred',
     text: 'Jednakosti s brojem koji nedostaje, do 10 i do 20. Razvija razumijevanje veze između zbrajanja i oduzimanja.',
   },
   mathAddSub20: {
-    age: '1. razred',
+    age: '1–2. razred',
     text: 'Zbrajanje i oduzimanje do 20: prva stranica bez prijelaza, druga s prijelazom desetice. Pogodno za utvrđivanje i domaću zadaću.',
   },
   mathPyramids: {
@@ -459,7 +459,7 @@ export const worksheetAboutHr: WorksheetAbout = {
     text: 'Brojevne piramide do 20 i do 100. Zanimljiviji oblik vježbanja zbrajanja i oduzimanja jer dijete samo otkriva koju računsku radnju treba primijeniti.',
   },
   mathAddSub100: {
-    age: '2. razred',
+    age: '2–3. razred',
     text: 'Zbrajanje i oduzimanje do 100, bez prijelaza i s prijelazom desetice. Za utvrđivanje gradiva drugog razreda.',
   },
   mathMultiply: {

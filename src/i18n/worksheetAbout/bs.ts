@@ -435,23 +435,23 @@ export const worksheetAboutBs: WorksheetAbout = {
     text: 'Brojevna prava sa skokovima naprijed i nazad. Dijete vidi sabiranje i oduzimanje kao kretanje po pravoj, što pomaže kod računa preko desetice.',
   },
   mathHouses: {
-    age: '1. razred',
+    age: '1–2. razred',
     text: 'Kućice brojeva: rastavljanje broja na dva sabirka. Ključna vježba za brz račun do 10 i do 20.',
   },
   mathAdd10: {
-    age: '1. razred',
+    age: '1–2. razred',
     text: '96 zadataka sabiranja do 10 na dvije strane. Za utvrđivanje i uvježbavanje, dok dijete račun do 10 ne zna napamet.',
   },
   mathSub10: {
-    age: '1. razred',
+    age: '1–2. razred',
     text: '96 zadataka oduzimanja do 10 na dvije strane. Za utvrđivanje i uvježbavanje, dok dijete račun do 10 ne zna napamet.',
   },
   mathMissing: {
-    age: '1. razred',
+    age: '1–2. razred',
     text: 'Jednakosti sa brojem koji nedostaje, do 10 i do 20. Razvija razumijevanje veze između sabiranja i oduzimanja.',
   },
   mathAddSub20: {
-    age: '1. razred',
+    age: '1–2. razred',
     text: 'Sabiranje i oduzimanje do 20: prva strana bez prelaza, druga sa prelazom preko desetice. Pogodno za utvrđivanje i domaću zadaću.',
   },
   mathPyramids: {
@@ -459,7 +459,7 @@ export const worksheetAboutBs: WorksheetAbout = {
     text: 'Brojevne piramide do 20 i do 100. Zanimljiviji oblik vježbanja sabiranja i oduzimanja, jer dijete samo otkriva koji račun treba.',
   },
   mathAddSub100: {
-    age: '2. razred',
+    age: '2–3. razred',
     text: 'Sabiranje i oduzimanje do 100, bez prelaza i sa prelazom preko desetice. Za utvrđivanje gradiva drugog razreda.',
   },
   mathMultiply: {

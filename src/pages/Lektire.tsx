@@ -133,15 +133,19 @@ function LektirePage() {
         </h2>
         <ul className="mt-4 grid gap-2 text-[14.5px]">
           {data.izvori.map((s) => (
-            <li key={s.url}>
-              <a
-                href={s.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="focus-ring rounded text-accent underline underline-offset-2 hover:no-underline"
-              >
-                {s.title}
-              </a>
+            <li key={s.title}>
+              {s.url ? (
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring rounded text-accent underline underline-offset-2 hover:no-underline"
+                >
+                  {s.title}
+                </a>
+              ) : (
+                s.title
+              )}
             </li>
           ))}
         </ul>

@@ -46,7 +46,16 @@ const PRAVILA: Record<string, Pravilo[]> = {
     [[1], /brojevni niz/, ['missingNumbers', 'mathNumberLine']],
     [[1], /nepoznatog broja/, ['mathMissing', 'mathHouses']],
     [[1], /od 11 do 20/, ['mathNumberLine']],
-    [[2], /gradiva iz 1\. razreda/, ['mathColorResult', 'mathNumberLine']],
+    [[2], /gradiva iz 1\. razreda|^utvrđivanje – brojevi do 20/, ['mathAddSub20', 'mathColorResult', 'mathNumberLine']],
+    // Računanje do 20 (2. razred RS).
+    [[2], /^sabirci i zbir/, ['mathAdd10', 'mathHouses']],
+    [[2], /^umanjenik, umanjilac/, ['mathSub10']],
+    [[2], /^desetica i jedinica|^brojevi do 100 na brojevnoj/, ['mathTensOnes']],
+    [[2], /^(sabiranje|oduzimanje) do 20|^sabiranje jednocifrenih|^dopuna do 10|^vježbanje sabiranja|^veza sabiranja i oduzimanja do 20/, ['mathAddSub20']],
+    [[2], /^nepoznati (sabirak|umanjenik)/, ['mathMissing']],
+    [[2], /^podaci u tabelama/, ['mathBarChart']],
+    [[2], /^naš novac/, ['mathMoney']],
+    [[3], /^vrijeme i novac/, ['timeClockMath', 'timeCalendar']],
     [[2], /prve stotine|od 21 do 100|upoređivanje brojeva do 100/, ['mathTensOnes']],
     [[2], /parni i neparni/, ['mathEvenOdd', 'mathNumberPatterns']],
     [[2], /časovnik/, ['timeClockRead']],
@@ -62,9 +71,9 @@ const PRAVILA: Record<string, Pravilo[]> = {
     [[2], /za toliko veći/, ['mathWordProblems']],
     [[2, 3], /redoslijed računskih|nepoznatog činioca/, ['testMultiplicationDivision', 'mathDivide']],
     [[2], /novca/, ['mathMoney', 'timeClock', 'timeCalendar']],
-    [[3], /gradiva iz 2\. razreda/, ['mathMultiply', 'mathDivide', 'mathWordProblems']],
+    [[3], /gradiva iz 2\. razreda|^ponavljanje gradiva – .* do 100$/, ['mathMultiply', 'mathDivide', 'mathWordProblems']],
     [[3], /rimski/, ['mathRomanNumerals']],
-    [[3, 4], /pismeno (sabiranje|oduzimanje)|gradiva iz 3\. razreda/, ['mathColumn']],
+    [[3, 4], /pismeno (sabiranje|oduzimanje)|gradiva iz 3\. razreda|^ponavljanje gradiva – .* do 1000$/, ['mathColumn']],
     [[3], /dijeljenje sa ostatkom/, ['mathRemainders']],
     [[4], /i sa ostatkom|gradiva iz 3\. razreda/, ['mathRemainders']],
     [[3, 4, 5], /^razlomci|upoređivanje razlomaka/, ['mathFractions']],
@@ -190,6 +199,14 @@ const PRAVILA: Record<string, Pravilo[]> = {
     [[4], /sliva|geografskoj karti/, ['worldRivers']],
     [[5], /sunčev sistem|kretanje zemlje/, ['worldSolarSystem']],
     [[4, 5], /lanci ishrane|životna zajednica/, ['worldFoodChain']],
+    [[2], /mjesto se izgrađuje/, ['coloringTools']],
+    [[2], /koristi od biljaka/, ['worldPlantParts', 'worldPlantGrowth', 'coloringFlowers']],
+    [[2], /zagađivanje vode/, ['coloringRecycle', 'coloringEarth']],
+    [[2], /kako se čovjek kreće/, ['worldBody']],
+    [[3], /^kalendar/, ['timeCalendar']],
+    [[3], /gajenje biljaka/, ['worldPlantGrowth', 'worldPlantParts']],
+    [[3], /divlje životinje/, ['coloringWildAnimals', 'coloringForestAnimals']],
+    [[4], /^vode republike srpske/, ['worldRivers']],
   ],
   'Likovna kultura': [
     [[1, 2, 3], /linij/, ['artLineKinds']],
@@ -198,7 +215,7 @@ const PRAVILA: Record<string, Pravilo[]> = {
     [[2], /toplih i hladnih/, ['artWarmCool']],
     [[3, 5], /valer/, ['artLightDark']],
     [[2, 3, 4], /tekstur/, ['artTextures']],
-    [[2, 4, 5], /ornament/, ['artKilim', 'artMandala']],
+    [[2, 3, 4, 5], /ornament/, ['artKilim', 'artMandala']],
     [[4], /simetrija/, ['artMask', 'artMandala']],
     [[3], /maske/, ['artMask']],
     [[5], /autoportret/, ['artSelfPortrait']],
@@ -216,13 +233,13 @@ const PRAVILA: Record<string, Pravilo[]> = {
     [[1, 2, 3, 4, 5], /^slušanje/, ['musicListening']],
     [[2, 3], /dinamika/, ['musicLoudSoft']],
     [[3], /linijski sistem/, ['musicTrebleClef', 'musicNotes']],
-    [[3, 4, 5], /trajanje (nota|tonova)|^ritam i takt/, ['musicNoteValues']],
-    [[3, 4, 5], /notnom tekstu|ljestvic|melodije/, ['musicNotes', 'musicKeyboard']],
+    [[3, 4, 5], /trajanje (nota|tonova)|^ritam i takt|^produžena nota|^brojanje i taktiranje/, ['musicNoteValues']],
+    [[3, 4, 5], /notnom tekstu|ljestvic|melodije|tonova abecedom/, ['musicNotes', 'musicKeyboard']],
     [[3, 4], /notnom tekstu|melodije/, ['musicHighLow']],
     [[2, 3, 4], /muzički kviz/, ['musicWords']],
   ],
   'Tjelesni i zdravstveni odgoj': [
-    [[1, 2], /lopt|sportske/, ['coloringSports', 'coloringBasketball']],
+    [[1, 2], /^(?!osnove (fudbala|rukometa)).*(lopt|sportske)/, ['coloringSports', 'coloringBasketball']],
     [[3], /košarke/, ['coloringBasketball']],
   ],
 };
@@ -254,6 +271,10 @@ const OPSTE: Record<string, [razredi: number[], listovi: WorksheetId[]][]> = {
 
 // Predmeti koje pokriva „Diferencirani test za N. razred“.
 const SA_TESTOM = ['Matematika', 'Maternji jezik i književnost', 'Moja okolina / Priroda i društvo'];
+// Računaju do 100 (2. razred) ili preko 1000 (4. razred), a u programu RS to je gradivo narednog razreda.
+const IZNAD_PROGRAMA_RS: WorksheetId[] = ['testMathOperations', 'homeWorkbookMath2', 'testGrade1', 'testGrade2', 'testGrade4'];
+// 2. razred RS računa do 20, pa ovi listovi nisu ni uz temu časa.
+const IZNAD_2_RAZREDA_RS: WorksheetId[] = ['mathAddSub100', 'mathWordProblems', 'mathNumberPatterns', 'mathMagicSquares', 'mathPyramids'];
 const NAJVISE_ZA_TEMU = 6;
 const NAJVISE_CASOVA = 8;
 
@@ -279,12 +300,14 @@ function listoviZaTemu(j: Priprema, koristena?: Set<Pravilo>): WorksheetId[] {
   const nadjeni = new Set<WorksheetId>();
   for (const pravilo of PRAVILA[j.predmet] ?? []) {
     const [razredi, uslov, listovi] = pravilo;
-    if (!razredi.includes(Number(j.razred)) || !uslov.test(naziv)) continue;
+    if (!razredi.includes(Number(j.razredBanke ?? j.razred)) || !uslov.test(naziv)) continue;
     koristena?.add(pravilo);
     for (const id of typeof listovi === 'function' ? listovi(j) : listovi) {
       if (!zaRazred(id, Number(j.razred))) {
+        if (j.razredBanke) continue; // premješten čas: list je za mlađi razred
         throw new Error(`vezeListova: list "${id}" (${about[id]?.age}) nije za ${j.razred}. razred — pravilo ${uslov}`);
       }
+      if (j.predmet === 'Matematika' && j.sistem[0] === 'RS' && j.razred === '2' && IZNAD_2_RAZREDA_RS.includes(id)) continue;
       nadjeni.add(id);
     }
   }
@@ -297,7 +320,7 @@ export function vezeCasa(j: Priprema): VezeCasa {
   const opsti = [
     ...(SA_TESTOM.includes(j.predmet) ? [TESTOVI[j.razred]] : []),
     ...(OPSTE[j.predmet] ?? []).filter(([r]) => r.includes(razred)).flatMap(([, ids]) => ids),
-  ];
+  ].filter((id) => !(j.predmet === 'Matematika' && j.sistem[0] === 'RS' && IZNAD_PROGRAMA_RS.includes(id)));
   const opste = opsti.filter((id) => !tema.includes(id)).map(veza);
   if (j.predmet === 'Maternji jezik i književnost') {
     opste.push({ naslov: `Lektire za ${j.razred}. razred (RS i FBiH)`, url: `/lektire#razred-${j.razred}` });

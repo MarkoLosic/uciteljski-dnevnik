@@ -77,9 +77,13 @@ function TemaStranica({ tema }: { tema: Tema }) {
             <ul>
               {tema.program.map((p) => (
                 <li key={p.naziv}>
-                  <a href={p.url} target="_blank" rel="noopener noreferrer">
-                    {tr(p.naziv)}
-                  </a>
+                  {p.url ? (
+                    <a href={p.url} target="_blank" rel="noopener noreferrer">
+                      {tr(p.naziv)}
+                    </a>
+                  ) : (
+                    tr(p.naziv)
+                  )}
                 </li>
               ))}
             </ul>

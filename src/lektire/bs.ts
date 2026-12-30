@@ -7,11 +7,11 @@ export const lektireBs: LektireSadrzaj = {
   intro:
     'Spisak lektira od 1. do 5. razreda po važećim nastavnim programima u Republici Srpskoj i Federaciji BiH, uz knjige koje vrijedi pročitati i van spiska i savjete kako čitanje kod kuće ne bi postalo muka.',
   note: 'Spiskovi su prepisani iz nastavnih programa, navedenih na dnu stranice. Programi ostavljaju učitelju izbor, pa konačan spisak za vaše odjeljenje daje učitelj.',
-  checked: '2026-11-15',
+  checked: '2026-12-30',
   sistemi: {
     rs: {
       naziv: 'Republika Srpska',
-      opis: 'Nastavni program Srpski jezik (RPZ RS)',
+      opis: 'Nastavni plan i program Republike Srpske (2024)',
     },
     fbih: {
       naziv: 'Federacija BiH',
@@ -23,7 +23,7 @@ export const lektireBs: LektireSadrzaj = {
       rs: {
         djela: RS_DJELA[1],
         napomena:
-          'U prvom razredu djeca tek uče slova. Program za 1. razred (Govor, izražavanje, stvaranje) nije objavljen uz ostale programe na sajtu RPZ-a, pa ovdje nema spiska — knjige se čitaju zajedno, naglas.',
+          'U prvom razredu djeca tek uče slova. Program za 1. razred (Govor, izražavanje i stvaranje) ne propisuje lektiru, nego predlaže slikovnice koje se čitaju zajedno, naglas: „Crvenkapa“, „Pepeljuga“, „Tri praseta“, „Bambi“, „Snežana i sedam patuljaka“.',
       },
       fbih: {
         djela: FBIH_DJELA[1],

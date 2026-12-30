@@ -431,23 +431,23 @@ export const worksheetAboutDe: WorksheetAbout = {
     text: 'Rechnen mit Vorwärts- und Rückwärtssprüngen am Zahlenstrahl. Kinder erleben Plus und Minus als Bewegung auf dem Zahlenstrahl — eine große Hilfe besonders beim Zehnerübergang.',
   },
   mathHouses: {
-    age: '1. Klasse',
+    age: '1.–2. Klasse',
     text: 'Zahlenhäuser zur Zahlzerlegung in zwei Summanden. Eine zentrale Grundschulübung für schnelles, sicheres Kopfrechnen im Zahlenraum bis 10 und bis 20.',
   },
   mathAdd10: {
-    age: '1. Klasse',
+    age: '1.–2. Klasse',
     text: '96 Plusaufgaben im Zahlenraum bis 10 auf zwei Seiten. Ideal zum regelmäßigen Üben und Automatisieren, bis alle Aufgaben sicher im Kopf sitzen.',
   },
   mathSub10: {
-    age: '1. Klasse',
+    age: '1.–2. Klasse',
     text: '96 Minusaufgaben im Zahlenraum bis 10 auf zwei Seiten. Zum gründlichen Festigen und Trainieren des schnellen Kopfrechnens bis 10.',
   },
   mathMissing: {
-    age: '1. Klasse',
+    age: '1.–2. Klasse',
     text: 'Platzhalteraufgaben im Zahlenraum bis 10 und bis 20. Fördert das flexible Zahlenverständnis und macht den Zusammenhang zwischen Addition und Subtraktion deutlich.',
   },
   mathAddSub20: {
-    age: '1. Klasse',
+    age: '1.–2. Klasse',
     text: 'Plus- und Minusaufgaben bis 20: auf der ersten Seite ohne Zehnerübergang, auf der zweiten mit Zehnerübergang. Bestens geeignet als Hausaufgabe oder zur gezielten Wiederholung.',
   },
   mathPyramids: {
@@ -455,7 +455,7 @@ export const worksheetAboutDe: WorksheetAbout = {
     text: 'Zahlenmauern im Zahlenraum bis 20 und bis 100. Eine abwechslungsreiche Rechenform, bei der Kinder durch geschicktes Addieren und Ergänzen fehlende Steine selbst knacken.',
   },
   mathAddSub100: {
-    age: '2. Klasse',
+    age: '2.–3. Klasse',
     text: 'Addition und Subtraktion im Zahlenraum bis 100, zuerst ohne und dann mit Zehnerübergang. Ideal zum Festigen des zentralen Rechenstoffs der 2. Klasse.',
   },
   mathMultiply: {

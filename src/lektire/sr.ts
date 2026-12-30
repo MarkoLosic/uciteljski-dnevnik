@@ -3,12 +3,10 @@ import type { LektireSadrzaj } from './types';
 
 const RPZ_PROGRAMI =
   'https://rpz-rs.org/wp-content/uploads/2025/08/%D0%A1%D1%80%D0%BF%D1%81%D0%BA%D0%B8-%D1%98%D0%B5%D0%B7%D0%B8%D0%BA-%D0%BE%D0%B4-II-%D0%B4%D0%BE-IX-%D1%80%D0%B0%D0%B7%D1%80%D0%B5%D0%B4%D0%B0.zip';
-const RPZ_PRAVILNIK =
-  'https://rpz-rs.org/wp-content/uploads/2025/06/%D0%BD%D0%B0%D1%81%D1%82%D0%B0%D0%B2%D0%BD%D0%B8_%D0%BF%D0%BB%D0%B0%D0%BD_%D0%B8_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC_%D0%B7%D0%B0_%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%BE_%D0%B2%D0%B0%D1%81%D0%BF%D0%B8%D1%82%D0%B0%D1%9A%D0%B5_%D0%B8_%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%9A%D0%B5.pdf';
 
 export const lektireIzvori = [
   { title: 'RPZ Republike Srpske: Nastavni programi, Srpski jezik od II do IX razreda (ZIP)', url: RPZ_PROGRAMI },
-  { title: 'RPZ Republike Srpske: Nastavni plan i program za osnovno vaspitanje i obrazovanje (Službeni glasnik RS, 2023)', url: RPZ_PRAVILNIK },
+  { title: 'Republika Srpska: Pravilnik o Nastavnom planu i programu za osnovno vaspitanje i obrazovanje (Službeni glasnik RS, Publikacija br. 3, 30. 8. 2024), str. 19 i 25–37' },
   { title: 'Kanton Sarajevo: Nastavni planovi i programi za osnovnu školu', url: 'https://mo.ks.gov.ba/nastavni-planovi' },
   { title: 'NPP Kantona Sarajevo za 3. razred devetogodišnje osnovne škole (2018)', url: 'https://mo.ks.gov.ba/sites/mo.ks.gov.ba/files/2021-02/3._razred_0.pdf' },
   { title: 'NPP Kantona Sarajevo za 4. razred devetogodišnje osnovne škole (2018)', url: 'https://mo.ks.gov.ba/sites/mo.ks.gov.ba/files/2024-07/4._razred_0.pdf' },
@@ -20,11 +18,11 @@ export const lektireSr: LektireSadrzaj = {
   intro:
     'Spisak lektira od 1. do 5. razreda po važećim nastavnim programima u Republici Srpskoj i Federaciji BiH, uz knjige koje vrijedi pročitati i van spiska i savjete kako da čitanje kod kuće ne postane muka.',
   note: 'Spiskovi su prepisani iz nastavnih programa, navedenih na dnu stranice. Programi ostavljaju učitelju izbor, pa konačan spisak za vaše odjeljenje daje učitelj.',
-  checked: '2026-11-15',
+  checked: '2026-12-30',
   sistemi: {
     rs: {
       naziv: 'Republika Srpska',
-      opis: 'Nastavni program Srpski jezik (RPZ RS)',
+      opis: 'Nastavni plan i program Republike Srpske (2024)',
     },
     fbih: {
       naziv: 'Federacija BiH',
@@ -36,7 +34,7 @@ export const lektireSr: LektireSadrzaj = {
       rs: {
         djela: RS_DJELA[1],
         napomena:
-          'U prvom razredu djeca tek uče slova. Program za 1. razred (Govor, izražavanje, stvaranje) nije objavljen uz ostale programe na sajtu RPZ-a, pa ovdje nema spiska — knjige se čitaju zajedno, naglas.',
+          'U prvom razredu djeca tek uče slova. Program za 1. razred (Govor, izražavanje i stvaranje) ne propisuje lektiru, nego predlaže slikovnice koje se čitaju zajedno, naglas: „Crvenkapa“, „Pepeljuga“, „Tri praseta“, „Bambi“, „Snežana i sedam patuljaka“.',
       },
       fbih: {
         djela: FBIH_DJELA[1],

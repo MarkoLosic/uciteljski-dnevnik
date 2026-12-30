@@ -87,17 +87,17 @@
     try {
       const niz = await ucitajSpisak();
       const osnovno = niz.find(function (j) {
-        return j.slug === slug;
+        return j.slug === slug || j.stariSlug === slug;
       });
       if (!osnovno) throw new Error('nema');
-      const odgovor = await fetch('/pripreme/podaci/' + encodeURIComponent(slug) + '.json');
+      const odgovor = await fetch('/pripreme/podaci/' + encodeURIComponent(osnovno.slug) + '.json');
       if (!odgovor.ok) throw new Error(String(odgovor.status));
       const j = Object.assign({}, osnovno, await odgovor.json());
       ['naziv', 'razred', 'predmet', 'cjelina', 'tipCasa', 'metodeOblici', 'korelacija', 'cilj', 'ishodi', 'uvodniDio', 'glavniDio', 'zavrsniDio'].forEach(function (ime) {
         polje(ime).value = j[ime] || '';
       });
       polje('program').value = j.sistem[0];
-      polaznaPriprema = slug;
+      polaznaPriprema = osnovno.slug;
       sacuvajNacrt();
       alati.obavijest('Priprema je učitana. Promijenite šta želite.');
     } catch (e) {

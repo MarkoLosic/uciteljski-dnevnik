@@ -32,6 +32,8 @@ export interface Priprema {
   glavniDio: string;
   zavrsniDio: string;
   korelacija: string;
+  stariSlug?: string; // ranija adresa premještene pripreme; preusmjerava je vercel.json
+  razredBanke?: string; // razred za koji su pisani zadaci i veze sa listovima, kad je čas premješten
 }
 
 interface Nivo {
@@ -61,12 +63,24 @@ const PREDMETI: Record<string, { slug: string; kratko: string }> = {
   'Likovna kultura': { slug: 'likovna-kultura', kratko: 'Likovna kultura' },
   'Muzička kultura': { slug: 'muzicka-kultura', kratko: 'Muzička kultura' },
   'Tjelesni i zdravstveni odgoj': { slug: 'tjelesni-i-zdravstveni-odgoj', kratko: 'Tjelesni i zdravstveni odgoj' },
+  'Digitalni svijet': { slug: 'digitalni-svijet', kratko: 'Digitalni svijet' }, // samo RS, od 2. razreda
 };
 
 const SISTEMI: Record<string, { kratko: string; puno: string; bedz: string }> = {
   RS: { kratko: 'RS', puno: 'Republika Srpska (RPZ)', bedz: 'badge-system-rs' },
   FBiH: { kratko: 'FBiH', puno: 'Federacija BiH (ZJNPP)', bedz: 'badge-system-fbih' },
 };
+
+// Predmet koji postoji samo u jednom programu ne smije pominjati drugi.
+function programi(jedinice: Priprema[]) {
+  const ima = Object.keys(SISTEMI).filter((sis) => jedinice.some((j) => j.sistem[0] === sis));
+  return {
+    ima,
+    kratko: ima.join(' i '),
+    planovi: ima.length > 1 ? 'po nastavnim planovima Republike Srpske i Federacije BiH' : `po nastavnom planu: ${SISTEMI[ima[0]].puno}`,
+    oznaka: ima.map((sis) => (sis === 'RS' ? 'RPZ (RS)' : 'ZJNPP (FBiH)')).join(' i '),
+  };
+}
 
 const RAZREDI = ['1', '2', '3', '4', '5'];
 
@@ -87,7 +101,7 @@ const bibliotekaPutanja = (r: string, predmet?: string, sistem?: string) =>
 
 export function ucitajPripreme(dir: string): { jedinice: Priprema[]; banka: Banka } {
   const kontekst = vm.createContext({ console });
-  for (const f of ['osnova', 'matematika', 'jezik', 'priroda', 'ostalo']) {
+  for (const f of ['osnova', 'matematika', 'jezik', 'priroda', 'ostalo', 'digitalni']) {
     const fajl = path.join(dir, 'zadaci', `${f}.js`);
     vm.runInContext(fs.readFileSync(fajl, 'utf8'), kontekst, { filename: fajl });
   }
@@ -356,9 +370,9 @@ const PODACI_SKOLE = `      <details id="podaciSkole" class="school-details">
       </details>`;
 
 function skriptePripreme(j: Priprema): string {
-  const { id, slug, sistem, razred, predmet, cjelina, naziv, tipCasa, cilj, ishodi } = j;
-  const osnovno = { id, slug, sistem, razred, predmet, cjelina, naziv, tipCasa, cilj, ishodi };
-  const fajlovi = [...['osnova', 'matematika', 'jezik', 'priroda', 'ostalo'].map((f) => `zadaci/${f}`), 'app'];
+  const { id, slug, stariSlug, sistem, razred, predmet, cjelina, naziv, tipCasa, cilj, ishodi } = j;
+  const osnovno = { id, slug, stariSlug, sistem, razred, predmet, cjelina, naziv, tipCasa, cilj, ishodi };
+  const fajlovi = [...['osnova', 'matematika', 'jezik', 'priroda', 'ostalo', 'digitalni'].map((f) => `zadaci/${f}`), 'app'];
   return `    <script type="application/json" id="osnovnoPripreme">${JSON.stringify(osnovno).replace(/</g, '\\u003c')}</script>
     <template id="skriptePripreme">${fajlovi.map((f) => `<script src="/pripreme/${f}.js"></script>`).join('')}</template>
     <script src="/pripreme/stranica.js"></script>`;
@@ -491,7 +505,8 @@ ${TOAST}`;
 
 function stranicaPredmeta(r: string, predmet: string, jedinice: Priprema[]): Stranica {
   const p = PREDMETI[predmet];
-  const poSistemu = Object.keys(SISTEMI).map((sis) => {
+  const program = programi(jedinice);
+  const poSistemu = program.ima.map((sis) => {
     const niz = jedinice.filter((j) => j.sistem[0] === sis);
     const cjeline = new Map<string, Priprema[]>();
     for (const j of niz) cjeline.set(j.cjelina, [...(cjeline.get(j.cjelina) ?? []), j]);
@@ -506,15 +521,15 @@ ${[...cjeline]
 
   return {
     putanja: predmetPutanja(r, predmet),
-    naslov: `${p.kratko} — pripreme za ${r}. razred (RS i FBiH)`,
+    naslov: `${p.kratko} — pripreme za ${r}. razred (${program.kratko})`,
     opis: skrati(
-      `${jedinice.length} dnevnih priprema za čas: ${predmet}, ${r}. razred osnovne škole, po nastavnim planovima Republike Srpske i Federacije BiH. Cilj, ishodi, tok časa i zadaci za 3 nivoa.`,
+      `${jedinice.length} dnevnih priprema za čas: ${predmet}, ${r}. razred osnovne škole, ${program.planovi}. Cilj, ishodi, tok časa i zadaci za 3 nivoa.`,
       160,
     ),
     mrvice: [...mrviceBiblioteke, [`${r}. razred`, razredPutanja(r)], [p.kratko, predmetPutanja(r, predmet)]],
     sadrzaj: `      <header class="hero-card static-hero">
         <div>
-          <span class="hero-eyebrow">${r}. razred · RPZ (RS) i ZJNPP (FBiH)</span>
+          <span class="hero-eyebrow">${r}. razred · ${program.oznaka}</span>
           <h1 class="hero-title">${esc(predmet)} — pripreme za ${r}. razred</h1>
           <p class="hero-desc">Sve dnevne pripreme iz predmeta ${esc(predmet)} za ${r}. razred, poredane po nastavnim cjelinama, kako idu kroz školsku godinu. Svaku pripremu možete kopirati za e-Dnevnik, odštampati ili preuzeti u Wordu.</p>
           <div class="static-actions">
@@ -528,7 +543,7 @@ ${poSistemu.join('\n')}`,
     ld: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: `${p.kratko} — pripreme za ${r}. razred (RS i FBiH)`,
+      name: `${p.kratko} — pripreme za ${r}. razred (${program.kratko})`,
       url: `${siteConfig.url}${predmetPutanja(r, predmet)}`,
       inLanguage: 'sr-Latn-BA',
       isAccessibleForFree: true,
@@ -547,7 +562,7 @@ function stranicaRazreda(r: string, jedinice: Priprema[]): Stranica {
       const primjeri = niz.filter((j) => j.sistem[0] === 'RS').slice(0, 3);
       return `        <a class="hub-card" href="${predmetPutanja(r, p)}">
           <span class="hub-card-title">${esc(p)}</span>
-          <span class="hub-card-count">${niz.length} priprema · RS i FBiH</span>
+          <span class="hub-card-count">${niz.length} priprema · ${programi(niz).kratko}</span>
           <span class="hub-card-examples">${primjeri.map((j) => esc(j.naziv)).join(' · ')} …</span>
         </a>`;
     })
@@ -697,12 +712,29 @@ ${TOAST}`,
   };
 }
 
+// Stara adresa premještene pripreme mora voditi na novu, a ne smije biti adresa neke druge pripreme.
+function provjeriPreusmjeravanja(jedinice: Priprema[], slugovi: Set<string>, dir: string): void {
+  const { redirects } = JSON.parse(fs.readFileSync(path.join(dir, '..', 'vercel.json'), 'utf8')) as {
+    redirects: { source: string; destination: string }[];
+  };
+  const mapa = new Map(redirects.map((r) => [r.source, r.destination]));
+  for (const j of jedinice) {
+    if (mapa.has(pripremaPutanja(j))) throw new Error(`vercel.json: preusmjerava postojeću pripremu "${j.slug}"`);
+    if (!j.stariSlug) continue;
+    if (slugovi.has(j.stariSlug)) throw new Error(`pripreme: stari slug "${j.stariSlug}" (#${j.id}) koristi druga priprema`);
+    if (mapa.get(`${BIBLIOTEKA}/${j.stariSlug}`) !== pripremaPutanja(j)) {
+      throw new Error(`vercel.json: nedostaje preusmjeravanje ${BIBLIOTEKA}/${j.stariSlug} → ${pripremaPutanja(j)}`);
+    }
+  }
+}
+
 export function napraviStranicePriprema(dir: string): StranicaPripreme[] {
   const { jedinice, banka } = ucitajPripreme(dir);
   const okvir = okvirIz(dir);
   const naslovPoCasu = naslovi(jedinice);
   const stranice: Stranica[] = [stranicaMojaPriprema()];
   const slugovi = new Set(jedinice.map((j) => j.slug));
+  provjeriPreusmjeravanja(jedinice, slugovi, dir);
   for (const p of TEME.flatMap((t) => t.pripreme)) {
     for (const slug of [p.rs, p.fbih]) if (!slugovi.has(slug)) throw new Error(`roditelji: ne postoji priprema "${slug}"`);
   }
@@ -716,7 +748,7 @@ export function napraviStranicePriprema(dir: string): StranicaPripreme[] {
       if (niz.length === 0) continue;
       stranice.push(stranicaPredmeta(r, predmet, niz));
       for (const sis of Object.keys(SISTEMI)) {
-        const predmetNiz = niz.filter((j) => j.sistem[0] === sis).sort((a, b) => a.id - b.id);
+        const predmetNiz = niz.filter((j) => j.sistem[0] === sis);
         for (const j of predmetNiz) {
           const cjelina = predmetNiz.filter((x) => x.cjelina === j.cjelina);
           stranice.push(stranicaPripreme(j, banka.zaJedinicu(j), cjelina, predmetNiz, naslovPoCasu.get(j) ?? j.naziv));

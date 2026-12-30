@@ -221,14 +221,164 @@
     },
     {
       id: 'm1-sistematizacija', r: [1], t: /sistematizacija/i,
-      o: ['Izračunaj:   [[4 + 3]]   [[9 - 5]]   [[6 + 4]]', 'Nacrtaj krug, trougao i kvadrat.'],
-      s: ['Izračunaj:   [[8 - 3 + 2]]   [[10 - 6]]   [[5 + 5]]', 'Upiši znak <, > ili =:   [[14 ? 11]]   [[7 + 2 ? 9]]'],
-      n: ['U razredu je 10 djece. 6 su djevojčice. Koliko je dječaka? [[= 10 - 6]]', 'Dopuni niz:  20, 19, 18, ___, ___, 15  [[! 17, 16]]'],
+      // U programu RS prvi razred radi brojeve do 10, u FBiH do 20.
+      f: (m, j) => (j.sistem[0] === 'RS'
+        ? {
+            o: ['Izračunaj:   [[4 + 3]]   [[9 - 5]]   [[6 + 4]]', 'Nacrtaj jednu zatvorenu i jednu otvorenu liniju.'],
+            s: ['Izračunaj:   [[7 - 2]]   [[10 - 6]]   [[5 + 5]]', 'Upiši znak <, > ili =:   [[8 ? 6]]   [[7 + 2 ? 9]]'],
+            n: ['U razredu je 10 djece. 6 su djevojčice. Koliko je dječaka? [[= 10 - 6]]', 'Dopuni niz:  10, 9, 8, ___, ___, 5  [[! 7, 6]]'],
+          }
+        : {
+            o: ['Izračunaj:   [[4 + 3]]   [[9 - 5]]   [[6 + 4]]', 'Nacrtaj krug, trougao i kvadrat.'],
+            s: ['Izračunaj:   [[8 - 3 + 2]]   [[10 - 6]]   [[5 + 5]]', 'Upiši znak <, > ili =:   [[14 ? 11]]   [[7 + 2 ? 9]]'],
+            n: ['U razredu je 10 djece. 6 su djevojčice. Koliko je dječaka? [[= 10 - 6]]', 'Dopuni niz:  20, 19, 18, ___, ___, 15  [[! 17, 16]]'],
+          }),
     },
 
     // ============================ 2. RAZRED ============================
+    // Druga desetica i ostalo gradivo 2. razreda u programu RS (računanje do 20).
     {
-      id: 'm2-ponavljanje', r: [2], t: /ponavljanje gradiva iz 1/i,
+      id: 'm2-tacka-i-duz-obiljezavanje-i', r: [2], t: /^ta.ka i du. – obilje/i,
+      o: ['Nacrtaj tačke A i B i spoji ih lenjirom.', 'Nacrtaj tačku i daj joj ime. Kojim slovom si je obilježio/la?'],
+      s: ['Nacrtaj duž CD i duž EF. Jednu oboji crveno, a drugu plavo.', 'Nacrtaj tačke M i N. Spoji ih jednom krivom i jednom pravom linijom. Koja je kraća?  [[! prava]]'],
+      n: ['Nacrtaj tačke K, L i M koje nisu u istom redu i spoji svake dvije lenjirom. Koliko duži si nacrtao/la?  [[! 3]]', 'Koliko pravih linija možeš povući od tačke A do tačke B, a koliko krivih?  [[! jednu pravu, krivih koliko god hoćeš]]'],
+    },
+    {
+      id: 'm2-podskup-i-brojnost-skupa', r: [2], t: /^podskup i brojnost/i,
+      o: ['Nacrtaj skup od 6 kružića. Oboji 2 kružića i obuhvati ih linijom. To je podskup.', 'Koliko elemenata ima tvoj skup, a koliko podskup?  [[! 6 i 2]]'],
+      s: ['Skup: jabuka, kruška, lopta, šljiva, lutka. Koji elementi čine podskup voća?  [[! jabuka, kruška, šljiva]]', 'Nacrtaj dva skupa koji imaju jednak broj elemenata.'],
+      n: ['U skupu je 9 lopti. Podskup crvenih ima 4 lopte. Koliko lopti nije crveno? [[= 9 - 4]]', 'U skupu su brojevi 1, 2, 5, 7, 8. Napiši podskup brojeva većih od 4.  [[! 5, 7, 8]]'],
+    },
+    {
+      id: 'm2-brojevi-prve-desetice-brojevna-prava', r: [2], t: /^brojevi prve desetice/i,
+      o: ['Dopuni niz:  0, 1, ___, 3, 4, ___, 6, 7, ___, 9, 10  [[! 2, 5, 8]]', 'Zaokruži parne brojeve: 2, 3, 4, 7, 8  [[! 2, 4, 8]]'],
+      s: ['Napiši prethodnik i sljedbenik:   ___ 6 ___    ___ 9 ___  [[! 5 i 7; 8 i 10]]', 'Napiši ciframa redne brojeve: treći ___, deveti ___  [[! 3. i 9.]]'],
+      n: ['Napiši sve neparne brojeve veće od 3, a manje od 10.  [[! 5, 7, 9]]', 'Luka je u redu 6. Koliko je djece ispred njega?  [[! 5]]'],
+    },
+    {
+      id: 'm2-sabirci-i-zbir-zamjena-mjesta', r: [2], t: /^sabirci i zbir/i,
+      o: ['Izračunaj:   [[3 + 6]]   [[6 + 3]]', 'U računu 2 + 5 = 7 podvuci sabirke, a zaokruži zbir.  [[! sabirci 2 i 5, zbir 7]]'],
+      s: ['Dopuni:   [[4 + 3 = 3 + ___ | 4]]   [[8 + 1 = 1 + ___ | 8]]', 'Izračunaj:   [[2 + 3 + 5]]   [[4 + 4 + 1]]'],
+      n: ['Sabirci su 6 i 3. Koliki je zbir? [[= 6 + 3]] Zapiši oba računa.', 'Napiši tri sabirka čiji je zbir 9. Saberi ih na dva načina.'],
+    },
+    {
+      id: 'm2-umanjenik-umanjilac-i-razlika-za', r: [2], t: /^umanjenik, umanjilac i razlika/i,
+      o: ['Izračunaj:   [[9 - 4]]   [[7 - 2]]', 'Napiši broj koji je za 2 veći od 5. [[= 5 + 2]]'],
+      s: ['U računu 8 - 3 = 5 napiši koji je broj umanjenik, a koji umanjilac.  [[! umanjenik 8, umanjilac 3]]', 'Napiši broj koji je za 4 manji od 10. [[= 10 - 4]]'],
+      n: ['Mia ima 6 sličica, a Luka za 3 više. Koliko sličica ima Luka? [[= 6 + 3]]', 'Za koliko je broj 9 veći od broja 2? [[= 9 - 2]]'],
+    },
+    {
+      id: 'm2-desetica-i-jedinica-mjesna-vrijednost', r: [2], t: /^desetica i jedinica – mjesna/i,
+      o: ['Napiši broj: 1 desetica i 3 jedinice = ___  [[! 13]]', 'Dopuni:   [[10 + ___ = 16 | 6]]   [[10 + ___ = 12 | 2]]'],
+      s: ['Rastavi:  17 = ___ D ___ J,   20 = ___ D ___ J  [[! 1 D 7 J; 2 D 0 J]]', 'Zaokruži dvocifrene brojeve: 8, 11, 3, 19, 10  [[! 11, 19, 10]]'],
+      n: ['Koliko vrijedi lijeva, a koliko desna cifra u broju 11?  [[! lijeva 10, desna 1]]', 'Imaš 1 snop od 10 štapića i 9 štapića. Koliko ti treba do 2 snopa? [[= 20 - 19]]'],
+    },
+    {
+      id: 'm2-uporedjivanje-brojeva-do-20-znakovi', r: [2], t: /^upore.ivanje brojeva do 20/i,
+      o: ['Upiši znak <, > ili =:   [[12 ? 18]]   [[20 ? 10]]   [[15 ? 15]]', 'Zaokruži parne brojeve: 11, 12, 16, 17, 20  [[! 12, 16, 20]]'],
+      s: ['Upiši znak = ili ≠:   10 + 4 ___ 14    10 + 6 ___ 17  [[! =, ≠]]', 'Poredaj od najmanjeg: 19, 9, 14, 11  [[! 9, 11, 14, 19]]'],
+      n: ['Napiši sve neparne brojeve između 12 i 20.  [[! 13, 15, 17, 19]]', 'Koji je broj veći od 15, manji od 19 i neparan?  [[! 17]]'],
+    },
+    {
+      id: 'm2-sabiranje-do-20-bez-prelaza', r: [2], t: /^sabiranje do 20 bez prelaza/i,
+      o: ['Izračunaj:   [[13 + 4]]   [[11 + 2]]   [[10 + 6]]', 'Pomozi se malim računom:   [[5 + 3]]   [[15 + 3]]'],
+      s: ['Izračunaj:   [[14 + 5]]   [[12 + 6]]   [[3 + 16]]', 'Dopuni:   [[12 + ___ = 17 | 5]]   [[10 + ___ = 18 | 8]]'],
+      n: ['U autobusu je 14 putnika. Ušlo je još 5. Koliko je putnika u autobusu? [[= 14 + 5]]', 'Upiši znak <, > ili =:   [[11 + 7 ? 13 + 5]]   [[12 + 4 ? 19]]'],
+    },
+    {
+      id: 'm2-oduzimanje-do-20-bez-prelaza', r: [2], t: /^oduzimanje do 20 bez prelaza/i,
+      o: ['Izračunaj:   [[17 - 4]]   [[15 - 2]]   [[18 - 8]]', 'Pomozi se malim računom:   [[9 - 6]]   [[19 - 6]]'],
+      s: ['Izračunaj i provjeri sabiranjem:   [[18 - 5]]   [[16 - 4]]', 'Dopuni:   [[19 - ___ = 12 | 7]]   [[17 - ___ = 10 | 7]]'],
+      n: ['Na parkingu je bilo 19 automobila. Otišlo je 7. Koliko je ostalo? [[= 19 - 7]]', 'Upiši znak <, > ili =:   [[18 - 6 ? 12]]   [[17 - 3 ? 19 - 7]]'],
+    },
+    {
+      id: 'm2-dopuna-do-10-i-sabiranje', r: [2], t: /^dopuna do 10 i sabiranje/i,
+      o: ['Koliko nedostaje do 10?   [[9 + ___ = 10 | 1]]   [[7 + ___ = 10 | 3]]', 'Nacrtaj 9 crvenih i 2 plava kružića. Koliko ih je?   [[9 + 2]]'],
+      s: ['Izračunaj:   [[9 + 5]]   [[9 + 3]]   [[9 + 7]]', 'Dopuni:   [[9 + 6 = 10 + ___ | 5]]'],
+      n: ['Ivan je pročitao 9 stranica jutros i 8 poslije podne. Koliko je stranica pročitao? [[= 9 + 8]]', 'Dopuni:   [[9 + ___ = 18 | 9]]   [[___ + 9 = 13 | 4]]'],
+    },
+    {
+      id: 'm2-sabiranje-jednocifrenih-brojeva-sa-prelazom', r: [2], t: /^sabiranje jednocifrenih brojeva sa prelazom/i,
+      o: ['Dopuni do 10, pa saberi:   [[8 + 2]]   [[8 + 4]]', 'Izračunaj uz crtež:   [[7 + 4]]   [[6 + 5]]'],
+      s: ['Izračunaj:   [[8 + 6]]   [[7 + 5]]   [[6 + 8]]', 'Dopuni:   [[8 + 5 = 8 + 2 + ___ | 3]]   [[7 + 6 = 7 + 3 + ___ | 3]]'],
+      n: ['Tim je u prvom poluvremenu dao 8 koševa, a u drugom 7. Koliko je koševa dao? [[= 8 + 7]]', 'Upiši znak <, > ili =:   [[7 + 7 ? 6 + 8]]   [[8 + 8 ? 15]]'],
+    },
+    {
+      id: 'm2-vjezbanje-sabiranja-sa-prelazom-do', r: [2], t: /^vje.banje sabiranja sa prelazom/i,
+      o: ['Izračunaj:   [[6 + 6]]   [[8 + 3]]   [[9 + 2]]', 'Izračunaj:   [[7 + 7]]   [[7 + 8]]'],
+      s: ['Izračunaj:   [[8 + 9]]   [[5 + 7]]   [[6 + 9]]', 'Dopuni:   [[8 + ___ = 14 | 6]]   [[___ + 7 = 16 | 9]]'],
+      n: ['Izračunaj na najlakši način:   [[3 + 8 + 7]]   [[6 + 5 + 4]]', 'Napiši četiri različita računa čiji je zbir 13.'],
+    },
+    {
+      id: 'm2-oduzimanje-do-20-sa-prelazom', r: [2], t: /^oduzimanje do 20 sa prelazom/i,
+      o: ['Izračunaj:   [[13 - 3]]   [[13 - 3 - 1]]   [[13 - 4]]', 'Nacrtaj 12 kružića i precrtaj 5. Koliko je ostalo?   [[12 - 5]]'],
+      s: ['Izračunaj:   [[15 - 7]]   [[11 - 5]]   [[14 - 9]]', 'Dopuni:   [[13 - 5 = 13 - 3 - ___ | 2]]   [[16 - 7 = 16 - 6 - ___ | 1]]'],
+      n: ['Ana ima 14 KM. Kupila je knjigu za 8 KM. Koliko joj je ostalo? [[= 14 - 8]]', 'Dopuni:   [[17 - ___ = 9 | 8]]   [[12 - ___ = 5 | 7]]'],
+    },
+    {
+      id: 'm2-veza-sabiranja-i-oduzimanja-do', r: [2], t: /^veza sabiranja i oduzimanja do 20/i,
+      o: ['Izračunaj:   [[8 + 3]]   [[11 - 3]]   [[11 - 8]]', 'Izračunaj:   [[20 - 1]]   [[20 - 4]]   [[20 - 10]]'],
+      s: ['Napiši četiri računa sa brojevima 9, 6 i 15.  [[! 9 + 6 = 15, 6 + 9 = 15, 15 - 6 = 9, 15 - 9 = 6]]', 'Izračunaj i provjeri sabiranjem:   [[20 - 7]]   [[16 - 9]]'],
+      n: ['Imaš 20 KM. Kupiš loptu za 9 KM i žvake za 2 KM. Koliko ti ostaje? [[= 20 - 9 - 2]]', 'Dva broja iz porodice su 18 i 9. Koji je treći? [[= 18 - 9]]'],
+    },
+    {
+      id: 'm2-nepoznati-sabirak-do-20-x', r: [2], t: /^nepoznati sabirak do 20/i,
+      o: ['Dopuni:   [[7 + ___ = 10 | 3]]   [[___ + 5 = 11 | 6]]', 'Riješi:   [[x + 2 = 12 | 10]]'],
+      s: ['Riješi i provjeri:   [[x + 7 = 13 | 6]]   [[9 + x = 17 | 8]]', 'Kako se zove broj koji tražimo u jednačini x + 4 = 12?  [[! nepoznati sabirak]]'],
+      n: ['Zbir je 16, a jedan sabirak je 9. Koliki je drugi? [[= 16 - 9]]', 'Lana je dobila još 6 razglednica i sada ih ima 15. Koliko ih je imala? Napiši jednačinu.   [[x + 6 = 15 | 9]]'],
+    },
+    {
+      id: 'm2-nepoznati-umanjenik-i-umanjilac-do', r: [2], t: /^nepoznati umanjenik i umanjilac/i,
+      o: ['Dopuni:   [[___ - 2 = 8 | 10]]   [[12 - ___ = 10 | 2]]', 'Riješi:   [[x - 5 = 5 | 10]]'],
+      s: ['Riješi i provjeri:   [[x - 6 = 8 | 14]]   [[13 - x = 7 | 6]]', 'Šta nedostaje u jednačini 18 - x = 9: umanjenik ili umanjilac?  [[! umanjilac]]'],
+      n: ['Od nekog broja oduzeo sam 9 i dobio 8. Koji je to broj?   [[x - 9 = 8 | 17]]', 'U korpi je bilo 16 jaja. Kad je mama uzela nekoliko, ostalo je 9. Koliko je uzela?   [[16 - x = 9 | 7]]'],
+    },
+    {
+      id: 'm2-tekstualni-zadaci-do-20-sa', r: [2], t: /^tekstualni zadaci do 20 sa jednom/i,
+      o: ['Na livadi je 8 ovaca i 4 jagnjeta. Koliko je životinja ukupno? [[= 8 + 4]]', 'U kutiji je 12 kreda. Potrošili smo 3. Koliko je ostalo? [[= 12 - 3]]'],
+      s: ['Mira ima 9 KM, a brat za 5 KM više. Koliko novca ima brat? [[= 9 + 5]]', 'U trci učestvuje 17 djece, 9 su dječaci. Koliko je djevojčica? [[= 17 - 9]]'],
+      n: ['Kad je iz autobusa izašlo 6 putnika, ostalo ih je 13. Koliko ih je bilo prije stanice? [[= 13 + 6]]', 'Sastavi zadatak koji se rješava računom 15 - 8 i riješi ga.  [[! rezultat je 7]]'],
+    },
+    {
+      id: 'm2-tekstualni-zadaci-do-20-sa', r: [2], t: /^tekstualni zadaci do 20 sa dvije/i,
+      o: ['Bilo je 5 ptica, doletjele su 4, a onda još 2. Koliko ih je sada? [[= 5 + 4 + 2]]', 'Izračunaj:   [[10 + 5 - 3]]   [[12 - 2 + 6]]'],
+      s: ['U kutiji je 13 lopti. Izvadili smo 6, pa vratili 2. Koliko je lopti u kutiji? [[= 13 - 6 + 2]]', 'Izračunaj:   [[8 + 7 - 9]]   [[16 - 8 + 5]]'],
+      n: ['Maja ima 7 KM, a Filip za 2 KM manje. Koliko novca imaju zajedno? [[= 7 + (7 - 2)]]', 'Imaš 20 KM. Kupiš tri stvari: za 4 KM, 5 KM i 6 KM. Koliko ti ostaje? [[= 20 - 4 - 5 - 6]]'],
+    },
+    {
+      id: 'm2-podaci-u-tabelama-i-grafikonima', r: [2], t: /^podaci u tabelama/i,
+      o: ['U tabeli piše: lopte 5, lutke 3, autići 7. Čega ima najviše?  [[! autića]]', 'Oboji u svesci stubić od 5 kvadratića i stubić od 3 kvadratića. Koji je viši?  [[! od 5]]'],
+      s: ['Sunčanih dana bilo je 9, a kišnih 6. Koliko je to dana ukupno? [[= 9 + 6]] Koliko je više sunčanih? [[= 9 - 6]]', 'Nacrtaj stubiće za podatke: jabuke 4, kruške 6, šljive 2.'],
+      n: ['Golovi: utorak 4, srijeda 7, petak 5. Koliko je golova dato ukupno? [[= 4 + 7 + 5]]', 'Prebroj u svojoj pernici olovke, bojice i flomastere i napravi tabelu. Čega imaš najviše?'],
+    },
+    {
+      id: 'm2-brojevi-do-100-na-brojevnoj', r: [2], t: /^brojevi do 100 na brojevnoj pravoj/i,
+      o: ['Upiši znak <, > ili =:   [[34 ? 43]]   [[50 ? 20]]   [[77 ? 77]]', 'Između kojih desetica je broj 62?  [[! između 60 i 70]]'],
+      s: ['Poredaj od najmanjeg: 58, 85, 55, 80  [[! 55, 58, 80, 85]]', 'Napiši prethodnik i sljedbenik:   ___ 49 ___    ___ 70 ___  [[! 48 i 50; 69 i 71]]'],
+      n: ['Napiši sve dvocifrene brojeve manje od 100 koji imaju 9 desetica i više od 5 jedinica.  [[! 96, 97, 98, 99]]', 'Od cifara 3 i 8 napiši dva dvocifrena broja i uporedi ih.  [[! 38 < 83]]'],
+    },
+    {
+      id: 'm2-mjerenje-pedljem-stopalom-i-korakom', r: [2], t: /^mjerenje pedljem/i,
+      o: ['Izmjeri pedljem svoju klupu: ___ pedalja', 'Nacrtaj obris svoje šake i pokaži na crtežu dužinu pedlja.'],
+      s: ['Čime bi izmjerio/la dužinu dvorišta: pedljem ili korakom? Zašto?  [[! korakom, jer je duži]]', 'Tabla je duga 12 stopala, a vrata su široka 4 stopala. Za koliko je tabla duža? [[= 12 - 4]]'],
+      n: ['Tata je sobu izmjerio sa 6 koraka, a Luka sa 10. Čiji je korak duži?  [[! tatin]]', 'Staza ima tri dijela: 5, 6 i 7 koraka. Koliko je koraka duga cijela staza? [[= 5 + 6 + 7]]'],
+    },
+    {
+      id: 'm2-nas-novac-do-100-km', r: [2], t: /^na. novac do 100/i,
+      o: ['Poredaj od najmanje vrijednosti: 50 KM, 5 KM, 20 KM, 100 KM  [[! 5 KM, 20 KM, 50 KM, 100 KM]]', 'Koliko vrijede zajedno 5 KM i 2 KM? [[= 5 + 2]]'],
+      s: ['Olovka košta 3 KM, a sveska 2 KM. Koliko plaćaš? [[= 3 + 2]] Koliko dobijaš nazad od 10 KM? [[= 10 - 5]]', 'Koliko novčanica od 10 KM vrijedi kao jedna od 50 KM?  [[! 5]]'],
+      n: ['Složi 20 KM na tri različita načina.  [[! npr. 10 + 10; 10 + 5 + 5; 5 + 5 + 5 + 5]]', 'Mila ima tri novčanice od 20 KM, a Saša jednu od 50 KM. Ko ima više? [[= 20 + 20 + 20]]'],
+    },
+    {
+      id: 'm2-godisnja-sistematizacija-brojevi-do-100', r: [2], t: /^godi.nja sistematizacija: brojevi do 100/i,
+      o: ['Izračunaj:   [[12 + 5]]   [[17 - 6]]   [[9 + 3]]', 'Napiši broj: 5 desetica i 2 jedinice = ___  [[! 52]]'],
+      s: ['Izračunaj:   [[8 + 6]]   [[15 - 8]]   [[50 + 30]]', 'Upiši znak <, > ili =:   [[68 ? 86]]   [[20 - 7 ? 13]]'],
+      n: ['Riješi:   [[x + 9 = 17 | 8]]   [[14 - x = 6 | 8]]', 'Jelena ima 11 KM, a dobila je još 8 KM. Kupila je igricu za 10 KM. Koliko joj je ostalo? [[= 11 + 8 - 10]]'],
+    },
+
+    // Računanje do 100: 2. razred FBiH, u RS 3. razred (razredBanke u podaci.js).
+    {
+      id: 'm2-ponavljanje', r: [2], t: /ponavljanje gradiva iz 1|^utvr.ivanje – brojevi do 20/i,
       o: ['Izračunaj:   [[12 + 5]]   [[18 - 6]]   [[14 + 3]]', 'Dopuni niz:  10, 11, ___, 13, ___, 15  [[! 12, 14]]'],
       s: ['Upiši znak <, > ili =:   [[13 + 4 ? 20 - 2]]   [[19 - 5 ? 14]]', 'Dopuni:   [[19 - ___ = 15 | 4]]   [[11 + ___ = 18 | 7]]'],
       n: ['U razredu je 12 djevojčica i 7 dječaka. Koliko je učenika? [[= 12 + 7]]', 'Napiši sve brojeve od 11 do 20 koji imaju cifru 1 dva puta.  [[! 11]]'],
@@ -414,7 +564,19 @@
 
     // ============================ 3. RAZRED ============================
     {
-      id: 'm3-ponavljanje', r: [3], t: /ponavljanje gradiva iz 2/i,
+      id: 'm3-redni-brojevi', r: [3], t: /^redni brojevi do 100$/i,
+      o: ['Napiši ciframa redne brojeve: sedmi ___, dvadeseti ___  [[! 7. i 20.]]', 'Koji je po redu mjesec maj?  [[! 5.]]'],
+      s: ['Napiši riječima: 31. ___  [[! trideset prvi]]', 'Dopuni niz:  47., 48., ___, ___, 51.  [[! 49., 50.]]'],
+      n: ['U redu za karte ispred Mie je 16 osoba. Koja je Mia po redu? [[= 16 + 1]]', 'Gdje treba tačka? Pročitao sam 45 strana. Stigao sam do 45 strane.  [[! u drugoj rečenici: do 45. strane]]'],
+    },
+    {
+      id: 'm3-vrijeme-novac', r: [3], t: /^vrijeme i novac/i,
+      o: ['Dopuni:  1 sat = ___ minuta,   1 dan = ___ sata,   1 KM = ___ feninga  [[! 60, 24, 100]]', 'Koliko dana imaju 2 sedmice? [[= 2 · 7]]'],
+      s: ['Trening počinje u 4 sata i traje 2 sata. Kada se završava? [[= 4 + 2]]', 'Sok košta 3 KM. Koliko koštaju 4 soka? [[= 4 · 3]] Koliki je kusur od 20 KM? [[= 20 - 12]]'],
+      n: ['Čas traje 45 minuta. Koliko je to minuta manje od 1 sata? [[= 60 - 45]]', 'Luka svake sedmice uštedi 5 KM. Koliko uštedi za 8 sedmica? [[= 8 · 5]]'],
+    },
+    {
+      id: 'm3-ponavljanje', r: [3], t: /ponavljanje gradiva iz 2|^ponavljanje gradiva – .* do 100$/i,
       o: ['Izračunaj:   [[45 + 32]]   [[87 - 54]]   [[6 · 7]]', 'Izračunaj:   [[56 : 8]]'],
       s: ['Izračunaj:   [[63 - 28]]   [[4 · 9 + 15]]   [[72 : 9 · 3]]', 'Riješi:   [[x · 6 = 48 | 8]]'],
       n: ['Ana je kupila 3 sveske po 4 KM i olovku za 2 KM. Koliko je platila? [[= 3 · 4 + 2]]', 'Riješi:   [[x - 37 = 45 | 82]]'],
@@ -644,7 +806,7 @@
 
     // ============================ 4. RAZRED ============================
     {
-      id: 'm4-ponavljanje', r: [4], t: /ponavljanje gradiva iz 3/i,
+      id: 'm4-ponavljanje', r: [4], t: /ponavljanje gradiva iz 3|^ponavljanje gradiva – .* do 1000$/i,
       o: ['Izračunaj:   [[456 + 378]]   [[900 - 257]]', 'Izračunaj:   [[125 · 6]]'],
       s: ['Izračunaj:   [[864 : 4]]   [[(350 - 150) · 3]]', 'Riješi:   [[x + 268 = 1000 | 732]]'],
       n: ['Kupljeno je 6 bicikala po 145 KM. Koliko je plaćeno? [[= 6 · 145]]', 'Riješi:   [[x : 7 = 125 | 875]]'],
@@ -873,6 +1035,13 @@
     },
 
     // ============================ 5. RAZRED ============================
+    {
+      id: 'm5-slozeni-zadaci', r: [5], t: /^slo.eni tekstualni/i,
+      o: ['Autobus za jedan sat pređe 70 km. Koliko pređe za 4 sata? [[= 70 · 4]]', 'Kilogram meda košta 18 KM. Koliko koštaju 3 kg? [[= 3 · 18]]'],
+      s: ['Kupljeno je 6 stolica po 45 KM i sto za 230 KM. Koliko je plaćeno? [[= 6 · 45 + 230]]', 'Pekara je ispekla 2400 kifli i spakovala ih po 8 u kesu. Koliko je kesa? [[= 2400 : 8]]'],
+      n: ['U skladištu je 5200 kg brašna. Odvezeno je 14 puta po 250 kg. Koliko je ostalo? [[= 5200 - 14 · 250]]', 'Otac je 3 puta stariji od sina. Zajedno imaju 48 godina. Koliko godina ima sin? [[= 48 : 4]]'],
+    },
+
     {
       id: 'm5-skup-n', r: [5], t: /skup prirodnih brojeva n i n0/i,
       o: ['Napiši ciframa:  tri miliona dvjesta hiljada = ___  [[! 3 200 000]]', 'Upiši znak <, > ili =:   [[4 500 000 ? 45 000 000]]'],

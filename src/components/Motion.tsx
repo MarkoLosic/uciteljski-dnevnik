@@ -133,7 +133,7 @@ export function WordLight({ parts, className = '' }: WordLightProps) {
 const COUNT_RE = /^(\d{1,3}(?:[.,]\d{3})+|\d+)(.*)$/s;
 
 /**
- * Broj na početku teksta odbrojava od nule („1.436“, „3 nivoa“, „190 + 12“).
+ * Broj na početku teksta odbrojava od nule („1.617“, „3 nivoa“, „190 + 12“).
  * Separator hiljada ostaje kakav je u rječniku (tačka ili zarez).
  */
 export function CountUp({ value }: { value: string }) {

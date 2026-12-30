@@ -1,7 +1,7 @@
 /**
  * Glavna aplikaciona logika za biblioteku nastavnih priprema (pripreme/app.js)
  * - Filtriranje u realnom vremenu i pretraga bez obzira na dijakritičke znakove (č, ć, ž, š, đ) i pismo (latinica/ćirilica)
- * - Brzo postepeno iscrtavanje (paginacija po 36 kartica) za trenutno filtriranje 1.436 priprema
+ * - Brzo postepeno iscrtavanje (paginacija po 36 kartica) za trenutno filtriranje 1.617 priprema
  * - Jednim klikom preslovljavanje Latinica ↔ Ћирилица (kartice, modal, e-Dnevnik, Word .docx, A4 radni listić)
  * - Čuvanje omiljenih priprema (⭐ Sačuvane) i podataka o školi/učitelju u localStorage
  * - URL Query (?razred=1&sistem=RS) i Hash (#priprema=<slug>) podrška za direktno dijeljenje linka
@@ -42,6 +42,16 @@
       }
     }
   } catch (e) {}
+
+  // Premještena priprema ima novu adresu; staru mogu imati sačuvane pripreme i raniji linkovi #priprema=…
+  function vaziSlug(slug) {
+    if (typeof nastavneJedinice === 'undefined') return slug;
+    const premjestena = nastavneJedinice.find(function (j) {
+      return j.stariSlug === slug;
+    });
+    return premjestena ? premjestena.slug : slug;
+  }
+  sacuvaniSlugovi = sacuvaniSlugovi.map(vaziSlug);
 
   // DOM elementi
   const elMrezaKartica = document.getElementById('mrezaKartica');
@@ -656,8 +666,9 @@
   let redniBrojOtvaranja = 0; // važi samo posljednji klik, ako prethodna priprema još stiže
   async function otvoriModalPoSlugu(slug, azurirajHash) {
     if (typeof nastavneJedinice === 'undefined') return false;
+    const trazeni = vaziSlug(slug);
     const jedinica = nastavneJedinice.find(function (j) {
-      return j.slug === slug;
+      return j.slug === trazeni;
     });
     if (!jedinica || !elModalPozadina) return false;
 

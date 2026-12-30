@@ -29,7 +29,7 @@ export interface Tema {
   opis: string; // meta opis, 80–160 karaktera
   uci: string;
   // Gdje tema stoji u službenom programu. Bez dokumenta i strane tema se ne objavljuje.
-  program: { naziv: string; url: string }[];
+  program: { naziv: string; url?: string }[];
   provjeri: { pitanje: string; ako: string };
   objasni: { treba: string; koraci: Korak[] };
   crtez: { grupe: number[]; ostatak?: number; opis: string };

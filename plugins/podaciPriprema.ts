@@ -4,7 +4,7 @@
 // Cijeli podaci.js (5 MB) učitava samo admin.html.
 import type { Priprema } from './pripremeStranice';
 
-const POLJA_SPISKA: readonly string[] = ['id', 'slug', 'sistem', 'razred', 'predmet', 'cjelina', 'naziv', 'tipCasa', 'cilj', 'ishodi'];
+const POLJA_SPISKA: readonly string[] = ['id', 'slug', 'stariSlug', 'sistem', 'razred', 'predmet', 'cjelina', 'naziv', 'tipCasa', 'cilj', 'ishodi'];
 
 const izdvoji = (j: Priprema, uSpisku: boolean) =>
   Object.fromEntries(Object.entries(j).filter(([polje]) => POLJA_SPISKA.includes(polje) === uSpisku));
