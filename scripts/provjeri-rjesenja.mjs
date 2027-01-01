@@ -24,7 +24,7 @@ const { outputFiles } = await build({
       import { answersFor, groupTitle } from './src/games/answers';
       import { worksheetsFor } from './src/games/ids';
       export { mazes } from './src/games/subjects/digital';
-      export { ART_STUDIO_IDS, ART_STUDIO_GRADES, DIGITAL_IDS, DIGITAL_GRADES, WORLD_PRACTICE_IDS, WORLD_GRADES, LANGUAGE_PRACTICE_IDS, LANGUAGE_GRADES, THOUSAND_IDS, PRACTICE_IDS } from './src/games/ids';
+      export { MUSIC_LAB_IDS, MUSIC_LAB_GRADES, ART_STUDIO_IDS, ART_STUDIO_GRADES, DIGITAL_IDS, DIGITAL_GRADES, WORLD_PRACTICE_IDS, WORLD_GRADES, LANGUAGE_PRACTICE_IDS, LANGUAGE_GRADES, THOUSAND_IDS, PRACTICE_IDS } from './src/games/ids';
       export { WORKSHEET_CATEGORIES } from './src/games/categories';
       export { toCyrillic } from './src/lib/cyrillic';
       export { ucitajPripreme } from './plugins/pripremeStranice';
@@ -141,20 +141,25 @@ function checkSubject(subject, practiceIds, grades, bothScripts) {
   console.log(subject + '. Broj priprema: ' + lessons.length + '. Broj novih listova: ' + practiceIds.length + '.');
 }
 checkSubject('Maternji jezik i književnost', m.LANGUAGE_PRACTICE_IDS, m.LANGUAGE_GRADES, true);
-checkSubject('Likovna kultura', m.ART_STUDIO_IDS, m.ART_STUDIO_GRADES, false);
-const artTopics = new Map();
-for (const lesson of jedinice.filter(j => j.predmet === 'Likovna kultura')) {
-  const ids = m.vezeCasa(lesson).tema.map(item => item.url.split('/').pop());
-  const id = ids[0];
-  const key = lesson.razred + ' ' + lesson.naziv;
-  if (ids.filter(item => m.ART_STUDIO_IDS.includes(item)).length !== 1 ||
-      m.ART_STUDIO_GRADES[id]?.[0] !== Number(lesson.razred) ||
-      (artTopics.has(id) && artTopics.get(id) !== key)) {
-    problems.push(lesson.slug + ': nedostaje zaseban predložak za likovnu temu i razred');
+for (const [subject, sheetIds, grades] of [
+  ['Likovna kultura', m.ART_STUDIO_IDS, m.ART_STUDIO_GRADES],
+  ['Muzička kultura', m.MUSIC_LAB_IDS, m.MUSIC_LAB_GRADES],
+]) {
+  checkSubject(subject, sheetIds, grades, false);
+  const topics = new Map();
+  for (const lesson of jedinice.filter(j => j.predmet === subject)) {
+    const ids = m.vezeCasa(lesson).tema.map(item => item.url.split('/').pop());
+    const id = ids[0];
+    const key = lesson.razred + ' ' + lesson.naziv;
+    if (ids.filter(item => sheetIds.includes(item)).length !== 1 ||
+        grades[id]?.[0] !== Number(lesson.razred) ||
+        (topics.has(id) && topics.get(id) !== key)) {
+      problems.push(lesson.slug + ': nedostaje zaseban predložak za temu i razred');
+    }
+    topics.set(id, key);
   }
-  artTopics.set(id, key);
+  if (new Set(topics.values()).size !== sheetIds.length) problems.push(subject + ': provjeriti duplikate predložaka');
 }
-if (new Set(artTopics.values()).size !== m.ART_STUDIO_IDS.length) problems.push('Likovna kultura: provjeriti duplikate predložaka');
 checkSubject('Digitalni svijet', m.DIGITAL_IDS, m.DIGITAL_GRADES, false);
 checkSubject('Moja okolina / Priroda i društvo', m.WORLD_PRACTICE_IDS, m.WORLD_GRADES, false);
 

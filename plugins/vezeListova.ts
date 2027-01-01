@@ -3,7 +3,7 @@
 //   list → pripreme:    stranica radnog lista (/pripreme/listovi/<id>.json i statični HTML)
 // Pravilo važi za naziv časa (ne za cjelinu, jer je ona preširoka) i samo za razrede kojima je list namijenjen.
 import { worksheetTextsSr } from '../src/i18n/worksheetTexts/sr';
-import { ART_STUDIO_IDS, ART_STUDIO_GRADES, type ArtStudioId, WORKSHEET_IDS, type WorksheetId } from '../src/games/ids';
+import { MUSIC_LAB_IDS, MUSIC_LAB_GRADES, type MusicLabId, ART_STUDIO_IDS, ART_STUDIO_GRADES, type ArtStudioId, WORKSHEET_IDS, type WorksheetId } from '../src/games/ids';
 import type { SheetLessons } from '../src/lib/sheetLessons';
 import type { Priprema } from './pripremeStranice';
 
@@ -30,6 +30,96 @@ const poPismu =
   };
 
 // Posebni predlošci idu uz stvarni razred časa. Ista tema može biti u drugom razredu u drugom programu.
+const MUZICKE_TEME: Record<MusicLabId, string> = {
+  musicLabPercussion: "Brojalica „En, ten, tini“ i upoznavanje dječijih ritmičkih udaraljki (štapići, triangl, zvečke)",
+  musicLabConcert: "Mali razredni koncert – pjevanje naučenih pjesama i izvođenje brojalica uz udaraljke",
+  musicLabCircle: "Muzička igra u krugu sa pjevanjem „Ide maca oko tebe“ i „U šumici zeko spava“",
+  musicLabShaker: "Muzičko stvaralaštvo – Sviranje tijelom i izrada zvečke",
+  musicLabStars: "Obrada pjesme po sluhu „Blistaj, blistaj, zvijezdo mala“",
+  musicLabSchoolSong: "Obrada pjesmice po sluhu „Đačko kolo“ / „Au, što je škola zgodna“",
+  musicLabCounting: "Obrada ritmičke brojalice „Eci, peci, pec“ uz kucanje pulsa (dobe)",
+  musicLabTimbre: "Prepoznavanje muzičkih instrumenata po zvuku (klavir, violina, gitara, truba, bubanj)",
+  musicLabAutumn: "Slušanje i pjevanje pjesme „Jesenja pjesma“ („Jesen u šumi“)",
+  musicLabCharacters: "Slušanje kompozicije „Razbole se lisica“ i „Zeko i potočić“ – karakter i tempo",
+  musicLabHappy: "Usvajanje pjesmice sa pokretom „Kad si sretan“",
+  musicLabWinter: "Zimske pjesme – „Zvončići“ i „Zima, zima, e pa šta je“",
+  musicLabSounds: "Zvukovi u prirodi i oko nas – visoko i nisko, tiho i glasno, dugo i kratko",
+  musicLabQuizTwo: "Godišnja sistematizacija – Muzički kviz i završni koncert odjeljenja 2. razreda",
+  musicLabPulse: "Govorne i pjevane brojalice – Kucanje pulsa (dobe) i ritma riječi („Iš'o medo u dućan“ / „Eci, peci, pec“)",
+  musicLabWorkshop: "Izrada dječijih instrumenata – Zvečke i muzički štapići",
+  musicLabForte: "Muzički izražajni elementi – Tempo (brzo, umjereno, sporo) i dinamika (glasno – forte, tiho – piano)",
+  musicLabTempo: "Muzički izražajni elementi – Tempo (brzo, umjereno, sporo) i dinamika (glasno, tiho)",
+  musicLabCups: "Muzičko pitanje i odgovor – Sviranje tijelom i čašama",
+  musicLabStory: "Muzičko stvaralaštvo – Ritmička i melodijska improvizacija i ozvučavanje kratke priče",
+  musicLabDance: "Narodna muzička tradicija – Dječije narodne pjesme i muzičke igre u kolu („Paun pase“ / „Ersko kolo“)",
+  musicLabFolk: "Narodni instrumenti – Frula, gusle i tambura: „Frulaški razgovor“ (B. Dugić)",
+  musicLabBell: "Pjevanje i muzičke igre – Obrada pjesme o školi („Đačko doba“ / „Školsko zvono“)",
+  musicLabFruit: "Pjevanje i pokret – Obrada jesenje pjesme po sluhu („Jesen u šumi“ / „Kruška, jabuka, šljiva“)",
+  musicLabFlower: "Pjevanje – Obrada pjesme posvećene majci i proljeću („Najljepša mama na svijetu“ / „Visibaba mala“)",
+  musicLabSnow: "Pjevanje – Obrada zimske i novogodišnje pjesme („Zima, zima, e pa šta je“ / „Zvončići“)",
+  musicLabChoir: "Slušanje muzike – Glasovi u horu (dječiji, ženski, muški) i solista; karakter kompozicije",
+  musicLabAnimals: "Slušanje muzike – Upoznavanje instrumenata (klavir, violina, flauta, truba): K. Sen-Sans „Karneval životinja“",
+  musicLabOrff: "Sviranje na Orfovom instrumentariju – Ritmičke i melodijske udaraljke (štapići, triangl, bubanj, zvečke, metalofon)",
+  musicLabPoem: "Dječije muzičko stvaralaštvo – Smišljanje melodije na zadate stihove i ritmička dopunjalka",
+  musicLabQuizThree: "Godišnja sistematizacija – Muzički kviz i završni koncert 3. razreda",
+  musicLabPuzzle: "Godišnja sistematizacija – Muzički kviz, notna slagalica i završni koncert 3. razreda",
+  musicLabDrum: "Izrada dječijih instrumenata – Mali bubanj i daire",
+  musicLabDynamics: "Muzički izražajni elementi – Dinamika (p, mf, f, crescendo, decrescendo) i tempo: E. Grig „U pećini gorskog kralja“",
+  musicLabHeritage: "Narodna muzička tradicija zavičaja – Narodne pjesme, tradicionalni instrumenti i narodno kolo",
+  musicLabStaff: "Osnove muzičke pismenosti – Linijski sistem (5 linija i 4 praznine) i violinski (G) ključ",
+  musicLabAccent: "Pjevane brojalice – Naglašen i nenaglašen dio takta: „Pliva patka preko Save“",
+  musicLabMetal: "Pjevanje i sviranje – Obrada zimske pjesme („Padaj, padaj snježiću“ / „Zvončići“) uz pratnju na metalofonu",
+  musicLabFive: "Pjevanje po notnom tekstu (solmizacija) – Tonovi DO1, RE1, MI1, FA1, SOL1 („Na kraj sela žuta kuća“)",
+  musicLabLandscape: "Pjevanje po sluhu – Obrada pjesme o jeseni i zavičaju („Jesenja pjesma“ / „U našemu lijepom kraju“)",
+  musicLabSpring: "Pjevanje – Obrada proljetne pjesme i pjesme za Dan žena („Proljeće u šumi“ / „Majka“)",
+  musicLabLayers: "Ritam i brojalice – Izvođenje brojalice uz kucanje pulsa i ritma na Orfovom instrumentariju",
+  musicLabAnthems: "Slušanje himni – Himna Republike Srpske, himna Bosne i Hercegovine i himna Svetom Savi",
+  musicLabSeasons: "Slušanje muzike – Gudački i duvački instrumenti: A. Vivaldi „Četiri godišnja doba“ (Jesen i Zima)",
+  musicLabConductor: "Slušanje muzike – Solista, hor i orkestar; uloga dirigenta",
+  musicLabRest: "Trajanje tonova i nota – Polovina, četvrtina i osmina note i odgovarajuće pauze",
+  musicLabStorm: "Zvučna priča i pozorište sjenki – „Oluja u šumi“",
+  musicLabQuizFour: "Godišnja sistematizacija – Veliki muzički kviz, prepoznavanje kompozicija i završni koncert 4. razreda",
+  musicLabScale: "Muzička pismenost – C-dur ljestvica od DO1 do DO2 (solmizacija)",
+  musicLabLetters: "Muzička pismenost – C-dur ljestvica u obimu od DO1 (c1) do DO2 (c2) – solmizacija i abeceda",
+  musicLabMarch: "Muzički oblici – Marš, valcer i poloneza (V. A. Mocart, F. Šopen)",
+  musicLabVerse: "Muzičko stvaralaštvo – Komponovanje osmotaktne melodije u C-duru na zadate stihove",
+  musicLabSevdah: "Narodna muzička tradicija Bosne i Hercegovine i Republike Srpske – Sevdalinka, zavičajne pjesme i kola",
+  musicLabClef: "Osnove muzičke pismenosti – Linijski sistem (5 linija i 4 praznine) i violinski (G) ključ",
+  musicLabDottedBeat: "Pjevanje i sviranje – Obrada pjesme sa punktiranim ritmom uz pratnju na metalofonu i Orfovom instrumentariju",
+  musicLabReadFive: "Pjevanje po notnom tekstu (solmizacija) – Tonovi DO1, RE1, MI1, FA1, SOL1 („Na kraj sela žuta kuća“)",
+  musicLabDuet: "Pjevanje po notnom tekstu – „Oda radosti“ (L. van Betoven) i „Na kraj sela žuta kuća“",
+  musicLabHomeland: "Pjevanje – Obrada rodoljubive i umjetničke pjesme o zavičaju i domovini",
+  musicLabLength: "Produžena nota – Tačka pored note, luk i korona",
+  musicLabOrchestra: "Slušanje muzike – Instrumenti simfonijskog orkestra: S. Prokofjev „Peća i vuk“ / B. Britn „Vodič kroz orkestar“",
+  musicLabReturn: "Slušanje muzike – Muzički oblici (dvodijelni A-B i trodijelni oblik A-B-A): V. A. Mocart „Turski marš“ / „Mala noćna muzika“",
+  musicLabVocal: "Slušanje muzike – Vrste vokalnih ansambala (dječiji, ženski, muški i mješoviti hor) i solo pjesma",
+  musicLabBee: "Tonsko slikanje – „Bumbarov let“ (N. Rimski-Korsakov)",
+  musicLabBars: "Trajanje nota, pauze i vrste taktova (dvodijelni 2/4, trodijelni 3/4 i četvorodijelni 4/4 takt)",
+  musicLabRestPairs: "Trajanje tonova i nota – Polovina, četvrtina i osmina note i odgovarajuće pauze",
+  musicLabCanon: "Višeglasno pjevanje – Pjevanje dvoglasnog kanona („Brate Jakove“ / „Proljeće se budi“)",
+  musicLabEndings: "Znak za ponavljanje, prima volta i sekunda volta",
+  musicLabConduct: "Brojanje i taktiranje u taktu 2/4, 3/4 i 4/4 – nota sa tačkom, korona, luk i znak za ponavljanje",
+  musicLabScene: "Filmska, pozorišna i popularna muzika za djecu i mlade",
+  musicLabFarewell: "Godišnja sistematizacija – Svečani oproštajni koncert 5. razreda na prelasku u predmetnu nastavu",
+  musicLabDialogue: "Muzička improvizacija – Dijalog dječijih instrumenata i pokret uz muziku",
+  musicLabMinor: "Muzička pismenost – Ponavljanje C-dur ljestvice i upoznavanje prirodne i harmonske a-mol ljestvice (dur i mol)",
+  musicLabChange: "Muzički izražajni elementi – Dinamika (p, mf, f, crescendo, decrescendo) i tempo: E. Grig „U pećini gorskog kralja“",
+  musicLabMinuet: "Muzički oblici – Menuet i simfonija: „Mala noćna muzika“ (V. A. Mocart) i „Dječija simfonija“",
+  musicLabCompose: "Muzičko stvaralaštvo – Komponovanje osmotaktne melodije u C-duru i ritmička improvizacija",
+  musicLabChooseMode: "Muzičko stvaralaštvo – Komponovanje osmotaktne melodije u C-duru ili a-molu i ritmička improvizacija",
+  musicLabTradition: "Narodna muzička tradicija BiH, RS i susjednih zemalja – Sevdalinka, starogradske i zavičajne pjesme i kola",
+  musicLabTwoModes: "Pjevanje po notnom tekstu – Jednoglasne i dvoglasne pjesme u C-duru i a-molu uz taktiranje",
+  musicLabTwoParts: "Pjevanje po notnom tekstu – Jednoglasne i dvoglasne pjesme u C-duru uz taktiranje",
+  musicLabBreath: "Pjevanje – Svečane, rodoljubive i umjetničke pjesme; kultura horskog pjevanja",
+  musicLabAlphabet: "Predstavljanje tonova abecedom – C1, D1, E1, F1, G1, A1, H1, C2",
+  musicLabSix: "Ritam i takt – Punktirana polovina i punktirana četvrtina note sa osminom; šesnaestina note; taktovi 2/4, 3/4, 4/4 i 6/8",
+  musicLabMedley: "Rukovet – S. St. Mokranjac: Deveta rukovet i „Pjesme sa Zmijanja“ (V. Milošević)",
+  musicLabRondo: "Slušanje muzike – Muzički oblici (Tema sa varijacijama i Rondo A-B-A-C-A): V. A. Mocart i J. Hajdn",
+  musicLabStage: "Slušanje muzike – Muzičko-scenska djela (opera i balet): P. I. Čajkovski „Krcko Oraščić / Labudovo jezero“ i Ž. Bize „Karmen“",
+  musicLabSymphony: "Slušanje muzike – Simfonijski orkestar i instrumenti: L. van Betoven „Peta simfonija“ i „Deveta simfonija (Oda radosti)“",
+  musicLabEnsemble: "Višeglasno pjevanje i sviranje – Dvoglasno pjevanje i kanon uz pratnju na metalofonu, blok-flauti i Orfovom instrumentariju",
+};
+
 const LIKOVNE_TEME: Record<ArtStudioId, string> = {
   artFamily: 'Crtanje grafitnom',
   artRain: 'Igra tačaka',
@@ -544,6 +634,11 @@ function zaRazred(id: WorksheetId, razred: number): boolean {
 function listoviZaTemu(j: Priprema, koristena?: Set<Pravilo>): WorksheetId[] {
   const naziv = j.naziv.toLowerCase();
   const nadjeni = new Set<WorksheetId>();
+  if (j.predmet === 'Muzička kultura') {
+    for (const id of MUSIC_LAB_IDS) {
+      if (MUSIC_LAB_GRADES[id][0] === Number(j.razred) && j.naziv === MUZICKE_TEME[id]) nadjeni.add(id);
+    }
+  }
   if (j.predmet === 'Likovna kultura') {
     for (const id of ART_STUDIO_IDS) {
       if (ART_STUDIO_GRADES[id][0] === Number(j.razred) && j.naziv.startsWith(LIKOVNE_TEME[id])) nadjeni.add(id);

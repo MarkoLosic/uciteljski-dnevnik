@@ -11,21 +11,21 @@ const shape = { ...line, fill: '#fff' } as const;
 export const TONES = [['C', 'do'], ['D', 're'], ['E', 'mi'], ['F', 'fa'], ['G', 'sol'], ['A', 'la'], ['H', 'si'], ['C', 'do']];
 
 // `y` je gornja linija, `gap` razmak među linijama.
-function Staff({ x = 0, y, w = 600, gap = 12 }: { x?: number; y: number; w?: number; gap?: number }) {
+export function Staff({ x = 0, y, w = 600, gap = 12 }: { x?: number; y: number; w?: number; gap?: number }) {
   return <path d={[0, 1, 2, 3, 4].map((i) => `M${x} ${y + i * gap}h${w}`).join('')} stroke={INK} strokeWidth="1.3" />;
 }
 
 // Violinski ključ; spirala obavija drugu liniju odozdo (ton G). Mjere su za razmak 10.
 const CLEF = 'M2 6C-5 6 -6 -5 3 -6C13 -7 15 9 2 11C-13 12 -17 -5 -7 -16C2 -26 10 -32 8 -43C6 -51 -1 -46 -2 -37C-3 -26 3 -6 6 18C7 29 -6 30 -7 22';
 
-function Clef({ x, y, gap = 12, stroke = INK, width = 2.6, dash }: { x: number; y: number; gap?: number; stroke?: string; width?: number; dash?: string }) {
+export function Clef({ x, y, gap = 12, stroke = INK, width = 2.6, dash }: { x: number; y: number; gap?: number; stroke?: string; width?: number; dash?: string }) {
   return <path d={CLEF} transform={`translate(${x} ${y + 3 * gap}) scale(${gap / 10})`} fill="none" stroke={stroke} strokeWidth={width} strokeDasharray={dash} strokeLinecap="round" vectorEffect="non-scaling-stroke" />;
 }
 
 type Value = 'whole' | 'half' | 'quarter' | 'eighth';
 
 // Glava note je na (x, y); vrat ide gore, a od treće linije naviše dolje.
-function NoteAt({ x, y, value = 'quarter', gap = 12, down = false }: { x: number; y: number; value?: Value; gap?: number; down?: boolean }) {
+export function NoteAt({ x, y, value = 'quarter', gap = 12, down = false }: { x: number; y: number; value?: Value; gap?: number; down?: boolean }) {
   const rx = gap * 0.62;
   const sx = down ? x - rx + 1 : x + rx - 1;
   const end = y + (down ? 1 : -1) * gap * 3;
@@ -39,7 +39,7 @@ function NoteAt({ x, y, value = 'quarter', gap = 12, down = false }: { x: number
 }
 
 // Nota na linijskom sistemu; tone 0 = C1 (ispod linija, sa pomoćnom crtom).
-function Note({ x, y, tone, gap = 12, value }: { x: number; y: number; tone: number; gap?: number; value?: Value }) {
+export function Note({ x, y, tone, gap = 12, value }: { x: number; y: number; tone: number; gap?: number; value?: Value }) {
   const ny = y + 5 * gap - (tone * gap) / 2;
   return (
     <>

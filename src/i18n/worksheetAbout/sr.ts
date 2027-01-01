@@ -1,3 +1,4 @@
+import { musicLab } from '../musicLabTexts';
 import { artStudio } from '../artStudioTexts';
 import { digital } from '../digitalTexts';
 import { worldPractice } from '../worldPracticeTexts';
@@ -794,6 +795,7 @@ export const worksheetAboutSr: WorksheetAbout = {
     age: '4–5. razred',
     text: 'Tri lanca ishrane, podjela na proizvođače, biljojede, mesojede i svaštojede i životne zajednice u kojima žive.',
   },
+  ...musicLab.about,
   ...artStudio.about,
   ...digital.about,
   ...worldPractice.about,

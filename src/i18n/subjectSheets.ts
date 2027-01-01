@@ -1,3 +1,4 @@
+import { musicLab } from './musicLabTexts';
 import { artStudio } from './artStudioTexts';
 import { digital } from './digitalTexts';
 import { worldPractice } from './worldPracticeTexts';
@@ -260,6 +261,7 @@ export const subjectSheets = {
     title: 'Lanci ishrane',
     text: 'Složi lance ishrane, razvrstaj živa bića i razmisli šta ih povezuje.',
   },
+  ...musicLab.titles,
   ...artStudio.titles,
   ...digital.titles,
   ...worldPractice.titles,

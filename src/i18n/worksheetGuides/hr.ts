@@ -1,3 +1,4 @@
+import { musicLabHr } from '../musicLabTexts';
 import { artStudioHr } from '../artStudioTexts';
 import { digitalHr } from '../digitalTexts';
 import { worldPracticeHr } from '../worldPracticeTexts';
@@ -2550,6 +2551,7 @@ export const worksheetGuidesHr: WorksheetGuides = {
       'Priroda i društvo, 4–5. razred: životne zajednice i hranidbeni lanci.',
     related: ['worldLivingNature', 'coloringForestAnimals', 'testNatureSociety'],
   },
+  ...musicLabHr.guides,
   ...artStudioHr.guides,
   ...digitalHr.guides,
   ...worldPracticeHr.guides,
