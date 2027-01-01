@@ -53,16 +53,30 @@ async function provjeriKatalog(page) {
   await area.getByRole('button', { name: 'Obriši istoriju' }).tap();
   assert.ok(await page.evaluate(() => !localStorage.getItem('dnevnik_nedavno_sr') && !localStorage.getItem('dnevnik_nedavno_pripreme')));
 
+  const toggleFilters = area.locator('button[aria-controls="filteri-pretrage"]');
+  const filterPanel = area.locator('#filteri-pretrage');
+  assert.equal(await toggleFilters.getAttribute('aria-expanded'), 'false');
+  assert.ok(await filterPanel.isHidden());
+  await toggleFilters.tap();
+  await filterPanel.waitFor();
+  await filterPanel.locator('select').first().focus();
+  await page.keyboard.press('Escape');
+  await filterPanel.waitFor({ state: 'hidden' });
+  assert.ok(await toggleFilters.evaluate((button) => button === document.activeElement));
   await search.fill('множење 3. разред');
   const lessons = area.locator('a[href^="/pripreme/"]');
   await lessons.first().waitFor();
   for (const prefix of ['/radni-listovi/', '/provjere?', '/roditelji/', '/blog/']) {
     await area.locator('a[href^="' + prefix + '"]').first().waitFor();
   }
+  await toggleFilters.tap();
   await area.getByLabel('Program', { exact: true }).selectOption('RS');
   await page.waitForURL((url) => url.searchParams.get('sistem') === 'RS');
   await area.getByLabel('Predmet', { exact: true }).selectOption('math');
   await page.waitForURL((url) => url.searchParams.get('predmet') === 'math');
+  await toggleFilters.tap();
+  await filterPanel.waitFor({ state: 'hidden' });
+  assert.equal(await toggleFilters.innerText().then((s) => s.trim().slice(-1)), '3');
   assert.ok(await lessons.count() > 0);
   assert.ok(await lessons.evaluateAll((links) => links.every((link) => link.pathname.startsWith('/pripreme/3-razred-rs-'))));
   const generator = area.locator('a[href^="/provjere?"]');
@@ -93,6 +107,7 @@ async function provjeriKatalog(page) {
 
   for (const language of ['bs', 'hr', 'en', 'de']) {
     await page.goto('/' + language);
+    await toggleFilters.tap();
     await area.locator('form select').nth(1).selectOption('math');
     await area.locator('a[href^="/' + language + '/"]').first().waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

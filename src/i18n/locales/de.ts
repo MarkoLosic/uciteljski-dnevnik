@@ -37,6 +37,8 @@ export const de: CoreDictionary = {
     { title: 'Künstliche Intelligenz', text: 'Wie KI Lehrkräften helfen kann und wo Vorsicht geboten ist.' },
   ],
   catalog: {
+    filters: 'Filter',
+    shortPlaceholder: 'Material finden',
     label: 'Website durchsuchen',
     placeholder: 'Z. B. Brüche oder 3. Klasse',
     submit: 'Suchen',

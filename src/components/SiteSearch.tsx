@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Search, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bookmark, ChevronDown, History, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useLocale } from '../i18n/LocaleContext';
 import { QUERY_PARAM, useUrlFilters } from '../lib/useUrlFilters';
 import { indexMaterial, kinds, parseQuery, searchCatalog, type Kind, type Material, type Subject } from '../lib/catalog';
@@ -30,7 +30,27 @@ function storage(key: string) {
 }
 
 const pageSize = 15;
-const selectStyle = 'focus-ring min-h-11 min-w-0 rounded-xl border border-line-strong bg-surface px-2.5 text-[15px] text-ink';
+const selectStyle = 'min-h-11 w-full cursor-pointer appearance-none rounded-xl border border-line bg-surface-2 px-3 pr-9 text-base font-medium text-ink transition-colors hover:border-line-strong focus-visible:outline-accent sm:text-sm';
+
+function SearchFilter({ label, value, onChange, children }: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  children: ReactNode;
+}) {
+  return (
+    <label className="grid min-w-0 gap-1 text-sm font-medium text-muted">
+      {label}
+      <span className="relative">
+        <select className={selectStyle} aria-label={label} value={value} onChange={(e) => onChange(e.target.value)}>
+          {children}
+        </select>
+        <ChevronDown aria-hidden="true" size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+      </span>
+    </label>
+  );
+}
+
 const valid = (choices: readonly string[], value: string | null) => value && choices.includes(value) ? value : '';
 
 function recentItems(locale: Parameters<typeof readRecent>[0], local: boolean) {
@@ -62,7 +82,11 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
   const grade = params.get('razred') === 'svi' ? '' : valid(grades, params.get('razred')) || parsed.grade;
   const subject = valid([...WORKSHEET_GROUP_ORDER, 'sport', 'digital'], params.get('predmet'));
   const program = local && params.get('sistem') !== 'svi' ? valid(['RS', 'FBiH'], params.get('sistem')) || parsed.program : '';
-  const active = Boolean(query.trim() || grade || subject || program);
+  const filterCount = [grade, subject, program].filter(Boolean).length;
+  const active = Boolean(query.trim() || filterCount);
+  const [filtersOpen, setFiltersOpen] = useState(() => Boolean(subject || params.has('razred') || params.has('sistem')));
+  const filterButton = useRef<HTMLButtonElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
   const [items, setItems] = useState<ReturnType<typeof indexMaterial>[]>();
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -118,44 +142,101 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
   };
   return (
     <div id="pretraga" className="mt-4 scroll-mt-24 sm:mt-7">
-      <form role="search" aria-label={c.label} className="max-w-[750px]" onSubmit={(e) => {
-        e.preventDefault();
-        if (!active) return;
-        const status = document.getElementById('rezultati');
-        status?.focus({ preventScroll: true });
-        status?.scrollIntoView({ block: 'start' });
-      }}>
-        <div className="flex items-center gap-1 rounded-2xl border border-line-strong bg-surface p-1.5 pl-4 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/25">
-          <Search size={20} className="shrink-0 text-muted" aria-hidden="true" />
-          <input type="search" aria-label={c.label} placeholder={c.placeholder} value={query} autoComplete="off"
-            className="h-11 min-w-0 flex-1 bg-transparent px-2 text-base outline-none placeholder:text-muted"
-            onChange={(e) => setQuery(e.target.value)} />
-          <button type="submit" aria-label={c.submit} className="focus-ring flex h-11 items-center rounded-xl bg-accent px-3 font-semibold text-accent-ink sm:px-5">
-            <span className="hidden sm:inline">{c.submit}</span><ArrowUpRight className="sm:hidden" size={20} aria-hidden="true" />
+      <form
+        role="search"
+        aria-label={c.label}
+        className="max-w-[750px] rounded-[20px] border border-line-strong bg-surface transition-colors focus-within:border-accent sm:rounded-[22px]"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' && filtersOpen) {
+            e.preventDefault();
+            setFiltersOpen(false);
+            filterButton.current?.focus();
+          }
+        }}
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!active) {
+            searchInput.current?.focus();
+            return;
+          }
+          const status = document.getElementById('rezultati');
+          status?.focus({ preventScroll: true });
+          status?.scrollIntoView({ block: 'start' });
+        }}
+      >
+        <div className="flex items-center gap-1 p-1.5 pl-3.5 sm:gap-2 sm:p-2 sm:pl-5">
+          <Search size={22} strokeWidth={1.9} aria-hidden="true" className="shrink-0 text-accent" />
+          <div className="relative min-w-0 flex-1">
+            <input
+              ref={searchInput}
+              type="search"
+              aria-label={c.label}
+              placeholder={c.placeholder}
+              value={query}
+              autoComplete="off"
+              enterKeyHint="search"
+              className="h-11 w-full bg-transparent px-1.5 text-base text-ink caret-accent outline-none placeholder:text-muted max-sm:placeholder:text-transparent sm:h-12 sm:text-[17px]"
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            {!query && <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center pl-1.5 text-base text-muted sm:hidden">
+              {c.shortPlaceholder}
+            </span>}
+          </div>
+          <span aria-hidden="true" className="h-6 w-px bg-line-strong" />
+          <button
+            ref={filterButton}
+            type="button"
+            aria-controls="filteri-pretrage"
+            aria-expanded={filtersOpen}
+            title={c.filters}
+            onClick={() => setFiltersOpen(!filtersOpen)}
+            className="relative flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-xl text-sm font-medium text-muted transition-colors hover:bg-surface-2 hover:text-ink aria-expanded:bg-surface-2 aria-expanded:text-accent sm:px-3"
+          >
+            <SlidersHorizontal size={18} aria-hidden="true" />
+            <span className="max-sm:sr-only">{c.filters}</span>
+            {filterCount > 0 && (
+              <span className="grid size-5 place-items-center rounded-full bg-accent text-xs font-semibold text-accent-ink max-sm:absolute max-sm:-right-0.5 max-sm:-top-0.5 max-sm:size-4 max-sm:text-[11px]">
+                {filterCount}
+              </span>
+            )}
+          </button>
+          <button
+            type="submit"
+            aria-label={c.submit}
+            className="flex h-11 min-w-11 cursor-pointer items-center justify-center gap-3 rounded-[14px] bg-accent font-semibold text-accent-ink transition-colors hover:bg-accent/90 sm:h-12 sm:px-5"
+          >
+            <span className="hidden sm:inline">{c.submit}</span>
+            <ArrowRight size={20} aria-hidden="true" />
           </button>
         </div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <select className={selectStyle + ' flex-1'} aria-label={filters.level} value={grade} onChange={(e) => change('razred', e.target.value)}>
-            <option value="">{c.allGrades}</option>
-            {grades.map((g) => <option key={g} value={g}>{filters.grade(g)}</option>)}
-          </select>
-          <select className={selectStyle + ' flex-1'} aria-label={c.subject} value={subject} onChange={(e) => change('predmet', e.target.value)}>
-            <option value="">{c.allSubjects}</option>
-            {([...WORKSHEET_GROUP_ORDER, ...(local ? ['sport', 'digital'] as const : [])]).map((s) =>
-              <option key={s} value={s}>{subjectLabel(s)}</option>)}
-          </select>
-          {local && <select className={selectStyle + ' max-sm:w-full sm:flex-1'} aria-label={c.program} value={program} onChange={(e) => change('sistem', e.target.value)}>
-            <option value="">{c.allPrograms}</option><option value="RS">RS</option><option value="FBiH">FBiH</option>
-          </select>}
+        <div id="filteri-pretrage" hidden={!filtersOpen}>
+          <div className={`mx-3 grid gap-3 border-t border-line pt-3 pb-4 sm:mx-5 sm:pb-5 ${local ? 'sm:grid-cols-[1fr_1.45fr_1fr]' : 'sm:grid-cols-2'}`}>
+            <SearchFilter label={filters.level} value={grade} onChange={(value) => change('razred', value)}>
+              <option value="">{c.allGrades}</option>
+              {grades.map((g) => <option key={g} value={g}>{filters.grade(g)}</option>)}
+            </SearchFilter>
+            <SearchFilter label={c.subject} value={subject} onChange={(value) => change('predmet', value)}>
+              <option value="">{c.allSubjects}</option>
+              {([...WORKSHEET_GROUP_ORDER, ...(local ? ['sport', 'digital'] as const : [])]).map((s) =>
+                <option key={s} value={s}>{subjectLabel(s)}</option>)}
+            </SearchFilter>
+            {local && (
+              <SearchFilter label={c.program} value={program} onChange={(value) => change('sistem', value)}>
+                <option value="">{c.allPrograms}</option>
+                <option value="RS">RS</option>
+                <option value="FBiH">FBiH</option>
+              </SearchFilter>
+            )}
+          </div>
         </div>
       </form>
-      {active && <section className="mt-5 max-w-[960px]">
-        <div className="flex items-center justify-between gap-3">
+      {active && <section className="mt-4 max-w-[750px]">
+        <div className="flex flex-wrap items-center justify-between gap-x-3">
           <h2 id="rezultati" role="status" tabIndex={-1} className="scroll-mt-24 text-base font-semibold">
             {failed ? c.failed : !items ? c.loading : count ? c.results + ' · ' + count : c.empty}
           </h2>
           <button type="button" className="focus-ring flex min-h-11 items-center gap-1 text-sm font-semibold text-accent" onClick={() => {
-            clear(); document.querySelector<HTMLInputElement>('#pretraga input')?.focus();
+            clear(); setFiltersOpen(false); searchInput.current?.focus();
           }}><X size={17} className="shrink-0" />{filters.clear}</button>
         </div>
         {failed && <button className="btn btn-ghost" onClick={() => setAttempt(attempt + 1)}>{c.retry}</button>}
@@ -165,7 +246,7 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
           const visible = expanded === kind ? limit : 3;
           const more = Math.min(pageSize, group.length - visible);
           return (
-            <section key={kind} className="mt-5 border-t border-line pt-4">
+            <section key={kind} className="mt-3 border-t border-line pt-4">
               <h3 className="font-head text-lg font-semibold">{labels[kind]} <span className="text-sm text-muted">({group.length})</span></h3>
               <ul className="mt-2 divide-y divide-line">
                 {group.slice(0, visible).map((item, i) => {
@@ -188,8 +269,9 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
       {children}
       {!active && <div className="mt-4">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
-          <label className="flex items-center gap-2 text-muted">{c.grade}
-            <select value={favorite} className="focus-ring min-h-10 rounded-lg bg-transparent text-ink" onChange={(e) => {
+          <label className="flex items-center gap-2 text-muted">
+            <Bookmark size={16} aria-hidden="true" />{c.grade}
+            <select value={favorite} className="min-h-11 cursor-pointer appearance-none rounded-lg bg-transparent pr-6 text-ink" onChange={(e) => {
               const value = e.target.value;
               setFavorite(value);
               try { localStorage.setItem('dnevnik_razred', value); } catch { /* Samo na ovoj stranici. */ }
@@ -197,6 +279,7 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
               <option value="">{c.none}</option>
               {grades.map((g) => <option key={g} value={g}>{filters.grade(g)}</option>)}
             </select>
+            <ChevronDown size={15} aria-hidden="true" className="pointer-events-none -ml-7" />
           </label>
           {favorite && <>
             {local && <a href={'/pripreme?' + gradeQuery} className="focus-ring text-accent">{t.nav.pripreme} {savedProgram} →</a>}
@@ -206,8 +289,10 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
         </div>
         {recent.length > 0 && <div className="mt-4 max-w-[750px] border-t border-line pt-3">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="font-head text-lg font-semibold">{c.recent}</h2>
-            <button className="focus-ring min-h-10 text-sm text-muted hover:underline" onClick={() => { clearRecent(); setRecent([]); }}>{c.clear}</button>
+            <h2 className="flex items-center gap-2 text-sm font-semibold">
+              <History size={16} aria-hidden="true" className="text-muted" />{c.recent}
+            </h2>
+            <button className="focus-ring min-h-11 cursor-pointer text-sm text-muted hover:underline" onClick={() => { clearRecent(); setRecent([]); }}>{c.clear}</button>
           </div>
           <ul className="grid gap-x-6 sm:grid-cols-2">
             {recent.map((item) => <li key={item.path} className="min-w-0">

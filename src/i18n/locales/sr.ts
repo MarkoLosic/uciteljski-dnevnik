@@ -40,6 +40,8 @@ export const sr = {
     { title: 'Vještačka inteligencija', text: 'Kako AI može da pomogne nastavnicima, i gdje treba biti oprezan.' },
   ],
   catalog: {
+    filters: 'Filteri',
+    shortPlaceholder: 'Šta tražite?',
     label: 'Pretraži sajt',
     placeholder: 'Npr. množenje 3. razred',
     submit: 'Pretraži',

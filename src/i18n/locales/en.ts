@@ -37,6 +37,8 @@ export const en: CoreDictionary = {
     { title: 'Artificial intelligence', text: 'How AI can help teachers, and where to be careful.' },
   ],
   catalog: {
+    filters: 'Filters',
+    shortPlaceholder: 'Find materials',
     label: 'Search the site',
     placeholder: 'Try fractions or Grade 3',
     submit: 'Search',

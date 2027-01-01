@@ -718,7 +718,7 @@ interface EmptyStateProps {
 ### 10.1. `Home.tsx`
 
 - Uvod sadrži naslov, sovu, pretragu i dva ulaza za učitelje i roditelje. Slijede alati, brojke, predstavljanje portala, razredi, koraci i najnoviji članci.
-- `SiteSearch.tsx` učitava `/pretraga/<jezik>.json` tek nakon upita ili izbora filtera. Za sr, bs i hr učitava i zajednički indeks `/pretraga/pripreme.json`. Indekse generiše `vite.config.ts` iz podataka za stranice i pripreme. `src/lib/catalog.ts` obrađuje upit, oznake programa i razreda te grupiše rezultate. Parametri `trazi`, `razred`, `predmet`, `sistem` i `vise` čuvaju izbor u adresi.
+- `SiteSearch.tsx` učitava `/pretraga/<jezik>.json` tek nakon upita ili izbora filtera. Za sr, bs i hr učitava i zajednički indeks `/pretraga/pripreme.json`. Indekse generiše `vite.config.ts` iz podataka za stranice i pripreme. `src/lib/catalog.ts` obrađuje upit, oznake programa i razreda te grupiše rezultate. Dugme za filtere prikazuje broj aktivnih izbora, a Escape zatvara filtere i vraća fokus na dugme. Parametri `trazi`, `razred`, `predmet`, `sistem` i `vise` čuvaju izbor u adresi.
 - „Moj razred“ koristi lokalni ključ `dnevnik_razred`. `src/lib/recent.ts` i `pripreme/zaglavlje.js` čuvaju do pet javnih materijala po jeziku i odvojeno za pripreme (`dnevnik_nedavno_*`). Početna prikazuje pet posljednjih i omogućava brisanje istorije. Imena, upiti, odgovori i nacrti ostaju izvan ove liste.
 
 ### 10.2. `BlogList.tsx`

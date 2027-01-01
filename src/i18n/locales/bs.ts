@@ -38,6 +38,8 @@ export const bs: CoreDictionary = {
     { title: 'Vještačka inteligencija', text: 'Kako AI može pomoći nastavnicima i gdje treba biti oprezan.' },
   ],
   catalog: {
+    filters: 'Filteri',
+    shortPlaceholder: 'Šta tražite?',
     label: 'Pretraži stranicu',
     placeholder: 'Npr. množenje 3. razred',
     submit: 'Pretraži',

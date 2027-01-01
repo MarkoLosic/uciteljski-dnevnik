@@ -38,6 +38,8 @@ export const hr: CoreDictionary = {
     { title: 'Umjetna inteligencija', text: 'Kako AI može pomoći učiteljima i gdje treba biti oprezan.' },
   ],
   catalog: {
+    filters: 'Filtri',
+    shortPlaceholder: 'Što tražite?',
     label: 'Pretraži stranicu',
     placeholder: 'Npr. množenje 3. razred',
     submit: 'Pretraži',
