@@ -1,6 +1,13 @@
 // Zaglavlje priprema: hamburger meni na telefonu i senka posle skrola (kao Header.tsx na sajtu).
 (function () {
   'use strict';
+  // Ukloni stare spiskove nedavno otvorenih materijala, uključujući pripreme.
+  try {
+    for (const id of ['sr', 'bs', 'hr', 'en', 'de', 'pripreme']) {
+      localStorage.removeItem('dnevnik_nedavno_' + id);
+    }
+  } catch { /* Memorija preglednika nije dostupna. */ }
+
   var zaglavlje = document.querySelector('.site-header');
   if (!zaglavlje) return;
   var dugme = zaglavlje.querySelector('.menu-btn');
@@ -17,17 +24,6 @@
   }
   document.addEventListener('pointerdown', zatvoriVise);
   document.addEventListener('focusin', zatvoriVise);
-
-  // Isti zapis kao src/lib/recent.ts za početnu, bez podataka učitelja ili škole.
-  window.zapamtiPripremu = function (j) {
-    try {
-      const key = 'dnevnik_nedavno_pripreme';
-      const path = '/pripreme/' + j.slug;
-      const title = j.razred + '. razred · ' + j.sistem[0] + ' · ' + j.naziv;
-      const rest = JSON.parse(localStorage.getItem(key) || '[]').filter((item) => item.path !== path);
-      localStorage.setItem(key, JSON.stringify([{ path, title, at: Date.now() }, ...rest].slice(0, 5)));
-    } catch (e) {}
-  };
 
   function postavi(otvoren) {
     zaglavlje.classList.toggle('menu-open', otvoren);

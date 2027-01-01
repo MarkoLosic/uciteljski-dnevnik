@@ -1,4 +1,3 @@
-import { useRecent } from '../lib/recent';
 import MathProgram, { programFrom } from '../components/MathProgram';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -47,8 +46,6 @@ export default function MathGenerator() {
     query.set(PARAMS.seed, String(number));
     return query;
   };
-  useRecent(g.title + ' · ' + g.gradeName(settings.grade) + ' · ' + g.ops[settings.op],
-    paths.mathGenerator + '?' + sheetParams(settings, seed));
   const { printingAnswers, printAnswers } = usePrintAnswers();
 
   // Izbor i broj listića su u adresi, pa se isti listić (i njegova rješenja) može ponovo otvoriti.

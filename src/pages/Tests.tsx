@@ -1,4 +1,3 @@
-import { useRecent } from '../lib/recent';
 import MaterialCredit from '../components/MaterialCredit';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -94,7 +93,6 @@ export default function Tests() {
   const { program, grade, op, level, count, groups, minutes, points, customLimits, seed } = test;
   const canonical = testParams(test).toString();
   const unsupported = params.has('v') && params.get('v') !== '1';
-  useRecent('Provjera · ' + grade + '. razred · ' + operations[op], unsupported ? '' : window.location.pathname + '?' + canonical);
   useEffect(() => {
     if (!unsupported && params.toString() !== canonical) {
       setParams(canonical, { replace: true, preventScrollReset: true });

@@ -772,7 +772,6 @@
       return false;
     }
     if (redniBroj !== redniBrojOtvaranja || (azurirajHash === false && pocetniHash !== location.hash)) return false;
-    window.zapamtiPripremu?.(jedinica);
     trenutnoOtvorenaJedinica = jedinica;
 
     const klasaTipa = klasaZaTipCasa(jedinica.tipCasa);

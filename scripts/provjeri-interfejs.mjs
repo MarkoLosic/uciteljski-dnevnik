@@ -46,12 +46,21 @@ async function provjeriKatalog(page) {
   await page.waitForFunction(() => document.activeElement.matches('#pretraga input'));
   await area.getByLabel('Moj razred').selectOption('3');
   await area.locator('a[href="/radni-listovi?razred=3"]').waitFor();
+  const historyKeys = () => page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('dnevnik_nedavno_')));
+  assert.deepEqual(await historyKeys(), []);
+  const draft = await page.evaluate(() => {
+    for (const id of ['sr', 'bs', 'hr', 'en', 'de', 'pripreme']) {
+      localStorage.setItem('dnevnik_nedavno_' + id, JSON.stringify([{ path: '/blog', title: 'Stari zapis', at: 1 }]));
+    }
+    localStorage.setItem('pripreme_sacuvane', '["probna-priprema"]');
+    return localStorage.getItem('pripreme_moja');
+  });
   await page.reload();
   assert.equal(await area.getByLabel('Moj razred').inputValue(), '3');
-  await area.locator('a[href="' + path + '"]').waitFor();
-  await area.locator('a[href^="/pripreme/"]').first().waitFor();
-  await area.getByRole('button', { name: 'Obriši istoriju' }).tap();
-  assert.ok(await page.evaluate(() => !localStorage.getItem('dnevnik_nedavno_sr') && !localStorage.getItem('dnevnik_nedavno_pripreme')));
+  assert.deepEqual(await historyKeys(), []);
+  assert.equal(await area.getByText(/Nedavno otvoreno|Obriši istoriju|Stari zapis/).count(), 0);
+  assert.equal(await page.evaluate(() => localStorage.getItem('pripreme_moja')), draft);
+  assert.equal(await page.evaluate(() => localStorage.getItem('pripreme_sacuvane')), '["probna-priprema"]');
 
   const toggleFilters = area.locator('button[aria-controls="filteri-pretrage"]');
   const filterPanel = area.locator('#filteri-pretrage');
@@ -126,9 +135,11 @@ async function provjeriKatalog(page) {
     const path = new URL(request.url()).pathname;
     if (path.startsWith('/pripreme/zadaci/')) banks.push(path.split('/').pop());
   };
+  await page.evaluate(() => localStorage.setItem('dnevnik_nedavno_pripreme', '[]'));
   page.on('request', onRequest);
   await page.goto('/pripreme/index.html?predmet=Matematika&razred=3');
   assert.deepEqual(banks, ['osnova.js']);
+  assert.deepEqual(await historyKeys(), []);
   const results = page.locator('.lesson-card');
   const initial = await results.count();
   await page.locator('#dugmeUcitajJos').click();
@@ -149,6 +160,7 @@ async function provjeriKatalog(page) {
   });
   await page.locator('#dugmeZatvoriModal').waitFor();
   assert.equal(banks.at(-1), 'jezik.js');
+  assert.deepEqual(await historyKeys(), []);
   page.off('request', onRequest);
 }
 
@@ -287,7 +299,7 @@ async function provjeriPouzdanost(engine) {
     }
     await provjeriKatalog(first);
     assert.deepEqual(errors, []);
-    console.log(engine.name() + ' — nacrti, pretraga, povratak u katalog, meni, istorija, programi i ponovno otvaranje provjere rade ispravno.');
+    console.log(engine.name() + ' — nacrti, pretraga, povratak u katalog, meni, uklanjanje istorije, programi i ponovno otvaranje provjere rade ispravno.');
   } finally {
     await instance.close();
   }

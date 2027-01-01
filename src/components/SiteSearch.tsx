@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Bookmark, ChevronDown, History, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Bookmark, ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useLocale } from '../i18n/LocaleContext';
 import { QUERY_PARAM, useUrlFilters } from '../lib/useUrlFilters';
 import { indexMaterial, kinds, parseQuery, searchCatalog, type Kind, type Material, type Subject } from '../lib/catalog';
 import { GRADES as grades, operationsFor, type Program } from '../games/mathGenerator';
 import { WORKSHEET_GROUP_ORDER } from '../games/ids';
 import { hasRoditelji } from '../roditelji/types';
-import { clearRecent, readRecent } from '../lib/recent';
 
 const cache = new Map<string, Promise<ReturnType<typeof indexMaterial>[]>>();
 function loadIndex(name: string) {
@@ -53,11 +52,6 @@ function SearchFilter({ label, value, onChange, children }: {
 
 const valid = (choices: readonly string[], value: string | null) => value && choices.includes(value) ? value : '';
 
-function recentItems(locale: Parameters<typeof readRecent>[0], local: boolean) {
-  return [...readRecent(locale), ...(local ? readRecent('pripreme') : [])]
-    .sort((a, b) => b.at - a.at).slice(0, 5);
-}
-
 export default function SiteSearch({ children }: { children: ReactNode }) {
   const { locale, t, paths } = useLocale();
   const c = t.catalog;
@@ -65,10 +59,8 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
   const local = hasRoditelji(locale) || locale === 'hr';
   const { query, setQuery, params, setFilter, clear } = useUrlFilters('vise');
   const [favorite, setFavorite] = useState(() => valid(grades, storage('dnevnik_razred')));
-  const [recent, setRecent] = useState(() => recentItems(locale, local));
   useEffect(() => {
     const refresh = () => {
-      setRecent(recentItems(locale, local));
       setFavorite(valid(grades, storage('dnevnik_razred')));
     };
     window.addEventListener('pageshow', refresh);
@@ -77,7 +69,7 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
       window.removeEventListener('pageshow', refresh);
       window.removeEventListener('storage', refresh);
     };
-  }, [locale, local]);
+  }, []);
   const parsed = useMemo(() => parseQuery(query), [query]);
   const grade = params.get('razred') === 'svi' ? '' : valid(grades, params.get('razred')) || parsed.grade;
   const subject = valid([...WORKSHEET_GROUP_ORDER, 'sport', 'digital'], params.get('predmet'));
@@ -267,39 +259,24 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
         })}
       </section>}
       {children}
-      {!active && <div className="mt-4">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
-          <label className="flex items-center gap-2 text-muted">
-            <Bookmark size={16} aria-hidden="true" />{c.grade}
-            <select value={favorite} className="min-h-11 cursor-pointer appearance-none rounded-lg bg-transparent pr-6 text-ink" onChange={(e) => {
-              const value = e.target.value;
-              setFavorite(value);
-              try { localStorage.setItem('dnevnik_razred', value); } catch { /* Samo na ovoj stranici. */ }
-            }}>
-              <option value="">{c.none}</option>
-              {grades.map((g) => <option key={g} value={g}>{filters.grade(g)}</option>)}
-            </select>
-            <ChevronDown size={15} aria-hidden="true" className="pointer-events-none -ml-7" />
-          </label>
-          {favorite && <>
-            {local && <a href={'/pripreme?' + gradeQuery} className="focus-ring text-accent">{t.nav.pripreme} {savedProgram} →</a>}
-            <Link className="focus-ring text-accent" to={paths.worksheets + '?razred=' + favorite}>{t.nav.worksheets} →</Link>
-            {hasRoditelji(locale) && <Link className="focus-ring text-accent" to={paths.tests + '?' + gradeQuery}>{c.tests} →</Link>}
-          </>}
-        </div>
-        {recent.length > 0 && <div className="mt-4 max-w-[750px] border-t border-line pt-3">
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="flex items-center gap-2 text-sm font-semibold">
-              <History size={16} aria-hidden="true" className="text-muted" />{c.recent}
-            </h2>
-            <button className="focus-ring min-h-11 cursor-pointer text-sm text-muted hover:underline" onClick={() => { clearRecent(); setRecent([]); }}>{c.clear}</button>
-          </div>
-          <ul className="grid gap-x-6 sm:grid-cols-2">
-            {recent.map((item) => <li key={item.path} className="min-w-0">
-              <a href={item.path} title={item.title} className="focus-ring block truncate py-2 text-sm font-medium text-accent hover:underline">{item.title}</a>
-            </li>)}
-          </ul>
-        </div>}
+      {!active && <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+        <label className="flex items-center gap-2 text-muted">
+          <Bookmark size={16} aria-hidden="true" />{c.grade}
+          <select value={favorite} className="min-h-11 cursor-pointer appearance-none rounded-lg bg-transparent pr-6 text-ink" onChange={(e) => {
+            const value = e.target.value;
+            setFavorite(value);
+            try { localStorage.setItem('dnevnik_razred', value); } catch { /* Samo na ovoj stranici. */ }
+          }}>
+            <option value="">{c.none}</option>
+            {grades.map((g) => <option key={g} value={g}>{filters.grade(g)}</option>)}
+          </select>
+          <ChevronDown size={15} aria-hidden="true" className="pointer-events-none -ml-7" />
+        </label>
+        {favorite && <>
+          {local && <a href={'/pripreme?' + gradeQuery} className="focus-ring text-accent">{t.nav.pripreme} {savedProgram} →</a>}
+          <Link className="focus-ring text-accent" to={paths.worksheets + '?razred=' + favorite}>{t.nav.worksheets} →</Link>
+          {hasRoditelji(locale) && <Link className="focus-ring text-accent" to={paths.tests + '?' + gradeQuery}>{c.tests} →</Link>}
+        </>}
       </div>}
     </div>
   );

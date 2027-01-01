@@ -6,6 +6,13 @@ import { detectLocaleFromPath, loadDictionary } from './i18n/clientDictionaries'
 import { preloadPosts } from './lib/posts';
 import './index.css';
 
+// Ukloni stare spiskove nedavno otvorenih materijala, uključujući pripreme.
+try {
+  for (const id of ['sr', 'bs', 'hr', 'en', 'de', 'pripreme']) {
+    localStorage.removeItem('dnevnik_nedavno_' + id);
+  }
+} catch { /* Memorija preglednika nije dostupna. */ }
+
 // Tab otvoren prije novog deploy-a traži chunk-ove sa starim hash-om, kojih na serveru više nema
 // (npr. prvi odlazak na Igre). Tada jednom osvježi stranicu — nova verzija HTML-a vuče nove fajlove.
 // Ako je osvježavanje već probano u posljednjih 10 s, greška ide dalje do ErrorBoundary-ja (bez petlje).

@@ -5,7 +5,6 @@
   const traka = document.getElementById('radnjePripreme');
   if (!traka) return;
   const slug = traka.dataset.slug;
-  window.zapamtiPripremu?.(JSON.parse(document.getElementById('osnovnoPripreme').textContent));
   const vise = document.getElementById('viseRadnji');
   const dugmeVise = traka.querySelector('.more-toggle');
   const podaciSkole = document.getElementById('podaciSkole');

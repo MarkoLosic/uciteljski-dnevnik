@@ -1,4 +1,3 @@
-import { useRecent } from '../lib/recent';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Printer } from 'lucide-react';
 import Icon from '../components/Icon';
@@ -72,7 +71,6 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
         ...own.slice(1).map((p) => ({ ...p, title: ws.labels.winterPack.diplomaTitle, text: ws.labels.winterPack.diplomaText })),
       ]
     : own;
-  useRecent(title, paths.worksheet(id));
   const answers = answersFor(id, ws);
   const { printingAnswers, printAnswers } = usePrintAnswers();
   usePageMeta({ ...pageMeta.worksheet(t, id), image: worksheetOgImage(id) });
