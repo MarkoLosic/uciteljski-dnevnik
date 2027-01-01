@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Printer } from 'lucide-react';
 import Icon from './Icon';
 import { useWorksheetLocale } from '../i18n/useWorksheetLocale';
@@ -11,6 +11,7 @@ interface WorksheetCardProps {
 
 // Kartica radnog lista: katalog (WorksheetsPage) i tematske stranice (WorksheetCategoryPage).
 export default function WorksheetCard({ id }: WorksheetCardProps) {
+  const location = useLocation();
   const { t, paths } = useWorksheetLocale();
   const ws = t.games.worksheet;
   const group = worksheetGroupOf(id);
@@ -23,6 +24,7 @@ export default function WorksheetCard({ id }: WorksheetCardProps) {
   return (
     <Link
       to={paths.worksheet(id)}
+      state={{ fromCatalog: location.pathname + location.search }}
       className="card focus-ring group flex h-full flex-col justify-between p-3.5 sm:p-4 transition-transform hover:-translate-y-1"
     >
       <div className="flex items-start gap-3">

@@ -95,12 +95,22 @@
       <nav class="header-nav" aria-label="Glavna navigacija">
         <a href="/" class="nav-link">Početna</a>
         <a href="/pripreme" class="nav-link active" aria-current="page">Pripreme</a>
-        <a href="/lektire" class="nav-link">Lektire</a>
+        <a href="/roditelji" class="nav-link">Za roditelje</a>
         <a href="/radni-listovi" class="nav-link">Bojanke i listovi</a>
         <a href="/igre" class="nav-link">Edukativne igre</a>
         <a href="/blog" class="nav-link">Blog</a>
-        <a href="/skole-u-svetu" class="nav-link">Škole u svijetu</a>
-        <a href="/o-meni" class="nav-link">O meni</a>
+        <details class="nav-more">
+          <summary class="nav-link">Više ▾</summary>
+          <div>
+            <a href="/radni-listovi/generator-matematika" class="nav-link">Generator listića</a>
+            <a href="/provjere" class="nav-link">Generator provjera</a>
+            <a href="/ucionica" class="nav-link">Interaktivna učionica</a>
+            <a href="/lektire" class="nav-link">Lektire</a>
+            <a href="/skole-u-svetu" class="nav-link">Škole u svijetu</a>
+            <a href="/o-meni" class="nav-link">O meni</a>
+          </div>
+        </details>
+        <a href="/#pretraga" class="nav-link">Pretraga</a>
       </nav>
       <div class="header-actions">
         <span class="lang-badge" title="Pripreme su na srpskom jeziku" aria-label="Jezik: srpski">SR</span>
@@ -114,8 +124,13 @@
         </button>
       </div>
       <nav id="mobilniMeni" class="mobile-nav" aria-label="Glavna navigacija">
+        <a href="/#pretraga" class="mobile-link">Pretraži sajt</a>
         <a href="/" class="mobile-link">Početna</a>
         <a href="/pripreme" class="mobile-link active">Pripreme</a>
+        <a href="/roditelji" class="mobile-link">Za roditelje</a>
+        <a href="/provjere" class="mobile-link">Generator provjera</a>
+        <a href="/ucionica" class="mobile-link">Interaktivna učionica</a>
+        <a href="/radni-listovi/generator-matematika" class="mobile-link">Generator listića</a>
         <a href="/lektire" class="mobile-link">Lektire</a>
         <a href="/radni-listovi" class="mobile-link">Bojanke i listovi</a>
         <a href="/igre" class="mobile-link">Edukativne igre</a>
@@ -556,11 +571,13 @@
     <!-- Podaci i aplikaciona logika -->
     <script src="/pripreme/spisak.js"></script>
     <script src="/pripreme/zadaci/osnova.js"></script>
-    <script src="/pripreme/zadaci/matematika.js"></script>
-    <script src="/pripreme/zadaci/jezik.js"></script>
-    <script src="/pripreme/zadaci/priroda.js"></script>
-    <script src="/pripreme/zadaci/ostalo.js"></script>
-    <script src="/pripreme/zadaci/digitalni.js"></script>
+    <template id="skripteZadataka">
+      <script src="/pripreme/zadaci/matematika.js"></script>
+      <script src="/pripreme/zadaci/jezik.js"></script>
+      <script src="/pripreme/zadaci/priroda.js"></script>
+      <script src="/pripreme/zadaci/ostalo.js"></script>
+      <script src="/pripreme/zadaci/digitalni.js"></script>
+    </template>
     <script src="/pripreme/veze.js"></script>
     <script src="/pripreme/app.js"></script>
     <script src="/pripreme/zaglavlje.js"></script>

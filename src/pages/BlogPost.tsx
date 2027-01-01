@@ -1,3 +1,4 @@
+import { useRecent } from '../lib/recent';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import ReactMarkdown, { type Components } from 'react-markdown';
@@ -57,6 +58,7 @@ export default function BlogPost() {
   const { slug = '' } = useParams();
   const { locale, t, paths } = useLocale();
   const post = getPostBySlug(locale, slug);
+  useRecent(post?.title, paths.post(slug));
   const [content, setContent] = useState<{ key: string; markdown: string } | null>(null);
   const key = `${locale}/${slug}`;
   const { hash } = useLocation();

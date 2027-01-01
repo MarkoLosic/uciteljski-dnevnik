@@ -1,5 +1,5 @@
 import ToolLinks from '../components/ToolLinks';
-import { useRef, type CSSProperties } from 'react';
+import SiteSearch from '../components/SiteSearch';
 import { Link } from 'react-router-dom';
 import {
   BookOpenCheck,
@@ -19,7 +19,6 @@ import { usePageMeta } from '../lib/usePageMeta';
 import { pageMeta } from '../lib/seo';
 import { hasRoditelji } from '../roditelji/types';
 import { siteConfig } from '../config/site';
-import { clamp01, useScrollFrame } from '../lib/motion';
 import { CountUp, MaskWords, Reveal, StackCards, Statue, WordLight, type StatueName } from '../components/Motion';
 
 const statIcons: LucideIcon[] = [BookOpenCheck, Layers, Printer, FileCheck2];
@@ -31,59 +30,34 @@ export default function Home() {
   const recentPosts = getRecentPosts(locale, 3);
   usePageMeta(pageMeta.home(t));
 
-  const heroRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const haloRef = useRef<HTMLDivElement>(null);
-
-  // Paralaksa heroja: naslov se diže sporije od stranice, sjaj se gasi.
-  useScrollFrame(() => {
-    const hero = heroRef.current;
-    if (!hero || !titleRef.current || !haloRef.current) return;
-    const progress = clamp01(window.scrollY / hero.offsetHeight);
-    titleRef.current.style.transform = `translate3d(0, ${(-18 * progress).toFixed(2)}%, 0)`;
-    haloRef.current.style.opacity = (1 - progress).toFixed(3);
-  });
-
   const pillarCount = String(t.home.pillars.length).padStart(2, '0');
 
   return (
     <>
-      {/* Hero: naslov preko cijelog ekrana, riječi izlaze iz maske jedna za drugom */}
-      <section ref={heroRef} className="hero wrap" aria-labelledby="hero-naslov">
-        <div ref={haloRef} className="hero-halo" aria-hidden="true" />
-        <Statue name="sova" priority depth={14} sizes="(min-width: 768px) 640px, min(64vw, 350px)" className="hero-statue" />
+      {/* Uvod i pretraga svih materijala */}
+      <section className="hero wrap" aria-labelledby="hero-naslov">
+        <div className="hero-halo" aria-hidden="true" />
+        <Statue name="sova" priority depth={0} sizes="(min-width: 768px) 640px, min(64vw, 350px)" className="hero-statue" />
         <span
           className="hero-in inline-flex w-fit items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-[13.5px] font-medium text-muted"
-          style={{ '--i': 0 } as CSSProperties}
         >
           <i className="status-dot" />
           {t.home.heroBadge}
         </span>
-        <h1 id="hero-naslov" ref={titleRef} className="hero-title mt-4 md:mt-7">
+        <h1 id="hero-naslov" className="hero-title mt-4 md:mt-7">
           <MaskWords
             trigger="mount"
-            delay={0.1}
-            stagger={0.07}
+            delay={0}
+            stagger={0.025}
             parts={[{ text: t.home.heroTitleBefore }, { text: t.home.heroTitleHighlight, className: 'grad' }]}
           />
         </h1>
 
-        <div className="mt-6 grid items-end gap-6 border-line md:mt-10 md:gap-7 md:border-t md:pt-7 md:grid-cols-[1fr_auto]">
-          <ul className="hero-tags flex flex-wrap gap-x-6">
-            {t.home.heroTags.map((tag, i) => (
-              <li key={tag} className="hero-in" style={{ '--i': i + 1 } as CSSProperties}>
-                [ <span className={i === 0 ? 'text-ink' : undefined}>{tag}</span> ]
-              </li>
-            ))}
-          </ul>
-          <nav
-            aria-label={t.home.entriesLabel}
-            className="hero-in order-first grid grid-cols-2 gap-3 md:order-none md:w-[560px]"
-            style={{ '--i': 1 } as CSSProperties}
-          >
+        <SiteSearch key={locale}>
+          <nav aria-label={t.home.entriesLabel} className="mt-4 sm:mt-6 grid max-w-[750px] grid-cols-2 gap-3">
             <a href="/pripreme" className="hero-entry hero-entry-main focus-ring">
               <GraduationCap aria-hidden="true" />
-              <strong>{t.home.entries.teacher.title}</strong>
+              <strong>{t.home.entries.teacher.title}{(locale === 'en' || locale === 'de') && ' · SR'}</strong>
               <span>{t.home.entries.teacher.text}</span>
             </a>
             <Link to={hasRoditelji(locale) ? paths.parents : paths.worksheets} className="hero-entry focus-ring">
@@ -92,10 +66,7 @@ export default function Home() {
               <span>{t.home.entries.parent.text}</span>
             </Link>
           </nav>
-        </div>
-        <p className="hero-hint hero-in mt-9 text-center" aria-hidden="true" style={{ '--i': 6 } as CSSProperties}>
-          <span>[ {t.home.scrollHint} ↓ ]</span>
-        </p>
+        </SiteSearch>
       </section>
 
       <ToolLinks />

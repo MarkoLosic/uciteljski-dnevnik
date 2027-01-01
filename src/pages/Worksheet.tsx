@@ -1,4 +1,5 @@
-import { Link, useParams } from 'react-router-dom';
+import { useRecent } from '../lib/recent';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Printer } from 'lucide-react';
 import Icon from '../components/Icon';
 import NotFound from './NotFound';
@@ -43,6 +44,10 @@ export default function Worksheet() {
 
 function WorksheetPage({ id }: { id: WorksheetId }) {
   const { locale, t, paths } = useWorksheetLocale();
+  const { state } = useLocation();
+  const navigate = useNavigate();
+  const from = state?.fromCatalog;
+  const back = typeof from === 'string' && from.startsWith(paths.worksheets) ? from : null;
   const ws = t.games.worksheet;
   const { title, text } = ws.sheets[id];
   const about = ws.about[id];
@@ -67,6 +72,7 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
         ...own.slice(1).map((p) => ({ ...p, title: ws.labels.winterPack.diplomaTitle, text: ws.labels.winterPack.diplomaText })),
       ]
     : own;
+  useRecent(title, paths.worksheet(id));
   const answers = answersFor(id, ws);
   const { printingAnswers, printAnswers } = usePrintAnswers();
   usePageMeta({ ...pageMeta.worksheet(t, id), image: worksheetOgImage(id) });
@@ -77,7 +83,13 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
     <div className="wrap max-w-[860px] pt-[96px] sm:pt-[130px] print:w-auto print:max-w-none print:p-0">
       <div className="mb-4 sm:mb-6 flex flex-wrap items-center justify-between gap-3 sm:gap-4 print:hidden">
         <Link
-          to={paths.worksheets}
+          to={back ?? paths.worksheets}
+          onClick={(e) => {
+            if (back && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+              e.preventDefault();
+              navigate(-1);
+            }
+          }}
           className="focus-ring inline-flex items-center gap-2 rounded text-sm font-semibold text-muted transition-colors hover:text-accent"
         >
           <Icon name="back" size={14} />

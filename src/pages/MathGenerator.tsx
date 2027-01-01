@@ -1,3 +1,4 @@
+import { useRecent } from '../lib/recent';
 import MathProgram, { programFrom } from '../components/MathProgram';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -39,17 +40,21 @@ export default function MathGenerator() {
   }
   const settings = settingsFrom(initial, program);
   const seed = seedFrom(params.get(PARAMS.seed)) ?? firstSeed;
+  const sheetParams = (values: Settings, number: number, system = program) => {
+    const query = new URLSearchParams();
+    for (const key of Object.keys(values) as (keyof Settings)[]) query.set(PARAMS[key], String(values[key]));
+    if (hasProgram) query.set('sistem', system);
+    query.set(PARAMS.seed, String(number));
+    return query;
+  };
+  useRecent(g.title + ' · ' + g.gradeName(settings.grade) + ' · ' + g.ops[settings.op],
+    paths.mathGenerator + '?' + sheetParams(settings, seed));
   const { printingAnswers, printAnswers } = usePrintAnswers();
 
   // Izbor i broj listića su u adresi, pa se isti listić (i njegova rješenja) može ponovo otvoriti.
   const update = (change: Partial<Settings>, nextSeed = seed, nextProgram = program) => {
-    const next = { ...settings, ...change };
-    const query = new URLSearchParams();
-    for (const key of Object.keys(next) as (keyof Settings)[]) query.set(PARAMS[key], String(next[key]));
-    if (hasProgram) query.set('sistem', nextProgram);
-    const valid = settingsFrom(query, nextProgram);
-    for (const key of Object.keys(valid) as (keyof Settings)[]) query.set(PARAMS[key], String(valid[key]));
-    query.set(PARAMS.seed, String(nextSeed));
+    const next = sheetParams({ ...settings, ...change }, nextSeed, nextProgram);
+    const query = sheetParams(settingsFrom(next, nextProgram), nextSeed, nextProgram);
     setParams(query, { replace: true, preventScrollReset: true });
   };
 

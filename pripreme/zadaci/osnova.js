@@ -165,6 +165,7 @@
   }
 
   koren.BankaZadataka = {
+    grupaPredmeta: grupaPredmeta,
     dodaj: dodaj,
     zaJedinicu: zaJedinicu,
     pronadjiPravilo: pronadjiPravilo,

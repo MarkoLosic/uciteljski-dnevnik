@@ -1,3 +1,4 @@
+import { useRecent } from '../lib/recent';
 import MaterialCredit from '../components/MaterialCredit';
 import { Clock, Printer } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
@@ -27,6 +28,7 @@ function TemaStranica({ tema }: { tema: Tema }) {
   const pismo = usePismo();
   const { tr, cirilica } = pismo;
   usePageMeta({ ...pageMeta.parentTopic(tema), type: 'article' });
+  useRecent(tema.naslov, paths.parentTopic(tema.slug));
   const url = `${siteConfig.url}${paths.parentTopic(tema.slug)}`;
 
   return (

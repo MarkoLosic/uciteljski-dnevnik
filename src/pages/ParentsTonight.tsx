@@ -1,3 +1,4 @@
+import { useRecent } from '../lib/recent';
 import MaterialCredit from '../components/MaterialCredit';
 import { Printer } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -22,6 +23,7 @@ export default function ParentsTonight() {
   usePageMeta(pageMeta.parentsTonight());
   const tema = izborTema.find((t) => t.slug === params.get(TEMA_PARAM)) ?? izborTema[0];
   const naziv = (t: typeof tema) => tr(t.razred ? t.kratko + ' (' + TEKST.razred(t.razred) + ')' : t.kratko);
+  useRecent(tema.kratko, paths.parentsTonight + '?tema=' + tema.slug);
   const [odgovor, setOdgovor] = useState<number | null>(null);
   const [pitanje, opcije, tacno, trag] = tema.kviz ?? ['', [], -1, ''];
   const v = tema.veceras;

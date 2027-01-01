@@ -5,6 +5,138 @@ import { preview } from 'vite';
 
 const server = await preview({ configFile: false, preview: { host: '127.0.0.1', port: 0 } });
 const baseURL = server.resolvedUrls.local[0];
+async function provjeriKatalog(page) {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/radni-listovi');
+  const cards = page.locator('main a.card:has(h3)');
+  const input = page.locator('main input[type="search"]');
+  assert.ok((await input.boundingBox()).y < 300);
+  assert.ok((await cards.first().boundingBox()).y < 800);
+  const sheet = cards.nth(40);
+  await sheet.scrollIntoViewIfNeeded();
+  const y = await page.evaluate(() => scrollY);
+  const path = await sheet.getAttribute('href');
+  for (const back of ['preglednik', 'link']) {
+    await sheet.tap();
+    await page.waitForURL((url) => url.pathname === path);
+    const returnLink = page.locator('main a[href="/radni-listovi"]').first();
+    await returnLink.waitFor();
+    if (back === 'link') await returnLink.tap();
+    else await page.goBack();
+    await sheet.waitFor();
+    await page.waitForFunction((position) => Math.abs(scrollY - position) < 10, y);
+    assert.ok(await sheet.evaluate((el) => el === document.activeElement));
+  }
+
+  await page.locator('main search select').selectOption('math');
+  await input.fill('množenje');
+  await cards.first().evaluate((link) => link.click());
+  await page.waitForURL((url) => url.pathname.startsWith('/radni-listovi/'));
+  await page.locator('main a[href^="/radni-listovi?"]').first().waitFor();
+  await page.goBack();
+  await page.waitForFunction(() => document.activeElement.matches('main a.card'));
+  assert.equal(await input.inputValue(), 'množenje');
+  assert.equal(await page.locator('main search select').inputValue(), 'math');
+
+  await page.locator('button[aria-controls="mobile-nav"]').tap();
+  await page.locator('#mobile-nav a[href="/#pretraga"]').tap();
+  const area = page.locator('#pretraga');
+  const search = area.locator('input');
+  await search.waitFor();
+  await page.waitForFunction(() => document.activeElement.matches('#pretraga input'));
+  await area.getByLabel('Moj razred').selectOption('3');
+  await area.locator('a[href="/radni-listovi?razred=3"]').waitFor();
+  await page.reload();
+  assert.equal(await area.getByLabel('Moj razred').inputValue(), '3');
+  await area.locator('a[href="' + path + '"]').waitFor();
+  await area.locator('a[href^="/pripreme/"]').first().waitFor();
+  await area.getByRole('button', { name: 'Obriši istoriju' }).tap();
+  assert.ok(await page.evaluate(() => !localStorage.getItem('dnevnik_nedavno_sr') && !localStorage.getItem('dnevnik_nedavno_pripreme')));
+
+  await search.fill('множење 3. разред');
+  const lessons = area.locator('a[href^="/pripreme/"]');
+  await lessons.first().waitFor();
+  for (const prefix of ['/radni-listovi/', '/provjere?', '/roditelji/', '/blog/']) {
+    await area.locator('a[href^="' + prefix + '"]').first().waitFor();
+  }
+  await area.getByLabel('Program', { exact: true }).selectOption('RS');
+  await page.waitForURL((url) => url.searchParams.get('sistem') === 'RS');
+  await area.getByLabel('Predmet', { exact: true }).selectOption('math');
+  await page.waitForURL((url) => url.searchParams.get('predmet') === 'math');
+  assert.ok(await lessons.count() > 0);
+  assert.ok(await lessons.evaluateAll((links) => links.every((link) => link.pathname.startsWith('/pripreme/3-razred-rs-'))));
+  const generator = area.locator('a[href^="/provjere?"]');
+  await generator.tap();
+  await page.waitForURL((url) => url.searchParams.has('provjera'));
+  assert.equal(await page.getByLabel('Oblast').inputValue(), 'mul');
+  await page.goBack();
+  await generator.waitFor();
+  assert.equal(await search.inputValue(), 'множење 3. разред');
+  await area.locator('form select').first().selectOption('');
+  await page.waitForURL((url) => url.searchParams.get('razred') === 'svi');
+  await page.waitForFunction(() => document.querySelector('#pretraga form select').value === '');
+  await page.goto('/?predmet=math');
+  const sheets = area.locator('a[href^="/radni-listovi/"]');
+  await sheets.first().waitFor();
+  const sheetGroup = area.locator('section:has(> h3)').filter({ has: page.locator('a[href^="/radni-listovi/"]') }).first();
+  await sheetGroup.getByRole('button').tap();
+  await sheets.nth(8).waitFor();
+  const morePath = await sheets.nth(8).getAttribute('href');
+  await sheets.nth(8).tap();
+  await page.waitForURL((url) => url.pathname === morePath);
+  await page.locator('main a[href="/radni-listovi"]').first().waitFor();
+  await page.goBack();
+  await sheets.nth(8).waitFor();
+  assert.equal(await sheets.nth(8).getAttribute('href'), morePath);
+  await page.goto('/?trazi=baloni');
+  await area.locator('a[href^="/igre/"]').first().waitFor();
+
+  for (const language of ['bs', 'hr', 'en', 'de']) {
+    await page.goto('/' + language);
+    await area.locator('form select').nth(1).selectOption('math');
+    await area.locator('a[href^="/' + language + '/"]').first().waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+
+  await page.setViewportSize({ width: 1366, height: 800 });
+  await page.goto('/');
+  const more = page.locator('header details').filter({ hasText: 'Više' });
+  await more.locator('summary').click();
+  await more.locator('a[href="/provjere"]').waitFor();
+  await page.keyboard.press('Escape');
+  assert.ok(await more.evaluate((el) => !el.open && el.querySelector('summary') === document.activeElement));
+
+  const banks = [];
+  const onRequest = (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith('/pripreme/zadaci/')) banks.push(path.split('/').pop());
+  };
+  page.on('request', onRequest);
+  await page.goto('/pripreme/index.html?predmet=Matematika&razred=3');
+  assert.deepEqual(banks, ['osnova.js']);
+  const results = page.locator('.lesson-card');
+  const initial = await results.count();
+  await page.locator('#dugmeUcitajJos').click();
+  const extended = await results.count();
+  assert.ok(extended > initial);
+  await page.reload();
+  assert.equal(await results.count(), extended);
+  await results.first().click();
+  await page.locator('#dugmeZatvoriModal').waitFor();
+  assert.deepEqual(banks.slice(1), ['osnova.js', 'matematika.js']);
+  await page.keyboard.press('Escape');
+  await page.waitForURL((url) => !url.hash);
+  await page.locator('#filterPredmet').selectOption('Maternji jezik');
+  // Odlazak iz prethodne pripreme može prijaviti hashchange dok se već učitava sljedeća.
+  await results.first().evaluate((card) => {
+    card.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+  });
+  await page.locator('#dugmeZatvoriModal').waitFor();
+  assert.equal(banks.at(-1), 'jezik.js');
+  page.off('request', onRequest);
+}
+
 async function provjeriPouzdanost(engine) {
   const instance = await engine.launch();
   try {
@@ -138,8 +270,9 @@ async function provjeriPouzdanost(engine) {
       await first.setViewportSize({ width, height: 812 });
       assert.ok(await first.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
+    await provjeriKatalog(first);
     assert.deepEqual(errors, []);
-    console.log(engine.name() + ' — nacrti, pretraga, fokus, programi i ponovno otvaranje provjere rade ispravno.');
+    console.log(engine.name() + ' — nacrti, pretraga, povratak u katalog, meni, istorija, programi i ponovno otvaranje provjere rade ispravno.');
   } finally {
     await instance.close();
   }

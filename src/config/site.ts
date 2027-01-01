@@ -10,7 +10,7 @@ export const siteConfig = {
   displayDomain: 'www.učiteljskidnevnik.online', // isti domen kako ga čitaoci vide (primjer navođenja izvora)
   indexNowKey: '4f8c92e17a3b6d05c8e41f92a7b3d60e', // ključ za instant indeksiranje (Bing, ChatGPT Search, Copilot)
   copyrightUpdated: '2026-11-16', // datum posljednje izmjene stranice „Autorska prava“
-  privacyUpdated: '2026-12-29', // datum posljednje izmjene stranice „Privatnost“
+  privacyUpdated: '2027-01-01', // datum posljednje izmjene stranice „Privatnost“
   // Profili autora: idu u JSON-LD `sameAs` (povezuju blog sa istom osobom na drugim sajtovima).
   social: {
     linkedin: 'https://www.linkedin.com/in/markolo%C5%A1i%C4%87/',

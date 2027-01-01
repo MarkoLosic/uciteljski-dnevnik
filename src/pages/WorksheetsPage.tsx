@@ -57,45 +57,9 @@ export default function WorksheetsPage() {
           <span className="eyebrow">{ws.sectionEyebrow}</span>
         </div>
         <h1 className="page-title mt-2 mb-4 sm:mb-5">{ws.sectionTitle}</h1>
-        <p className="text-base sm:text-xl text-muted leading-relaxed">{ws.sectionText}</p>
-        <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-2.5">
-          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs sm:px-3.5 sm:py-1.5 sm:text-[13.5px] text-muted">
-            <Printer aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-accent" />
-            {ws.catalogCount(sheets.length)}
-          </p>
-          <Link
-            to={paths.games}
-            className="focus-ring inline-flex items-center gap-2 rounded-full border border-accent/40 bg-surface-2 px-3 py-1 text-xs sm:px-3.5 sm:py-1.5 sm:text-[13.5px] font-semibold text-accent transition-colors hover:border-accent"
-          >
-            <Gamepad2 aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-            {t.nav.games}
-          </Link>
-        </div>
       </header>
 
-      {/* Tematske stranice: posebne adrese sa uvodom, da ih pretraživači nađu (src/games/categories.ts). */}
-      <nav aria-labelledby="teme-listova" className="mt-8 sm:mt-10">
-        <h2 id="teme-listova" className="eyebrow">
-          {ws.categoriesTitle}
-        </h2>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {categoriesFor(locale).map((category) => (
-            <li key={category}>
-              <Link
-                to={paths.worksheetCategory(category)}
-                className="focus-ring inline-flex items-center rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
-              >
-                {categoryText(ws.categories, category).title}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <ToolLinks />
-      <GeneratorPromo className="mt-8 sm:mt-10" />
-
-      <search className="mt-8 block sm:mt-10">
+      <search className="mt-4 block">
         <SearchInput value={query} onChange={setQuery} label={filter.search} placeholder={filter.placeholder} />
 
         <FilterRow label={filter.level}>
@@ -104,12 +68,29 @@ export default function WorksheetsPage() {
           </FilterButton>
           {levels.map((l) => (
             <FilterButton key={l} active={level === l} onClick={() => setFilter(PARAMS.level, l)}>
-              {l === 'preschool' ? filter.preschool : filter.grade(l)}
+              {l === 'preschool' ? filter.preschool : <>
+                <span className="sr-only sm:not-sr-only">{filter.grade(l)}</span>
+                <span className="sm:hidden" aria-hidden="true">{l}.</span>
+              </>}
             </FilterButton>
           ))}
         </FilterRow>
 
-        <FilterRow label={filter.label}>
+        <label className="mt-4 block text-sm font-semibold text-muted sm:hidden">
+          {filter.label}
+          <select
+            className="focus-ring mt-2 block h-11 w-full rounded-xl border border-line-strong bg-surface px-3 text-base text-ink"
+            value={group ?? ''}
+            onChange={(e) => setFilter(PARAMS.group, e.target.value || null)}
+          >
+            <option value="">{filter.all} ({found.length})</option>
+            {WORKSHEET_GROUP_ORDER.map((g) => {
+              const count = inGroup(g).length;
+              return count || group === g ? <option key={g} value={g}>{filter.groups[g]} ({count})</option> : null;
+            })}
+          </select>
+        </label>
+        <FilterRow label={filter.label} desktop>
           <FilterButton active={group === null} onClick={() => setFilter(PARAMS.group, null)}>
             {filter.all} ({found.length})
           </FilterButton>
@@ -139,6 +120,47 @@ export default function WorksheetsPage() {
         )}
       </div>
 
+      <details className="my-4 border-b border-line pb-4">
+        <summary className="focus-ring cursor-pointer py-1 font-semibold text-accent">{ws.categoriesTitle} · {ws.generator.title}</summary>
+        <div className="mt-4 max-w-[800px]">
+          <p className="text-base sm:text-xl text-muted leading-relaxed">{ws.sectionText}</p>
+          <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-2.5">
+            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs sm:px-3.5 sm:py-1.5 sm:text-[13.5px] text-muted">
+              <Printer aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-accent" />
+              {ws.catalogCount(sheets.length)}
+            </p>
+            <Link
+              to={paths.games}
+              className="focus-ring inline-flex items-center gap-2 rounded-full border border-accent/40 bg-surface-2 px-3 py-1 text-xs sm:px-3.5 sm:py-1.5 sm:text-[13.5px] font-semibold text-accent transition-colors hover:border-accent"
+            >
+              <Gamepad2 aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              {t.nav.games}
+            </Link>
+          </div>
+        </div>
+        {/* Tematske stranice: posebne adrese sa uvodom, da ih pretraživači nađu (src/games/categories.ts). */}
+        <nav aria-labelledby="teme-listova" className="mt-8 sm:mt-10">
+          <h2 id="teme-listova" className="eyebrow">
+            {ws.categoriesTitle}
+          </h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {categoriesFor(locale).map((category) => (
+              <li key={category}>
+                <Link
+                  to={paths.worksheetCategory(category)}
+                  className="focus-ring inline-flex items-center rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+                >
+                  {categoryText(ws.categories, category).title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <ToolLinks />
+        <GeneratorPromo className="mt-8 sm:mt-10" />
+      </details>
+
       {shown.length === 0 ? (
         <div className="mt-8">
           <EmptyState title={filter.emptyTitle} message={filter.emptyText} />
@@ -150,7 +172,7 @@ export default function WorksheetsPage() {
           <CardGrid ids={shown} />
         </div>
       ) : (
-        <div className="mt-8 space-y-10 sm:space-y-14">
+        <div className="mt-4 space-y-10 sm:mt-8 sm:space-y-14">
           {WORKSHEET_GROUP_ORDER.filter((g) => group === null || g === group).map((g) => {
             const ids = inGroup(g);
             if (ids.length === 0) return null;
@@ -230,14 +252,16 @@ function CardGrid({ ids }: { ids: readonly WorksheetId[] }) {
   );
 }
 
-// Na telefonu se dugmad skroluju vodoravno, na širem ekranu prelaze u novi red.
-function FilterRow({ label, children }: { label: string; children: ReactNode }) {
+// Na telefonu su razredi u dva reda, a za oblasti se koristi padajuća lista.
+function FilterRow({ label, children, desktop }: { label: string; children: ReactNode; desktop?: boolean }) {
   return (
-    <div role="group" aria-label={label} className="mt-5">
+    <div role="group" aria-label={label} className={desktop ? 'mt-5 hidden sm:block' : 'mt-4'}>
       <p aria-hidden="true" className="mb-2 text-sm font-semibold text-muted">
         {label}
       </p>
-      <div className="no-scrollbar -m-1 flex gap-2 overflow-x-auto p-1 sm:flex-wrap">{children}</div>
+      <div className={desktop ? 'flex flex-wrap gap-2' : 'flex flex-wrap gap-2 max-sm:[&>button:nth-child(-n+2)]:w-[calc(50%-4px)] max-sm:[&>button]:grow'}>
+        {children}
+      </div>
     </div>
   );
 }
@@ -248,7 +272,7 @@ function FilterButton({ active, onClick, children }: { active: boolean; onClick:
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`focus-ring inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${
+      className={`focus-ring inline-flex min-h-11 min-w-11 justify-center shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-2 sm:px-3.5 text-sm font-semibold transition-colors ${
         active ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface text-muted hover:bg-surface-2 hover:text-ink'
       }`}
     >

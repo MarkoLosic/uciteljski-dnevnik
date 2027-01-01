@@ -1,3 +1,5 @@
+import type { Material, Subject } from './src/lib/catalog';
+import { levelsOf } from './src/games/levels';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -288,6 +290,71 @@ function pageGroups(posts: SourcePost[], countries: SourceCountry[]): PageGroup[
   }
 
   return [...groups, ...byCountry.values(), ...bySlug.values()];
+}
+
+// Jedan mali indeks po jeziku i zajednički indeks priprema. Nastaju iz istih ruta kao sitemap.
+function searchIndex(locale: Locale, groups: PageGroup[]): Material[] {
+  const t = dictionaries[locale];
+  const ws = t.games.worksheet;
+  const entries: Material[] = [];
+  for (const group of groups) {
+    const page = group[locale];
+    if (!page || !page.meta.title || page.kind === 'home') continue;
+    const { path, worksheetId: id, gameId, tema, article, kind } = page;
+    const entry = { path, title: page.meta.title, keywords: page.meta.description };
+    if (id) {
+      const area = worksheetGroupOf(id);
+      const sheet = ws.sheets[id];
+      const subject = id === 'homeWorkbookMath2' ? 'math' : area;
+      const grades = levelsOf(ws.about[id]?.age);
+      entries.push({
+        path, title: sheet.title, kind: area === 'tests' ? 'tests' : 'sheets', subject,
+        grades: grades.length ? grades : undefined,
+        keywords: [area === 'tests' ? t.catalog.tests : t.nav.worksheets, ws.groups[subject], sheet.text, ws.about[id]?.text].join(' '),
+      });
+    } else if (gameId) {
+      const game = t.games.list[gameId];
+      const subject = ({ count: 'math', shapes: 'math', sizes: 'math', letters: 'language', coloring: 'art',
+        trace: 'motor', dots: 'motor', memory: 'logic', pattern: 'logic', maze: 'logic' } as Partial<Record<GameId, Subject>>)[gameId];
+      entries.push({ path, kind: 'games', title: game.title, subject, keywords: t.nav.games + ' ' + game.short + ' ' + (subject ? ws.groups[subject as keyof typeof ws.groups] : '') });
+    } else if (article) {
+      entries.push({ ...entry, kind: 'posts', keywords: t.nav.blog + ' ' + article.excerpt + ' ' + t.categories[article.category] });
+    } else if (tema) {
+      entries.push({ ...entry, title: tema.naslov, kind: 'parents', subject: 'math', grades: [String(tema.razred)], keywords: tema.predmet + ' ' + tema.opis });
+    } else if (kind === 'tests' || kind === 'mathGenerator') {
+      const g = ws.generator;
+      entries.push({ ...entry, kind: kind === 'tests' ? 'tests' : 'sheets', subject: 'math', grades: ['1', '2', '3', '4', '5'],
+        keywords: [entry.keywords, ws.groups.math, ...Object.values(g.ops)].join(' ') });
+    } else {
+      entries.push({ ...entry, kind: page.country ? 'posts' : kind === 'parents' || kind === 'parentsTonight' ? 'parents' :
+        kind === 'lektire' ? 'reading' : page.worksheetCategory ? 'sheets' : 'other' });
+    }
+  }
+  if (hasRoditelji(locale)) for (const exercise of vjezbe) {
+    const subject = exercise.list.startsWith('math') ? 'math' : 'language';
+    entries.push({ path: parentsPath(locale) + '/' + VECERAS_SLUG + '?tema=' + exercise.slug, kind: 'parents',
+      title: exercise.kratko, subject, keywords: ws.groups[subject] + ' ' + TEKST.veceras });
+  }
+  const books = LEKTIRE[locale];
+  if (books) for (const grade of LEKTIRE_RAZREDI) for (const system of LEKTIRE_SISTEMI) {
+    for (const book of books.razredi[grade][system].djela) {
+      entries.push({ kind: 'reading', title: [book.naslov, book.autor].filter(Boolean).join(' · '),
+        path: base(locale) + '/' + LEKTIRE_SLUG + '#razred-' + grade, system: system === 'rs' ? 'RS' : 'FBiH',
+        grades: [String(grade)], subject: 'language', keywords: t.nav.lektire });
+    }
+  }
+  return entries;
+}
+
+function lessonIndex(lessons: Priprema[]): Material[] {
+  const subjects: Record<string, Subject> = {
+    'Maternji jezik i književnost': 'language', Matematika: 'math', 'Moja okolina / Priroda i društvo': 'world',
+    'Likovna kultura': 'art', 'Muzička kultura': 'music', 'Tjelesni i zdravstveni odgoj': 'sport', 'Digitalni svijet': 'digital',
+  };
+  return lessons.map((j) => ({
+    path: pripremaPutanja(j), kind: 'lessons', title: j.naziv, grades: [String(j.razred)], subject: subjects[j.predmet],
+    system: j.sistem[0], keywords: [j.predmet, j.cjelina, j.tipCasa, 'priprema'].join(' '),
+  }));
 }
 
 const escapeXml = (s: string) =>
@@ -1397,6 +1464,12 @@ function seoFiles(): Plugin {
       const index = bundle['index.html'];
       if (placeholder || !options.dir || index?.type !== 'asset') return;
       const template = String(index.source);
+      const searchDir = path.join(options.dir, 'pretraga');
+      fs.mkdirSync(searchDir, { recursive: true });
+      for (const locale of LOCALES) {
+        fs.writeFileSync(path.join(searchDir, locale + '.json'), JSON.stringify(searchIndex(locale, groups)));
+      }
+      fs.writeFileSync(path.join(searchDir, 'pripreme.json'), JSON.stringify(lessonIndex(jedinice)));
       const ctx: RenderContext = { posts, countries, worldSummaries, sheetLessons };
       fs.writeFileSync(path.join(options.dir, '404.html'), notFoundHtml(template));
       for (const group of groups) {
@@ -1438,6 +1511,16 @@ function pripremeDevRoute(): Plugin {
       server.middlewares.use((req, res, next) => {
         if (req.url) {
           const [pathname, search] = req.url.split('?');
+          if (pathname?.startsWith('/pretraga/') && pathname.endsWith('.json')) {
+            const name = pathname.slice('/pretraga/'.length, -5);
+            if (name === 'pripreme' || isLocale(name)) {
+              const items = name === 'pripreme' ? lessonIndex(ucitajPripreme(path.resolve(__dirname, 'pripreme')).jedinice)
+                : searchIndex(name, pageGroups(readPosts(), readCountries()));
+              res.setHeader('Content-Type', 'application/json; charset=utf-8');
+              res.end(JSON.stringify(items));
+              return;
+            }
+          }
           if (pathname === '/pripreme' || pathname === '/pripreme/') {
             req.url = `/pripreme/index.html${search ? `?${search}` : ''}`;
           }

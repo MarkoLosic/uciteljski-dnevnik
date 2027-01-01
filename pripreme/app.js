@@ -552,6 +552,7 @@
     if (elStatUkupno) elStatUkupno.textContent = String(ukupno);
 
     uskladiPredmet();
+    upisiIzbor();
     const upit = procitajUpit(stanjeFiltera.pretraga);
     const filtrirane = filtrirajJedinice(upit);
     const zaPrikaz = filtrirane.slice(0, trenutniLimit);
@@ -723,6 +724,26 @@
     elModalListovi.hidden = elModalListovi.innerHTML === '';
   }
 
+  // Učitava se samo banka predmeta otvorene pripreme. Verzije adresa dodaje build.
+  const banke = new Map();
+  function ucitajBanku(predmet) {
+    const grupa = window.BankaZadataka.grupaPredmeta(predmet);
+    const ime = ['likovna', 'muzicka', 'tjelesni'].includes(grupa) ? 'ostalo' : grupa;
+    if (banke.has(ime)) return banke.get(ime);
+    const zahtjev = new Promise(function (resolve, reject) {
+      const template = document.getElementById('skripteZadataka');
+      const izvor = template.content.querySelector('script[src^="/pripreme/zadaci/' + ime + '.js"]');
+      const skripta = document.createElement('script');
+      skripta.src = izvor.getAttribute('src');
+      skripta.onload = resolve;
+      skripta.onerror = reject;
+      document.head.appendChild(skripta);
+    });
+    banke.set(ime, zahtjev);
+    zahtjev.catch(() => banke.delete(ime));
+    return zahtjev;
+  }
+
   // spisak.js nema tok časa; on stiže iz podaci/<slug>.json kad se priprema prvi put otvori.
   let povratakFokusa = null;
   const pozadina = document.querySelectorAll('body > :is(header, main, footer, .tools-bar)');
@@ -736,20 +757,22 @@
     if (!jedinica || !elModalPozadina) return false;
 
     const redniBroj = ++redniBrojOtvaranja;
-    if (jedinica.glavniDio === undefined) {
-      try {
-        const odgovor = await fetch('/pripreme/podaci/' + encodeURIComponent(jedinica.slug) + '.json');
-        if (!odgovor.ok) throw new Error(String(odgovor.status));
-        Object.assign(jedinica, await odgovor.json());
-      } catch (e) {
-        if (redniBroj === redniBrojOtvaranja) {
-          prikaziObavjestenje(preslovi('Priprema se nije učitala. Provjerite internet vezu i pokušajte ponovo.'));
-        }
-        return false;
+    const pocetniHash = location.hash;
+    try {
+      const detalji = jedinica.glavniDio !== undefined ? null :
+        fetch('/pripreme/podaci/' + encodeURIComponent(jedinica.slug) + '.json').then(async function (odgovor) {
+          if (!odgovor.ok) throw new Error(String(odgovor.status));
+          Object.assign(jedinica, await odgovor.json());
+        });
+      await Promise.all([detalji, ucitajBanku(jedinica.predmet)]);
+    } catch (e) {
+      if (redniBroj === redniBrojOtvaranja) {
+        prikaziObavjestenje(preslovi('Priprema se nije učitala. Provjerite internet vezu i pokušajte ponovo.'));
       }
-      if (redniBroj !== redniBrojOtvaranja) return false;
+      return false;
     }
-
+    if (redniBroj !== redniBrojOtvaranja || (azurirajHash === false && pocetniHash !== location.hash)) return false;
+    window.zapamtiPripremu?.(jedinica);
     trenutnoOtvorenaJedinica = jedinica;
 
     const klasaTipa = klasaZaTipCasa(jedinica.tipCasa);
@@ -854,7 +877,7 @@
     if (azurirajHash !== false) {
       const noviHash = '#priprema=' + encodeURIComponent(jedinica.slug);
       if (window.location.hash !== noviHash) {
-        history.pushState({ izBiblioteke: true }, '', noviHash);
+        history.pushState({ ...history.state, izBiblioteke: true }, '', noviHash);
       }
     }
 
@@ -886,10 +909,37 @@
     }
   }
 
+  // Adresa prenosi filtere, dok broj otvorenih kartica ostaje vezan za taj unos u istoriji.
+  function upisiIzbor() {
+    const url = new URL(location.href);
+    const params = url.searchParams;
+    params.delete('q');
+    for (const naziv of ['razred', 'predmet', 'tipCasa', 'sistem', 'pretraga']) {
+      const vrijednost = stanjeFiltera[naziv].trim();
+      if (vrijednost && vrijednost !== 'Svi') params.set(naziv, vrijednost);
+      else params.delete(naziv);
+    }
+    if (stanjeFiltera.samoSacuvane) params.set('sacuvane', '1');
+    else params.delete('sacuvane');
+    if (url.href !== location.href || history.state?.limit !== trenutniLimit) {
+      try {
+        history.replaceState({ ...history.state, limit: trenutniLimit }, '', url);
+      } catch { /* Preglednik može privremeno ograničiti izmjene adrese. */ }
+    }
+  }
+
   // Čitanje URL query parametara (?razred=1&sistem=RS&predmet=Matematika&pretraga=...)
   function procitajUrlParametre() {
     try {
       const params = new URLSearchParams(window.location.search);
+      if (Number.isInteger(history.state?.limit) && history.state.limit >= KORAK_PRIKAZA) {
+        trenutniLimit = history.state.limit;
+      }
+      stanjeFiltera.samoSacuvane = params.get('sacuvane') === '1';
+      const tip = params.get('tipCasa');
+      if (Array.from(elFilterTipCasa.options).some((o) => o.value === tip)) {
+        stanjeFiltera.tipCasa = elFilterTipCasa.value = tip;
+      }
       const razredParam = params.get('razred');
       if (razredParam && ['1', '2', '3', '4', '5'].indexOf(razredParam.trim()) !== -1) {
         stanjeFiltera.razred = razredParam.trim();
@@ -946,7 +996,8 @@
       if (slug) {
         otvoriModalPoSlugu(slug, false);
       }
-    } else if (elModalPozadina) {
+    } else if (elModalPozadina && !elModalPozadina.hidden) {
+      // Zakašnjeli hashchange prethodnog zatvaranja ne smije prekinuti novi klik.
       zatvoriModal(false);
     }
   }
@@ -2331,6 +2382,7 @@
   // Pokretanje pri učitavanju stranice
   if (elMrezaKartica) {
     procitajUrlParametre();
+    azurirajBrojacSacuvanih();
     if (typeof nastavneJedinice !== 'undefined') {
       document.getElementById('statPredmeti').textContent = new Set(nastavneJedinice.map((j) => j.predmet)).size;
     }

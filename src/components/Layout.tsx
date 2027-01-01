@@ -7,15 +7,12 @@ import ScrollToTop from './ScrollToTop';
 import BackToTop from './BackToTop';
 import ErrorBoundary from './ErrorBoundary';
 import { useLocale } from '../i18n/LocaleContext';
-import { useSmoothScroll } from '../lib/motion';
 
 export default function Layout() {
   const { pathname } = useLocation();
-  useSmoothScroll();
 
   return (
     <>
-      <ScrollToTop />
       <div className="bg-glow print:hidden" aria-hidden="true">
         <span />
         <span />
@@ -26,6 +23,7 @@ export default function Layout() {
         <ErrorBoundary key={pathname} fallback={<PageError />}>
           <Suspense fallback={null}>
             <Outlet />
+            <ScrollToTop />
           </Suspense>
         </ErrorBoundary>
         <PrintCredit />
