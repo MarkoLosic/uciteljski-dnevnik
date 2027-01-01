@@ -194,19 +194,61 @@
     Ш: 'Š', ш: 'š',
   };
 
-  function uCirilicu(tekst) {
-    if (!tekst) return '';
-    // Rimski brojevi (II nivo, XIX vijek) i jedinice u kojima je slovo oznaka ostaju u latinici.
-    return String(tekst)
-      .split(/((?<![\p{L}\p{N}])(?:[IVX]{2,}|[IVX](?= (?:nivo|NIVO|razred))|e-|A4|Word|PDF|docx|www\.\S+)(?!\p{N}))/u)
-      .map(function (dio, i) {
-        if (i % 2 === 1) return dio === 'e-' ? 'е-' : dio;
-        for (const [lat, cir] of mapaDigrafa) dio = dio.split(lat).join(cir);
-        let izlaz = '';
-        for (let j = 0; j < dio.length; j++) izlaz += mapaSlovaLatUCir[dio[j]] || dio[j];
-        return izlaz;
-      })
-      .join('');
+  // U vježbama latinice uputstvo mijenja pismo, ali slovo koje se uči mora ostati isto.
+  function vjezbaLatinice(jedinica) {
+    return /latini[cč]|preslovljav|drugog pisma|pisanje štampanog slova/i.test(jedinica?.naziv || '');
+  }
+
+  function primjerSlova(rijec, i, tekst) {
+    if (/^(?:lj|nj|dž)$/i.test(rijec) || /^(?:Lj|Nj|Dž|LJ|NJ|DŽ)/.test(rijec) && !tekst.slice(0, i).endsWith('ćirilicom ')) return true;
+    if (tekst[i - 1] === '_' || tekst[i + rijec.length] === '_') return true;
+    if (!/^[A-Za-zČĆŠŽĐčćšžđ]$/.test(rijec)) return false;
+    // A, I, O i U mogu biti i obične riječi. Razlikuj „slovo A, a“ od „a zatim“.
+    if (!/^[aiou]$/i.test(rijec) || tekst[i - 1] === '-' || tekst[i + 1] === '-') return true;
+    const prije = tekst.slice(0, i);
+    if (/^[aiou]$/.test(rijec)) {
+      return /(?:malo|malog|bez slova|liči na|latinično|kod) $/i.test(prije) ||
+        prije.endsWith(rijec.toUpperCase() + ', ') ||
+        (prije.endsWith(rijec.toUpperCase() + ' ') && !/glasa I $/.test(prije));
+    }
+    return /(?:slov[ao]|slovom|glas[au]?|glasom|veliko|velikog|[(,]) $/i.test(prije) ||
+      /^[,.:)]/.test(tekst.slice(i + 1)) || tekst.startsWith(' ' + rijec.toLowerCase() + ',', i + 1);
+  }
+
+  function rimskaOznaka(rijec, i, tekst, rimski) {
+    if (!/^[IVXLCDM]+$/.test(rijec)) return false;
+    if (rijec.length > 1) return /^M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$/.test(rijec);
+    if (rimski && rijec !== 'I') return true;
+    // Razlikuj rimsko I u primjerima i naslovima od veznika I u tekstu.
+    const iza = tekst.slice(i + 1);
+    return /^(?:, *[IVXLCDM]+\b| *[=–-]| +(?:nivo|NIVO|razred|vijek|je 1\b|(?:do|ispred) [IVXLCDM]+\b))/.test(iza) ||
+      /[IVXLCDM], *$/.test(tekst.slice(0, i)) || tekst === rijec;
+  }
+
+  function uCirilicu(tekst, jedinica) {
+    const izvor = String(tekst || '');
+    const rimski = /rimsk\w* (?:broj|cifr|oznak)/i.test(jedinica?.naziv || izvor);
+    const latinica = vjezbaLatinice(jedinica) || /latini[cč]|preslovljav/i.test(izvor);
+
+    function pretvori(dio) {
+      // Cijele riječi da npr. IV ne ostane u sredini riječi ŽIVOT.
+      return dio.replace(/www\.\S+|A4(?![\p{L}\p{N}])|\p{L}+/gu, function (rijec, i, s) {
+        if (rijec.startsWith('www.') || /^(A4|Word|PDF|docx)$/.test(rijec)) return rijec;
+        if (rimskaOznaka(rijec, i, s, rimski)) return rijec;
+        if (latinica && primjerSlova(rijec, i, s)) return rijec;
+        for (const [lat, cir] of mapaDigrafa) rijec = rijec.split(lat).join(cir);
+        return Array.from(rijec, slovo => mapaSlovaLatUCir[slovo] || slovo).join('');
+      });
+    }
+
+    if (!latinica) return pretvori(izvor);
+    // Citirane primjere i liste riječi za prepisivanje ostavi u izvornom pismu.
+    const primjeri = /(„[^“”\n]+[“”]|"[^"\n]+"|(?<=riječi: |riječima: |ćirilicom: |slova: )[^.!?;\n]+|(?<=riječi \()[^()\n]+(?=\))|(?<!\p{L})\p{Script=Latin}+(?:, \p{Script=Latin}+){2,}(?!\p{L}))/gu;
+    return izvor.split(primjeri).map((dio, i) => {
+      if (i % 2 === 0) return pretvori(dio);
+      // Naziv časa u očekivanjima za tri nivoa takođe se nalazi pod navodnicima.
+      return dio.slice(1, -1) === jedinica?.naziv ? pretvori(dio) : dio;
+    }).join('');
   }
 
   function uLatinicu(tekst) {
@@ -221,9 +263,9 @@
   }
 
   // Preslovljava tekst u trenutno aktivno pismo ('lat' ili 'cir')
-  function preslovi(tekst) {
+  function preslovi(tekst, jedinica) {
     if (!tekst) return '';
-    return trenutnoPismo === 'cir' ? uCirilicu(tekst) : String(tekst);
+    return trenutnoPismo === 'cir' ? uCirilicu(tekst, jedinica) : String(tekst);
   }
 
   function azurirajDugmadPisma() {
@@ -679,7 +721,7 @@
           '<article class="lesson-card" tabindex="0" role="button" data-slug="' +
           escapeHtml(jedinica.slug) +
           '" aria-label="Otvori pripremu: ' +
-          escapeHtml(preslovi(jedinica.naziv)) +
+          escapeHtml(preslovi(jedinica.naziv, jedinica)) +
           '">' +
           '<div>' +
           '<div class="card-top-row">' +
@@ -712,10 +754,10 @@
           escapeHtml(preslovi(jedinica.cjelina)) +
           '</p>' +
           '<h2 class="card-title">' +
-          escapeHtml(preslovi(jedinica.naziv)) +
+          escapeHtml(preslovi(jedinica.naziv, jedinica)) +
           '</h2>' +
           '<p class="card-goal">' +
-          escapeHtml(preslovi(jedinica.cilj)) +
+          escapeHtml(preslovi(jedinica.cilj, jedinica)) +
           '</p>' +
           '</div>' +
           '<div class="card-footer">' +
@@ -907,17 +949,17 @@
     elModalPredmet.textContent = preslovi(jedinica.predmet);
     elModalSistem.textContent = oznakaSistema;
     elModalCjelina.textContent = preslovi(jedinica.cjelina);
-    elModalNaslov.textContent = preslovi(jedinica.naziv);
+    elModalNaslov.textContent = preslovi(jedinica.naziv, jedinica);
     elModalTipCasa.textContent = preslovi(jedinica.tipCasa);
     elModalMetode.textContent = preslovi(jedinica.metodeOblici);
     elModalKorelacija.textContent = preslovi(
       jedinica.korelacija || 'Unutarpredmetna i međupredmetna korelacija'
     );
-    elModalCilj.textContent = preslovi(jedinica.cilj);
-    elModalIshodi.textContent = preslovi(jedinica.ishodi);
-    elModalUvodni.textContent = preslovi(jedinica.uvodniDio);
-    elModalGlavni.textContent = preslovi(jedinica.glavniDio);
-    elModalZavrsni.textContent = preslovi(jedinica.zavrsniDio);
+    elModalCilj.textContent = preslovi(jedinica.cilj, jedinica);
+    elModalIshodi.textContent = preslovi(jedinica.ishodi, jedinica);
+    elModalUvodni.textContent = preslovi(jedinica.uvodniDio, jedinica);
+    elModalGlavni.textContent = preslovi(jedinica.glavniDio, jedinica);
+    elModalZavrsni.textContent = preslovi(jedinica.zavrsniDio, jedinica);
     prikaziListove(jedinica);
     const elPrijavaGreske = document.getElementById('modalPrijavaGreske');
     if (elPrijavaGreske) {
@@ -1223,19 +1265,20 @@
   }
 
   // Zadaci kao numerisana lista; rješenja vidi samo učitelj (ne idu na učenički listić).
-  function htmlListeZadataka(nivo, saRjesenjima) {
+  function htmlListeZadataka(nivo, saRjesenjima, jedinica) {
     const stavke = (nivo.lista || [])
       .map(function (z) {
-        return '<li>' + escapeHtml(preslovi(z)) + '</li>';
+        return '<li>' + escapeHtml(preslovi(z, jedinica)) + '</li>';
       })
       .join('');
     let html = '<ol class="level-task-list">' + stavke + '</ol>';
     if (saRjesenjima && nivo.rjesenja && nivo.rjesenja.length) {
+      const rjesenja = nivo.rjesenja.join('; ');
       html +=
         '<div class="level-answers"><strong>' +
         escapeHtml(preslovi('Rješenja za učitelja:')) +
         '</strong> ' +
-        escapeHtml(preslovi(nivo.rjesenja.join('; '))) +
+        escapeHtml(vjezbaLatinice(jedinica) ? rjesenja : preslovi(rjesenja, jedinica)) +
         '</div>';
     }
     return html;
@@ -1295,7 +1338,7 @@
       escapeHtml(preslovi('Očekivanja za učenika (ishodi):')) +
       '</div>' +
       '<div class="level-block-text" id="tekstNivoOsnovniOcekivanja">' +
-      escapeHtml(preslovi(nivoi.osnovni.ocekivanja)) +
+      escapeHtml(preslovi(nivoi.osnovni.ocekivanja, jedinica)) +
       '</div>' +
       '</div>' +
       '<div>' +
@@ -1303,7 +1346,7 @@
       escapeHtml(preslovi('Prilagođeni zadaci na času:')) +
       '</div>' +
       '<div class="level-block-text" id="tekstNivoOsnovniZadaci">' +
-      htmlListeZadataka(nivoi.osnovni, true) +
+      htmlListeZadataka(nivoi.osnovni, true, jedinica) +
       '</div>' +
       '</div>' +
       '<div>' +
@@ -1329,7 +1372,7 @@
       escapeHtml(preslovi('Očekivanja za učenika (ishodi):')) +
       '</div>' +
       '<div class="level-block-text" id="tekstNivoSrednjiOcekivanja">' +
-      escapeHtml(preslovi(nivoi.srednji.ocekivanja)) +
+      escapeHtml(preslovi(nivoi.srednji.ocekivanja, jedinica)) +
       '</div>' +
       '</div>' +
       '<div>' +
@@ -1337,7 +1380,7 @@
       escapeHtml(preslovi('Standardni zadaci na času:')) +
       '</div>' +
       '<div class="level-block-text" id="tekstNivoSrednjiZadaci">' +
-      htmlListeZadataka(nivoi.srednji, true) +
+      htmlListeZadataka(nivoi.srednji, true, jedinica) +
       '</div>' +
       '</div>' +
       '<div>' +
@@ -1363,7 +1406,7 @@
       escapeHtml(preslovi('Očekivanja za učenika (ishodi):')) +
       '</div>' +
       '<div class="level-block-text" id="tekstNivoNapredniOcekivanja">' +
-      escapeHtml(preslovi(nivoi.napredni.ocekivanja)) +
+      escapeHtml(preslovi(nivoi.napredni.ocekivanja, jedinica)) +
       '</div>' +
       '</div>' +
       '<div>' +
@@ -1371,7 +1414,7 @@
       escapeHtml(preslovi('Problemski i stvaralački zadaci:')) +
       '</div>' +
       '<div class="level-block-text" id="tekstNivoNapredniZadaci">' +
-      htmlListeZadataka(nivoi.napredni, true) +
+      htmlListeZadataka(nivoi.napredni, true, jedinica) +
       '</div>' +
       '</div>' +
       '<div>' +
@@ -1428,7 +1471,7 @@
   }
 
   // Zadaci za učenički listić: svaki u svom redu, sa prostorom za odgovor (crtež ili linije).
-  function htmlZadatakaZaListic(nivo, brojLinija) {
+  function htmlZadatakaZaListic(nivo, brojLinija, jedinica) {
     return (nivo.lista || [])
       .map(function (z, i) {
         const crtez = /^(Nacrtaj|Napravi|Konstruiši)/.test(z);
@@ -1436,7 +1479,7 @@
           '<div class="level-task">' +
           (i + 1) +
           '. ' +
-          escapeHtml(preslovi(z)) +
+          escapeHtml(preslovi(z, jedinica)) +
           '</div>' +
           (crtez
             ? '<div class="draw-space"></div>'
@@ -1464,7 +1507,7 @@
       '<head>' +
       '<meta charset="UTF-8">' +
       '<title>' +
-      escapeHtml(preslovi('Diferencirani radni listić (3 nivoa) — ' + jedinica.naziv)) +
+      escapeHtml(preslovi('Diferencirani radni listić (3 nivoa) — ' + jedinica.naziv, jedinica)) +
       '</title>' +
       '<style>' +
       '@page { size: A4 portrait; margin: 12mm 14mm; }' +
@@ -1532,26 +1575,26 @@
       escapeHtml(preslovi('DIFERENCIRANI ZADACI ZA TRI NIVOA UČENIKA · ' + jedinica.cjelina)) +
       '</div>' +
       '<div class="title-main">' +
-      escapeHtml(preslovi(jedinica.naziv)) +
+      escapeHtml(preslovi(jedinica.naziv, jedinica)) +
       '</div>' +
       '</div>' +
       '<div class="level-box level-1">' +
       '<div class="level-head"><span>' +
       escapeHtml(preslovi(nivoi.osnovni.oznaka)) +
       '</span><span>⭐</span></div>' +
-      htmlZadatakaZaListic(nivoi.osnovni, 2) +
+      htmlZadatakaZaListic(nivoi.osnovni, 2, jedinica) +
       '</div>' +
       '<div class="level-box level-2">' +
       '<div class="level-head"><span>' +
       escapeHtml(preslovi(nivoi.srednji.oznaka)) +
       '</span><span>⭐⭐</span></div>' +
-      htmlZadatakaZaListic(nivoi.srednji, 2) +
+      htmlZadatakaZaListic(nivoi.srednji, 2, jedinica) +
       '</div>' +
       '<div class="level-box level-3">' +
       '<div class="level-head"><span>' +
       escapeHtml(preslovi(nivoi.napredni.oznaka)) +
       '</span><span>⭐⭐⭐</span></div>' +
-      htmlZadatakaZaListic(nivoi.napredni, 2) +
+      htmlZadatakaZaListic(nivoi.napredni, 2, jedinica) +
       '</div>' +
       '<div class="footer-note">' +
       '<span><strong>' +
@@ -1628,7 +1671,7 @@
       ? '© ' + new Date().getFullYear() + ' Marko Lošić · www.učiteljskidnevnik.online · ' +
         preslovi('Zabranjeno objavljivanje i prodaja bez dozvole autora.')
       : preslovi(potpis);
-    return preslovi(dijelovi.join('\n')) + (izvor ? '\n\n' + izvor : '');
+    return preslovi(dijelovi.join('\n'), jedinica) + (izvor ? '\n\n' + izvor : '');
   }
 
   // Odloženo učitavanje `docx` i `FileSaver` biblioteka tek na prvi klik za Word (.docx) izvoz
@@ -1733,7 +1776,7 @@
               borders: okvirTabele,
               children: [
                 new Paragraph({
-                  children: [new TextRun({ text: preslovi(String(vrijednost || '')), size: 21, font: 'Calibri' })],
+                  children: [new TextRun({ text: preslovi(String(vrijednost || ''), jedinica), size: 21, font: 'Calibri' })],
                 }),
               ],
             }),
@@ -1742,7 +1785,7 @@
       }
 
       function napraviSekcijuPasusa(naslovSekcije, tekstSekcije) {
-        const linije = preslovi(String(tekstSekcije || '')).split('\n');
+        const linije = preslovi(String(tekstSekcije || ''), jedinica).split('\n');
         const pasusi = [
           new Paragraph({
             heading: HeadingLevel.HEADING_2,
@@ -1934,7 +1977,7 @@
           escapeHtml(preslovi(i + 1 + '. zadatak' + (z.naslov ? ' — ' + z.naslov : ''))) +
           '</div>' +
           '<div class="task-desc">' +
-          escapeHtml(preslovi(z.tekst)) +
+          escapeHtml(preslovi(z.tekst, jedinica)) +
           '</div>' +
           (crtez
             ? '<div class="draw-box">' + escapeHtml(preslovi('Prostor za crtež')) + '</div>'
@@ -1954,7 +1997,7 @@
       '<head>' +
       '<meta charset="UTF-8">' +
       '<title>' +
-      escapeHtml(preslovi('Radni listić za učenike — ' + jedinica.naziv)) +
+      escapeHtml(preslovi('Radni listić za učenike — ' + jedinica.naziv, jedinica)) +
       '</title>' +
       '<style>' +
       '@page { size: A4 portrait; margin: 14mm 15mm; }' +
@@ -2019,7 +2062,7 @@
       escapeHtml(preslovi('RADNI LISTIĆ ZA UČENIKE · ' + jedinica.cjelina)) +
       '</div>' +
       '<div class="title-main">' +
-      escapeHtml(preslovi(jedinica.naziv)) +
+      escapeHtml(preslovi(jedinica.naziv, jedinica)) +
       '</div>' +
       '</div>' +
       napomenaPrvi +
@@ -2361,12 +2404,14 @@
     if (elAkcijaKopirajLink) {
       elAkcijaKopirajLink.addEventListener('click', function () {
         if (!trenutnoOtvorenaJedinica) return;
-        const url =
-          window.location.origin +
-          window.location.pathname +
-          '#priprema=' +
-          encodeURIComponent(trenutnoOtvorenaJedinica.slug);
-        kopirajUClipboard(url, function (uspjesno) {
+        // Prenesi program časa bez privatne pretrage i filtera sačuvanih priprema.
+        const url = new URL(window.location.pathname, window.location.origin);
+        if (trenutnoOtvorenaJedinica.kanton) {
+          url.searchParams.set('sistem', 'FBiH');
+          url.searchParams.set('kanton', trenutnoOtvorenaJedinica.kanton);
+        }
+        url.hash = 'priprema=' + encodeURIComponent(trenutnoOtvorenaJedinica.slug);
+        kopirajUClipboard(url.href, function (uspjesno) {
           if (uspjesno) {
             const izvorniTekst = elAkcijaKopirajLink.textContent;
             elAkcijaKopirajLink.textContent = preslovi('✓ Link kopiran!');

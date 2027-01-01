@@ -213,6 +213,64 @@ async function provjeriKatalog(page) {
   page.off('request', onRequest);
 }
 
+// Memorija samo za ovu stranicu. Provjera ne mijenja korisnikov međuspremnik.
+async function kopiraj(page, id) {
+  return page.evaluate(async id => {
+    let tekst;
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async t => { tekst = t; } } });
+    document.getElementById(id).click();
+    return tekst;
+  }, id);
+}
+
+async function provjeriPismo(page) {
+  await page.goto('/pripreme/index.html');
+  const adresa = async id => page.evaluate(id => nastavneJedinice.find(j => j.id === id).slug, id);
+  async function otvori(id) {
+    const slug = await adresa(id);
+    await page.goto('/pripreme/index.html?predmet=Svi#priprema=' + slug);
+    await page.waitForFunction(slug => document.getElementById('akcijaPrilagodi').href.includes('od=' + slug), slug);
+    return slug;
+  }
+  await page.locator('#dugmePismo').click();
+  const parovi = await page.evaluate(() => nastavneJedinice.flatMap(j => {
+    const par = j.naziv.match(/(?:pisanje štampanog slova |pisanog slova )(\S+,? \S+)(?: – latinica|$)/);
+    if (!par || j.naziv.includes('ćirilica')) return [];
+    return [[par[1], window.AlatiPripreme.preslovi(j.naziv, j)]];
+  }));
+  assert.ok(parovi.length >= 60);
+  for (const [par, naziv] of parovi) assert.ok(naziv.includes(par), naziv);
+  const rimski = await otvori(686);
+  const oznake = 'I, V, X, L, C, D, M';
+  assert.ok((await page.locator('#modalNaslovJedinice').innerText()).includes(oznake));
+  await page.locator('#dugmeGenerisiTriNivoa').click();
+  await page.locator('#sekcijaTriNivoa').waitFor();
+  assert.match(await page.locator('#sekcijaTriNivoa').innerText(), /CCCXLIX/);
+  const tekst = await kopiraj(page, 'akcijaKopirajEDnevnik');
+  assert.match(tekst, /I је 1, V је 5, X је 10, L је 50/);
+  assert.match(tekst, /MMXXVI/);
+  assert.match(tekst, /XXIV/);
+  await otvori(394);
+  assert.match(await page.locator('#modalNaslovJedinice').innerText(), /од I до XII/);
+  await otvori(358);
+  const poredi = await kopiraj(page, 'akcijaKopirajEDnevnik');
+  assert.match(poredi, /латинично H/);
+  assert.match(poredi, /изгледа као P/);
+  assert.match(poredi, /Учитељ показује/);
+  assert.match(poredi, /lj, nj и dž/);
+  await otvori(583);
+  assert.match(await page.locator('#modalGlavni').innerText(), /a, e, o се пишу/);
+  assert.match(await page.locator('#modalGlavni').innerText(), /латинично u/);
+  await otvori(597);
+  assert.match(await page.locator('#modalNaslovJedinice').innerText(), /Lj lj, Nj nj, Dž dž/);
+  await otvori(286);
+  assert.match(await page.locator('#modalNaslovJedinice').innerText(), /слова A a – латиница/);
+  assert.match(await kopiraj(page, 'akcijaKopirajEDnevnik'), /„Amila“, „avion“/);
+  await page.goto('/pripreme/' + rimski + '/index.html');
+  await page.waitForFunction(() => document.documentElement.lang === 'sr-Cyrl-BA');
+  assert.ok((await page.locator('main').innerText()).includes(oznake));
+}
+
 async function provjeriPouzdanost(engine) {
   const instance = await engine.launch();
   try {
@@ -290,12 +348,59 @@ async function provjeriPouzdanost(engine) {
     assert.match(await first.locator('#metaRazredOdjeljenje').textContent(), /3\. razred/);
     const adapt = await first.locator('#akcijaPrilagodi').getAttribute('href');
     assert.match(adapt, /kanton=KS/);
+    const sharedLink = new URL(await kopiraj(first, 'akcijaKopirajLink'));
+    assert.deepEqual(Object.fromEntries(sharedLink.searchParams), { sistem: 'FBiH', kanton: 'KS' });
+    const recipient = await instance.newPage({ baseURL });
+    recipient.setDefaultTimeout(6000);
+    await recipient.goto(sharedLink.href);
+    await recipient.locator('#dugmeZatvoriModal').waitFor();
+    assert.equal(await recipient.locator('#filterKanton').inputValue(), 'KS');
+    assert.match(await recipient.locator('#metaRazredOdjeljenje').textContent(), /3\. razred/);
+    await recipient.close();
     const editor = await instance.newPage({ baseURL });
+    editor.setDefaultTimeout(6000);
     await editor.goto(draft + new URL(adapt, baseURL).search);
     await editor.waitForFunction(() => document.querySelector('#moja-cjelina').value.includes('Kanton Sarajevo'), null, { timeout: 6000 });
     await editor.reload();
     assert.equal(await editor.locator('#moja-razred').inputValue(), '3');
     assert.match(await editor.locator('#moja-program option:checked').innerText(), /Kanton Sarajevo/);
+    // Učitaj i nacrt sačuvan prije uvođenja oznaka kantona u obrazac.
+    await editor.evaluate(() => {
+      const draft = JSON.parse(localStorage.getItem('pripreme_moja'));
+      localStorage.setItem('pripreme_moja', JSON.stringify({ ...draft, program: 'FBiH', kanton: 'Kanton Sarajevo' }));
+    });
+    await editor.reload();
+    await editor.locator('#gotovaPriprema summary').click();
+    const choices = editor.locator('#gotovaCas');
+    const editorGrade = editor.locator('#gotovaRazred');
+    await choices.locator('option[value*="pojam-mnozenja"]').waitFor({ state: 'attached' });
+    assert.equal(await editorGrade.inputValue(), '3');
+    assert.equal(await editor.locator('#gotovaPredmet').inputValue(), 'Matematika');
+    await editorGrade.selectOption('2');
+    assert.equal(await choices.locator('option[value*="pojam-mnozenja"]').count(), 0);
+    await editorGrade.selectOption('3');
+    const division = await choices.locator('option[value*="pojam-dijeljenja"]').getAttribute('value');
+    await choices.selectOption(division);
+    editor.once('dialog', dialog => dialog.accept());
+    await editor.locator('#gotovaUcitaj').click();
+    await editor.waitForFunction(() => document.querySelector('#moja-naziv').value.startsWith('Pojam dijeljenja'));
+    await editor.reload();
+    assert.equal(await editor.locator('#moja-program').inputValue(), 'KS');
+    assert.equal(await editor.locator('#moja-razred').inputValue(), '3');
+    assert.match(await editor.locator('#moja-cjelina').inputValue(), /Kanton Sarajevo/);
+    assert.match(await kopiraj(editor, 'mojaKopiraj'), /Matematika \(3\. razred\)[\s\S]*Kanton Sarajevo/);
+    await editor.locator('#moja-program').selectOption('FBiH');
+    await editor.locator('#gotovaPriprema summary').click();
+    await editorGrade.selectOption('2');
+    await choices.locator('option[value*="pojam-mnozenja"]').waitFor({ state: 'attached' });
+    await editor.locator('#moja-naziv').fill('Rimski brojevi');
+    await editor.locator('#moja-glavniDio').fill('Uporedi I, V, L i XL. I učenik može provjeriti rezultat.');
+    await editor.locator('#moja-pismo').selectOption('cir');
+    const primjer = 'Упореди I, V, L и XL. И ученик може провјерити резултат.';
+    assert.ok((await kopiraj(editor, 'mojaKopiraj')).includes(primjer));
+    await editor.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    assert.equal(await editor.locator('#stampaPripreme [data-polje="glavniDio"]').textContent(), primjer);
+    await provjeriPismo(editor);
     await editor.close();
     await first.locator('#dugmeGenerisiTriNivoa').click();
     await first.locator('#sekcijaTriNivoa').waitFor();

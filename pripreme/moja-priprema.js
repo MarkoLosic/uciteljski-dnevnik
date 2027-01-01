@@ -7,7 +7,6 @@
   const KLJUC = 'pripreme_moja';
   const alati = window.AlatiPripreme;
   const POLJA = ['naziv', 'razred', 'predmet', 'program', 'cjelina', 'tipCasa', 'metodeOblici', 'korelacija', 'cilj', 'ishodi', 'uvodniDio', 'glavniDio', 'zavrsniDio', 'skola', 'ucitelj', 'odjeljenje', 'datum'];
-  const NAZIVI_PROGRAMA = { RS: 'Republika Srpska (RPZ)', FBiH: 'Federacija BiH (ZJNPP)' };
   const polje = function (ime) {
     return obrazac.elements.namedItem(ime);
   };
@@ -21,11 +20,7 @@
 
   // Gotova priprema od koje je učitelj krenuo; pisana od nule nema potpis sajta.
   let polaznaPriprema = '';
-  let nazivKantona = '';
-  function postaviNazivKantona(naziv) {
-    nazivKantona = naziv;
-    polje('program').querySelector('option[value="FBiH"]').textContent = naziv || NAZIVI_PROGRAMA.FBiH;
-  }
+  const programi = Array.from(polje('program').options);
   const potpis = function () {
     return polaznaPriprema ? 'Prilagođeno prema pripremi © Marko Lošić · www.učiteljskidnevnik.online · Zabranjeno objavljivanje i prodaja bez dozvole autora.' : '';
   };
@@ -65,11 +60,14 @@
     ucitanaVerzija = citaj(ime);
     polaznaPriprema = '';
     pocetneVrijednosti();
-    postaviNazivKantona('');
     stanje.textContent = '';
     try {
       const nacrt = JSON.parse(ucitanaVerzija || '{}');
-      if (nacrt.program === 'FBiH' && typeof nacrt.kanton === 'string') postaviNazivKantona(nacrt.kanton);
+      // Stariji nacrti su čuvali samo naziv kantona uz oznaku FBiH.
+      if (nacrt.program === 'FBiH' && nacrt.kanton) {
+        nacrt.program = programi.find(o => o.text === nacrt.kanton)?.value || 'FBiH';
+      }
+      if (nacrt.program && !programi.some(o => o.value === nacrt.program)) nacrt.program = 'FBiH';
       if (typeof nacrt.od === 'string') polaznaPriprema = nacrt.od;
       for (const naziv of POLJA) {
         if (typeof nacrt[naziv] === 'string') polje(naziv).value = nacrt[naziv];
@@ -79,13 +77,13 @@
     }
     if (citaj('pripreme_pismo') === 'cir') polje('pismo').value = 'cir';
     osvjeziVerzije();
-    if (gotova.open) osvjeziCasove();
+    uskladiIzborCasa();
   }
 
   function sacuvajNacrt() {
     clearTimeout(vrijeme);
     if (!izmijenjeno) return true;
-    const nacrt = { od: polaznaPriprema, kanton: nazivKantona };
+    const nacrt = { od: polaznaPriprema };
     for (const ime of POLJA) nacrt[ime] = polje(ime).value;
     const upis = JSON.stringify(nacrt);
     try {
@@ -149,7 +147,8 @@
     polje('skola').value = citaj('pripreme_meta_skola');
     polje('ucitelj').value = citaj('pripreme_meta_ucitelj');
     polje('odjeljenje').value = citaj('pripreme_meta_odjeljenje');
-    if (NAZIVI_PROGRAMA[citaj('pripreme_program')]) polje('program').value = citaj('pripreme_program');
+    const program = citaj('pripreme_program');
+    if (programi.some(o => o.value === program)) polje('program').value = program;
     const d = new Date();
     polje('datum').value = String(d.getDate()).padStart(2, '0') + '. ' + String(d.getMonth() + 1).padStart(2, '0') + '. ' + d.getFullYear() + '.';
   }
@@ -184,14 +183,18 @@
       const odgovor = await fetch('/pripreme/podaci/' + encodeURIComponent(osnovno.slug) + '.json');
       if (!odgovor.ok) throw new Error(String(odgovor.status));
       const izvorna = Object.assign({}, osnovno, await odgovor.json());
-      const j = alati.premaProgramu(izvorna, kanton) || izvorna;
+      const j = alati.premaProgramu(izvorna, kanton);
+      if (!j) {
+        alati.obavijest('Ovaj čas nije povezan s izabranim programom. Izaberite drugi čas.');
+        return;
+      }
       if (imaTeksta() && !window.confirm('Tekst koji ste već upisali biće zamijenjen. Nastaviti?')) return;
       ['naziv', 'razred', 'predmet', 'cjelina', 'tipCasa', 'metodeOblici', 'korelacija', 'cilj', 'ishodi', 'uvodniDio', 'glavniDio', 'zavrsniDio'].forEach(function (ime) {
         polje(ime).value = j[ime] || '';
       });
-      polje('program').value = j.sistem[0];
-      postaviNazivKantona(j.kanton ? window.ProgramiFBiH[j.kanton].naziv : '');
+      polje('program').value = j.kanton || j.sistem[0];
       polaznaPriprema = osnovno.slug;
+      uskladiIzborCasa();
       izmijenjeno = true;
       sacuvajNacrt();
       alati.obavijest('Priprema je učitana. Promijenite šta želite.');
@@ -204,15 +207,25 @@
   const izborPredmet = document.getElementById('gotovaPredmet');
   const izborCas = document.getElementById('gotovaCas');
   const dugmeUcitaj = document.getElementById('gotovaUcitaj');
+  function uskladiIzborCasa() {
+    izborRazred.value = polje('razred').value;
+    izborPredmet.value = polje('predmet').value;
+    if (gotova.open) osvjeziCasove();
+  }
   async function osvjeziCasove() {
     izborCas.disabled = true;
     dugmeUcitaj.disabled = true;
     try {
       const niz = await ucitajSpisak();
+      const program = polje('program').value;
+      const raspored = window.ProgramiFBiH?.[program]?.raspored;
       izborCas.replaceChildren();
       niz.forEach(function (j) {
-        if (j.razred !== izborRazred.value || j.predmet !== izborPredmet.value || j.sistem[0] !== polje('program').value) return;
-        izborCas.add(new Option(j.naziv, j.slug));
+        if (j.predmet !== izborPredmet.value) return;
+        if (!raspored && j.sistem[0] !== program) return;
+        const razred = raspored ? raspored[j.id] : j.razred;
+        if (razred !== izborRazred.value) return;
+        izborCas.add(new Option(j.naziv, j.slug, false, j.slug === polaznaPriprema));
       });
       izborCas.disabled = izborCas.options.length === 0;
       dugmeUcitaj.disabled = izborCas.disabled;
@@ -224,15 +237,16 @@
   gotova.addEventListener('toggle', function () {
     if (gotova.open) osvjeziCasove();
   });
+  polje('razred').addEventListener('change', uskladiIzborCasa);
+  polje('predmet').addEventListener('change', uskladiIzborCasa);
   [izborRazred, izborPredmet].forEach(function (el) {
     el.addEventListener('change', osvjeziCasove);
   });
   polje('program').addEventListener('change', function () {
-    postaviNazivKantona('');
     if (gotova.open) osvjeziCasove();
   });
   dugmeUcitaj.addEventListener('click', function () {
-    ucitajGotovu(izborCas.value);
+    ucitajGotovu(izborCas.value, polje('program').value);
   });
 
   // ---- Word, štampa, kopiranje ----
@@ -241,7 +255,7 @@
     POLJA.forEach(function (ime) {
       p[ime] = polje(ime).value.trim();
     });
-    p.sistem = [nazivKantona || NAZIVI_PROGRAMA[p.program]];
+    p.sistem = [polje('program').selectedOptions[0].text];
     p.slug =
       'priprema-' +
       p.naziv
@@ -295,7 +309,7 @@
       const ime = el.dataset.polje;
       let v = ime === 'program' ? p.sistem[0] : p[ime];
       if (ime === 'razred') v = p.razred + '. razred' + (p.odjeljenje ? ' (' + p.odjeljenje + ')' : '');
-      el.textContent = pismo(v);
+      el.textContent = pismo(v, p);
     });
     document.getElementById('mojPotpis').textContent = pismo(potpis());
     document.querySelectorAll('#stampaPripreme [data-natpis]').forEach(function (el) {

@@ -12,6 +12,7 @@ import vm from 'node:vm';
 import { siteConfig } from '../src/config/site';
 import { tekstIzHtml } from './lastmod';
 import { vezeCasa, type Veza } from './vezeListova';
+import { izborProgramaFBiH } from './kantoni';
 import { TEKST } from '../src/roditelji/tekst';
 import { TEME, temaZaPripremu } from '../src/roditelji/teme';
 import { RODITELJI_SLUG } from '../src/roditelji/types';
@@ -665,7 +666,8 @@ function stranicaMojaPriprema(): Stranica {
         <div class="form-grid-2">
           ${izbor('razred', 'Razred', OPCIJE_RAZREDA)}
           ${izbor('predmet', 'Predmet', OPCIJE_PREDMETA)}
-          ${izbor('program', 'Nastavni program', opcije(Object.entries(SISTEMI).map(([k, v]) => [k, v.puno])))}
+          ${izbor('program', 'Nastavni program', opcije(Object.entries(SISTEMI).map(([k, v]) => [k, v.puno])) +
+            '<optgroup label="Programi u Federaciji BiH">' + opcije(izborProgramaFBiH) + '</optgroup>')}
           ${izbor('tipCasa', 'Tip časa', opcije(['Obrada', 'Utvrđivanje', 'Ponavljanje', 'Sistematizacija'].map((x) => [x, x])))}
         </div>
         ${red('cjelina', 'Nastavna tema / cjelina', 'npr. Množenje i dijeljenje do 100')}

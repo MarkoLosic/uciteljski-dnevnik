@@ -59,7 +59,7 @@
           return o.json();
         })
         .then(function (ostatak) {
-          return Object.assign({}, JSON.parse(document.getElementById('osnovnoPripreme').textContent), ostatak);
+          return Object.assign({}, osnovno, ostatak);
         });
       priprema.catch(function () {
         priprema = null;
@@ -139,7 +139,8 @@
     }
   };
   // Priprema sačuvana prije premještanja u drugi razred vodi se pod starom adresom.
-  const stariSlug = JSON.parse(document.getElementById('osnovnoPripreme').textContent).stariSlug;
+  const osnovno = JSON.parse(document.getElementById('osnovnoPripreme').textContent);
+  const stariSlug = osnovno.stariSlug;
   if (stariSlug && sacuvane().includes(stariSlug)) {
     upisi('pripreme_sacuvane', JSON.stringify(sacuvane().map(function (s) {
       return s === stariSlug ? slug : s;
@@ -239,7 +240,7 @@
       while (hod.nextNode()) {
         const cvor = hod.currentNode;
         if (/^(SCRIPT|TEMPLATE|STYLE)$/.test(cvor.parentNode.nodeName)) continue;
-        cvor.nodeValue = a.preslovi(cvor.nodeValue);
+        cvor.nodeValue = a.preslovi(cvor.nodeValue, osnovno);
       }
       const dugme = traka.querySelector('[data-radnja="pismo"]');
       dugme.textContent = '🔤 Prebaci na latinicu';

@@ -203,6 +203,8 @@ const programi: Record<string, Program> = {
   },
 };
 
+export const izborProgramaFBiH = Object.entries(programi).map(([kod, p]): [string, string] => [kod, p.naziv]);
+
 export function kantonalniProgrami(jedinice: Priprema[]) {
   const baza = new Map(jedinice.map(j => [j.id, j]));
   return Object.fromEntries(Object.entries(programi).map(([kod, { naziv, predmeti }]) => {
