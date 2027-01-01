@@ -1,8 +1,13 @@
 import type { Locale } from '../i18n/config';
-import { WORLD_GRADES, WORLD_PRACTICE_IDS, LANGUAGE_GRADES, LANGUAGE_PRACTICE_IDS, THOUSAND_IDS, FIRST_MATH, FIRST_TWO_MATH, SECOND_MATH, THIRD_MATH, UPPER_MATH, FIFTH_MATH, type WorksheetId } from './ids';
+import { DIGITAL_GRADES, DIGITAL_IDS, WORLD_GRADES, WORLD_PRACTICE_IDS, LANGUAGE_GRADES, LANGUAGE_PRACTICE_IDS, THOUSAND_IDS, FIRST_MATH, FIRST_TWO_MATH, SECOND_MATH, THIRD_MATH, UPPER_MATH, FIFTH_MATH, type WorksheetId } from './ids';
 
 const languageFor = (grade: number) => LANGUAGE_PRACTICE_IDS.filter(id => {
   const [first, last] = LANGUAGE_GRADES[id];
+  return first <= grade && grade <= last;
+});
+
+const digitalFor = (grade: number) => DIGITAL_IDS.filter(id => {
+  const [first, last] = DIGITAL_GRADES[id];
   return first <= grade && grade <= last;
 });
 
@@ -171,6 +176,7 @@ export const WORKSHEET_CATEGORIES = {
     'musicListening',
     'musicWords',
     ...worldFor(2),
+    ...digitalFor(2),
     'worldSenses',
     'worldBody',
     'worldPlantParts',
@@ -242,6 +248,7 @@ export const WORKSHEET_CATEGORIES = {
     'musicHighLow',
     'musicWords',
     ...worldFor(3),
+    ...digitalFor(3),
     'worldWaterCycle',
     'worldCompass',
     'langWrittenLatin',
@@ -278,6 +285,7 @@ export const WORKSHEET_CATEGORIES = {
     'writingHandbookLatin',
     'writingHandbookCyrillic',
     ...worldFor(4),
+    ...digitalFor(4),
     'worldRivers',
     'worldFoodChain',
     'mathColumn',
@@ -346,6 +354,7 @@ export const WORKSHEET_CATEGORIES = {
     'writingHandbookLatin',
     'writingHandbookCyrillic',
     ...worldFor(5),
+    ...digitalFor(5),
     'worldRivers',
     'worldSolarSystem',
     'worldFoodChain',

@@ -88,6 +88,7 @@ import { practiceSheets } from './subjects/mathPractice';
 import { thousandSheets } from './subjects/mathThousand';
 import { mathSheets } from './subjects/math';
 import { musicSheets } from './subjects/music';
+import { digitalSheets } from './subjects/digital';
 import { worldSheets } from './subjects/world';
 import { FIGURES, MAZES, PATHS } from './figures';
 import { homeWorkbookMath2Pages } from './workbook';
@@ -4801,5 +4802,5 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
   symmetry: () => [<SymmetrySheet key="symmetry" />],
   copy: () => [<CopySheet key="copy" />],
   ...translatedTree(treeSheets),
-  ...translatable({ ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets, ...grades45Sheets, ...thousandSheets, ...practiceSheets }),
+  ...translatable({ ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets, ...digitalSheets, ...grades45Sheets, ...thousandSheets, ...practiceSheets }),
 };

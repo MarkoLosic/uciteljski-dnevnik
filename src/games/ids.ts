@@ -91,6 +91,46 @@ export const LANGUAGE_GRADES = {
 export type LanguagePracticeId = keyof typeof LANGUAGE_GRADES;
 export const LANGUAGE_PRACTICE_IDS = Object.keys(LANGUAGE_GRADES) as LanguagePracticeId[];
 
+export const DIGITAL_GRADES = {
+  digitalDevices: [2, 2],
+  digitalJobs: [2, 2],
+  digitalBooks: [2, 2],
+  digitalMessage: [2, 2],
+  digitalTime: [2, 4],
+  digitalPrivacy: [2, 3],
+  digitalMaze: [2, 2],
+  digitalCheck2: [2, 2],
+  digitalClass: [3, 3],
+  digitalDrawing: [3, 3],
+  digitalFrames: [3, 3],
+  digitalConnect: [3, 3],
+  digitalPasswords: [3, 3],
+  digitalWaste: [3, 3],
+  digitalLoops: [3, 3],
+  digitalScratch: [3, 3],
+  digitalCheck3: [3, 3],
+  digitalText: [4, 4],
+  digitalCaption: [4, 5],
+  digitalSearch: [4, 4],
+  digitalFootprint: [4, 4],
+  digitalRatings: [4, 4],
+  digitalSupport: [4, 4],
+  digitalSquare: [4, 4],
+  digitalBranch: [4, 4],
+  digitalCheck4: [4, 4],
+  digitalSlides: [5, 5],
+  digitalTeam: [5, 5],
+  digitalPlan: [5, 5],
+  digitalSources: [5, 5],
+  digitalPresent: [5, 5],
+  digitalOperators: [5, 5],
+  digitalScore: [5, 5],
+  digitalQuiz: [5, 5],
+  digitalCheck5: [5, 5],
+} as const;
+export type DigitalId = keyof typeof DIGITAL_GRADES;
+export const DIGITAL_IDS = Object.keys(DIGITAL_GRADES) as DigitalId[];
+
 export const WORLD_GRADES = {
   worldClassroom: [1, 2],
   worldFamily: [1, 2],
@@ -327,6 +367,7 @@ export const WORKSHEET_IDS = [
   'musicKeyboard',
   'musicListening',
   'musicWords',
+  ...DIGITAL_IDS,
   ...WORLD_PRACTICE_IDS,
   'worldSenses',
   'worldBody',
@@ -433,7 +474,7 @@ export const WORKSHEET_LOCALES: Partial<Record<WorksheetId, readonly Locale[]>> 
   worldWeatherDiary: ['sr', 'bs', 'hr'],
   worldCompass: ['sr', 'bs', 'hr'],
   worldFloatSink: ['sr', 'bs', 'hr'],
-  ...Object.fromEntries([...THOUSAND_IDS, ...PRACTICE_IDS, ...LANGUAGE_PRACTICE_IDS, ...WORLD_PRACTICE_IDS].map((id) => [id, ['sr', 'bs', 'hr']])),
+  ...Object.fromEntries([...THOUSAND_IDS, ...PRACTICE_IDS, ...LANGUAGE_PRACTICE_IDS, ...WORLD_PRACTICE_IDS, ...DIGITAL_IDS].map((id) => [id, ['sr', 'bs', 'hr']])),
   mathBigNumbers: ['sr', 'bs', 'hr'],
   mathLongMultiply: ['sr', 'bs', 'hr'],
   mathEquations: ['sr', 'bs', 'hr'],
@@ -628,6 +669,7 @@ export const WORKSHEET_GROUPS = {
     'musicListening',
     'musicWords',
   ],
+  digital: DIGITAL_IDS,
   world: [
     ...WORLD_PRACTICE_IDS,
     'worldSenses',
@@ -649,7 +691,7 @@ export const WORKSHEET_GROUPS = {
 
 export type WorksheetGroup = keyof typeof WORKSHEET_GROUPS;
 
-export const WORKSHEET_GROUP_ORDER: WorksheetGroup[] = ['books', 'tests', 'coloring', 'time', 'writing', 'language', 'motor', 'math', 'world', 'art', 'music', 'logic'];
+export const WORKSHEET_GROUP_ORDER: WorksheetGroup[] = ['books', 'tests', 'coloring', 'time', 'writing', 'language', 'motor', 'math', 'world', 'digital', 'art', 'music', 'logic'];
 
 export function worksheetGroupOf(id: WorksheetId): WorksheetGroup {
   return WORKSHEET_GROUP_ORDER.find((g) => (WORKSHEET_GROUPS[g] as readonly string[]).includes(id)) ?? 'math';

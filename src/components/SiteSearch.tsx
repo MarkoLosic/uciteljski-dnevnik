@@ -60,7 +60,8 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
   const { query, setQuery, params, setFilter, clear } = useUrlFilters('vise');
   const parsed = useMemo(() => parseQuery(query), [query]);
   const grade = params.get('razred') === 'svi' ? '' : valid(grades, params.get('razred')) || parsed.grade;
-  const subject = valid([...WORKSHEET_GROUP_ORDER, 'sport', 'digital'], params.get('predmet'));
+  const subjects: Subject[] = local ? [...WORKSHEET_GROUP_ORDER, 'sport'] : WORKSHEET_GROUP_ORDER.filter(s => s !== 'digital');
+  const subject = valid(subjects, params.get('predmet'));
   const program = local && params.get('sistem') !== 'svi' ? valid(['RS', 'FBiH'], params.get('sistem')) || parsed.program : '';
   const filterCount = [grade, subject, program].filter(Boolean).length;
   const active = Boolean(query.trim() || filterCount);
@@ -77,7 +78,7 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
     lessons: t.nav.pripreme + (locale === 'sr' ? '' : ' · SR'), sheets: t.nav.worksheets,
     tests: c.tests, games: t.nav.games, parents: c.parents, reading: t.nav.lektire, posts: t.nav.blog, other: c.other,
   };
-  const subjectLabel = (s: Subject) => s === 'digital' || s === 'sport' ? c[s] : filters.groups[s];
+  const subjectLabel = (s: Subject) => s === 'sport' ? c[s] : filters.groups[s];
   useEffect(() => {
     if (!active || items) return;
     let live = true;
@@ -194,7 +195,7 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
             </SearchFilter>
             <SearchFilter label={c.subject} value={subject} onChange={(value) => change('predmet', value)}>
               <option value="">{c.allSubjects}</option>
-              {([...WORKSHEET_GROUP_ORDER, ...(local ? ['sport', 'digital'] as const : [])]).map((s) =>
+              {subjects.map((s) =>
                 <option key={s} value={s}>{subjectLabel(s)}</option>)}
             </SearchFilter>
             {local && (

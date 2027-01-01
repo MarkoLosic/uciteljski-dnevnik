@@ -1,3 +1,4 @@
+import { digital } from './digitalTexts';
 import { worldPractice } from './worldPracticeTexts';
 import { languagePractice } from './languagePracticeTexts';
 import { mathPractice } from './mathPracticeTexts';
@@ -258,6 +259,7 @@ export const subjectSheets = {
     title: 'Lanci ishrane',
     text: 'Složi lance ishrane, razvrstaj živa bića i razmisli šta ih povezuje.',
   },
+  ...digital.titles,
   ...worldPractice.titles,
   ...languagePractice.titles,
   ...mathPractice.titles,

@@ -59,7 +59,6 @@ export const en: CoreDictionary = {
     failed: 'Search could not load.',
     retry: 'Try again',
     sport: 'Physical education',
-    digital: 'Digital World',
   },
   nav: {
     label: 'Main navigation',
@@ -448,6 +447,7 @@ export const en: CoreDictionary = {
           language: 'Language',
           art: 'Art',
           music: 'Music',
+          digital: 'Digital World',
           world: 'World around us',
         },
       },
@@ -500,6 +500,7 @@ export const en: CoreDictionary = {
         language: 'Language',
         art: 'Art',
         music: 'Music',
+        digital: 'Digital World',
         world: 'World around us',
       },
     },

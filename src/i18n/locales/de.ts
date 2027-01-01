@@ -59,7 +59,6 @@ export const de: CoreDictionary = {
     failed: 'Die Suche konnte nicht geladen werden.',
     retry: 'Erneut versuchen',
     sport: 'Sport',
-    digital: 'Digitale Welt',
   },
   nav: {
     label: 'Hauptnavigation',
@@ -448,6 +447,7 @@ export const de: CoreDictionary = {
           language: 'Sprache',
           art: 'Kunst',
           music: 'Musik',
+          digital: 'Digitale Welt',
           world: 'Sachunterricht',
         },
       },
@@ -502,6 +502,7 @@ export const de: CoreDictionary = {
         language: 'Sprache',
         art: 'Kunst',
         music: 'Musik',
+        digital: 'Digitale Welt',
         world: 'Sachunterricht',
       },
     },

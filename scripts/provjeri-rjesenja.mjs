@@ -23,7 +23,8 @@ const { outputFiles } = await build({
       import { subjectTextHr } from './src/i18n/subjectText/hr';
       import { answersFor, groupTitle } from './src/games/answers';
       import { worksheetsFor } from './src/games/ids';
-      export { WORLD_PRACTICE_IDS, WORLD_GRADES, LANGUAGE_PRACTICE_IDS, LANGUAGE_GRADES, THOUSAND_IDS, PRACTICE_IDS } from './src/games/ids';
+      export { mazes } from './src/games/subjects/digital';
+      export { DIGITAL_IDS, DIGITAL_GRADES, WORLD_PRACTICE_IDS, WORLD_GRADES, LANGUAGE_PRACTICE_IDS, LANGUAGE_GRADES, THOUSAND_IDS, PRACTICE_IDS } from './src/games/ids';
       export { WORKSHEET_CATEGORIES } from './src/games/categories';
       export { toCyrillic } from './src/lib/cyrillic';
       export { ucitajPripreme } from './plugins/pripremeStranice';
@@ -140,7 +141,30 @@ function checkSubject(subject, practiceIds, grades, bothScripts) {
   console.log(subject + '. Broj priprema: ' + lessons.length + '. Broj novih listova: ' + practiceIds.length + '.');
 }
 checkSubject('Maternji jezik i književnost', m.LANGUAGE_PRACTICE_IDS, m.LANGUAGE_GRADES, true);
+checkSubject('Digitalni svijet', m.DIGITAL_IDS, m.DIGITAL_GRADES, false);
 checkSubject('Moja okolina / Priroda i društvo', m.WORLD_PRACTICE_IDS, m.WORLD_GRADES, false);
+
+// Prvi niz strelica u rješenju mora voditi od robota do zastavice.
+for (const [name, id, task] of [
+  ['first', 'digitalMaze', 0], ['second', 'digitalMaze', 1],
+  ['repair', 'digitalCheck2', 2], ['stairs', 'digitalLoops', 0],
+]) {
+  const grid = m.mazes[name];
+  const steps = { '↑': [-1, 0], '↓': [1, 0], '→': [0, 1], '←': [0, -1] };
+  for (const locale of ['sr', 'bs', 'hr']) {
+    const key = m.answersFor(id, m.dictionaries[locale].games.worksheet)[task].items[0];
+    const path = key.split('.')[0].split(' ');
+    let row = grid.findIndex(line => line.includes('R'));
+    let col = grid[row].indexOf('R');
+    for (const arrow of path) {
+      if (!steps[arrow]) throw Error(id + ': nepoznat smjer ' + arrow);
+      row += steps[arrow][0];
+      col += steps[arrow][1];
+      if (!grid[row]?.[col] || grid[row][col] === '#') problems.push(locale + '/' + name + ': put izlazi iz lavirinta ili prolazi kroz zid');
+    }
+    if (grid[row]?.[col] !== 'F') problems.push(locale + '/' + name + ': put ne završava na zastavici');
+  }
+}
 
 const GLYPHS = { '½': '1/2', '¼': '1/4', '¾': '3/4', '⅔': '2/3', '⅓': '1/3', '⅖': '2/5', '⅘': '4/5', '⅙': '1/6', '⅚': '5/6', '⅜': '3/8', '⅞': '7/8' };
 // „24 708“ (neprelomivi razmak) → 24708, „2,5“ → 2.5

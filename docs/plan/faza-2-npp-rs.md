@@ -73,7 +73,8 @@ Lektira u pripremama koja nije na spisku tog razreda: 3. razred „Vlak u snijeg
   - Spisak čas po čas: `faza-2-priroda-rs.csv`.
   - Dopuna od 1. 1. 2027. Svaka od 157 priprema za RS ima barem jedan tematski list s rješenjima. Od prvog do petog razreda to su redom 24, 23, 27, 22 i 61 priprema, uključujući cjelinu „Dodatno“. Učitelj još treba pregledati materijale, posebno teme iz prošlosti.
 
-- **Digitalni svijet za RS (str. 417–424, 30. 12. 2026):** nov predmet u biblioteci, 39 priprema (10 + 10 + 10 + 9) sa zadacima za tri nivoa. Pokrivene su sve tri teme programa. Časovi imaju varijantu bez računara, a za programiranje je izabran Scratch (program ne imenuje jezik). Nema radnih listova za ovaj predmet.
+- **Digitalni svijet za RS (str. 417–424, 30. 12. 2026):** nov predmet u biblioteci, 39 priprema (10 + 10 + 10 + 9) sa zadacima za tri nivoa. Pokrivene su sve tri teme programa. Časovi imaju varijantu bez računara, a za programiranje je izabran Scratch (program ne imenuje jezik). Dopuna od 1. 1. 2027. povezuje svih 39 časova sa 35 listova koji imaju rješenja ili primjere odgovora. Četiri provjere nose po šest bodova. Zadatke za Scratch još treba isprobati u učionici.
+  - Vježba obilaska kvadrata koristi [Scratchovu naredbu za ponavljanje](https://scratch.mit.edu/help/studio/tips/blocks/repeat/). U zadatku s izmišljenim igrama učenici tumače [dobne oznake PEGI](https://pegi.info/what-do-the-labels-mean). Vježba o podršci u grupnom razgovoru prati [UNICEF-ov savjet o traženju pomoći odrasle osobe od povjerenja](https://www.unicef.org/stories/how-to-stop-cyberbullying).
 
 - **Likovna kultura, Muzička kultura i Fizičko i zdravstveno vaspitanje za RS (31. 12. 2026):**
   - Premješteno je 10 časova. U 4. razred: linijski sistem, trajanje nota, pjevanje po notama, linearna perspektiva, ornament, znak i plakat. U 5. razred: oznake dinamike (p, f, crescendo), tople i hladne boje, komplementarne boje, maske.

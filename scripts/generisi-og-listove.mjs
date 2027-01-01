@@ -25,11 +25,12 @@ const { outputFiles } = await build({
       import { languageSheets } from './src/games/subjects/language';
       import { mathSheets } from './src/games/subjects/math';
       import { musicSheets } from './src/games/subjects/music';
+      import { digitalSheets } from './src/games/subjects/digital';
       import { worldSheets } from './src/games/subjects/world';
       export { WORKSHEET_IDS, WORKSHEET_GROUPS } from './src/games/ids';
       export { WORKSHEET_THUMBNAILS } from './src/games/thumbnails';
       export { worksheetTextsSr } from './src/i18n/worksheetTexts/sr';
-      const subjects = { ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets, ...grades45Sheets, ...thousandSheets, ...practiceSheets };
+      const subjects = { ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets, ...digitalSheets, ...grades45Sheets, ...thousandSheets, ...practiceSheets };
       export const subjectSvg = (id) =>
         id in subjects ? renderToStaticMarkup(createElement(Fragment, null, subjects[id]()[0])) : null;
     `,
@@ -59,6 +60,7 @@ const GROUP_META = {
   language: { label: 'SRPSKI JEZIK · A4 RADNI LIST', accent: '#a78bfa', soft: '#261d42' },
   art: { label: 'LIKOVNA KULTURA · A4 LIST', accent: '#f59e0b', soft: '#33240d' },
   music: { label: 'MUZIČKA KULTURA · A4 LIST', accent: '#fb7185', soft: '#381622' },
+  digital: { label: 'DIGITALNI SVIJET · A4 LIST', accent: '#5eead4', soft: '#102f34' },
   world: { label: 'SVIJET OKO NAS · A4 LIST', accent: '#38bdf8', soft: '#0f293a' },
   logic: { label: 'LOGIKA I PAŽNJA · A4 LIST', accent: '#facc15', soft: '#332b0e' },
 };

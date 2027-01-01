@@ -1,64 +1,8 @@
-import type { LucideIcon } from 'lucide-react';
+import { decide, match, note, pictures } from './activityParts';
 import { Apple, Armchair, Bath, Bed, Bell, Bike, Bird, BookOpen, BottleWine, Bus, Cable, Carrot, Castle, Cat, Cherry, Clock, Cloud, CloudLightning, Coins, Compass, CookingPot, Droplets, Ear, Eye, Factory, Fish, Flashlight, Flower2, Globe, Heart, House, Lamp, Landmark, Laptop, Leaf, Library, Magnet, Map, Mountain, Newspaper, Pencil, Pickaxe, Rabbit, Radio, Refrigerator, School, Scroll, Ship, Shirt, Snowflake, SoapDispenserDroplet, Sprout, Store, Sun, TrainFront, TreePine, Trees, Truck, Tv, Utensils, Vote, Waves, Wheat, Wind } from 'lucide-react';
 import { WORLD_PRACTICE_IDS, type WorldPracticeId } from '../ids';
-import { Cell, GUIDE, INK, MUTED, Pic, Rule, Rules, Txt } from '../sheetParts';
+import { GUIDE, MUTED, Txt } from '../sheetParts';
 import { solutions, worksheet, type Section, type Sections } from './practiceParts';
-
-type Picture = [LucideIcon, string];
-type Pair = [string, string];
-
-// Učenik može zaokružiti sliku ili odgovor zapisati na liniji ispod slika.
-function pictures(heading: string, images: [Picture, Picture, Picture], answer: string): Section {
-  return {
-    heading, items: [answer], cols: 1,
-    drawing: <>
-      {images.map(([Icon, name], i) => <g key={name} transform={`translate(${i * 200} 0)`}>
-        <Cell x={8} y={5} w={184} h={115} r={14} />
-        <Pic Icon={Icon} x={100} y={50} size={62} />
-        <Txt x={100} y={98} anchor="middle" size={15} weight={600}>{name}</Txt>
-      </g>)}
-      <Rule x1={8} x2={592} y={166} />
-    </>,
-  };
-}
-
-function match(heading: string, pairs: [Pair, Pair, Pair]): Section {
-  const order = pairs[0][0].length % 2 ? [2, 0, 1] : [1, 2, 0];
-  return {
-    heading, items: pairs.map(([a, b]) => a + ' – ' + b), cols: 1,
-    drawing: pairs.map(([a], i) => <g key={a} transform={`translate(0 ${33 + 54 * i})`}>
-      <Txt x={192} y={0} anchor="end" size={15} weight={600}>{a}</Txt>
-      <circle cx={211} r={4} fill={INK} /><circle cx={344} r={4} fill={INK} />
-      <Txt x={364} y={0} size={15}>{pairs[order[i]][1]}</Txt>
-    </g>),
-  };
-}
-
-function decide(heading: string, statements: [[string, boolean], [string, boolean], [string, boolean]]): Section {
-  return {
-    heading, items: statements.map(([s, yes]) => (yes ? 'DA' : 'NE') + ' – ' + s), cols: 1,
-    drawing: statements.map(([s], i) => <g key={s} transform={`translate(0 ${31 + i * 54})`}>
-      <Txt x={6} y={0} size={15}>{s}</Txt>
-      {['DA', 'NE'].map((a, k) => <g key={a}>
-        <Cell x={470 + k * 65} y={-17} w={53} h={34} r={10} />
-        <Txt x={496 + k * 65} y={0} size={15} weight={700} anchor="middle">{a}</Txt>
-      </g>)}
-    </g>),
-  };
-}
-
-function note(heading: string, lines: string[], answer: string, draw = false): Section {
-  const h = lines.length * 25 + 16;
-  return {
-    heading, items: [answer], cols: 1,
-    drawing: <>
-      <rect x={4} y={3} width={592} height={h} rx={9} fill="#eff3f6" />
-      {lines.map((s, i) => <Txt key={i} x={16} y={23 + i * 25} size={15}>{s}</Txt>)}
-      {draw ? <Cell x={4} y={h + 12} w={592} h={160 - h} dash />
-        : <Rules x1={5} x2={595} n={lines.length === 1 ? 4 : 3} y={h + 30} gap={27} />}
-    </>,
-  };
-}
 
 function record(heading: string, rows: [string, string], answer: string): Section {
   return {

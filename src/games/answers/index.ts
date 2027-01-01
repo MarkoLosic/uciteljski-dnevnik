@@ -1,6 +1,7 @@
 // Rješenja uz radne listove: koristi ih stranica lista i statični HTML (vite.config.ts), pa ovdje nema koda za browser.
 import { sheetTranslation, translateAnswer, type SheetTranslation } from '../../i18n/subjectText/types';
-import { WORLD_PRACTICE_IDS, LANGUAGE_PRACTICE_IDS, PRACTICE_IDS, THOUSAND_IDS, type WorksheetId } from '../ids';
+import { digitalAnswers } from '../subjects/digital';
+import { DIGITAL_IDS, WORLD_PRACTICE_IDS, LANGUAGE_PRACTICE_IDS, PRACTICE_IDS, THOUSAND_IDS, type WorksheetId } from '../ids';
 import { worldPracticeAnswers } from '../subjects/worldPractice';
 import { languagePracticeAnswers } from '../subjects/languagePractice';
 import { practiceAnswers } from '../subjects/mathPractice';
@@ -16,6 +17,7 @@ import { groupTitle, type AnswerGroup, type AnswerSheet, type SheetTexts } from 
 export { groupTitle, type AnswerGroup, type SheetTexts };
 
 const ANSWERS: Partial<Record<WorksheetId, AnswerSheet>> = { ...basicAnswers, ...testAnswers, ...subjectAnswers, ...grades45Answers, ...languageLessonAnswers };
+for (const id of DIGITAL_IDS) ANSWERS[id] = () => digitalAnswers(id);
 for (const id of WORLD_PRACTICE_IDS) ANSWERS[id] = () => worldPracticeAnswers(id);
 for (const id of LANGUAGE_PRACTICE_IDS) ANSWERS[id] = () => languagePracticeAnswers(id);
 for (const id of PRACTICE_IDS) ANSWERS[id] = () => practiceAnswers(id);

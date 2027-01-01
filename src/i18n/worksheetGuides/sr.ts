@@ -1,3 +1,4 @@
+import { digital } from '../digitalTexts';
 import { worldPractice } from '../worldPracticeTexts';
 import { languagePractice } from '../languagePracticeTexts';
 import { mathPractice } from '../mathPracticeTexts';
@@ -2556,6 +2557,7 @@ export const worksheetGuidesSr: WorksheetGuides = {
     links: 'Priroda i društvo, 4–5. razred: životne zajednice i lanci ishrane.',
     related: ['worldLivingNature', 'coloringForestAnimals', 'testNatureSociety'],
   },
+  ...digital.guides,
   ...worldPractice.guides,
   ...languagePractice.guides,
   ...mathPractice.guides,
