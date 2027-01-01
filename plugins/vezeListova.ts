@@ -3,7 +3,7 @@
 //   list → pripreme:    stranica radnog lista (/pripreme/listovi/<id>.json i statični HTML)
 // Pravilo važi za naziv časa (ne za cjelinu, jer je ona preširoka) i samo za razrede kojima je list namijenjen.
 import { worksheetTextsSr } from '../src/i18n/worksheetTexts/sr';
-import { WORKSHEET_IDS, type WorksheetId } from '../src/games/ids';
+import { ART_STUDIO_IDS, ART_STUDIO_GRADES, type ArtStudioId, WORKSHEET_IDS, type WorksheetId } from '../src/games/ids';
 import type { SheetLessons } from '../src/lib/sheetLessons';
 import type { Priprema } from './pripremeStranice';
 
@@ -28,6 +28,98 @@ const poPismu =
     const lat = parovi.map(([, l]) => l);
     return j.sistem[0] === 'RS' ? [...cir, ...lat] : [...lat, ...cir];
   };
+
+// Posebni predlošci idu uz stvarni razred časa. Ista tema može biti u drugom razredu u drugom programu.
+const LIKOVNE_TEME: Record<ArtStudioId, string> = {
+  artFamily: 'Crtanje grafitnom',
+  artRain: 'Igra tačaka',
+  artFairy: 'Ilustrovanje omiljene',
+  artAutumnTree: 'Miješanje boja',
+  artSnail: 'Modelovanje figura',
+  artBasket: 'Modelovanje plastelinom',
+  artBalloons: 'Osnovne boje',
+  artLeafPrint: 'Otiskivanje obojenog',
+  artFirstCard: 'Rad sa',
+  artMeadow: 'Slikanje i crtanje',
+  artSnow: 'Slikanje temperom',
+  artFireworks: 'Slikanje – Igra',
+  artRug: 'Tok i karakter',
+  artNight: 'Crtanje i slikanje',
+  artBareTree: 'Crtanje – Kreda',
+  artWindowCat: 'Crtanje – Tuš',
+  artWeb: 'Crtanje – Vrste',
+  artGallery2: 'Godišnja sistematizacija',
+  artWinterPrint: 'Grafika i otiskivanje',
+  artPictureCover: 'Ilustracija književnog',
+  artVillage: 'Maketa i građenje',
+  artBouquet: 'Primijenjena umjetnost i dizajn',
+  artPencilCup: 'Primijenjena umjetnost – Predmet',
+  artClayAnimal: 'Prostorno oblikovanje',
+  artMittens: 'Ritam i ponavljanje',
+  artStreet: 'Slikanje – Kolaž',
+  artForest: 'Slikanje – Kontrast',
+  artRainbow: 'Slikanje – Osnovne',
+  artAquarium: 'Slikanje – Voštani',
+  artHedgehog: 'Tekstura i površina',
+  artShield: 'Crtanje – Izmišljeni',
+  artBark: 'Crtanje – Konturne',
+  artClock: 'Crtanje – Tuš',
+  artGallery3: 'Godišnja sistematizacija',
+  artHouses: 'Grafika – Karton-štampa',
+  artRiverPoster: 'Grafički dizajn',
+  artOldBridge: 'Kompozicija – Horizontalna,',
+  artInvite: 'Primijenjena grafika',
+  artPuppet: 'Primijenjena umjetnost',
+  artFort: 'Prostorno oblikovanje',
+  artApron: 'Slikanje gvašem',
+  artMosaicBird: 'Slikanje i kolaž',
+  artGreyAutumn: 'Slikanje – Hromatske',
+  artFlowerPair: 'Slikanje – Komplementarni',
+  artFog: 'Slikanje – Ton',
+  artComic4: 'Strip i ilustracija',
+  artEcoTown: 'Arhitektura i urbanizam',
+  artInitial: 'Crtanje i slikanje',
+  artAvenue: 'Crtanje – Linearna',
+  artStone: 'Crtanje – Linija,',
+  artHill: 'Crtanje – Vertikalna',
+  artGallery4: 'Godišnja sistematizacija',
+  artTower: 'Grafika – Visoka',
+  artSign: 'Grafički dizajn',
+  artPostcard: 'Kolaž i mozaik',
+  artReflection: 'Kompozicija – Simetrija,',
+  artJump: 'Pokret u',
+  artRosette: 'Površina, ornament',
+  artBook: 'Primijenjena umjetnost',
+  artRoom: 'Slikanje – Eksterijer',
+  artGrapes: 'Slikanje – Hromatska',
+  artDream: 'Slikanje – Nestvarni',
+  artAirMountains: 'Slikanje – Vazdušna',
+  artAdventure: 'Strip i vizuelna',
+  artDancer: 'Vajarstvo (3D)',
+  artSeal: 'Znakovi i simboli – Grb',
+  artLetters: 'Znakovi i simboli – Slovni',
+  artCentre: 'Arhitektura, urbanizam',
+  artMachine: 'Asamblaž – Slika',
+  artFace: 'Crtanje i slikanje',
+  artStreetDepth: 'Crtanje – Linearna',
+  artGallery5: 'Godišnja sistematizacija',
+  artTwoPrints: 'Grafika – Visoka',
+  artBrand: 'Grafički dizajn',
+  artCosmos: 'Kolaž i kombinovana',
+  artRhythm: 'Oblikovanje – Apstraktni',
+  artWeave: 'Površina, ornament',
+  artStageMask: 'Primijenjena umjetnost',
+  artStage: 'Scenski prostor',
+  artWater: 'Slikanje – Akvarel,',
+  artMill: 'Slikanje – Harmonija',
+  artFruitPair: 'Slikanje – Komplementarni',
+  artIceFire: 'Slikanje – Kontrast',
+  artWheel12: 'Slikanje – Osnovne,',
+  artSunset: 'Slikanje – Suvi',
+  artStillLife: 'Slikanje – Valerska',
+  artNovel: 'Strip i ilustracija',
+  artBirdMobile: 'Vajarstvo (3D)',
+};
 
 const PRAVILA: Record<string, Pravilo[]> = {
   'Digitalni svijet': [
@@ -452,6 +544,11 @@ function zaRazred(id: WorksheetId, razred: number): boolean {
 function listoviZaTemu(j: Priprema, koristena?: Set<Pravilo>): WorksheetId[] {
   const naziv = j.naziv.toLowerCase();
   const nadjeni = new Set<WorksheetId>();
+  if (j.predmet === 'Likovna kultura') {
+    for (const id of ART_STUDIO_IDS) {
+      if (ART_STUDIO_GRADES[id][0] === Number(j.razred) && j.naziv.startsWith(LIKOVNE_TEME[id])) nadjeni.add(id);
+    }
+  }
   for (const pravilo of PRAVILA[j.predmet] ?? []) {
     const [razredi, uslov, listovi] = pravilo;
     if (!razredi.includes(Number(j.razredBanke ?? j.razred)) || !uslov.test(naziv)) continue;

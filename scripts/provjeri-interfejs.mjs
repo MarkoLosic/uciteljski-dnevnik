@@ -6,7 +6,7 @@ import { preview } from 'vite';
 const server = await preview({ configFile: false, preview: { host: '127.0.0.1', port: 0 } });
 const baseURL = server.resolvedUrls.local[0];
 async function provjeriPotpisListova(page) {
-  for (const id of ['digitalMaze', 'digitalQuiz', 'digitalCheck4', 'worldShadow', 'worldFirstCheck', 'worldReview', 'langMessages', 'mathFive']) {
+  for (const id of ['artRain', 'artWheel12', 'digitalMaze', 'digitalQuiz', 'digitalCheck4', 'worldShadow', 'worldFirstCheck', 'worldReview', 'langMessages', 'mathFive']) {
     await page.goto('/radni-listovi/' + id);
     await page.locator('#rjesenja').waitFor();
     await page.evaluate(() => { window.print = () => {}; });
@@ -129,6 +129,9 @@ async function provjeriKatalog(page) {
   await area.locator('a[href^="/radni-listovi/digital"]').first().waitFor();
   await area.locator('a[href^="/pripreme/3-razred-rs-digitalni-svijet"]').first().waitFor();
   assert.equal(await area.locator('option[value="digital"]').count(), 1);
+  await page.goto('/radni-listovi?oblast=art&razred=4');
+  await page.locator('main a[href="/radni-listovi/artAvenue"]').first().waitFor();
+  assert.equal(await page.locator('main a[href="/radni-listovi/artStreetDepth"]').count(), 0);
   await page.goto('/radni-listovi?oblast=digital&razred=5');
   await page.locator('main a[href="/radni-listovi/digitalQuiz"]').first().waitFor();
   assert.equal(await page.locator('main a[href="/radni-listovi/digitalMaze"]').count(), 0);

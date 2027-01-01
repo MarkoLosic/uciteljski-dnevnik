@@ -18,6 +18,7 @@ const { outputFiles } = await build({
     contents: `
       import { createElement, Fragment } from 'react';
       import { renderToStaticMarkup } from 'react-dom/server';
+      import { studioSheets } from './src/games/subjects/artStudio';
       import { artSheets } from './src/games/subjects/art';
       import { grades45Sheets } from './src/games/subjects/grades45';
       import { practiceSheets } from './src/games/subjects/mathPractice';
@@ -29,9 +30,11 @@ const { outputFiles } = await build({
       import { worldSheets } from './src/games/subjects/world';
       export { WORKSHEET_IDS, WORKSHEET_GROUPS } from './src/games/ids';
       export { WORKSHEET_THUMBNAILS } from './src/games/thumbnails';
-      export { worksheetTextsSr } from './src/i18n/worksheetTexts/sr';
+      import { worksheetTextsSr } from './src/i18n/worksheetTexts/sr';
+      export { worksheetTextsSr };
       const subjects = { ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets, ...digitalSheets, ...grades45Sheets, ...thousandSheets, ...practiceSheets };
       export const subjectSvg = (id) =>
+        id in studioSheets ? renderToStaticMarkup(studioSheets[id]({ ws: worksheetTextsSr })[0]) :
         id in subjects ? renderToStaticMarkup(createElement(Fragment, null, subjects[id]()[0])) : null;
     `,
     resolveDir: root,

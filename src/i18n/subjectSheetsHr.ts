@@ -1,3 +1,4 @@
+import { artStudioHr } from './artStudioTexts';
 import { digitalHr } from './digitalTexts';
 import { worldPracticeHr } from './worldPracticeTexts';
 import { languagePracticeHr } from './languagePracticeTexts';
@@ -258,6 +259,7 @@ export const subjectSheetsHr = {
     title: 'Hranidbeni lanac',
     text: 'Složi hranidbene lance, razvrstaj živa bića i pronađi njihov dom.',
   },
+  ...artStudioHr.titles,
   ...digitalHr.titles,
   ...worldPracticeHr.titles,
   ...languagePracticeHr.titles,

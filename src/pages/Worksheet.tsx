@@ -72,6 +72,8 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
       ]
     : own;
   const answers = answersFor(id, ws);
+  const sheet = ws.sheets[id];
+  const review = 'review' in sheet ? sheet.review : undefined;
   const { printingAnswers, printAnswers } = usePrintAnswers();
   usePageMeta({ ...pageMeta.worksheet(t, id), image: worksheetOgImage(id) });
   // Odštampan list putuje kući; QR vodi roditelja nazad na ovaj list i ostale.
@@ -129,8 +131,8 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
         </SheetPaper>
       ))}
       </div>
-      {printingAnswers && <AnswersPage title={title} groups={answers} />}
-      {answers.length > 0 && <SheetAnswers groups={answers} onPrint={printAnswers} />}
+      {printingAnswers && <AnswersPage title={title} groups={answers} review={review} />}
+      {answers.length > 0 && <SheetAnswers groups={answers} review={review} onPrint={printAnswers} />}
       {GENERATOR_LINKS[id] && <GeneratorPromo search={GENERATOR_LINKS[id]} className="mt-8" />}
 
       {/* Za učitelje i roditelje: ispod listova, da h1 (naslov na listu) ostane prvi naslov stranice. */}

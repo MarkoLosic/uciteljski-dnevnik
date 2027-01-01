@@ -84,6 +84,7 @@ Lektira u pripremama koja nije na spisku tog razreda: 3. razred „Vlak u snijeg
   - U 1. razredu ništa nije bilo u pogrešnom razredu; dodato je šest časova za oblasti koje su nedostajale.
   - Portret, grafika, maketa, strip i penjanje uz konopac se u programu ne imenuju. Ostali su, jer program dozvoljava izbor sadržaja.
   - Spisak čas po čas: `faza-2-vjestine-rs.csv`.
+  - Dopuna od 1. 1. 2027. Svaka od 82 pripreme za Likovnu kulturu u RS povezana je s novim radnim listom i odvojenim smjernicama za pregled. Za premještene teme predložak se bira prema razredu u kojem se sada obrađuju. Materijali čekaju pregled učitelja.
 
 ## Šta učitelj treba posebno da pregleda
 

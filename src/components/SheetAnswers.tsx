@@ -1,8 +1,10 @@
 import MaterialCredit, { SheetFooter } from './MaterialCredit';
 import { Printer } from 'lucide-react';
 import { siteConfig } from '../config/site';
-import { groupTitle, type AnswerGroup } from '../games/answers/types';
+import { groupTitle, type AnswerGroup, type SheetTexts } from '../games/answers/types';
 import { useWorksheetLocale } from '../i18n/useWorksheetLocale';
+
+type Review = Pick<SheetTexts['answers'], 'title' | 'text' | 'show' | 'print'>;
 
 function AnswerList({ groups, heading: Heading }: { groups: AnswerGroup[]; heading: 'h2' | 'h3' }) {
   const { t } = useWorksheetLocale();
@@ -26,9 +28,9 @@ function AnswerList({ groups, heading: Heading }: { groups: AnswerGroup[]; headi
 }
 
 // Zatvoreno dok se ne otvori: stranicu često gleda i dijete koje rješava list.
-export default function SheetAnswers({ groups, onPrint }: { groups: AnswerGroup[]; onPrint: () => void }) {
+export default function SheetAnswers({ groups, onPrint, review }: { groups: AnswerGroup[]; onPrint: () => void; review?: Review }) {
   const { t } = useWorksheetLocale();
-  const labels = t.games.worksheet.answers;
+  const labels = review ?? t.games.worksheet.answers;
   return (
     <section className="card mt-8 p-5 sm:p-7 print:hidden" aria-labelledby="rjesenja">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -53,13 +55,13 @@ export default function SheetAnswers({ groups, onPrint }: { groups: AnswerGroup[
 }
 
 // Posebna A4 strana, postoji samo dok se rješenja štampaju.
-export function AnswersPage({ title, groups }: { title: string; groups: AnswerGroup[] }) {
+export function AnswersPage({ title, groups, review }: { title: string; groups: AnswerGroup[]; review?: Review }) {
   const { t } = useWorksheetLocale();
   const ws = t.games.worksheet;
   return (
     <article className="sheet sheet-answers hidden print:block">
       <p className="sheet-eyebrow">
-        {siteConfig.name} · {ws.answers.title}
+        {siteConfig.name} · {review?.title ?? ws.answers.title}
       </p>
       <p className="mt-1 mb-4 font-head text-[22px] leading-tight font-bold">{title}</p>
       <AnswerList groups={groups} heading="h2" />

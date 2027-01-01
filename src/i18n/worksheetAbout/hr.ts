@@ -1,3 +1,4 @@
+import { artStudioHr } from '../artStudioTexts';
 import { digitalHr } from '../digitalTexts';
 import { worldPracticeHr } from '../worldPracticeTexts';
 import { languagePracticeHr } from '../languagePracticeTexts';
@@ -786,6 +787,7 @@ export const worksheetAboutHr: WorksheetAbout = {
     age: '4–5. razred',
     text: 'Tri hranidbena lanca, podjela na proizvođače, biljojede, mesojede i svejede te životne zajednice u kojima žive.',
   },
+  ...artStudioHr.about,
   ...digitalHr.about,
   ...worldPracticeHr.about,
   ...languagePracticeHr.about,

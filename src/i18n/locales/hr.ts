@@ -68,7 +68,7 @@ export const hr: CoreDictionary = {
     pripremeBadge: '1.–5. razred',
     worksheets: 'Bojanke i listići',
     worksheetsShort: 'Bojanke',
-    worksheetsBadge: '341 listić',
+    worksheetsBadge: '429 listića',
     games: 'Edukativne igre',
     gamesShort: 'Igre',
     gamesBadge: '12 igara',
@@ -485,7 +485,7 @@ export const hr: CoreDictionary = {
       },
       sectionEyebrow: 'Za ispis · A4 format',
       sectionTitle: 'Bojanke slova i slika, latinica, ćirilica i radni listovi',
-      sectionText: 'Kompletna zbirka od 341 radnog lista, diferenciranih ispita i tematskih bojanki spremnih za ispis na A4 formatu: provjere znanja za tri razine postignuća učenika (osnovna, srednja i napredna), tematske bojanke, slova abecede i azbuke, grafomotorika, matematika i digitalni svijet.',
+      sectionText: 'Kompletna zbirka od 429 radnih listova, diferenciranih ispita i tematskih bojanki spremnih za ispis na A4 formatu: provjere znanja za tri razine postignuća učenika (osnovna, srednja i napredna), tematske bojanke, slova abecede i azbuke, grafomotorika, matematika i digitalni svijet.',
       alphabet: ['A a', 'B b', 'C c', 'Č č', 'Ć ć', 'D d', 'Dž dž', 'Đ đ', 'E e', 'F f', 'G g', 'H h', 'I i', 'J j', 'K k', 'L l', 'Lj lj', 'M m', 'N n', 'Nj nj', 'O o', 'P p', 'R r', 'S s', 'Š š', 'T t', 'U u', 'V v', 'Z z', 'Ž ž'],
       groups: {
         books: 'Priručnici i vježbenice za ispis (više stranica, s planom i rješenjima)',

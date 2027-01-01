@@ -715,8 +715,9 @@ function prerender(locale: Locale, page: Page, ctx: RenderContext): string {
         }</section>`
       : '';
     const answers = answersFor(id, ws);
+    const review = 'review' in sheet ? sheet.review : ws.answers;
     const answersHtml = answers.length
-      ? `<section><h2>${escapeXml(ws.answers.title)}</h2><p>${escapeXml(ws.answers.text)}</p>${answers
+      ? `<section><h2>${escapeXml(review.title)}</h2><p>${escapeXml(review.text)}</p>${answers
           .map((g) => {
             const title = groupTitle(ws, g);
             return `${title ? `<h3>${escapeXml(title)}</h3>` : ''}<ul>${g.items.map((s) => `<li>${escapeXml(s)}</li>`).join('')}</ul>`;

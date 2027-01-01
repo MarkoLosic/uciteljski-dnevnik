@@ -17,6 +17,8 @@ Verzija prije plana: git oznaka `prije-plana-2026-12-29`.
 
 ## Dopuna radnih listova od 1. 1. 2027.
 
+Likovna kultura dobila je 88 novih predložaka za 142 pripreme (82 RS i 60 FBiH). Istoimeni časovi u istom razredu dijele predložak. Za svaki razred redom dostupno je 13, 17, 16, 21 i 21 novih listova na srpskom, bosanskom i hrvatskom. Smjernice za pregled sadrže kriterij za probnu vježbu, primjer i prijedlog za razgovor. Štampaju se odvojeno od zadataka. Pregled učitelja i objava još predstoje.
+
 Digitalni svijet ima 35 novih A4 listova za 2–5. razred na srpskom, bosanskom i hrvatskom. Svih 39 priprema za RS vodi do zadataka i zasebnih rješenja. Među njima su četiri provjere od po šest bodova, šest vježbi za Scratch i projekat o ponovnoj upotrebi papira u tri etape. Listovi se mogu naći po predmetu i razredu. Pregled učitelja, isprobavanje zadataka u Scratchu i objava još predstoje.
 
 Moja okolina i Priroda i društvo dobile su 44 nova lista na srpskom, bosanskom i hrvatskom, uključujući četiri ogleda i tri provjere od po sedam bodova. Svaka od 157 priprema za RS i 120 za FBiH sada vodi do najmanje jednog lista s rješenjima ili primjerima odgovora. Na svakoj stranici zadataka i rješenja ostaju naziv sajta, potpis autora i napomena o autorskim pravima. Učenički listovi imaju i QR kod. Pregled učitelja i objava još predstoje.
