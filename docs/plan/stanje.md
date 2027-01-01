@@ -1,6 +1,6 @@
 # Stanje plana
 
-Zadnja izmjena: 31. 12. 2026. Ovdje se poslije svake faze upisuje šta je završeno, šta je odlučeno i šta čeka. Oznake zadataka su iz dokumenta „Plan implementacije: učiteljskidnevnik.online“ (PDF kod vlasnika).
+Zadnja izmjena: 1. 1. 2027. Ovdje se poslije svake faze upisuje šta je završeno, šta je odlučeno i šta čeka. Oznake zadataka su iz dokumenta „Plan implementacije: učiteljskidnevnik.online“ (PDF kod vlasnika).
 
 ## Faze
 
@@ -14,6 +14,16 @@ Zadnja izmjena: 31. 12. 2026. Ovdje se poslije svake faze upisuje šta je završ
 | 5. Rast | nije počelo | |
 
 Verzija prije plana: git oznaka `prije-plana-2026-12-29`.
+
+## Dopuna radnih listova od 1. 1. 2027.
+
+Moja okolina i Priroda i društvo dobile su 44 nova lista na srpskom, bosanskom i hrvatskom, uključujući četiri ogleda i tri provjere od po sedam bodova. Svaka od 157 priprema za RS i 120 za FBiH sada vodi do najmanje jednog lista s rješenjima ili primjerima odgovora. Na svakoj stranici zadataka i rješenja ostaju naziv sajta, potpis autora i napomena o autorskim pravima. Učenički listovi imaju i QR kod. Pregled učitelja i objava još predstoje.
+
+Maternji jezik i književnost sada ima tematski list s ključem ili primjerom odgovora uz svaku od 252 pripreme za RS i 230 za FBiH. Dodana su 23 lista i povezani su postojeći materijali. Prije dopune 71 priprema nije imala tematski list. Nova vježba uz lektiru daje primjer analize postupka lika koji učenik primjenjuje na djelo iz čitanke. Pregled učitelja i objava su još otvoreni.
+
+Svih 211 postojećih priprema iz matematike za RS i 188 za FBiH ima barem jedan tematski radni list s rješenjima. Nakon prvih 13 listova za računanje do 1000, geometriju i mjere dodana su još 24 lista na srpskom, bosanskom i hrvatskom. Deset je za prva tri razreda, a 14 za starije učenike. Rješenja se štampaju odvojeno. Provjera veza je dio naredbe `npm run provjeri:rjesenja`.
+
+Ovo je pokrivenost postojeće biblioteke. Usklađivanje s kantonalnim programima, dopuna tema iz plana za RS i pregled učitelja ostaju otvoreni.
 
 ## Odluke vlasnika
 

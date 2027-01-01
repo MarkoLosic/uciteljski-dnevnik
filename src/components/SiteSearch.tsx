@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Bookmark, ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useLocale } from '../i18n/LocaleContext';
 import { QUERY_PARAM, useUrlFilters } from '../lib/useUrlFilters';
 import { indexMaterial, kinds, parseQuery, searchCatalog, type Kind, type Material, type Subject } from '../lib/catalog';
@@ -58,18 +58,6 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
   const filters = t.games.worksheet.filter;
   const local = hasRoditelji(locale) || locale === 'hr';
   const { query, setQuery, params, setFilter, clear } = useUrlFilters('vise');
-  const [favorite, setFavorite] = useState(() => valid(grades, storage('dnevnik_razred')));
-  useEffect(() => {
-    const refresh = () => {
-      setFavorite(valid(grades, storage('dnevnik_razred')));
-    };
-    window.addEventListener('pageshow', refresh);
-    window.addEventListener('storage', refresh);
-    return () => {
-      window.removeEventListener('pageshow', refresh);
-      window.removeEventListener('storage', refresh);
-    };
-  }, []);
   const parsed = useMemo(() => parseQuery(query), [query]);
   const grade = params.get('razred') === 'svi' ? '' : valid(grades, params.get('razred')) || parsed.grade;
   const subject = valid([...WORKSHEET_GROUP_ORDER, 'sport', 'digital'], params.get('predmet'));
@@ -120,9 +108,6 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
     const inferred = key === 'razred' ? parsed.grade : key === 'sistem' ? parsed.program : '';
     setFilter(key, value || (inferred ? 'svi' : null));
   };
-  const gradeQuery = new URLSearchParams();
-  if (favorite) gradeQuery.set('razred', favorite);
-  if (savedProgram) gradeQuery.set('sistem', savedProgram);
   const url = (item: Material) => {
     if (item.path !== paths.tests && item.path !== paths.mathGenerator) return item.path;
     const next = new URLSearchParams();
@@ -259,25 +244,6 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
         })}
       </section>}
       {children}
-      {!active && <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
-        <label className="flex items-center gap-2 text-muted">
-          <Bookmark size={16} aria-hidden="true" />{c.grade}
-          <select value={favorite} className="min-h-11 cursor-pointer appearance-none rounded-lg bg-transparent pr-6 text-ink" onChange={(e) => {
-            const value = e.target.value;
-            setFavorite(value);
-            try { localStorage.setItem('dnevnik_razred', value); } catch { /* Samo na ovoj stranici. */ }
-          }}>
-            <option value="">{c.none}</option>
-            {grades.map((g) => <option key={g} value={g}>{filters.grade(g)}</option>)}
-          </select>
-          <ChevronDown size={15} aria-hidden="true" className="pointer-events-none -ml-7" />
-        </label>
-        {favorite && <>
-          {local && <a href={'/pripreme?' + gradeQuery} className="focus-ring text-accent">{t.nav.pripreme} {savedProgram} →</a>}
-          <Link className="focus-ring text-accent" to={paths.worksheets + '?razred=' + favorite}>{t.nav.worksheets} →</Link>
-          {hasRoditelji(locale) && <Link className="focus-ring text-accent" to={paths.tests + '?' + gradeQuery}>{c.tests} →</Link>}
-        </>}
-      </div>}
     </div>
   );
 }

@@ -1,3 +1,7 @@
+import { worldPractice } from '../worldPracticeTexts';
+import { languagePractice } from '../languagePracticeTexts';
+import { mathPractice } from '../mathPracticeTexts';
+import { mathThousand } from '../mathThousandTexts';
 import { languageLessonGuides } from '../languageLessonTexts';
 import type { WorksheetId } from '../../games/ids';
 
@@ -2510,7 +2514,7 @@ export const worksheetGuidesSr: WorksheetGuides = {
       'Koja zamjenica ti pomaže da odrediš lice?',
       'Kako glasi infinitiv od „idem“?',
     ],
-    links: 'Srpski, bosanski i hrvatski jezik, 4–5. razred: glagolska vremena, lice i broj.',
+    links: 'Srpski, bosanski i hrvatski jezik, 3–5. razred: glagolska vremena, lice i broj.',
     related: ['langWordTypes', 'langSentenceParts', 'testLanguageGrammar'],
   },
   worldRivers: {
@@ -2552,5 +2556,9 @@ export const worksheetGuidesSr: WorksheetGuides = {
     links: 'Priroda i društvo, 4–5. razred: životne zajednice i lanci ishrane.',
     related: ['worldLivingNature', 'coloringForestAnimals', 'testNatureSociety'],
   },
+  ...worldPractice.guides,
+  ...languagePractice.guides,
+  ...mathPractice.guides,
+  ...mathThousand.guides,
   ...languageLessonGuides,
 };

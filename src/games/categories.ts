@@ -1,5 +1,15 @@
 import type { Locale } from '../i18n/config';
-import type { WorksheetId } from './ids';
+import { WORLD_GRADES, WORLD_PRACTICE_IDS, LANGUAGE_GRADES, LANGUAGE_PRACTICE_IDS, THOUSAND_IDS, FIRST_MATH, FIRST_TWO_MATH, SECOND_MATH, THIRD_MATH, UPPER_MATH, FIFTH_MATH, type WorksheetId } from './ids';
+
+const languageFor = (grade: number) => LANGUAGE_PRACTICE_IDS.filter(id => {
+  const [first, last] = LANGUAGE_GRADES[id];
+  return first <= grade && grade <= last;
+});
+
+const worldFor = (grade: number) => WORLD_PRACTICE_IDS.filter(id => {
+  const [first, last] = WORLD_GRADES[id];
+  return first <= grade && grade <= last;
+});
 
 // Tematske stranice radnih listova (/radni-listovi/<slug>): uvodni tekst + linkovi na listove.
 // Za razliku od WORKSHEET_GROUPS, list može biti u više kategorija (npr. 1. razred i godišnja doba).
@@ -52,6 +62,7 @@ export const WORKSHEET_CATEGORIES = {
     'winterBreakPack',
   ],
   grade1: [
+    ...FIRST_MATH, ...FIRST_TWO_MATH,
     'testGrade1',
     'latin',
     'cyrillic',
@@ -78,6 +89,7 @@ export const WORKSHEET_CATEGORIES = {
     'testNatureSociety',
     'mathTensOnes',
     'mathColorResult',
+    ...languageFor(1),
     'langSyllables',
     'langSentenceOrder',
     'langCrossword',
@@ -91,6 +103,7 @@ export const WORKSHEET_CATEGORIES = {
     'musicLoudSoft',
     'musicKeyboard',
     'musicListening',
+    ...worldFor(1),
     'worldSenses',
     'worldBody',
     'worldPlantParts',
@@ -102,6 +115,7 @@ export const WORKSHEET_CATEGORIES = {
     'langPictureStory',
   ],
   grade2: [
+    ...FIRST_TWO_MATH, ...SECOND_MATH,
     'testGrade2',
     'homeWorkbookMath2',
     'mathAddSub100',
@@ -128,6 +142,7 @@ export const WORKSHEET_CATEGORIES = {
     'mathMeasuring',
     'mathBarChart',
     'mathNumberPatterns',
+    ...languageFor(2),
     'langSyllables',
     'langWordTypes',
     'langSentenceOrder',
@@ -155,6 +170,7 @@ export const WORKSHEET_CATEGORIES = {
     'musicKeyboard',
     'musicListening',
     'musicWords',
+    ...worldFor(2),
     'worldSenses',
     'worldBody',
     'worldPlantParts',
@@ -178,7 +194,9 @@ export const WORKSHEET_CATEGORIES = {
     'langMedia',
   ],
   grade3: [
+    ...THIRD_MATH,
     'testGrade3',
+    ...THOUSAND_IDS,
     'mathMultiply',
     'mathMultiplicationGrid',
     'mathDivide',
@@ -203,6 +221,9 @@ export const WORKSHEET_CATEGORIES = {
     'mathNumberPatterns',
     'mathRemainders',
     'mathCoordinates',
+    ...languageFor(3),
+    'langVowels',
+    'langVerbTenses',
     'langWordTypes',
     'langCapitalMarks',
     'langOpposites',
@@ -220,6 +241,7 @@ export const WORKSHEET_CATEGORIES = {
     'musicNoteValues',
     'musicHighLow',
     'musicWords',
+    ...worldFor(3),
     'worldWaterCycle',
     'worldCompass',
     'langWrittenLatin',
@@ -236,11 +258,15 @@ export const WORKSHEET_CATEGORIES = {
     'langMedia',
   ],
   grade4: [
+    ...UPPER_MATH,
+    ...THOUSAND_IDS,
     'testGrade4',
     'mathBigNumbers',
     'mathLongMultiply',
     'mathEquations',
     'mathVolume',
+    ...languageFor(4),
+    'langDiminutives',
     'langSentenceParts',
     'langVerbTenses',
     'langIjeJe',
@@ -251,6 +277,7 @@ export const WORKSHEET_CATEGORIES = {
     'testReadingComprehension',
     'writingHandbookLatin',
     'writingHandbookCyrillic',
+    ...worldFor(4),
     'worldRivers',
     'worldFoodChain',
     'mathColumn',
@@ -298,6 +325,7 @@ export const WORKSHEET_CATEGORIES = {
     'langMedia',
   ],
   grade5: [
+    'mathReview1000', ...UPPER_MATH, ...FIFTH_MATH,
     'testGrade5',
     'mathBigNumbers',
     'mathLongMultiply',
@@ -309,12 +337,15 @@ export const WORKSHEET_CATEGORIES = {
     'mathFractions',
     'mathPerimeterArea',
     'mathCoordinates',
+    ...languageFor(5),
+    'langDirectSpeech',
     'langSentenceParts',
     'langCases',
     'langVerbTenses',
     'langIjeJe',
     'writingHandbookLatin',
     'writingHandbookCyrillic',
+    ...worldFor(5),
     'worldRivers',
     'worldSolarSystem',
     'worldFoodChain',

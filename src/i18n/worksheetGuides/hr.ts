@@ -1,3 +1,7 @@
+import { worldPracticeHr } from '../worldPracticeTexts';
+import { languagePracticeHr } from '../languagePracticeTexts';
+import { mathPracticeHr } from '../mathPracticeTexts';
+import { mathThousandHr } from '../mathThousandTexts';
 import { languageLessonGuidesHr } from '../languageLessonTextsHr';
 import type { WorksheetGuides } from './sr';
 
@@ -2079,7 +2083,7 @@ export const worksheetGuidesHr: WorksheetGuides = {
       'Kako glasi infinitiv od „idem“?',
     ],
     links:
-      'Hrvatski jezik, 4–5. razred: glagolska vremena, lice i broj.',
+      'Hrvatski jezik, 3–5. razred: glagolska vremena, lice i broj.',
     related: ['langWordTypes', 'langSentenceParts', 'testLanguageGrammar'],
   },
   artColorWheel: {
@@ -2544,5 +2548,9 @@ export const worksheetGuidesHr: WorksheetGuides = {
       'Priroda i društvo, 4–5. razred: životne zajednice i hranidbeni lanci.',
     related: ['worldLivingNature', 'coloringForestAnimals', 'testNatureSociety'],
   },
+  ...worldPracticeHr.guides,
+  ...languagePracticeHr.guides,
+  ...mathPracticeHr.guides,
+  ...mathThousandHr.guides,
   ...languageLessonGuidesHr,
 };

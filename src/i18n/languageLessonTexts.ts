@@ -73,7 +73,7 @@ export const languageLessonAbout: LanguageLessonAbout = {
     text: 'Kratak prikaz filma, predstave, emisije ili časopisa, zanimanja koja stoje iza njih i tri pravila za internet. Dobar je i poslije odlaska u bioskop ili pozorište. Latinica i ćirilica.',
   },
   langVowels: {
-    age: '2. razred',
+    age: '2–3. razred',
     text: 'Dijete boji samoglasnike među svih 30 slova, broji ih u riječima i otkriva da i R može da gradi slog. Strana latinicom i strana ćirilicom, redom po abecedi i azbuci.',
   },
   langNegation: {
@@ -81,11 +81,11 @@ export const languageLessonAbout: LanguageLessonAbout = {
     text: 'Pisanje riječce NE uz glagole, imenice i pridjeve i riječce LI u pitanjima, sa osam najčešćih grešaka. Prva dva zadatka su za 2. i 3. razred, a ostali za starije. Latinica i ćirilica.',
   },
   langDirectSpeech: {
-    age: '3–4. razred',
+    age: '3–5. razred',
     text: 'Zarez u nabrajanju, dvotačka, navodnici i sva tri modela upravnog govora, uz pretvaranje u neupravni. U 3. razredu dovoljna su prva dva zadatka. Latinica i ćirilica.',
   },
   langDiminutives: {
-    age: '3. razred',
+    age: '3–4. razred',
     text: 'Tabela sa umanjenicama i uvećanicama, vraćanje na osnovnu riječ, nastavci -ić i -čić i riječi koje samo liče na umanjenice, kao „stolica“. Latinica i ćirilica.',
   },
   langComparison: {
@@ -172,7 +172,7 @@ export const languageLessonGuides: LanguageLessonGuides = {
     learn: 'Dijete razlikuje pet samoglasnika od suglasnika, uočava da riječ ima onoliko slogova koliko ima glasova koji grade slog i otkriva slogotvorno R, kao u riječi „prst“.',
     classroom: 'Samoglasnike prvo otpjevajte: mogu se dugo držati, a glas P ne može. Broj samoglasnika uporedite sa pljeskanjem slogova. Kod trećeg zadatka neka djeca izgovore „prst“ i potraže samoglasnik, pa će sama primijetiti da ga nema. Promjena jednog slova je zabavna igra i na tabli: ko napravi najduži niz riječi. Djeci kojoj je teško dovoljna su prva dva zadatka.',
     talk: ['Koliko samoglasnika ima tvoje ime?', 'Možeš li izgovoriti riječ bez ijednog samoglasnika?', 'Šta se desi sa riječju kad promijeniš samo jedno slovo?'],
-    links: 'Jezik, 2. razred: glasovi, samoglasnici, suglasnici i slogotvorno R.',
+    links: 'Jezik, 2–3. razred: glasovi, samoglasnici, suglasnici i slogotvorno R.',
     related: ['langSyllables', 'langCrossword', 'testLanguageGrammar'],
   },
   langNegation: {
@@ -186,14 +186,14 @@ export const languageLessonGuides: LanguageLessonGuides = {
     learn: 'Dijete stavlja zarez u nabrajanju, dvotačku ispred niza i navodnike uz naslov i tuđe riječi. Uočava da upravni govor može stajati na kraju, na početku ili prekinut u sredini.',
     classroom: 'Tri modela iz okvira neka troje djece odglumi: jedno govori, a drugo je pripovjedač. Znakove pokazujte rukama, dva prsta sa svake strane za navodnike. U drugom zadatku prvo podvucite ono što je neko izgovorio, pa tek onda stavljajte znakove. Neupravni govor vježbajte usmeno: „Šta je rekla Ana?“ Za domaći neka dijete zapiše jedan kratak razgovor iz kuće, sa bar tri replike.',
     talk: ['Kako u tekstu vidiš da neko govori?', 'Šta se promijeni kad tuđe riječi prepričaš?', 'Gdje si danas vidio navodnike?'],
-    links: 'Jezik, 3. i 4. razred: pravopisni znaci, upravni i neupravni govor.',
+    links: 'Jezik, 3–5. razred: pravopisni znaci, upravni i neupravni govor.',
     related: ['langCapitalMarks', 'langDrama', 'langSentenceOrder'],
   },
   langDiminutives: {
     learn: 'Dijete od iste riječi gradi umanjenicu i uvećanicu, vraća je na osnovni oblik i bira nastavak -ić ili -čić. Uči i da završetak -ica ne znači uvijek nešto malo.',
     classroom: 'Počnite glasom: umanjenice govorite tiho i sitno, uvećanice duboko i krupno. Kod uvećanica ima više mogućnosti, pa prihvatite i kućetina ili nosonja. U posljednjem zadatku pitajte da li je stolica mali sto. Uz tabelu djeca mogu nacrtati jednu riječ u sve tri veličine. Razgovarajte i o tome kako zvuči kad nekome kažemo umanjenicu, a kako kad kažemo uvećanicu.',
     talk: ['Kad umanjenicu koristimo iz nježnosti?', 'Kako bi nazvao ogromnu mačku?', 'Koja riječ te je prevarila?'],
-    links: 'Jezik, 3. razred: umanjenice i uvećanice, građenje riječi.',
+    links: 'Jezik, 3–4. razred: umanjenice i uvećanice, građenje riječi.',
     related: ['langWordTypes', 'langGenderNumber', 'langOpposites'],
   },
   langComparison: {

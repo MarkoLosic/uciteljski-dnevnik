@@ -84,6 +84,8 @@ import { Divider, FONT, GUIDE, INK, Label, MUTED, Page, Pic, SheetTranslationCon
 import { artSheets } from './subjects/art';
 import { languageSheets } from './subjects/language';
 import { grades45Sheets } from './subjects/grades45';
+import { practiceSheets } from './subjects/mathPractice';
+import { thousandSheets } from './subjects/mathThousand';
 import { mathSheets } from './subjects/math';
 import { musicSheets } from './subjects/music';
 import { worldSheets } from './subjects/world';
@@ -4799,5 +4801,5 @@ export const worksheets: Record<WorksheetId, (ctx: SheetContext) => ReactNode[]>
   symmetry: () => [<SymmetrySheet key="symmetry" />],
   copy: () => [<CopySheet key="copy" />],
   ...translatedTree(treeSheets),
-  ...translatable({ ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets, ...grades45Sheets }),
+  ...translatable({ ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets, ...grades45Sheets, ...thousandSheets, ...practiceSheets }),
 };

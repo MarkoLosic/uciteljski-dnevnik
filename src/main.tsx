@@ -6,8 +6,9 @@ import { detectLocaleFromPath, loadDictionary } from './i18n/clientDictionaries'
 import { preloadPosts } from './lib/posts';
 import './index.css';
 
-// Ukloni stare spiskove nedavno otvorenih materijala, uključujući pripreme.
+// Ukloni raniji izbor razreda s početne i stare spiskove nedavno otvorenih materijala.
 try {
+  localStorage.removeItem('dnevnik_razred');
   for (const id of ['sr', 'bs', 'hr', 'en', 'de', 'pripreme']) {
     localStorage.removeItem('dnevnik_nedavno_' + id);
   }

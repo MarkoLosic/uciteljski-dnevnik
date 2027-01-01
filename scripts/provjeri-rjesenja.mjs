@@ -23,17 +23,23 @@ const { outputFiles } = await build({
       import { subjectTextHr } from './src/i18n/subjectText/hr';
       import { answersFor, groupTitle } from './src/games/answers';
       import { worksheetsFor } from './src/games/ids';
+      export { WORLD_PRACTICE_IDS, WORLD_GRADES, LANGUAGE_PRACTICE_IDS, LANGUAGE_GRADES, THOUSAND_IDS, PRACTICE_IDS } from './src/games/ids';
+      export { WORKSHEET_CATEGORIES } from './src/games/categories';
+      export { toCyrillic } from './src/lib/cyrillic';
+      export { ucitajPripreme } from './plugins/pripremeStranice';
+      export { vezeCasa, pripremeZaListove } from './plugins/vezeListova';
       import { WORKSHEET_PACKS } from './src/games/packs';
       import * as generator from './src/games/mathGenerator';
       export { generator };
       export { LOCALES } from './src/i18n/config';
       export { subjectTextHr, subjectTextEn, subjectTextDe, treeSheets, treeTexts, treeKey, worksheets, worksheetsFor, answersFor, groupTitle, dictionaries, WORD_PROBLEM_ANSWERS, solveColumn, COLUMN_PUZZLES, HOUSE_MAP, RESULT_COLORS, WORKSHEET_PACKS };
-      export const render = (id, locale) => {
+      export const renderPages = (id, locale) => {
         const t = dictionaries[locale];
         const ws = t.games.worksheet;
         const pages = worksheets[id]({ alphabet: ws.alphabet, colorNames: t.games.colorNames, labels: ws.labels, ws });
-        return pages.map((p) => renderToStaticMarkup(createElement(Fragment, null, p))).join('');
+        return pages.map((p) => renderToStaticMarkup(createElement(Fragment, null, p)));
       };
+      export const render = (id, locale) => renderPages(id, locale).join('');
     `,
     resolveDir: root,
     loader: 'tsx',
@@ -54,6 +60,88 @@ const { error } = console;
 console.error = (...args) => String(args[0]).includes('useLayoutEffect does nothing on the server') || error(...args);
 
 const problems = [];
+// Premješten čas koristi pravila starog razreda, ali list mora odgovarati sadašnjem razredu.
+const { jedinice } = m.ucitajPripreme(path.join(root, 'pripreme'));
+const matematika = jedinice.filter((j) => j.predmet === 'Matematika');
+const lessonsBySheet = m.pripremeZaListove(jedinice, {
+  priprema: (j) => '/pripreme/' + j.slug,
+  predmet: (razred, predmet) => '/pripreme/' + razred + '/' + predmet,
+});
+const linked = new Set();
+const fourthGrade = new Set();
+for (const lesson of matematika) {
+  const links = m.vezeCasa(lesson).tema;
+  if (!links.some(link => m.answersFor(link.url.split('/').pop(), m.dictionaries.sr.games.worksheet).length)) {
+    problems.push(lesson.slug + ': nema tematski list s rješenjima');
+  }
+  if (!lesson.sistem.includes('RS')) continue;
+  for (const link of links) {
+    const id = link.url.split('/').pop();
+    linked.add(id);
+    if (lesson.razred !== '4') continue;
+    fourthGrade.add(id);
+    if (!m.answersFor(id, m.dictionaries.sr.games.worksheet).length) problems.push(lesson.slug + ': nedostaju rješenja za ' + id);
+    if (['mathBigNumbers', 'mathLongMultiply', 'mathEquations', 'testGrade4'].includes(id)) {
+      problems.push(lesson.slug + ': zadaci iznad 1000 na listu ' + id);
+    }
+  }
+}
+for (const id of [...m.THOUSAND_IDS, ...m.PRACTICE_IDS]) {
+  const expected = m.THOUSAND_IDS.includes(id) ? fourthGrade : linked;
+  if (!expected.has(id) || !lessonsBySheet[id]?.lessons.some((l) => l.links.some((item) => item.system === 'RS'))) {
+    problems.push(id + ': provjeri veze matematike RS u oba smjera');
+  }
+  for (const locale of ['sr', 'bs', 'hr']) {
+    const ws = m.dictionaries[locale].games.worksheet;
+    if (!m.worksheetsFor(locale).includes(id) || !ws.guides[id] || !ws.about[id]) problems.push(locale + ': nedostaje opis za ' + id);
+    const groups = m.answersFor(id, ws);
+    if (groups.length !== 3 || !groups.every((g, i) => g.task === i + 1)) problems.push(locale + ': nepotpun ključ za ' + id);
+    if (m.THOUSAND_IDS.includes(id) && groups.some((g) => g.items.some((item) => (item.match(/\d+/g) ?? []).some((n) => Number(n) > 1000)))) {
+      problems.push(locale + ': broj veći od 1000 u rješenjima za ' + id);
+    }
+  }
+}
+console.log('Matematika, RS i FBiH: ' + matematika.length + ' priprema, ' + linked.size + ' različitih tematskih listova za RS.');
+
+// Otvoreni zadaci mogu stajati uz tematsku vježbu s primjerom ili kriterijem provjere.
+function checkSubject(subject, practiceIds, grades, bothScripts) {
+  const lessons = jedinice.filter(j => j.predmet === subject);
+  const subjectLinks = new Set();
+  for (const lesson of lessons) {
+    const ids = m.vezeCasa(lesson).tema.map(link => link.url.split('/').pop());
+    if (!ids.some(id => m.answersFor(id, m.dictionaries.sr.games.worksheet).length)) {
+      problems.push(lesson.slug + ': nema tematski list s ključem ili primjerom odgovora');
+    }
+    for (const id of ids) subjectLinks.add(id);
+  }
+  for (const id of practiceIds) {
+    if (!subjectLinks.has(id) || !lessonsBySheet[id]?.lessons.length) problems.push(id + ': provjeri veze lista u oba smjera');
+    const [first, last] = grades[id];
+    for (let grade = 1; grade <= 5; grade++) {
+      if (m.WORKSHEET_CATEGORIES['grade' + grade].includes(id) !== (grade >= first && grade <= last)) {
+        problems.push(id + ': provjeri kategoriju za ' + grade + '. razred');
+      }
+    }
+    for (const locale of ['sr', 'bs', 'hr']) {
+      const ws = m.dictionaries[locale].games.worksheet;
+      if (!m.worksheetsFor(locale).includes(id) || !ws.guides[id] || !ws.about[id]) problems.push(locale + ': nedostaje opis za ' + id);
+      const groups = m.answersFor(id, ws);
+      if (groups.length !== 3 || !groups.every((g, i) => g.task === i + 1)) problems.push(locale + ': nepotpun ključ za ' + id);
+      const pages = m.renderPages(id, locale);
+      if (pages.length !== (bothScripts && locale !== 'hr' ? 2 : 1)) problems.push(locale + '/' + id + ': broj strana');
+      if (bothScripts && locale !== 'hr' && pages.length === 2) {
+        const [latin, cyrillic] = pages.map(page => [...page.matchAll(/<text\b[^>]*>(.*?)<\/text>/gs)].map(match => match[1]));
+        if (!latin.length || latin.length !== cyrillic.length || latin.some((label, i) => m.toCyrillic(label) !== cyrillic[i])) {
+          problems.push(locale + '/' + id + ': provjeri ćiriličnu stranu');
+        }
+      }
+    }
+  }
+  console.log(subject + '. Broj priprema: ' + lessons.length + '. Broj novih listova: ' + practiceIds.length + '.');
+}
+checkSubject('Maternji jezik i književnost', m.LANGUAGE_PRACTICE_IDS, m.LANGUAGE_GRADES, true);
+checkSubject('Moja okolina / Priroda i društvo', m.WORLD_PRACTICE_IDS, m.WORLD_GRADES, false);
+
 const GLYPHS = { '½': '1/2', '¼': '1/4', '¾': '3/4', '⅔': '2/3', '⅓': '1/3', '⅖': '2/5', '⅘': '4/5', '⅙': '1/6', '⅚': '5/6', '⅜': '3/8', '⅞': '7/8' };
 // „24 708“ (neprelomivi razmak) → 24708, „2,5“ → 2.5
 const plain = (s) => s.replace(/(\d),(?=\d{3}(?!\d))/g, '$1').replace(/(\d)\u00a0(?=\d{3})/g, '$1').replace(/(\d),(\d)/g, '$1.$2');

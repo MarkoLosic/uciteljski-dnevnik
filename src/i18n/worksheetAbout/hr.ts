@@ -1,3 +1,7 @@
+import { worldPracticeHr } from '../worldPracticeTexts';
+import { languagePracticeHr } from '../languagePracticeTexts';
+import { mathPracticeHr } from '../mathPracticeTexts';
+import { mathThousandHr } from '../mathThousandTexts';
 import { languageLessonAboutHr } from '../languageLessonTextsHr';
 import type { WorksheetAbout } from './sr';
 
@@ -646,7 +650,7 @@ export const worksheetAboutHr: WorksheetAbout = {
     text: 'Tablica sa svih sedam padeža za dvije imenice, određivanje padeža i upotreba pravog oblika.',
   },
   langVerbTenses: {
-    age: '4–5. razred',
+    age: '3–5. razred',
     text: 'Prošlo, sadašnje i buduće vrijeme, lice i broj glagola te infinitiv na -ti i -ći.',
   },
   artColorWheel: {
@@ -781,5 +785,9 @@ export const worksheetAboutHr: WorksheetAbout = {
     age: '4–5. razred',
     text: 'Tri hranidbena lanca, podjela na proizvođače, biljojede, mesojede i svejede te životne zajednice u kojima žive.',
   },
+  ...worldPracticeHr.about,
+  ...languagePracticeHr.about,
+  ...mathPracticeHr.about,
+  ...mathThousandHr.about,
   ...languageLessonAboutHr,
 };

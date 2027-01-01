@@ -1,4 +1,5 @@
 // Svijet oko nas (Moja okolina / Priroda i društvo), 1–4. razred: deset listova.
+import { worldPracticeSheets } from './worldPractice';
 import type { ReactNode } from 'react';
 import {
   Apple, Bell, Bird, Bug, Cat, Cloud, CloudRain, CloudSun, Droplets, Ear, Eye, Fish, Flower2, Hand, House, IceCreamCone, Library, Moon, Mountain,
@@ -474,6 +475,7 @@ function FloatSink() {
 }
 
 export const worldSheets = {
+  ...worldPracticeSheets,
   worldSenses: () => [<Senses key="s" />],
   worldBody: () => [<Body key="s" />],
   worldPlantParts: () => [<PlantParts key="s" />],

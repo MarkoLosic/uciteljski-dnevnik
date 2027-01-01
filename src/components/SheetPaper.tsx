@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { siteConfig } from '../config/site';
 import { useWorksheetLocale } from '../i18n/useWorksheetLocale';
+import { SheetFooter } from './MaterialCredit';
 import QrCode from './QrCode';
 
 interface SheetPaperProps {
@@ -46,12 +47,7 @@ export default function SheetPaper({ eyebrow, title, text, corner, main, qrUrl, 
         <p className="mt-4 text-[15px] leading-snug">{text}</p>
       </header>
       <div className="mt-4 grid gap-[4mm]">{children}</div>
-      <footer className="sheet-footer">
-        <span>
-          © {new Date().getFullYear()} {siteConfig.author.name} · www.{siteConfig.name}
-        </span>
-        <span>{ws.copyright}</span>
-      </footer>
+      <SheetFooter copyright={ws.copyright} />
     </article>
   );
 }

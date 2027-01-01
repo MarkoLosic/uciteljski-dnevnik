@@ -4,6 +4,16 @@ import { useLocale } from '../i18n/LocaleContext';
 
 const signature = `© ${new Date().getFullYear()} ${siteConfig.author.name} · ${siteConfig.displayDomain}`;
 
+// Zajednički potpis na svakoj štampanoj strani, uključujući zasebna rješenja.
+export function SheetFooter({ copyright }: { copyright: string }) {
+  return (
+    <footer className="sheet-footer">
+      <span>{signature}</span>
+      <span>{copyright}</span>
+    </footer>
+  );
+}
+
 // Preglednici bez podrške za podnožja stranica dobijaju potpis na kraju dokumenta.
 export function PrintCredit() {
   const { t } = useLocale();

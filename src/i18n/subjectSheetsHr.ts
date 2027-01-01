@@ -1,3 +1,7 @@
+import { worldPracticeHr } from './worldPracticeTexts';
+import { languagePracticeHr } from './languagePracticeTexts';
+import { mathPracticeHr } from './mathPracticeTexts';
+import { mathThousandHr } from './mathThousandTexts';
 import { languageLessonTitlesHr } from './languageLessonTextsHr';
 // Naslov i uputa listova po predmetima na hrvatskom (srpski i bosanski: subjectSheets.ts).
 export const subjectSheetsHr = {
@@ -253,5 +257,9 @@ export const subjectSheetsHr = {
     title: 'Hranidbeni lanac',
     text: 'Složi hranidbene lance, razvrstaj živa bića i pronađi njihov dom.',
   },
+  ...worldPracticeHr.titles,
+  ...languagePracticeHr.titles,
+  ...mathPracticeHr.titles,
+  ...mathThousandHr.titles,
   ...languageLessonTitlesHr,
 };

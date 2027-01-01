@@ -45,7 +45,102 @@ export function isGameId(value: unknown): value is GameId {
   return typeof value === 'string' && (GAME_IDS as readonly string[]).includes(value);
 }
 
-// Radni listovi za štampu. Listovi sa istim id kao igra su njene papirne verzije (GamePlay linkuje na njih).
+// Brojevi do 1000, geometrija i mjere uz pripreme za 3. i 4. razred.
+export const THOUSAND_IDS = [
+  'mathReview100', 'mathPlace1000', 'mathMental1000', 'mathScale1000', 'mathDistribute1000',
+  'mathMultiply1000', 'mathDivide1000', 'mathOrder1000', 'mathLinesAngles', 'mathCircles',
+  'mathPolygons', 'mathMeasures', 'mathReview1000',
+] as const;
+export type ThousandId = (typeof THOUSAND_IDS)[number];
+
+export const FIRST_MATH = ['mathPosition', 'mathLinePaths', 'mathFive'] as const;
+export const FIRST_TWO_MATH = ['mathStories10'] as const;
+export const SECOND_MATH = ['mathSegments', 'mathSubsets', 'mathStories20', 'mathWholeTens', 'mathSteps'] as const;
+export const THIRD_MATH = ['mathOrdinals'] as const;
+export const UPPER_MATH = ['mathLargeSums', 'mathSumRules', 'mathFactorRules', 'mathMultiStep', 'mathReviewLarge'] as const;
+export const FIFTH_MATH = ['mathVariables', 'mathSetOps', 'mathChords', 'mathAnglePairs', 'mathProtractor', 'mathMirror', 'mathTriangleAngles', 'mathQuads', 'mathBridge'] as const;
+export const PRACTICE_IDS = [...FIRST_MATH, ...FIRST_TWO_MATH, ...SECOND_MATH, ...THIRD_MATH, ...UPPER_MATH, ...FIFTH_MATH] as const;
+export type PracticeId = (typeof PRACTICE_IDS)[number];
+
+// Prvi i posljednji razred za koji je vježba primjerena.
+export const LANGUAGE_GRADES = {
+  langWordSteps: [1, 1],
+  langPenPaths: [1, 1],
+  langListenRhyme: [1, 1],
+  langPictureOrder: [1, 2],
+  langNamingActions: [2, 2],
+  langSchoolSigns: [2, 2],
+  langLetterLab: [2, 3],
+  langCharacterClues: [2, 5],
+  langDetails: [2, 5],
+  langLineBreaks: [3, 3],
+  langFolkForms: [3, 4],
+  langMessages: [3, 4],
+  langDescribingWords: [3, 5],
+  langWordFamilies: [3, 5],
+  langTimeOrder: [3, 5],
+  langProperNames: [4, 5],
+  langReports: [4, 5],
+  langNounGroups: [4, 5],
+  langPronouns: [4, 5],
+  langNumerals: [4, 5],
+  langReview: [4, 5],
+  langWordClasses: [5, 5],
+  langVerbAspect: [5, 5],
+} as const;
+export type LanguagePracticeId = keyof typeof LANGUAGE_GRADES;
+export const LANGUAGE_PRACTICE_IDS = Object.keys(LANGUAGE_GRADES) as LanguagePracticeId[];
+
+export const WORLD_GRADES = {
+  worldClassroom: [1, 2],
+  worldFamily: [1, 2],
+  worldHome: [1, 2],
+  worldStreet: [1, 3],
+  worldHabits: [1, 2],
+  worldSeasons: [1, 2],
+  worldOrchard: [1, 2],
+  worldWild: [1, 3],
+  worldClean: [1, 3],
+  worldFirstCheck: [1, 2],
+  worldTown: [2, 3],
+  worldHills: [2, 5],
+  worldAir: [2, 5],
+  worldShadow: [2, 4],
+  worldPower: [2, 3],
+  worldFields: [3, 5],
+  worldSpeed: [3, 5],
+  worldFarm: [3, 3],
+  worldHabitats: [3, 5],
+  worldOrgans: [3, 5],
+  worldBalance: [3, 5],
+  worldMapKey: [3, 4],
+  worldHeritage: [3, 5],
+  worldRights: [3, 5],
+  worldEconomy: [3, 5],
+  worldLocalCheck: [3, 3],
+  worldRegion: [4, 4],
+  worldLandmarks: [4, 5],
+  worldPark: [4, 5],
+  worldMedia: [4, 4],
+  worldResources: [4, 5],
+  worldPast: [3, 5],
+  worldEarly: [4, 5],
+  worldRule: [4, 5],
+  worldCentury: [5, 5],
+  worldMemory: [5, 5],
+  worldPlanet: [5, 5],
+  worldMixtures: [5, 5],
+  worldForces: [5, 5],
+  worldCells: [5, 5],
+  worldBotany: [5, 5],
+  worldEurope: [5, 5],
+  worldReview: [4, 5],
+  worldFire: [5, 5],
+} as const;
+export type WorldPracticeId = keyof typeof WORLD_GRADES;
+export const WORLD_PRACTICE_IDS = Object.keys(WORLD_GRADES) as WorldPracticeId[];
+
+// Listovi sa istim id kao igra su njene papirne verzije (GamePlay linkuje na njih).
 export const WORKSHEET_IDS = [
   'coloringClassroom',
   'coloringSeasons',
@@ -174,6 +269,8 @@ export const WORKSHEET_IDS = [
   'mathNumberPatterns',
   'mathRemainders',
   'mathCoordinates',
+  ...THOUSAND_IDS,
+  ...PRACTICE_IDS,
   'mathBigNumbers',
   'mathLongMultiply',
   'mathEquations',
@@ -181,6 +278,7 @@ export const WORKSHEET_IDS = [
   'mathFractionOps',
   'mathDecimals',
   'mathVolume',
+  ...LANGUAGE_PRACTICE_IDS,
   'langSyllables',
   'langWordTypes',
   'langSentenceOrder',
@@ -229,6 +327,7 @@ export const WORKSHEET_IDS = [
   'musicKeyboard',
   'musicListening',
   'musicWords',
+  ...WORLD_PRACTICE_IDS,
   'worldSenses',
   'worldBody',
   'worldPlantParts',
@@ -334,6 +433,7 @@ export const WORKSHEET_LOCALES: Partial<Record<WorksheetId, readonly Locale[]>> 
   worldWeatherDiary: ['sr', 'bs', 'hr'],
   worldCompass: ['sr', 'bs', 'hr'],
   worldFloatSink: ['sr', 'bs', 'hr'],
+  ...Object.fromEntries([...THOUSAND_IDS, ...PRACTICE_IDS, ...LANGUAGE_PRACTICE_IDS, ...WORLD_PRACTICE_IDS].map((id) => [id, ['sr', 'bs', 'hr']])),
   mathBigNumbers: ['sr', 'bs', 'hr'],
   mathLongMultiply: ['sr', 'bs', 'hr'],
   mathEquations: ['sr', 'bs', 'hr'],
@@ -463,6 +563,8 @@ export const WORKSHEET_GROUPS = {
     'mathNumberPatterns',
     'mathRemainders',
     'mathCoordinates',
+    ...THOUSAND_IDS,
+    ...PRACTICE_IDS,
     'mathBigNumbers',
     'mathLongMultiply',
     'mathEquations',
@@ -472,6 +574,7 @@ export const WORKSHEET_GROUPS = {
     'mathVolume',
   ],
   language: [
+    ...LANGUAGE_PRACTICE_IDS,
     'langSyllables',
     'langWordTypes',
     'langSentenceOrder',
@@ -526,6 +629,7 @@ export const WORKSHEET_GROUPS = {
     'musicWords',
   ],
   world: [
+    ...WORLD_PRACTICE_IDS,
     'worldSenses',
     'worldBody',
     'worldPlantParts',

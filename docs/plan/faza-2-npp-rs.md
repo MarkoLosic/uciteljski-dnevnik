@@ -71,6 +71,7 @@ Lektira u pripremama koja nije na spisku tog razreda: 3. razred „Vlak u snijeg
   - Sistematizacije su prepravljene prema gradivu razreda.
   - Ono čega nema u programu 5. razreda (kontinenti, ćelija, klasifikacija, sile, gustina, međunarodne organizacije) je u cjelini „Dodatno“.
   - Spisak čas po čas: `faza-2-priroda-rs.csv`.
+  - Dopuna od 1. 1. 2027. Svaka od 157 priprema za RS ima barem jedan tematski list s rješenjima. Od prvog do petog razreda to su redom 24, 23, 27, 22 i 61 priprema, uključujući cjelinu „Dodatno“. Učitelj još treba pregledati materijale, posebno teme iz prošlosti.
 
 - **Digitalni svijet za RS (str. 417–424, 30. 12. 2026):** nov predmet u biblioteci, 39 priprema (10 + 10 + 10 + 9) sa zadacima za tri nivoa. Pokrivene su sve tri teme programa. Časovi imaju varijantu bez računara, a za programiranje je izabran Scratch (program ne imenuje jezik). Nema radnih listova za ovaj predmet.
 
@@ -92,13 +93,16 @@ Lektira u pripremama koja nije na spisku tog razreda: 3. razred „Vlak u snijeg
 
 ## Srpski jezik: šta još nedostaje
 
+- Dopuna od 1. 1. 2027. Svaka od 252 postojeće pripreme sada ima tematsku vježbu s ključem ili primjerom odgovora. Po razredima ima 46, 54, 42, 35 i 75 priprema. Kod pisanja slova učenik provjerava riječ, a oblik rukopisa pregleda učitelj.
+
 - Dio tekstova sa spiska: npr. „Tužibaba“, „Vrabac Marko“ i „Majka čita knjižicu“ (2), „Vetar sejač“ i „Razbojnik Kađa“ (3), „Vrapčić“ i „Mačak otišao u hajduke“ (4), „Prvi snijeg“ i „Družina Pere Kvržice“ (5). Program dozvoljava zamjenu, pa su postojeći tekstovi ostali.
 
 ## Matematika: šta još nedostaje
 
 - 2. razred: smjerovi kretanja i razvrstavanje predmeta po dvije osobine.
 - 3. razred: stalnost zbira, razlike i proizvoda; oduzimanje broja od zbira; dužina izlomljene linije; množenje i dijeljenje dvocifrenog broja jednocifrenim.
-- Za 4. razred RS nema radnih listova za većinu časova, a testovi za 2. i 4. razred prate raspored po kojem radi Federacija.
+- Testovi za 2. i 4. razred prate raspored po kojem radi Federacija.
+- Dopuna od 1. 1. 2027. Svih 211 postojećih priprema za matematiku RS ima bar jedan tematski radni list s rješenjima. Od prvog do petog razreda to je redom 29, 35, 34, 43 i 70 priprema. U petom razredu uračunata je i cjelina „Dodatno“. Učitelj još treba pregledati nove materijale.
 
 ## Dalje
 

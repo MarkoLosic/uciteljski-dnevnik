@@ -1,3 +1,7 @@
+import { worldPractice } from '../worldPracticeTexts';
+import { languagePractice } from '../languagePracticeTexts';
+import { mathPractice } from '../mathPracticeTexts';
+import { mathThousand } from '../mathThousandTexts';
 import { languageLessonAbout } from '../languageLessonTexts';
 import type { WorksheetId } from '../../games/ids';
 
@@ -773,7 +777,7 @@ export const worksheetAboutSr: WorksheetAbout = {
     text: 'Tabela sa svih sedam padeža za dvije imenice, određivanje padeža i upotreba pravog oblika. Latinica i ćirilica.',
   },
   langVerbTenses: {
-    age: '4–5. razred',
+    age: '3–5. razred',
     text: 'Prošlo, sadašnje i buduće vrijeme, lice i broj glagola i infinitiv na -ti i -ći. Strana latinicom i strana ćirilicom.',
   },
   worldRivers: {
@@ -788,5 +792,9 @@ export const worksheetAboutSr: WorksheetAbout = {
     age: '4–5. razred',
     text: 'Tri lanca ishrane, podjela na proizvođače, biljojede, mesojede i svaštojede i životne zajednice u kojima žive.',
   },
+  ...worldPractice.about,
+  ...languagePractice.about,
+  ...mathPractice.about,
+  ...mathThousand.about,
   ...languageLessonAbout,
 };

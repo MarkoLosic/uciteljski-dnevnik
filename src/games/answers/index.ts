@@ -1,6 +1,10 @@
 // Rješenja uz radne listove: koristi ih stranica lista i statični HTML (vite.config.ts), pa ovdje nema koda za browser.
 import { sheetTranslation, translateAnswer, type SheetTranslation } from '../../i18n/subjectText/types';
-import type { WorksheetId } from '../ids';
+import { WORLD_PRACTICE_IDS, LANGUAGE_PRACTICE_IDS, PRACTICE_IDS, THOUSAND_IDS, type WorksheetId } from '../ids';
+import { worldPracticeAnswers } from '../subjects/worldPractice';
+import { languagePracticeAnswers } from '../subjects/languagePractice';
+import { practiceAnswers } from '../subjects/mathPractice';
+import { thousandAnswers } from '../subjects/mathThousand';
 import { WORKSHEET_PACKS } from '../packs';
 import { basicAnswers } from './basic';
 import { grades45Answers } from './grades45';
@@ -12,6 +16,10 @@ import { groupTitle, type AnswerGroup, type AnswerSheet, type SheetTexts } from 
 export { groupTitle, type AnswerGroup, type SheetTexts };
 
 const ANSWERS: Partial<Record<WorksheetId, AnswerSheet>> = { ...basicAnswers, ...testAnswers, ...subjectAnswers, ...grades45Answers, ...languageLessonAnswers };
+for (const id of WORLD_PRACTICE_IDS) ANSWERS[id] = () => worldPracticeAnswers(id);
+for (const id of LANGUAGE_PRACTICE_IDS) ANSWERS[id] = () => languagePracticeAnswers(id);
+for (const id of PRACTICE_IDS) ANSWERS[id] = () => practiceAnswers(id);
+for (const id of THOUSAND_IDS) ANSWERS[id] = () => thousandAnswers(id);
 
 function translated(groups: AnswerGroup[], translation: SheetTranslation | null): AnswerGroup[] {
   if (!translation) return groups;

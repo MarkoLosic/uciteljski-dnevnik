@@ -5,6 +5,30 @@ import { preview } from 'vite';
 
 const server = await preview({ configFile: false, preview: { host: '127.0.0.1', port: 0 } });
 const baseURL = server.resolvedUrls.local[0];
+async function provjeriPotpisListova(page) {
+  for (const id of ['worldShadow', 'worldFirstCheck', 'worldReview', 'langMessages', 'mathFive']) {
+    await page.goto('/radni-listovi/' + id);
+    await page.locator('#rjesenja').waitFor();
+    await page.evaluate(() => { window.print = () => {}; });
+    for (const key of [false, true]) {
+      if (key) await page.locator('section[aria-labelledby="rjesenja"] button').click();
+      await page.emulateMedia({ media: 'print' });
+      const pages = page.locator('article.sheet:visible');
+      const count = !key && id === 'langMessages' ? 2 : 1;
+      assert.equal(await pages.count(), count, id);
+      for (const sheet of await pages.all()) {
+        assert.equal(await sheet.evaluate(el => el.classList.contains('sheet-answers')), key);
+        assert.match(await sheet.locator('.sheet-eyebrow').innerText(), /učiteljskidnevnik\.online/i);
+        const footer = sheet.locator('.sheet-footer:visible');
+        assert.match(await footer.innerText(), /© \d{4} Marko Lošić · www\.učiteljskidnevnik\.online/);
+        assert.match(await footer.innerText(), /Zabranjeno objavljivanje i prodaja bez dozvole autora/);
+        if (!key) assert.equal(await sheet.locator('.sheet-qr svg:visible').count(), 1);
+      }
+      await page.emulateMedia({ media: 'screen' });
+    }
+  }
+}
+
 async function provjeriKatalog(page) {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/radni-listovi');
@@ -44,19 +68,22 @@ async function provjeriKatalog(page) {
   const search = area.locator('input');
   await search.waitFor();
   await page.waitForFunction(() => document.activeElement.matches('#pretraga input'));
-  await area.getByLabel('Moj razred').selectOption('3');
-  await area.locator('a[href="/radni-listovi?razred=3"]').waitFor();
+  assert.equal(await area.getByLabel('Moj razred').count(), 0);
   const historyKeys = () => page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith('dnevnik_nedavno_')));
   assert.deepEqual(await historyKeys(), []);
   const draft = await page.evaluate(() => {
     for (const id of ['sr', 'bs', 'hr', 'en', 'de', 'pripreme']) {
       localStorage.setItem('dnevnik_nedavno_' + id, JSON.stringify([{ path: '/blog', title: 'Stari zapis', at: 1 }]));
     }
+    localStorage.setItem('dnevnik_razred', '3');
     localStorage.setItem('pripreme_sacuvane', '["probna-priprema"]');
     return localStorage.getItem('pripreme_moja');
   });
   await page.reload();
-  assert.equal(await area.getByLabel('Moj razred').inputValue(), '3');
+  await search.waitFor();
+  assert.equal(await page.evaluate(() => localStorage.getItem('dnevnik_razred')), null);
+  assert.equal(await area.locator('a[href*="razred="]').count(), 0);
+  assert.equal(await area.locator('form select').first().inputValue(), '');
   assert.deepEqual(await historyKeys(), []);
   assert.equal(await area.getByText(/Nedavno otvoreno|Obriši istoriju|Stari zapis/).count(), 0);
   assert.equal(await page.evaluate(() => localStorage.getItem('pripreme_moja')), draft);
@@ -116,6 +143,8 @@ async function provjeriKatalog(page) {
 
   for (const language of ['bs', 'hr', 'en', 'de']) {
     await page.goto('/' + language);
+    await search.waitFor();
+    assert.equal(await area.locator('select:not(#filteri-pretrage select)').count(), 0);
     await toggleFilters.tap();
     await area.locator('form select').nth(1).selectOption('math');
     await area.locator('a[href^="/' + language + '/"]').first().waitFor();
@@ -318,6 +347,7 @@ try {
     route.request().url().startsWith(baseURL) ? route.continue() : route.abort(),
   );
 
+  await provjeriPotpisListova(page);
   await page.setViewportSize({ width: 667, height: 375 });
   for (const [path, id] of [
     ['/', 'mobile-nav'],

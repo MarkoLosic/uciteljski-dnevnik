@@ -2,6 +2,7 @@
 // Tekst je pisan latinicom (ijekavica) i preslovljava se funkcijom `toCyrillic`.
 import { Apple, Car, Cat, Dog, Fish, Pencil, Rabbit, Sun, Turtle, Umbrella, type LucideIcon } from 'lucide-react';
 import { Cell, Divider, INK, Page, Pic, Rule, Rules, Task, TRACE_GRAY, Txt } from '../sheetParts';
+import { languagePracticeSheets } from './languagePractice';
 import { inBothScripts, languageLessonSheets, type TrProps } from './languageLessons';
 
 // ---------- slogovi ----------
@@ -453,4 +454,5 @@ export const languageSheets = {
   langStoryPlan: inBothScripts(StoryPlan),
   langCrossword: inBothScripts(Crossword),
   ...languageLessonSheets,
+  ...languagePracticeSheets,
 };

@@ -1,4 +1,4 @@
-import MaterialCredit from './MaterialCredit';
+import MaterialCredit, { SheetFooter } from './MaterialCredit';
 import { Printer } from 'lucide-react';
 import { siteConfig } from '../config/site';
 import { groupTitle, type AnswerGroup } from '../games/answers/types';
@@ -63,12 +63,7 @@ export function AnswersPage({ title, groups }: { title: string; groups: AnswerGr
       </p>
       <p className="mt-1 mb-4 font-head text-[22px] leading-tight font-bold">{title}</p>
       <AnswerList groups={groups} heading="h2" />
-      <footer className="sheet-footer">
-        <span>
-          © {new Date().getFullYear()} {siteConfig.author.name} · www.{siteConfig.name}
-        </span>
-        <span>{ws.copyright}</span>
-      </footer>
+      <SheetFooter copyright={ws.copyright} />
     </article>
   );
 }

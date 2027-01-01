@@ -1,3 +1,7 @@
+import { worldPractice } from './worldPracticeTexts';
+import { languagePractice } from './languagePracticeTexts';
+import { mathPractice } from './mathPracticeTexts';
+import { mathThousand } from './mathThousandTexts';
 import { languageLessonTitles } from './languageLessonTexts';
 // Naslov i uputstvo listova po predmetima (src/games/subjects/). Srpski i bosanski tekst; hrvatski je u subjectSheetsHr.ts
 // (WORKSHEET_LOCALES), pa je tekst zajednički, a ostali rječnici ga uključuju samo zbog tipa.
@@ -254,5 +258,9 @@ export const subjectSheets = {
     title: 'Lanci ishrane',
     text: 'Složi lance ishrane, razvrstaj živa bića i razmisli šta ih povezuje.',
   },
+  ...worldPractice.titles,
+  ...languagePractice.titles,
+  ...mathPractice.titles,
+  ...mathThousand.titles,
   ...languageLessonTitles,
 };
