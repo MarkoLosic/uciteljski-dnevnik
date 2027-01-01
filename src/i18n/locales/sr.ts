@@ -13,7 +13,7 @@ export const sr = {
   site: {
     tagline: 'Praktična podrška učiteljima u svakodnevnom radu u školi',
     description:
-      'Sajt posvećen učiteljima, razrednoj nastavi i radu u školi — 1.617 dnevnih priprema od 1. do 5. razreda, diferencirana nastava za tri nivoa učenika, radni listovi za štampu, edukativne igre i stručni tekstovi.',
+      'Sajt posvećen učiteljima, razrednoj nastavi i radu u školi — 1.626 dnevnih priprema od 1. do 5. razreda, diferencirana nastava za tri nivoa učenika, radni listovi za štampu, edukativne igre i stručni tekstovi.',
   },
   author: {
     role: 'QA inženjer i profesor razredne nastave',
@@ -70,7 +70,7 @@ export const sr = {
     pripremeBadge: '1–5. razred',
     worksheets: 'Bojanke i listovi',
     worksheetsShort: 'Bojanke',
-    worksheetsBadge: '611 listova',
+    worksheetsBadge: '622 lista',
     games: 'Edukativne igre',
     gamesShort: 'Igre', // na telefonu, gdje nema mjesta za pun naziv
     gamesBadge: '12 igara',
@@ -84,9 +84,9 @@ export const sr = {
   },
   pripremePromo: {
     eyebrow: 'Za učitelje i nastavnike · 1–5. razred (RS i FBiH)',
-    title: 'Biblioteka dnevnih priprema za čas (1.617 priprema)',
+    title: 'Biblioteka dnevnih priprema za čas (1.626 priprema)',
     desc: 'Dnevne pripreme za ključne nastavne jedinice od 1. do 5. razreda osnovne škole, posebno za Republiku Srpsku (RPZ) i Federaciju BiH (ZJNPP). Kopiranje za e-Dnevnik jednim klikom, A4 štampa, radni listići i Word (.docx) preuzimanje.',
-    ctaAll: 'Otvori sve pripreme (1.617)',
+    ctaAll: 'Otvori sve pripreme (1.626)',
     gradeLabel: (r: number) => `${r}. razred`,
   },
   language: {
@@ -138,18 +138,18 @@ export const sr = {
     heroTitleBefore: 'Mjesto koje učiteljima olakšava ',
     heroTitleHighlight: 'svakodnevni rad u školi',
     heroLead:
-      'Svaki školski dan traži dobru pripremu, strpljenje i prilagođavanje svakom djetetu u učionici. Zato je „učiteljskidnevnik.online“ osmišljen kao praktična baza alata za učitelje: od 1.617 gotovih dnevnih priprema za čas, diferenciranih očekivanja za tri nivoa postignuća učenika i radnih listova za A4 štampu, do edukativnih igara i savjeta iz prakse koji štede sate administracije.',
+      'Svaki školski dan traži dobru pripremu, strpljenje i prilagođavanje svakom djetetu u učionici. Zato je „učiteljskidnevnik.online“ osmišljen kao praktična baza alata za učitelje: od 1.626 gotovih dnevnih priprema za čas, diferenciranih očekivanja za tri nivoa postignuća učenika i radnih listova za A4 štampu, do edukativnih igara i savjeta iz prakse koji štede sate administracije.',
     // dva ulaza u heroju; roditeljski vodi na „Objasni djetetu“, a na hr, en i de na katalog listova
     entriesLabel: 'Izaberite ulaz',
     entries: {
       teacher: { title: 'Ja sam učitelj', text: 'Pripreme, radni listovi i Word' },
       parent: { title: 'Ja sam roditelj', text: 'Kako objasniti gradivo i vježbati kod kuće' },
     },
-    ctaPripreme: 'Biblioteka priprema (1.617)',
+    ctaPripreme: 'Biblioteka priprema (1.626)',
     ctaWorksheets: `Bojanke i radni listovi (${SHEETS})`,
     stats: [
       {
-        value: '1.617',
+        value: '1.626',
         label: 'Dnevnih priprema (1–5. razred)',
         detail: 'Sedam predmeta za RS i šest za FBiH. Digitalni svijet je dostupan za RS.',
       },
@@ -491,7 +491,7 @@ export const sr = {
       },
       sectionEyebrow: 'Za štampu · A4 format',
       sectionTitle: 'Bojanke slova i slika, ćirilica, latinica i radni listovi',
-      sectionText: 'Kompletna zbirka od 611 radnih listova, diferenciranih testova i tematskih bojanki spremnih za štampu na A4 formatu: testovi znanja za tri nivoa postignuća učenika (osnovni, srednji i napredni), tematske bojanke, slova azbuke i abecede, grafomotorika, matematika, srpski jezik, likovna i muzička kultura, fizičko i zdravstveno vaspitanje, svijet oko nas i digitalni svijet.',
+      sectionText: 'Kompletna zbirka od 622 radna lista, diferenciranih testova i tematskih bojanki spremnih za štampu na A4 formatu: testovi znanja za tri nivoa postignuća učenika (osnovni, srednji i napredni), tematske bojanke, slova azbuke i abecede, grafomotorika, matematika, srpski jezik, likovna i muzička kultura, fizičko i zdravstveno vaspitanje, svijet oko nas i digitalni svijet.',
       alphabet: ['A a', 'B b', 'C c', 'Č č', 'Ć ć', 'D d', 'Dž dž', 'Đ đ', 'E e', 'F f', 'G g', 'H h', 'I i', 'J j', 'K k', 'L l', 'Lj lj', 'M m', 'N n', 'Nj nj', 'O o', 'P p', 'R r', 'S s', 'Š š', 'T t', 'U u', 'V v', 'Z z', 'Ž ž'],
       groups: {
         books: 'Priručnici i vježbanke za štampu (više strana, sa planom i rješenjima)',

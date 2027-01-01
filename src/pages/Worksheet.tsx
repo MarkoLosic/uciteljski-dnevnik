@@ -51,6 +51,7 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
   const { title, text } = ws.sheets[id];
   const about = ws.about[id];
   const guide = ws.guides[id];
+  const rsTest = id === 'testGrade2' ? 'testMathRS2' : id === 'testGrade4' ? 'testMathRS4' : null;
   const allowed = worksheetsFor(locale);
   const related = guide?.related.filter((rid) => rid !== id && allowed.includes(rid)) ?? [];
   const categories = categoriesOf(id, locale);
@@ -112,6 +113,11 @@ function WorksheetPage({ id }: { id: WorksheetId }) {
             </p>
           </div>
           <p className="mt-2 text-[15.5px] leading-relaxed">{about.text}</p>
+          {rsTest && allowed.includes(rsTest) && (
+            <Link to={paths.worksheet(rsTest)} className="focus-ring mt-3 inline-block rounded text-accent underline underline-offset-2">
+              {ws.sheets[rsTest].title}
+            </Link>
+          )}
         </section>
       )}
       <p className="mb-6 text-[15px] text-muted print:hidden">{ws.tip}</p>

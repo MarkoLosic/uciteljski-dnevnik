@@ -71,7 +71,14 @@ const lessonsBySheet = m.pripremeZaListove(jedinice, {
 const linked = new Set();
 const fourthGrade = new Set();
 for (const lesson of matematika) {
-  const links = m.vezeCasa(lesson).tema;
+  const { tema: links, opste } = m.vezeCasa(lesson);
+  const tests = [...links, ...opste].map(link => link.url.split('/').pop());
+  const rs = lesson.sistem.includes('RS');
+  const expectedTest = rs && ['2', '4'].includes(lesson.razred) ? ['testMathRS' + lesson.razred] : [];
+  if (tests.filter(id => id.startsWith('testMathRS')).join() !== expectedTest.join()
+    || (rs && tests.some(id => ['testGrade2', 'testGrade4'].includes(id)))) {
+    problems.push(lesson.slug + ': pogrešan test za program ili razred');
+  }
   if (!links.some(link => m.answersFor(link.url.split('/').pop(), m.dictionaries.sr.games.worksheet).length)) {
     problems.push(lesson.slug + ': nema tematski list s rješenjima');
   }

@@ -6,7 +6,7 @@ import { preview } from 'vite';
 const server = await preview({ configFile: false, preview: { host: '127.0.0.1', port: 0 } });
 const baseURL = server.resolvedUrls.local[0];
 async function provjeriPotpisListova(page) {
-  for (const id of ['sportCatch', 'sportChess', 'sportBreath', 'musicLabPercussion', 'musicLabCompose', 'artRain', 'artWheel12', 'digitalMaze', 'digitalQuiz', 'digitalCheck4', 'worldShadow', 'worldFirstCheck', 'worldReview', 'langMessages', 'mathFive']) {
+  for (const id of ['testMathRS2', 'testMathRS4', 'mathDirections', 'mathPathLength', 'sportCatch', 'sportChess', 'sportBreath', 'musicLabPercussion', 'musicLabCompose', 'artRain', 'artWheel12', 'digitalMaze', 'digitalQuiz', 'digitalCheck4', 'worldShadow', 'worldFirstCheck', 'worldReview', 'langMessages', 'mathFive']) {
     await page.goto('/radni-listovi/' + id);
     await page.locator('#rjesenja').waitFor();
     await page.evaluate(() => { window.print = () => {}; });
@@ -274,6 +274,45 @@ async function provjeriPouzdanost(engine) {
     const system = first.locator('#filterSistem');
     await system.selectOption('FBiH');
     assert.ok(await first.locator('#filterPredmet option[value="Digitalni svijet"]').isDisabled());
+    const canton = first.locator('#filterKanton');
+    await canton.selectOption('KS');
+    await first.locator('#filterPredmet').selectOption('Matematika');
+    const multiply = first.locator('.lesson-card[data-slug*="pojam-mnozenja"]');
+    await first.locator('[data-razred="2"]').click();
+    assert.equal(await multiply.count(), 0);
+    await first.locator('[data-razred="3"]').click();
+    assert.equal(await multiply.locator('.badge-grade').innerText(), '3. razred');
+    assert.match(await first.locator('#izvoriKantona a').getAttribute('href'), /Matematika.pdf#page=15$/);
+    await first.reload();
+    assert.equal(await canton.inputValue(), 'KS');
+    await multiply.press('Enter');
+    await first.locator('#dugmeZatvoriModal').waitFor();
+    assert.match(await first.locator('#metaRazredOdjeljenje').textContent(), /3\. razred/);
+    const adapt = await first.locator('#akcijaPrilagodi').getAttribute('href');
+    assert.match(adapt, /kanton=KS/);
+    const editor = await instance.newPage({ baseURL });
+    await editor.goto(draft + new URL(adapt, baseURL).search);
+    await editor.waitForFunction(() => document.querySelector('#moja-cjelina').value.includes('Kanton Sarajevo'), null, { timeout: 6000 });
+    await editor.reload();
+    assert.equal(await editor.locator('#moja-razred').inputValue(), '3');
+    assert.match(await editor.locator('#moja-program option:checked').innerText(), /Kanton Sarajevo/);
+    await editor.close();
+    await first.locator('#dugmeGenerisiTriNivoa').click();
+    await first.locator('#sekcijaTriNivoa').waitFor();
+    await first.keyboard.press('Escape');
+    await first.waitForURL(url => !url.hash);
+    for (const width of [375, 768, 1024]) {
+      await first.setViewportSize({ width, height: 812 });
+      for (const code of ['TK', 'ZDK', 'BPK', 'SBK', 'KSB', 'ZZOO']) {
+        await canton.selectOption(code);
+        assert.equal(await multiply.count(), 1);
+        assert.ok(await first.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      }
+    }
+    await first.setViewportSize({ width: 375, height: 812 });
+    await first.locator('#dugmeResetujFiltere').click();
+    assert.equal(await canton.isVisible(), false);
+    assert.ok(!new URL(first.url()).searchParams.has('kanton'));
     await system.selectOption('RS');
     await first.locator('#filterPredmet').selectOption('Digitalni svijet');
     const card = first.locator('.lesson-card').first();

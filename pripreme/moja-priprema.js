@@ -21,6 +21,11 @@
 
   // Gotova priprema od koje je učitelj krenuo; pisana od nule nema potpis sajta.
   let polaznaPriprema = '';
+  let nazivKantona = '';
+  function postaviNazivKantona(naziv) {
+    nazivKantona = naziv;
+    polje('program').querySelector('option[value="FBiH"]').textContent = naziv || NAZIVI_PROGRAMA.FBiH;
+  }
   const potpis = function () {
     return polaznaPriprema ? 'Prilagođeno prema pripremi © Marko Lošić · www.učiteljskidnevnik.online · Zabranjeno objavljivanje i prodaja bez dozvole autora.' : '';
   };
@@ -60,9 +65,11 @@
     ucitanaVerzija = citaj(ime);
     polaznaPriprema = '';
     pocetneVrijednosti();
+    postaviNazivKantona('');
     stanje.textContent = '';
     try {
       const nacrt = JSON.parse(ucitanaVerzija || '{}');
+      if (nacrt.program === 'FBiH' && typeof nacrt.kanton === 'string') postaviNazivKantona(nacrt.kanton);
       if (typeof nacrt.od === 'string') polaznaPriprema = nacrt.od;
       for (const naziv of POLJA) {
         if (typeof nacrt[naziv] === 'string') polje(naziv).value = nacrt[naziv];
@@ -78,7 +85,7 @@
   function sacuvajNacrt() {
     clearTimeout(vrijeme);
     if (!izmijenjeno) return true;
-    const nacrt = { od: polaznaPriprema };
+    const nacrt = { od: polaznaPriprema, kanton: nazivKantona };
     for (const ime of POLJA) nacrt[ime] = polje(ime).value;
     const upis = JSON.stringify(nacrt);
     try {
@@ -167,7 +174,7 @@
     return spisak;
   }
 
-  async function ucitajGotovu(slug) {
+  async function ucitajGotovu(slug, kanton) {
     try {
       const niz = await ucitajSpisak();
       const osnovno = niz.find(function (j) {
@@ -176,12 +183,14 @@
       if (!osnovno) throw new Error('nema');
       const odgovor = await fetch('/pripreme/podaci/' + encodeURIComponent(osnovno.slug) + '.json');
       if (!odgovor.ok) throw new Error(String(odgovor.status));
-      const j = Object.assign({}, osnovno, await odgovor.json());
+      const izvorna = Object.assign({}, osnovno, await odgovor.json());
+      const j = alati.premaProgramu(izvorna, kanton) || izvorna;
       if (imaTeksta() && !window.confirm('Tekst koji ste već upisali biće zamijenjen. Nastaviti?')) return;
       ['naziv', 'razred', 'predmet', 'cjelina', 'tipCasa', 'metodeOblici', 'korelacija', 'cilj', 'ishodi', 'uvodniDio', 'glavniDio', 'zavrsniDio'].forEach(function (ime) {
         polje(ime).value = j[ime] || '';
       });
       polje('program').value = j.sistem[0];
+      postaviNazivKantona(j.kanton ? window.ProgramiFBiH[j.kanton].naziv : '');
       polaznaPriprema = osnovno.slug;
       izmijenjeno = true;
       sacuvajNacrt();
@@ -219,6 +228,7 @@
     el.addEventListener('change', osvjeziCasove);
   });
   polje('program').addEventListener('change', function () {
+    postaviNazivKantona('');
     if (gotova.open) osvjeziCasove();
   });
   dugmeUcitaj.addEventListener('click', function () {
@@ -231,7 +241,7 @@
     POLJA.forEach(function (ime) {
       p[ime] = polje(ime).value.trim();
     });
-    p.sistem = [NAZIVI_PROGRAMA[p.program]];
+    p.sistem = [nazivKantona || NAZIVI_PROGRAMA[p.program]];
     p.slug =
       'priprema-' +
       p.naziv
@@ -283,7 +293,7 @@
     const pismo = alati.preslovi;
     document.querySelectorAll('#stampaPripreme [data-polje]').forEach(function (el) {
       const ime = el.dataset.polje;
-      let v = ime === 'program' ? NAZIVI_PROGRAMA[p.program] : p[ime];
+      let v = ime === 'program' ? p.sistem[0] : p[ime];
       if (ime === 'razred') v = p.razred + '. razred' + (p.odjeljenje ? ' (' + p.odjeljenje + ')' : '');
       el.textContent = pismo(v);
     });
@@ -320,10 +330,11 @@
 
   // ---- Početak ----
   otvoriNacrt(KLJUC);
-  const od = new URLSearchParams(window.location.search).get('od');
+  const params = new URLSearchParams(window.location.search);
+  const od = params.get('od');
   if (od) {
     // Adresa se očisti, da osvježavanje stranice ne zamijeni ono što je učitelj u međuvremenu promijenio.
     history.replaceState(null, '', window.location.pathname);
-    ucitajGotovu(od);
+    ucitajGotovu(od, params.get('kanton'));
   }
 })();

@@ -1,6 +1,7 @@
 // Izvozi spisak svih priprema u docs/plan/pripreme.csv (jedan red = jedna priprema), za pregled usklađenosti sa programima.
 // Pokreni posle izmjene pripreme/podaci.js: `npm run izvezi:pripreme`. Fajl nije dio sajta.
 import fs from 'node:fs';
+import { build } from 'esbuild';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
@@ -39,3 +40,17 @@ const izlaz = path.join(root, 'docs/plan/pripreme.csv');
 fs.mkdirSync(path.dirname(izlaz), { recursive: true });
 fs.writeFileSync(izlaz, `\uFEFF${redovi.map((r) => r.map(polje).join(';')).join('\r\n')}\r\n`);
 console.log(`${redovi.length - 1} priprema → docs/plan/pripreme.csv`);
+
+// Prazno polje znači da tema nije povezana s tim programom.
+const bundle = await build({ entryPoints: [path.join(root, 'plugins/kantoni.ts')], write: false, format: 'esm' });
+const { kantonalniProgrami } = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].contents).toString('base64'));
+const programi = kantonalniProgrami(jedinice);
+const fbih = jedinice.filter(j => j.sistem.includes('FBiH'));
+const tabela = [
+  ['ID', 'Predmet', 'Naslov', 'ZJNPP', ...Object.keys(programi), 'Adresa u opštoj zbirci'],
+  ...fbih.map(j => [j.id, j.predmet, j.naziv, j.razred, ...Object.values(programi).map(p => p.raspored[j.id]), '/pripreme/' + j.slug]),
+];
+fs.writeFileSync(path.join(root, 'docs/plan/faza-2-fbih.csv'), '\uFEFF' + tabela.map(r => r.map(polje).join(';')).join('\r\n') + '\r\n');
+const povezane = new Set(Object.values(programi).flatMap(p => Object.keys(p.raspored)));
+console.log(`${povezane.size} od ${fbih.length} priprema ima bar jednu vezu → docs/plan/faza-2-fbih.csv`);
+for (const [kod, p] of Object.entries(programi)) console.log(kod, p.naziv, Object.keys(p.raspored).length);

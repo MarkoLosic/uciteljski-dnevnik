@@ -5,6 +5,115 @@ type Entry = Omit<SheetGuide, 'links'> & { title: string; text: string; about: s
 
 function entries(hr: boolean): Record<PracticeId, Entry> {
   return {
+    mathDirections: {
+      title: 'Smjerovi kretanja na mreži',
+      text: 'Svaka strelica vodi na susjedno polje. Počni u polju A.',
+      about: 'Tri mreže imaju isto polazište. Na prvoj pratiš strelice, na drugoj tražiš povratak, a na trećoj crtaš dva puta do istog cilja.',
+      learn: 'Dijete razlikuje smjer od broja koraka. Na povratku mijenja smjer i obrće redoslijed koraka.',
+      classroom: 'Položite čep na A. Neka jedno dijete čita korake, a drugo vodi čep. Na kraju usporedite oba puta do B.',
+      talk: ['Gdje završava prvi korak?', 'Možeš li do B u dva koraka?'],
+      related: ['mathPosition', 'mathSteps'],
+    },
+    mathTwoTraits: {
+      title: 'Razvrstavanje po dvije osobine',
+      text: 'Gledaj i veličinu i oblik. Brojevi ispod likova služe za provjeru.',
+      about: 'U svakom redu su isti likovi. U prvom zadatku tražiš velike krugove, a u drugom male kvadrate. Na kraju koristiš dvije različite oznake.',
+      learn: hr ? 'Dijete izdvaja likove koji ispunjavaju oba uvjeta i objašnjava zašto je neki lik izostavilo.' :
+        'Dijete izdvaja likove koji ispunjavaju oba uslova i objašnjava zašto je neki lik izostavilo.',
+      classroom: 'Pokrijte ostale redove papirom. Prije označavanja neka dijete pokaže jedan lik koji odgovara samo po veličini. U ključu su brojevi likova, prvo precrtani pa podvučeni.',
+      talk: ['Kako razlikuješ dva kruga?', 'Koji lik ima pravu veličinu, ali pogrešan oblik?'],
+      related: ['mathSubsets', 'mathPosition'],
+    },
+    mathSameSum: {
+      title: hr ? 'Stalnost zbroja' : 'Stalnost zbira',
+      text: 'Prebaci dio jednog broja drugome tako da ukupan broj ostane isti.',
+      about: 'Nakon parova računa slijede jednakosti s praznim poljima i zadatak s kuglicama u dvije posude.',
+      learn: 'Povećanje jednog broja za isti iznos za koji se drugi smanji čuva ukupan broj.',
+      classroom: 'Stavite pred djecu dvije posude. Premjestite dvije kuglice i zatražite da djeca zapišu oba računa prije provjere.',
+      talk: ['Odakle su stigle dvije kuglice?', 'Koji je račun lakši i zašto?'],
+      related: ['mathSameDifference', 'mathSubtractSum'],
+    },
+    mathSameDifference: {
+      title: 'Stalnost razlike',
+      text: 'Promijeni oba broja za isti iznos u istom smjeru.',
+      about: hr ? 'U svakom paru računa razmak ostaje isti. Dopuni jednakosti i provjeri posljednji par na brojevnoj crti.' :
+        'U svakom paru računa razmak ostaje isti. Dopuni jednakosti i provjeri posljednji par na brojevnoj liniji.',
+      learn: 'Razmak između brojeva ostaje isti kada se oba povećaju ili oba smanje za isti broj.',
+      classroom: 'Označite dva broja na traci papira. Pomičite obje oznake jednako pa samo jednu. Neka djeca objasne kada se razmak promijenio.',
+      talk: ['Kako ćeš od 29 dobiti 30?', 'Kuda tada ide druga oznaka?'],
+      related: ['mathSameSum', 'mathSubtractSum'],
+    },
+    mathSubtractSum: {
+      title: hr ? 'Oduzimanje broja od zbroja' : 'Oduzimanje broja od zbira',
+      text: 'Oduzmi isti broj samo jednom. Provjeri drugim postupkom.',
+      about: 'Prvo računaš vrijednost u zagradi. Zatim biraš od kojeg broja možeš odmah oduzeti. Na kraju prikazuješ dva postupka s kruškama.',
+      learn: 'Ako u jednoj posudi ima dovoljno predmeta, sve što treba ukloniti možemo uzeti samo iz nje.',
+      classroom: 'Prikažite dvije posude žetonima. Tražite da dijete pokaže gdje je bilo šest uklonjenih žetona i koliko ih je ostalo u svakoj posudi.',
+      talk: ['Iz koje posude možeš uzeti sve?', 'Kada bi bilo oduzeto previše?'],
+      related: ['mathSameSum', 'mathSameDifference'],
+    },
+    mathPathLength: {
+      title: hr ? 'Duljina izlomljene crte' : 'Dužina izlomljene linije',
+      text: 'Prati put od početka do kraja. Svaki dio računaj jednom.',
+      about: 'Zadaci traže ukupnu mjeru puta, mjeru nepoznatog dijela i vlastiti crtež puta na mreži.',
+      learn: 'Put s više dijelova mjerimo redom. Razmak od početka do kraja može biti kraći od prijeđenog puta.',
+      classroom: 'Na mreži jedna stranica predstavlja centimetar bez obzira na veličinu ispisa. Prihvatite svaki put od tri spojena dijela s dva skretanja koji ima zadanu mjeru.',
+      talk: ['Gdje put mijenja smjer?', 'Kako ćeš provjeriti nepoznati dio?'],
+      related: ['mathSegments', 'mathDirections'],
+    },
+    mathSameProduct: {
+      title: hr ? 'Stalnost umnoška' : 'Stalnost proizvoda',
+      text: 'Udvostruči jedan broj i prepolovi drugi.',
+      about: 'Usporedi parove računa, dopuni prazna polja i rasporedi isti broj stolica u upola manje redova.',
+      learn: 'Spajanjem redova u parove dobivamo upola manje redova s dvostruko više predmeta u svakom redu.',
+      classroom: 'Složite četiri reda po osam čepova. Spojite susjedne redove pa tražite dva zapisa za isti broj čepova.',
+      talk: ['Koji se broj prepolovio?', 'Zašto se ukupan broj nije promijenio?'],
+      related: ['mathTimes100', 'mathShare100'],
+    },
+    mathTimes100: {
+      title: hr ? 'Množenje dvoznamenkastog broja do 100' : 'Množenje dvocifrenog broja do 100',
+      text: 'Pomnoži desetice i jedinice pa spoji rezultate.',
+      about: 'Prvi redovi pripremaju računanje u drugom zadatku. U posljednjem zadatku računaš koliko je mjesta ostalo prazno.',
+      learn: 'Dijete rastavlja broj na dva dijela. Oba dijela treba pomnožiti istim brojem.',
+      classroom: 'Za svaki red mjesta pripremite dvije trake po deset polja i još dva polja. Prije računanja pitajte koliko je ukupno desetica.',
+      talk: ['Koliko je 20 puta 4?', 'Gdje vidiš preostalih osam mjesta?'],
+      related: ['mathShare100', 'mathSameProduct'],
+    },
+    mathShare100: {
+      title: hr ? 'Dijeljenje dvoznamenkastog broja do 100' : 'Dijeljenje dvocifrenog broja do 100',
+      text: 'Rastavi broj na dva dijela koja se mogu podijeliti bez ostatka.',
+      about: 'Nakon kratkih računa slijedi izbor pogodnih dijelova. U posljednjem zadatku raspoređuješ jabuke i provjeravaš množenjem.',
+      learn: 'Pri dijeljenju broja 52 sa 4 pogodno je izdvojiti 40 i 12 jer su oba broja djeljiva sa 4.',
+      classroom: 'Prikažite raspodjelu u dva kruga. Nakon svakog kruga dijete zapisuje koliko je predmeta dobila jedna osoba.',
+      talk: ['Zašto biraš baš te dijelove?', 'Kako provjeravaš rezultat množenjem?'],
+      related: ['mathTimes100', 'mathSameProduct'],
+    },
+    testMathRS2: {
+      title: 'Matematika za 2. razred RS · provjera do 20',
+      text: hr ? 'Tri razine, ukupno 12 bodova. U posljednjem zadatku napiši i odgovor.' :
+        'Tri nivoa, ukupno 12 bodova. U posljednjem zadatku napiši i odgovor.',
+      about: hr ? 'Provjera za Republiku Srpsku obuhvaća računanje do 20, nepoznati broj i priču o knjigama. Svaka razina nosi četiri boda.' :
+        'Provjera za Republiku Srpsku obuhvata računanje do 20, nepoznati broj i priču o knjigama. Svaki nivo nosi četiri boda.',
+      learn: hr ? 'Dijete pokazuje kako povezuje zbrajanje i oduzimanje kada nedostaje jedan broj i kako prati dvije promjene na polici.' :
+        'Dijete pokazuje kako povezuje sabiranje i oduzimanje kada nedostaje jedan broj i kako prati dvije promjene na polici.',
+      classroom: hr ? 'Na prve dvije razine svaki račun nosi po bod. U priči dodijelite po bod za izbor svake radnje, bod za točan rezultat i bod za odgovor. Prihvatite i jedan složeni izraz.' :
+        'Na prva dva nivoa svaki račun nosi po bod. U priči dodijelite po bod za izbor svake radnje, bod za tačan rezultat i bod za odgovor. Prihvatite i jedan složeni izraz.',
+      talk: [hr ? 'Što se prvo dogodilo na polici?' : 'Šta se prvo dogodilo na polici?', 'Kako možeš provjeriti broj koji nedostaje?'],
+      related: ['mathAddSub20', 'mathStories20', 'mathMissing'],
+    },
+    testMathRS4: {
+      title: 'Matematika za 4. razred RS · provjera do 1000',
+      text: hr ? 'Tri razine, ukupno 12 bodova. Prikaži postupak i upiši mjerne jedinice.' :
+        'Tri nivoa, ukupno 12 bodova. Prikaži postupak i upiši mjerne jedinice.',
+      about: hr ? 'Provjera za Republiku Srpsku obuhvaća četiri računske radnje do 1000 i zadatak s trećinom duljine i opsegom pravokutnika.' :
+        'Provjera za Republiku Srpsku obuhvata četiri računske radnje do 1000 i zadatak s trećinom dužine i obimom pravougaonika.',
+      learn: hr ? 'Dijete primjenjuje pisane postupke i koristi podatak o dijelu duljine da odredi širinu i opseg.' :
+        'Dijete primjenjuje pisane postupke i koristi podatak o dijelu dužine da odredi širinu i obim.',
+      classroom: hr ? 'Prva razina nosi četiri puta po bod. Na drugoj dajte po bod za postupak i za rezultat svakog računa. U posljednjem zadatku dodijelite po bod za širinu, izraz za opseg, rezultat i jedinicu.' :
+        'Prvi nivo nosi četiri puta po bod. Na drugom dajte po bod za postupak i za rezultat svakog računa. U posljednjem zadatku dodijelite po bod za širinu, izraz za obim, rezultat i jedinicu.',
+      talk: ['Kako provjeravaš dijeljenje?', 'Koliko puta računaš svaku stranicu?'],
+      related: ['mathReview1000', 'mathMultiply1000', 'mathDivide1000'],
+    },
     mathPosition: {
       title: 'Iznad, ispod i između',
       text: hr ? 'Poslušaj uputu i označi krugove na svakoj slici.' :
@@ -329,6 +438,7 @@ function entries(hr: boolean): Record<PracticeId, Entry> {
 }
 
 function ageFor(id: PracticeId) {
+  if (id === 'testMathRS4') return '4. razred';
   if (FIRST_MATH.some(v => v === id)) return '1. razred';
   if (FIRST_TWO_MATH.some(v => v === id)) return '1–2. razred';
   if (SECOND_MATH.some(v => v === id)) return '2. razred';

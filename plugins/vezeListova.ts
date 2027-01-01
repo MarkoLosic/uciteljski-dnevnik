@@ -350,6 +350,15 @@ const PRAVILA: Record<string, Pravilo[]> = {
     [[5], /^slika u tekstualnom/, ['digitalCaption']],
   ],
   Matematika: [
+    [[2], /^smjerovi kretanja na mreži/, ['mathDirections']],
+    [[2], /^razvrstavanje predmeta po dvije/, ['mathTwoTraits']],
+    [[3], /^stalnost zbira/, ['mathSameSum']],
+    [[3], /^stalnost razlike/, ['mathSameDifference']],
+    [[3], /^oduzimanje broja od zbira/, ['mathSubtractSum']],
+    [[3], /^dužina izlomljene linije/, ['mathPathLength']],
+    [[3], /^stalnost proizvoda/, ['mathSameProduct']],
+    [[3], /^množenje dvocifrenog broja jednocifrenim do 100/, ['mathTimes100']],
+    [[3], /^dijeljenje dvocifrenog broja jednocifrenim do 100/, ['mathShare100']],
     [[1], /^odnosi u prostoru|^odnosi: u,|na papiru: lijevo/, ['mathPosition']],
     [[1], /^tačka, prava|^otvorene i zatvorene linije/, ['mathLinePaths']],
     [[1], /^(sabiranje|oduzimanje).*do 5\b/, ['mathFive']],
@@ -360,7 +369,7 @@ const PRAVILA: Record<string, Pravilo[]> = {
     [[2], /^tekstualni zadaci do 20/, ['mathStories20']],
     [[2], /^sabiranje i oduzimanje višestrukih desetica/, ['mathWholeTens']],
     [[2], /^mjerenje pedljem/, ['mathSteps']],
-    [[2], /^godišnja sistematizacija: brojevi do 100/, ['mathTensOnes', 'mathStories20', 'mathSteps']],
+    [[2], /^godišnja sistematizacija: brojevi do 100/, ['testMathRS2', 'mathTensOnes', 'mathStories20', 'mathSteps']],
     [[2], /^godišnja sistematizacija gradiva iz matematike/, j =>
       j.razred === '3' ? ['mathReview100'] : ['mathAddSub100', 'mathWordProblems']],
     [[3], /^redni brojevi do 100/, ['mathOrdinals']],
@@ -418,7 +427,8 @@ const PRAVILA: Record<string, Pravilo[]> = {
     [[3, 4], /^krug i kružnica/, ['mathCircles']],
     [[3, 4], /^trougao|^pravougaonik i kvadrat – osobine|^obim (trougla|pravougaonika)/, ['mathPolygons']],
     [[3, 4], /^jedinice za dužinu .*masu|^sistem mjernih jedinica za dužinu/, ['mathMeasures']],
-    [[3], /^godišnja sistematizacija gradiva iz matematike/, ['mathReview1000']],
+    [[3], /^godišnja sistematizacija gradiva iz matematike/, j =>
+      j.sistem.includes('RS') ? ['testMathRS4', 'mathReview1000'] : ['mathReview1000']],
     [[3], /rimski/, ['mathRomanNumerals']],
     [[3, 4], /pismeno (sabiranje|oduzimanje)|gradiva iz 3\. razreda|^ponavljanje gradiva – .* do 1000$/, ['mathColumn']],
     [[3], /dijeljenje sa ostatkom/, ['mathRemainders']],
@@ -702,6 +712,7 @@ const OPSTE: Record<string, [razredi: number[], listovi: WorksheetId[]][]> = {
 
 // Predmeti koje pokriva „Diferencirani test za N. razred“.
 const SA_TESTOM = ['Matematika', 'Maternji jezik i književnost', 'Moja okolina / Priroda i društvo'];
+const TESTOVI_RS: Partial<Record<string, WorksheetId>> = { '2': 'testMathRS2', '4': 'testMathRS4' };
 // Računaju do 100 (2. razred) ili preko 1000 (4. razred), a u programu RS to je gradivo narednog razreda.
 const IZNAD_PROGRAMA_RS: WorksheetId[] = ['testMathOperations', 'homeWorkbookMath2', 'testGrade1', 'testGrade2', 'testGrade4'];
 // 2. razred RS računa do 20, pa ovi listovi nisu ni uz temu časa.
@@ -763,7 +774,9 @@ function listoviZaTemu(j: Priprema, koristena?: Set<Pravilo>): WorksheetId[] {
 export function vezeCasa(j: Priprema): VezeCasa {
   const tema = listoviZaTemu(j);
   const razred = Number(j.razred);
+  const rsTest = j.sistem.includes('RS') && j.predmet === 'Matematika' ? TESTOVI_RS[j.razred] : undefined;
   const opsti = [
+    ...(rsTest ? [rsTest] : []),
     ...(SA_TESTOM.includes(j.predmet) ? [TESTOVI[j.razred]] : []),
     ...(OPSTE[j.predmet] ?? []).filter(([r]) => r.includes(razred)).flatMap(([, ids]) => ids),
   ].filter((id) => !(j.predmet === 'Matematika' && j.sistem[0] === 'RS' && IZNAD_PROGRAMA_RS.includes(id)));

@@ -10,7 +10,7 @@ export const de: CoreDictionary = {
   site: {
     tagline: 'Praktische Unterstützung für Grundschullehrkräfte im Schulalltag',
     description:
-      'Eine Plattform für Grundschullehrkräfte und den Unterrichtsalltag — 1.617 tägliche Unterrichtsentwürfe für die Klassen 1–5, Differenzierung auf drei Niveaustufen, A4-Arbeitsblätter, Lernspiele und Fachartikel.',
+      'Eine Plattform für Grundschullehrkräfte und den Unterrichtsalltag — 1.626 tägliche Unterrichtsentwürfe für die Klassen 1–5, Differenzierung auf drei Niveaustufen, A4-Arbeitsblätter, Lernspiele und Fachartikel.',
   },
   author: {
     role: 'QA-Ingenieur und Grundschullehrer',
@@ -81,9 +81,9 @@ export const de: CoreDictionary = {
   },
   pripremePromo: {
     eyebrow: 'Für Grundschullehrkräfte · 1.–5. Klasse (BiH)',
-    title: 'Bibliothek täglicher Unterrichtsvorbereitungen (1.617 Pläne)',
+    title: 'Bibliothek täglicher Unterrichtsvorbereitungen (1.626 Pläne)',
     desc: 'Unterrichtsentwürfe für zentrale Unterrichtseinheiten der Klassen 1 bis 5 in Bosnien und Herzegowina, getrennt für die Republika Srpska (RPZ) und die Föderation BiH (ZJNPP) — inklusive 1-Klick-Kopie für e-Dnevnik, A4-Druck, Arbeitsblättern und Word-Download (.docx).',
-    ctaAll: 'Alle 1.617 Unterrichtspläne öffnen',
+    ctaAll: 'Alle 1.626 Unterrichtspläne öffnen',
     gradeLabel: (r: number) => `${r}. Klasse`,
   },
   language: {
@@ -134,17 +134,17 @@ export const de: CoreDictionary = {
     heroTitleBefore: 'Ein Ort, der Lehrkräften die ',
     heroTitleHighlight: 'tägliche Arbeit in der Schule erleichtert',
     heroLead:
-      'Jeder Schultag erfordert gute Vorbereitung, Geduld und das Eingehen auf jedes einzelne Kind. „učiteljskidnevnik.online“ bündelt praktische Werkzeuge für Lehrkräfte: von 1.617 fertigen täglichen Unterrichtsentwürfen, differenzierten Erwartungen für drei Leistungsniveaus und druckfertigen A4-Arbeitsblättern bis hin zu werbefreien Lernspielen und Praxistipps.',
+      'Jeder Schultag erfordert gute Vorbereitung, Geduld und das Eingehen auf jedes einzelne Kind. „učiteljskidnevnik.online“ bündelt praktische Werkzeuge für Lehrkräfte: von 1.626 fertigen täglichen Unterrichtsentwürfen, differenzierten Erwartungen für drei Leistungsniveaus und druckfertigen A4-Arbeitsblättern bis hin zu werbefreien Lernspielen und Praxistipps.',
     entriesLabel: 'Wählen Sie Ihren Einstieg',
     entries: {
       teacher: { title: 'Ich bin Lehrkraft', text: 'Stundenentwürfe, Arbeitsblätter, Word' },
       parent: { title: 'Ich bin Elternteil', text: 'Blätter und Ausmalbilder für zu Hause' },
     },
-    ctaPripreme: 'Unterrichtspläne (1.617)',
+    ctaPripreme: 'Unterrichtspläne (1.626)',
     ctaWorksheets: `Ausmalbilder & Blätter (${SHEETS})`,
     stats: [
       {
-        value: '1.617',
+        value: '1.626',
         label: 'Tägliche Unterrichtspläne (Kl. 1–5)',
         detail: 'Sieben Fächer für die RS und sechs für die FBiH. Digitale Welt ist für die RS verfügbar.',
       },

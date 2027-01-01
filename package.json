@@ -15,6 +15,7 @@
     "generisi:og": "node scripts/generisi-og-listove.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "indexnow:dry": "node scripts/indexnow.mjs --dry-run",
+    "provjeri:stampu": "node scripts/provjeri-stampu.mjs",
     "provjeri:interfejs": "node scripts/provjeri-interfejs.mjs"
   },
   "dependencies": {

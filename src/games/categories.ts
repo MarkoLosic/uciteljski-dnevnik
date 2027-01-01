@@ -278,6 +278,7 @@ export const WORKSHEET_CATEGORIES = {
     'langMedia',
   ],
   grade4: [
+    'testMathRS4',
     ...UPPER_MATH,
     ...THOUSAND_IDS,
     'testGrade4',

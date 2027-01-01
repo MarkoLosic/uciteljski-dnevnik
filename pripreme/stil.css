@@ -2385,3 +2385,21 @@ textarea {
     color: transparent;
   }
 }
+
+#kantoni {
+  margin-top: 1rem;
+}
+#filterKanton {
+  width: min(100%, 24rem);
+  text-overflow: ellipsis;
+}
+#izvoriKantona {
+  margin: .6rem 0 0;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+#izvoriKantona a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}

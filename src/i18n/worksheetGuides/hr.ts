@@ -35,7 +35,7 @@ export const worksheetGuidesHr: WorksheetGuides = {
       'Koje si riječi napisao velikim slovom i zašto?',
     ],
     links: 'Matematika (brojevi do 100), hrvatski jezik (imenice, vrste rečenica, veliko slovo) te priroda i društvo (životinje, strane svijeta) u 2. razredu.',
-    related: ['mathAddSub100', 'mathPyramids', 'testLanguageGrammar'],
+    related: ['testMathRS2', 'mathAddSub100', 'mathPyramids', 'testLanguageGrammar'],
   },
   testGrade3: {
     learn:
@@ -286,7 +286,7 @@ export const worksheetGuidesHr: WorksheetGuides = {
       'Što biljke daju ljudima i životinjama?',
     ],
     links: 'Matematika, hrvatski jezik te priroda i društvo u 4. razredu.',
-    related: ['testGrade3', 'testGrade5', 'testReadingComprehension', 'mathRomanNumerals'],
+    related: ['testMathRS4', 'testGrade3', 'testGrade5', 'testReadingComprehension', 'mathRomanNumerals'],
   },
   testGrade5: {
     learn:

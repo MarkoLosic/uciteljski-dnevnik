@@ -7,10 +7,10 @@
  * stariSlug = ranija adresa premještenog časa (preusmjerava je vercel.json);
  * razredBanke = razred za koji su pisani njegovi zadaci u banci i veze sa radnim listovima.
  *
- * Ukupno nastavnih priprema: 1617
+ * Ukupno nastavnih priprema: 1626
  * - 1. razred: 283 (141 RS + 142 FBiH)
- * - 2. razred: 318 (170 RS + 148 FBiH)
- * - 3. razred: 299 (155 RS + 144 FBiH)
+ * - 2. razred: 320 (172 RS + 148 FBiH)
+ * - 3. razred: 306 (162 RS + 144 FBiH)
  * - 4. razred: 309 (167 RS + 142 FBiH)
  * - 5. razred: 408 (266 RS + 142 FBiH)
  */
@@ -8150,6 +8150,27 @@ const nastavneJedinice = [
     "fajlPdf": "fajlovi/2-razred-fbih-maternji-jezik-godisnja-sistematizacija-gradiva-iz-maternjeg-jezika-u-2-razredu-pis-radni-listic.pdf"
   },
   {
+    "id": 1618,
+    "slug": "2-razred-rs-matematika-smjerovi-kretanja-na-mrezi",
+    "sistem": [
+      "RS"
+    ],
+    "razred": "2",
+    "predmet": "Matematika",
+    "cjelina": "Prostorni odnosi (RPZ RS)",
+    "naziv": "Smjerovi kretanja na mreži",
+    "tipCasa": "Obrada",
+    "cilj": "Povezivanje riječi i strelica s kretanjem po kvadratnoj mreži.",
+    "ishodi": "Učenik će moći da: prati zadani put; opiše povratak; zapiše drugi put do istog polja.",
+    "metodeOblici": "Razgovor, demonstracija, rad u paru i samostalan rad. Sredstva za rad su mreža od pet redova i pet kolona, čepovi i strelice.",
+    "uvodniDio": "Uvod (7 min)\nSvako stavi čep na srednje polje mreže. Svi gledaju prema gornjoj ivici papira. Čep pomjere udesno pa ulijevo. Gdje se sada nalazi?",
+    "glavniDio": "Zajednički rad (12 min)\nOznačiti početak slovom A. Jedna strelica znači prelazak na susjedno polje, bez preskakanja. Pomjeriti čep dva polja gore i jedno desno do B. Za povratak prvo poništiti zadnji korak, zatim preostala dva. Zapisati ← ↓ ↓.\nRad u paru (9 min)\nJedno dijete slaže put od A do B, drugo ga prati. Zamijeniti uloge i krenuti prvo udesno. Uporediti broj koraka i položaj cilja.\nSamostalan rad (8 min)\nUčenici rješavaju dva zadatka sa svog nivoa. Učitelj prati postupak i traži da uz jedan odgovor pokažu kako su ga provjerili.",
+    "zavrsniDio": "Izlazna provjera (6 min)\nOd sredine pratiti ← ↑ →. Cilj je jedno polje iznad sredine. Ako je čep na početku, provjeriti da li je dijete preskočilo korak gore.\nDomaći zadatak (3 min)\nNacrtaj mrežu od pet puta pet polja. Od sredine idi dva polja dolje i jedno lijevo. Strelicama označi povratak.",
+    "korelacija": "Maternji jezik (usmeno obrazlaganje postupka), Moja okolina (snalaženje u prostoru)",
+    "fajlDocx": "fajlovi/2-razred-rs-matematika-smjerovi-kretanja-na-mrezi.docx",
+    "fajlPdf": "fajlovi/2-razred-rs-matematika-smjerovi-kretanja-na-mrezi-radni-listic.pdf"
+  },
+  {
     "id": 103,
     "slug": "2-razred-rs-matematika-geometrijska-tijela-predmeti-oblika-lopte-kugle-i-valjka",
     "stariSlug": "1-razred-rs-matematika-geometrijska-tijela-predmeti-oblika-lopte-kugle-i-valjka",
@@ -8238,6 +8259,27 @@ const nastavneJedinice = [
     "korelacija": "Likovna kultura (linija i crtež), Maternji jezik (velika štampana slova)",
     "fajlDocx": "fajlovi/2-razred-rs-matematika-tacka-i-duz-obiljezavanje-i-crtanje-lenjirom.docx",
     "fajlPdf": "fajlovi/2-razred-rs-matematika-tacka-i-duz-obiljezavanje-i-crtanje-lenjirom-radni-listic.pdf"
+  },
+  {
+    "id": 1619,
+    "slug": "2-razred-rs-matematika-razvrstavanje-predmeta-po-dvije-osobine",
+    "sistem": [
+      "RS"
+    ],
+    "razred": "2",
+    "predmet": "Matematika",
+    "cjelina": "Skupovi (RPZ RS)",
+    "naziv": "Razvrstavanje predmeta po dvije osobine",
+    "tipCasa": "Obrada",
+    "cilj": "Izdvajanje predmeta koji istovremeno zadovoljavaju dva uslova.",
+    "ishodi": "Učenik će moći da: imenuje dvije osobine; popuni tabelu prema objema osobinama; objasni izbor primjerom.",
+    "metodeOblici": "Razgovor, demonstracija, rad u paru i samostalan rad. Sredstva za rad su papirni krugovi i kvadrati u dvije veličine.",
+    "uvodniDio": "Uvod (7 min)\nPokazati veliki i mali krug te veliki i mali kvadrat. Koja dva lika imaju isti oblik? Koja dva imaju istu veličinu?",
+    "glavniDio": "Zajednički rad (12 min)\nNa tabli napraviti tabelu. Redove označiti malim i velikim, kolone krugom i kvadratom. Rasporediti dva mala kruga, jedan veliki krug i tri velika kvadrata. Prazno polje označiti nulom. Zbir po poljima je šest.\nRad u paru (9 min)\nJedno dijete traži sve velike krugove. Drugo obrazlaže zašto veliki kvadrat i mali krug ne pripadaju izboru. Dodati mali kvadrat pa ponovo prebrojati svako polje.\nSamostalan rad (8 min)\nUčenici rješavaju dva zadatka sa svog nivoa. Učitelj prati postupak i traži da uz jedan odgovor pokažu kako su ga provjerili.",
+    "zavrsniDio": "Izlazna provjera (6 min)\nPrikazati dva mala kvadrata, veliki kvadrat i mali krug. Koliko je malih kvadrata? Dva. Ako dijete kaže tri, neka imenuje obje osobine svakog odabranog lika.\nDomaći zadatak (3 min)\nNacrtaj četiri dugmeta tako da se razlikuju po veličini i broju rupica. Zaokruži samo velika dugmeta sa dvije rupice.",
+    "korelacija": "Maternji jezik (usmeno obrazlaganje postupka), Likovna kultura (grafički prikaz odnosa)",
+    "fajlDocx": "fajlovi/2-razred-rs-matematika-razvrstavanje-predmeta-po-dvije-osobine.docx",
+    "fajlPdf": "fajlovi/2-razred-rs-matematika-razvrstavanje-predmeta-po-dvije-osobine-radni-listic.pdf"
   },
   {
     "id": 1438,
@@ -14819,6 +14861,69 @@ const nastavneJedinice = [
     "fajlPdf": "fajlovi/3-razred-rs-matematika-zamjena-mjesta-i-zdruzivanje-sabiraka-komutativnost-i-asocijativnost-radni-listic.pdf"
   },
   {
+    "id": 1620,
+    "slug": "3-razred-rs-matematika-stalnost-zbira",
+    "sistem": [
+      "RS"
+    ],
+    "razred": "3",
+    "predmet": "Matematika",
+    "cjelina": "Računanje do 100 (RPZ RS)",
+    "naziv": "Stalnost zbira",
+    "tipCasa": "Obrada",
+    "cilj": "Primjena stalnosti zbira pri prelasku na punu deseticu.",
+    "ishodi": "Učenik će moći da: uporedi dva zbira; promijeni oba sabirka za isti broj u suprotnim smjerovima; obrazloži zašto je zbir isti.",
+    "metodeOblici": "Razgovor, demonstracija, rad u paru i samostalan rad. Sredstva za rad su dvije posude i žetoni.",
+    "uvodniDio": "Uvod (7 min)\nU posude staviti 18 i 7 žetona. Prebaciti dva iz druge u prvu. Da li se ukupan broj promijenio?",
+    "glavniDio": "Zajednički rad (12 min)\nZapisati 18 + 7 = 20 + 5 = 25. Ispod sabiraka nacrtati strelice za povećanje i smanjenje za 2. Uporediti sa 20 + 7 i otkriti gdje su se pojavila dva suvišna žetona.\nRad u paru (9 min)\nNa kartici je 38 + 24. Prvi učenik dopunjava 38 do 40, drugi određuje koliko ostaje od 24. Provjeravaju da oba zapisa daju 62.\nSamostalan rad (8 min)\nUčenici rješavaju dva zadatka sa svog nivoa. Učitelj prati postupak i traži da uz jedan odgovor pokažu kako su ga provjerili.",
+    "zavrsniDio": "Izlazna provjera (6 min)\nDopuni 49 + 16 = 50 + __. Odgovor je 15. Tražiti objašnjenje odakle dolazi jedinica.\nDomaći zadatak (3 min)\nPretvori 27 + 18 i 56 + 19 u lakše zbirove i provjeri računanjem.",
+    "korelacija": "Maternji jezik (usmeno obrazlaganje postupka), Likovna kultura (grafički prikaz odnosa)",
+    "fajlDocx": "fajlovi/3-razred-rs-matematika-stalnost-zbira.docx",
+    "fajlPdf": "fajlovi/3-razred-rs-matematika-stalnost-zbira-radni-listic.pdf"
+  },
+  {
+    "id": 1621,
+    "slug": "3-razred-rs-matematika-stalnost-razlike",
+    "sistem": [
+      "RS"
+    ],
+    "razred": "3",
+    "predmet": "Matematika",
+    "cjelina": "Računanje do 100 (RPZ RS)",
+    "naziv": "Stalnost razlike",
+    "tipCasa": "Obrada",
+    "cilj": "Očuvanje razlike pri jednakom pomjeranju oba broja.",
+    "ishodi": "Učenik će moći da: uporedi dvije razlike; poveća ili smanji oba broja za isti iznos; primijeni pravilo stalnosti razlike radi lakšeg oduzimanja.",
+    "metodeOblici": "Razgovor, demonstracija, rad u paru i samostalan rad. Sredstva za rad su brojevna prava i dvije oznake.",
+    "uvodniDio": "Uvod (7 min)\nNa pravoj obilježiti 8 i 15. Izbrojati razmake. Pomjeriti obje oznake dva mjesta udesno i ponoviti brojanje.",
+    "glavniDio": "Zajednički rad (12 min)\nZapisati 15 − 8 = 17 − 10 = 7. Uporediti 43 − 21 i 42 − 20. Pokazati da pomjeranje samo jednog kraja mijenja razmak.\nRad u paru (9 min)\nZa 64 − 29 izabrati koliko treba dodati do pune desetice. Jedno dijete piše 65 − 30, drugo provjerava računanjem 35 + 29 = 64.\nSamostalan rad (8 min)\nUčenici rješavaju dva zadatka sa svog nivoa. Učitelj prati postupak i traži da uz jedan odgovor pokažu kako su ga provjerili.",
+    "zavrsniDio": "Izlazna provjera (6 min)\nDa li je 51 − 19 isto što i 50 − 20? Nije. Oba broja treba povećati za jedan pa se dobije 52 − 20 = 32.\nDomaći zadatak (3 min)\nIzračunaj 72 − 38 i 56 − 21 promjenom oba broja. Označi promjene strelicama.",
+    "korelacija": "Maternji jezik (usmeno obrazlaganje postupka), Likovna kultura (grafički prikaz odnosa)",
+    "fajlDocx": "fajlovi/3-razred-rs-matematika-stalnost-razlike.docx",
+    "fajlPdf": "fajlovi/3-razred-rs-matematika-stalnost-razlike-radni-listic.pdf"
+  },
+  {
+    "id": 1622,
+    "slug": "3-razred-rs-matematika-oduzimanje-broja-od-zbira",
+    "sistem": [
+      "RS"
+    ],
+    "razred": "3",
+    "predmet": "Matematika",
+    "cjelina": "Računanje do 100 (RPZ RS)",
+    "naziv": "Oduzimanje broja od zbira",
+    "tipCasa": "Obrada",
+    "cilj": "Izbor pogodnog sabirka od kojeg se oduzima broj.",
+    "ishodi": "Učenik će moći da: oduzme broj od izračunatog zbira; oduzme broj od jednog sabirka pa doda drugi; objasni kada je jedan sabirak premalen za taj postupak.",
+    "metodeOblici": "Razgovor, demonstracija, rad u paru i samostalan rad. Sredstva za rad su dvije korpice i štapići.",
+    "uvodniDio": "Uvod (7 min)\nU jednoj korpici je 12 štapića, u drugoj 8. Treba izvaditi 5. Iz koje korpice ih možemo uzeti?",
+    "glavniDio": "Zajednički rad (12 min)\nUporediti (12 + 8) − 5 = 15, (12 − 5) + 8 = 15 i 12 + (8 − 5) = 15. Posebno pokazati zašto oduzimanje pet iz obje korpice uklanja deset štapića.\nRad u paru (9 min)\nZa (34 + 6) − 9 jedan učenik oduzima od ukupnog broja, drugi od 34. Objasniti zašto ne mogu uzeti svih devet samo iz druge grupe.\nSamostalan rad (8 min)\nUčenici rješavaju dva zadatka sa svog nivoa. Učitelj prati postupak i traži da uz jedan odgovor pokažu kako su ga provjerili.",
+    "zavrsniDio": "Izlazna provjera (6 min)\nZa (26 + 14) − 4 upisati lakši izraz 26 + 10 i rezultat 36. Tražiti još jedan ispravan zapis.\nDomaći zadatak (3 min)\nSmisli priču za (25 + 13) − 5 i riješi je na dva načina.",
+    "korelacija": "Maternji jezik (usmeno obrazlaganje postupka), Likovna kultura (grafički prikaz odnosa)",
+    "fajlDocx": "fajlovi/3-razred-rs-matematika-oduzimanje-broja-od-zbira.docx",
+    "fajlPdf": "fajlovi/3-razred-rs-matematika-oduzimanje-broja-od-zbira-radni-listic.pdf"
+  },
+  {
     "id": 417,
     "slug": "3-razred-rs-matematika-veza-izmedju-sabiranja-i-oduzimanja-provjera-tacnosti-sabiranja-i-od",
     "stariSlug": "2-razred-rs-matematika-veza-izmedju-sabiranja-i-oduzimanja-provjera-tacnosti-sabiranja-i-od",
@@ -14909,6 +15014,27 @@ const nastavneJedinice = [
     "korelacija": "Moja okolina / Priroda i društvo (mjerenje vremena, prostora i kupovina), Maternji jezik (analiza tekstualnih zadataka), Likovna kultura (crtanje duži i figura)",
     "fajlDocx": "fajlovi/3-razred-rs-matematika-izlomljena-linija-i-mnogougao-trougao-cetvorougao-pravougaonik-i-kva.docx",
     "fajlPdf": "fajlovi/3-razred-rs-matematika-izlomljena-linija-i-mnogougao-trougao-cetvorougao-pravougaonik-i-kva-radni-listic.pdf"
+  },
+  {
+    "id": 1623,
+    "slug": "3-razred-rs-matematika-duzina-izlomljene-linije",
+    "sistem": [
+      "RS"
+    ],
+    "razred": "3",
+    "predmet": "Matematika",
+    "cjelina": "Geometrija i mjerenje (RPZ RS)",
+    "naziv": "Dužina izlomljene linije",
+    "tipCasa": "Obrada",
+    "cilj": "Mjerenje i sabiranje dužina uzastopnih duži.",
+    "ishodi": "Učenik će moći da: označi krajeve duži; izmjeri svaku duž; izračuna ukupnu dužinu u centimetrima.",
+    "metodeOblici": "Razgovor, demonstracija, rad u paru i samostalan rad. Sredstva za rad su lenjir, konac i papir.",
+    "uvodniDio": "Uvod (7 min)\nPoložiti konac duž tri spojene duži na tabli. Porediti put po liniji i prečicu između krajnjih tačaka.",
+    "glavniDio": "Zajednički rad (12 min)\nNacrtati ABCD sa dužima od 3 cm, 4 cm i 2 cm. Početak svake duži poravnati s nulom na lenjiru. Zapisati 3 cm + 4 cm + 2 cm = 9 cm. Provjeriti ispravljanjem konca.\nRad u paru (9 min)\nJedno dijete nacrta put od tri duži cijelih dužina u centimetrima, drugo mjeri i sabira. Provjeriti jesu li sve duži uračunate tačno jednom.\nSamostalan rad (8 min)\nUčenici rješavaju dva zadatka sa svog nivoa. Učitelj prati postupak i traži da uz jedan odgovor pokažu kako su ga provjerili.",
+    "zavrsniDio": "Izlazna provjera (6 min)\nPut je dug 15 cm. Dvije od tri duži mjere 5 cm i 7 cm. Treća mjeri 3 cm jer 5 + 7 + 3 = 15.\nDomaći zadatak (3 min)\nNacrtaj dvije različite izlomljene linije duge po 12 cm. Označi mjere uz svaku duž.",
+    "korelacija": "Maternji jezik (usmeno obrazlaganje postupka), Likovna kultura (grafički prikaz odnosa)",
+    "fajlDocx": "fajlovi/3-razred-rs-matematika-duzina-izlomljene-linije.docx",
+    "fajlPdf": "fajlovi/3-razred-rs-matematika-duzina-izlomljene-linije-radni-listic.pdf"
   },
   {
     "id": 429,
@@ -15185,6 +15311,69 @@ const nastavneJedinice = [
     "korelacija": "Moja okolina / Priroda i društvo (mjerenje vremena, prostora i kupovina), Maternji jezik (analiza tekstualnih zadataka), Likovna kultura (crtanje duži i figura)",
     "fajlDocx": "fajlovi/3-razred-rs-matematika-tablica-mnozenja-i-dijeljenja-do-100-relacije-za-toliko-veci-manji-i.docx",
     "fajlPdf": "fajlovi/3-razred-rs-matematika-tablica-mnozenja-i-dijeljenja-do-100-relacije-za-toliko-veci-manji-i-radni-listic.pdf"
+  },
+  {
+    "id": 1624,
+    "slug": "3-razred-rs-matematika-stalnost-proizvoda",
+    "sistem": [
+      "RS"
+    ],
+    "razred": "3",
+    "predmet": "Matematika",
+    "cjelina": "Računanje do 100 (RPZ RS)",
+    "naziv": "Stalnost proizvoda",
+    "tipCasa": "Obrada",
+    "cilj": "Uočavanje stalnosti proizvoda pri udvostručavanju i prepolovljavanju činilaca.",
+    "ishodi": "Učenik će moći da: presloži redove; udvostruči jedan činilac i prepolovi drugi; objasni zašto se proizvod nije promijenio.",
+    "metodeOblici": "Razgovor, demonstracija, rad u paru i samostalan rad. Sredstva za rad su 24 čepa i kvadratna mreža.",
+    "uvodniDio": "Uvod (7 min)\nRasporediti 24 čepa u četiri reda po šest. Kako napraviti dva reda bez dodavanja ili uklanjanja čepova?",
+    "glavniDio": "Zajednički rad (12 min)\nSpojiti susjedne redove u parove. Zapisati 4 · 6 = 2 · 12. Zatim svaki od četiri reda podijeliti na dvije jednake grupe i dobiti 8 · 3. Naglasiti da broj koji prepolovimo mora biti paran.\nRad u paru (9 min)\nZa 6 · 8 jedan učenik crta pravougaoni raspored. Drugi ga presloži u 3 · 16. Uporediti s pogrešnim zapisom 3 · 4 i objasniti šta je izgubljeno.\nSamostalan rad (8 min)\nUčenici rješavaju dva zadatka sa svog nivoa. Učitelj prati postupak i traži da uz jedan odgovor pokažu kako su ga provjerili.",
+    "zavrsniDio": "Izlazna provjera (6 min)\nDopuni 5 · 8 = 10 · __. Odgovor je 4. Objasniti zašto udvostručavanje oba činioca ne čuva proizvod.\nDomaći zadatak (3 min)\nNacrtaj dva rasporeda za 6 · 6 u kojima je jedan činilac dvostruko veći nego u početnom zapisu.",
+    "korelacija": "Maternji jezik (usmeno obrazlaganje postupka), Likovna kultura (grafički prikaz odnosa)",
+    "fajlDocx": "fajlovi/3-razred-rs-matematika-stalnost-proizvoda.docx",
+    "fajlPdf": "fajlovi/3-razred-rs-matematika-stalnost-proizvoda-radni-listic.pdf"
+  },
+  {
+    "id": 1625,
+    "slug": "3-razred-rs-matematika-mnozenje-dvocifrenog-broja-jednocifrenim-do-100",
+    "sistem": [
+      "RS"
+    ],
+    "razred": "3",
+    "predmet": "Matematika",
+    "cjelina": "Računanje do 100 (RPZ RS)",
+    "naziv": "Množenje dvocifrenog broja jednocifrenim do 100",
+    "tipCasa": "Obrada",
+    "cilj": "Rastavljanje dvocifrenog broja pri usmenom množenju.",
+    "ishodi": "Učenik će moći da: pomnoži desetice i jedinice istim brojem; sabere djelimične proizvode; provjeri rezultat procjenom.",
+    "metodeOblici": "Razgovor, demonstracija, rad u paru i samostalan rad. Sredstva za rad su snopići po deset štapića i pojedinačni štapići.",
+    "uvodniDio": "Uvod (7 min)\nPrikazati tri paketića sa po 12 štapića. Koliko ima desetica, a koliko pojedinačnih štapića?",
+    "glavniDio": "Zajednički rad (12 min)\nZapisati 12 · 3 = 10 · 3 + 2 · 3 = 36. Za 24 · 3 dobiti 60 + 12 = 72 i zamijeniti deset jedinica jednom deseticom.\nRad u paru (9 min)\nJedno dijete rastavlja 16, drugo množi oba dijela sa 4. Uporediti sa 40 + 6 i objasniti zašto se i šest jedinica ponavlja četiri puta.\nSamostalan rad (8 min)\nUčenici rješavaju dva zadatka sa svog nivoa. Učitelj prati postupak i traži da uz jedan odgovor pokažu kako su ga provjerili.",
+    "zavrsniDio": "Izlazna provjera (6 min)\nIzračunati 23 · 4. Očekuje se 80 + 12 = 92. Provjeriti da je rezultat između 80 i 100.\nDomaći zadatak (3 min)\nPrikaži račun 18 · 5 kao zbir dva proizvoda i nacrtaj jedan primjer iz života.",
+    "korelacija": "Maternji jezik (usmeno obrazlaganje postupka), Likovna kultura (grafički prikaz odnosa)",
+    "fajlDocx": "fajlovi/3-razred-rs-matematika-mnozenje-dvocifrenog-broja-jednocifrenim-do-100.docx",
+    "fajlPdf": "fajlovi/3-razred-rs-matematika-mnozenje-dvocifrenog-broja-jednocifrenim-do-100-radni-listic.pdf"
+  },
+  {
+    "id": 1626,
+    "slug": "3-razred-rs-matematika-dijeljenje-dvocifrenog-broja-jednocifrenim-do-100",
+    "sistem": [
+      "RS"
+    ],
+    "razred": "3",
+    "predmet": "Matematika",
+    "cjelina": "Računanje do 100 (RPZ RS)",
+    "naziv": "Dijeljenje dvocifrenog broja jednocifrenim do 100",
+    "tipCasa": "Obrada",
+    "cilj": "Izbor pogodnog rastavljanja djeljenika za dijeljenje bez ostatka.",
+    "ishodi": "Učenik će moći da: rastavi djeljenik na dva sabirka djeljiva djeliocem; sabere količnike; provjeri rezultat množenjem.",
+    "metodeOblici": "Razgovor, demonstracija, rad u paru i samostalan rad. Sredstva za rad su žetoni i tri čaše.",
+    "uvodniDio": "Uvod (7 min)\nRaspodijeliti 36 žetona u tri čaše. Podijeliti prvo 30 pa preostalih 6. Svaka čaša dobije 10 pa još 2.",
+    "glavniDio": "Zajednički rad (12 min)\nZa 52 : 4 ne odgovara rastavljanje na 50 i 2 jer se ne mogu podijeliti bez ostatka. Izabrati 40 i 12. Zapisati 52 : 4 = 40 : 4 + 12 : 4 = 13. Provjeriti sa 13 · 4 = 52.\nRad u paru (9 min)\nZa 84 : 6 prvi učenik predlaže 60 + 24, a drugi 48 + 36. Izračunaju oba količnika i objasne zašto oba postupka daju 14.\nSamostalan rad (8 min)\nUčenici rješavaju dva zadatka sa svog nivoa. Učitelj prati postupak i traži da uz jedan odgovor pokažu kako su ga provjerili.",
+    "zavrsniDio": "Izlazna provjera (6 min)\nPodijeliti 75 sa 5. Prihvatiti 50 : 5 + 25 : 5 = 15 ili drugo tačno rastavljanje. Tražiti provjeru 15 · 5 = 75.\nDomaći zadatak (3 min)\nPodijeli 96 bojica u četiri jednake kutije. Zapiši rastavljanje i provjeri množenjem.",
+    "korelacija": "Maternji jezik (usmeno obrazlaganje postupka), Likovna kultura (grafički prikaz odnosa)",
+    "fajlDocx": "fajlovi/3-razred-rs-matematika-dijeljenje-dvocifrenog-broja-jednocifrenim-do-100.docx",
+    "fajlPdf": "fajlovi/3-razred-rs-matematika-dijeljenje-dvocifrenog-broja-jednocifrenim-do-100-radni-listic.pdf"
   },
   {
     "id": 709,

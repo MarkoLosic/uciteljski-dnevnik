@@ -1,7 +1,7 @@
 /**
  * Glavna aplikaciona logika za biblioteku nastavnih priprema (pripreme/app.js)
  * - Filtriranje u realnom vremenu i pretraga bez obzira na dijakritičke znakove (č, ć, ž, š, đ) i pismo (latinica/ćirilica)
- * - Brzo postepeno iscrtavanje (paginacija po 36 kartica) za trenutno filtriranje 1.617 priprema
+ * - Brzo postepeno iscrtavanje (paginacija po 36 kartica) za trenutno filtriranje 1.626 priprema
  * - Jednim klikom preslovljavanje Latinica ↔ Ћирилица (kartice, modal, e-Dnevnik, Word .docx, A4 radni listić)
  * - Čuvanje omiljenih priprema (⭐ Sačuvane) i podataka o školi/učitelju u localStorage
  * - URL Query (?razred=1&sistem=RS) i Hash (#priprema=<slug>) podrška za direktno dijeljenje linka
@@ -18,6 +18,7 @@
   const stanjeFiltera = {
     pretraga: '',
     sistem: 'Svi',
+    kanton: 'Svi',
     razred: 'Svi',
     predmet: 'Svi',
     tipCasa: 'Svi',
@@ -485,12 +486,80 @@
     return pojam.length <= 3 ? (' ' + tekst).includes(' ' + pojam) : tekst.includes(pojam);
   }
 
+  const programiFBiH = window.ProgramiFBiH || {};
+  const izborKantona = document.getElementById('filterKanton');
+  if (izborKantona) {
+    for (const [kod, program] of Object.entries(programiFBiH)) {
+      izborKantona.add(new Option(preslovi(program.naziv), kod));
+    }
+    izborKantona.addEventListener('change', function () {
+      stanjeFiltera.kanton = izborKantona.value;
+      trenutniLimit = KORAK_PRIKAZA;
+      prikaziKartice();
+    });
+  }
+
+  function prikaziProgram() {
+    if (!izborKantona) return;
+    const vidljiv = stanjeFiltera.sistem === 'FBiH';
+    document.getElementById('kantoni').hidden = !vidljiv;
+    if (!vidljiv) stanjeFiltera.kanton = 'Svi';
+    izborKantona.value = stanjeFiltera.kanton;
+    const opis = document.getElementById('izvoriKantona');
+    const program = programiFBiH[stanjeFiltera.kanton];
+    const razred = stanjeFiltera.razred;
+    for (const option of elFilterPredmet.options) {
+      if (option.value === 'Digitalni svijet' || option.value === 'Svi') continue;
+      option.disabled = !!program && !program.izvori.some(i => poklapanjePredmeta(i.predmet, option.value));
+    }
+    if (elFilterPredmet.selectedOptions[0]?.disabled) stanjeFiltera.predmet = elFilterPredmet.value = 'Svi';
+    opis.textContent = preslovi(program
+      ? 'Izbor tema prema navedenom dokumentu. Provjerite izdanje koje koristi vaša škola. Izvori za prikazane predmete — '
+      : 'Izaberite program za raspored tema po razredima. Opšta zbirka zadržava izvorni raspored.');
+    if (!program) return;
+    const izvori = program.izvori.filter(i => poklapanjePredmeta(i.predmet, stanjeFiltera.predmet)
+      && (razred === 'Svi' || i.razredi[Number(razred) - 1]));
+    if (!izvori.length) opis.textContent = preslovi('Za ovaj razred još nisu povezane teme iz izabranog predmeta.');
+    izvori.forEach(function (izvor, i) {
+      const link = document.createElement('a');
+      const strana = izvor.stranice?.[Number(razred) - 1];
+      const dokument = izvor.poRazredu?.[Number(razred) - 1] || izvor.dokument;
+      link.href = dokument + (strana ? '#page=' + strana : '');
+      link.textContent = preslovi(izvor.predmet);
+      link.target = '_blank';
+      link.rel = 'noopener';
+      if (i) opis.append(' · ');
+      opis.append(link);
+    });
+  }
+
+  // Ne mijenjaj izvorni zapis. Banka zadataka i dalje koristi razred u kojem je čas napisan.
+  function premaProgramu(j, kanton = stanjeFiltera.kanton) {
+    // Obrazac učitava spisak tek nakon app.js.
+    if (!Object.hasOwn(window.ProgramiFBiH || {}, kanton)) return j;
+    const program = window.ProgramiFBiH[kanton];
+    const razred = program.raspored[j.id];
+    if (!razred) return null;
+    const cilj = j.cilj
+      .replace(/ prema ZJNPP programu za 1\. razred.*$/, '.')
+      .replace(/ u skladu sa ishodima učenja ZJNPP programa za 1\. razred.*$/, '.')
+      .replace(/ (?:prema (?:planu i )?programu )?\(ZJNPP FBiH[^)]*\)\.$/, '.')
+      .replace(/ u \d\. razredu\b/g, ' u ' + razred + '. razredu');
+    return {
+      ...j, razred, cilj, razredBanke: j.razredBanke || j.razred, kanton,
+      uvodniDio: j.uvodniDio?.replace(/uvodi učenike \d\. razreda/g, 'uvodi učenike ' + razred + '. razreda'),
+      cjelina: j.cjelina.replace(/ *\(ZJNPP FBiH[^)]*\)$/, '') + ' · ' + program.naziv,
+    };
+  }
+
   function filtrirajJedinice(upit) {
     if (typeof nastavneJedinice === 'undefined' || !Array.isArray(nastavneJedinice)) return [];
 
     // Prvo cijela fraza, pa sve riječi u naslovu, zatim pogoci u drugim poljima.
     const grupe = [[], [], []];
-    nastavneJedinice.forEach(function (jedinica) {
+    nastavneJedinice.forEach(function (izvorna) {
+      const jedinica = premaProgramu(izvorna);
+      if (!jedinica) return;
       if (upit.razred && String(jedinica.razred) !== upit.razred) return;
       if (upit.sistem && !poklapanjeSistema(jedinica.sistem, upit.sistem)) return;
       // 0. Samo sačuvane
@@ -532,6 +601,9 @@
       const prioritet = !uNaslovu ? 2 : naslov.includes(upit.pojam) ? 0 : 1;
       grupe[prioritet].push(jedinica);
     });
+    if (stanjeFiltera.kanton !== 'Svi') {
+      for (const grupa of grupe) grupa.sort((a, b) => Number(a.razred) - Number(b.razred));
+    }
     return grupe.flat();
   }
 
@@ -551,6 +623,7 @@
     const ukupno = typeof nastavneJedinice !== 'undefined' ? nastavneJedinice.length : 0;
     if (elStatUkupno) elStatUkupno.textContent = String(ukupno);
 
+    prikaziProgram();
     uskladiPredmet();
     upisiIzbor();
     const upit = procitajUpit(stanjeFiltera.pretraga);
@@ -562,7 +635,7 @@
       if (stanjeFiltera.sistem === 'RS') {
         dodatakSistem = ' · Sistem: <strong>' + escapeHtml(preslovi('Republika Srpska (RPZ)')) + '</strong>';
       } else if (stanjeFiltera.sistem === 'FBiH') {
-        dodatakSistem = ' · Sistem: <strong>' + escapeHtml(preslovi('Federacija BiH (ZJNPP)')) + '</strong>';
+        dodatakSistem = ' · Sistem: <strong>' + escapeHtml(preslovi(programiFBiH[stanjeFiltera.kanton]?.naziv || 'Federacija BiH (ZJNPP)')) + '</strong>';
       }
       if (stanjeFiltera.samoSacuvane) {
         dodatakSistem += ' · <strong>' + escapeHtml(preslovi('⭐ Samo sačuvane')) + '</strong>';
@@ -586,6 +659,7 @@
       const drugiSistem = upit.sistem && stanjeFiltera.sistem !== 'Svi' && stanjeFiltera.sistem !== upit.sistem;
       opis.textContent = preslovi(drugiRazred ? 'U pretrazi i filteru su različiti razredi. Izaberite sve razrede.'
         : drugiSistem ? 'U pretrazi i filteru su različiti programi. Izaberite sve sisteme.'
+        : stanjeFiltera.kanton !== 'Svi' ? 'Za ovaj izbor još nema povezanih tema. Promijenite filtere ili izaberite opštu zbirku FBiH.'
         : 'Pokušajte s kraćim pojmom ili promijenite filtere.');
       elMrezaKartica.innerHTML = '';
       if (elKontejnerUcitajJos) elKontejnerUcitajJos.hidden = true;
@@ -598,7 +672,7 @@
     elMrezaKartica.innerHTML = zaPrikaz
       .map(function (jedinica) {
         const klasaTipa = klasaZaTipCasa(jedinica.tipCasa);
-        const bedzeviSistemaHtml = kreirajBedzeveSistema(jedinica.sistem);
+        const bedzeviSistemaHtml = kreirajBedzeveSistema(jedinica.kanton ? [jedinica.kanton] : jedinica.sistem);
         const sacuvana = jeSacuvana(jedinica.slug);
 
         return (
@@ -720,7 +794,7 @@
       );
     };
     elModalListovi.innerHTML =
-      blok('Radni listovi za ovaj čas', par[0]) + blok(par[0].length > 0 ? 'Još uz ovaj predmet' : 'Uz ovaj predmet', par[1]);
+      blok('Radni listovi za ovaj čas', par[0]) + (jedinica.kanton ? '' : blok(par[0].length > 0 ? 'Još uz ovaj predmet' : 'Uz ovaj predmet', par[1]));
     elModalListovi.hidden = elModalListovi.innerHTML === '';
   }
 
@@ -751,7 +825,7 @@
   async function otvoriModalPoSlugu(slug, azurirajHash) {
     if (typeof nastavneJedinice === 'undefined') return false;
     const trazeni = vaziSlug(slug);
-    const jedinica = nastavneJedinice.find(function (j) {
+    let jedinica = nastavneJedinice.find(function (j) {
       return j.slug === trazeni;
     });
     if (!jedinica || !elModalPozadina) return false;
@@ -772,11 +846,12 @@
       return false;
     }
     if (redniBroj !== redniBrojOtvaranja || (azurirajHash === false && pocetniHash !== location.hash)) return false;
+    jedinica = premaProgramu(jedinica) || jedinica;
     trenutnoOtvorenaJedinica = jedinica;
 
     const klasaTipa = klasaZaTipCasa(jedinica.tipCasa);
-    const oznakaSistema = formatirajSistem(jedinica.sistem);
-    const bedzeviSistemaHtml = kreirajBedzeveSistema(jedinica.sistem);
+    const oznakaSistema = formatirajSistem(jedinica.kanton ? [programiFBiH[jedinica.kanton].naziv] : jedinica.sistem);
+    const bedzeviSistemaHtml = kreirajBedzeveSistema(jedinica.kanton ? [jedinica.kanton] : jedinica.sistem);
 
     elModalBedzevi.innerHTML =
       '<span class="badge badge-grade">' +
@@ -850,7 +925,8 @@
       elPrijavaGreske.textContent = preslovi('⚠️ Prijavi grešku u ovoj pripremi');
     }
     const elPrilagodi = document.getElementById('akcijaPrilagodi');
-    if (elPrilagodi) elPrilagodi.href = '/pripreme/moja-priprema?od=' + jedinica.slug;
+    if (elPrilagodi) elPrilagodi.href = '/pripreme/moja-priprema?od=' + jedinica.slug +
+      (jedinica.kanton ? '&kanton=' + jedinica.kanton : '');
 
     // Ako je sekcija za 3 nivoa već bila uključena, osvježi je za novu pripremu; inače prikaži CTA baner
     if (triNivoaAktivno) {
@@ -913,7 +989,7 @@
     const url = new URL(location.href);
     const params = url.searchParams;
     params.delete('q');
-    for (const naziv of ['razred', 'predmet', 'tipCasa', 'sistem', 'pretraga']) {
+    for (const naziv of ['razred', 'predmet', 'tipCasa', 'sistem', 'kanton', 'pretraga']) {
       const vrijednost = stanjeFiltera[naziv].trim();
       if (vrijednost && vrijednost !== 'Svi') params.set(naziv, vrijednost);
       else params.delete(naziv);
@@ -963,6 +1039,12 @@
         }
       }
 
+      const kanton = params.get('kanton');
+      if (Object.hasOwn(programiFBiH, kanton) && (!params.has('sistem') || stanjeFiltera.sistem === 'FBiH')) {
+        stanjeFiltera.sistem = elFilterSistem.value = 'FBiH';
+        stanjeFiltera.kanton = kanton;
+      }
+
       const predmetParam = params.get('predmet');
       if (predmetParam && elFilterPredmet) {
         // Adresa nosi oznaku predmeta („moja-okolina-priroda-i-drustvo“) ili naziv; oba vode na stavku iz filtera.
@@ -1004,7 +1086,7 @@
   // Resetovanje svih filtera
   function resetujFiltere() {
     stanjeFiltera.pretraga = '';
-    stanjeFiltera.sistem = 'Svi';
+    stanjeFiltera.sistem = stanjeFiltera.kanton = 'Svi';
     stanjeFiltera.razred = 'Svi';
     stanjeFiltera.predmet = 'Svi';
     stanjeFiltera.tipCasa = 'Svi';
@@ -1689,9 +1771,9 @@
         return pasusi;
       }
 
-      const oznakaSistema = Array.isArray(jedinica.sistem)
+      const oznakaSistema = jedinica.kanton || (Array.isArray(jedinica.sistem)
         ? jedinica.sistem.join(' / ')
-        : String(jedinica.sistem || '');
+        : String(jedinica.sistem || ''));
       const nivoi = opcije.bezNivoa ? null : generisiTriNivoaZaJedinicu(jedinica);
 
       const doc = new Document({
@@ -2368,6 +2450,7 @@
 
   // Za stranicu jedne pripreme (stranica.js) i obrazac za vlastitu pripremu (moja-priprema.js).
   window.AlatiPripreme = {
+    premaProgramu,
     tekstZaDnevnik: sastaviTekstZaEDnevnik,
     word: window.generisiDocxPripremu,
     listic: preuzmiRadniListicPdf,

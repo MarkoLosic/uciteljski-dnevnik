@@ -3,7 +3,7 @@ import type { Tema } from './types';
 
 // Javne adrese dokumenta nema (RPZ ga je sklonio), pa se RS program navodi bez linka, sa stranom u glasniku.
 const RS_NPP = 'Republika Srpska: Pravilnik o Nastavnom planu i programu (Službeni glasnik RS, Publikacija br. 3, 30. 8. 2024)';
-const KS_MATEMATIKA = 'https://mo.ks.gov.ba/sites/mo.ks.gov.ba/files/2024-08/Matematika.pdf';
+const KS_MATEMATIKA = 'https://mo.ks.gov.ba/sites/mo.ks.gov.ba/files/2025-09/Matematika.pdf';
 
 const sastavPriprema = (broj: number, rep = `obrada-broja-i-cifre-${broj}-i-sastav-broja-${broj}`) => ({
   naziv: `Sastav broja ${broj}`,
@@ -22,7 +22,7 @@ const SADRZAJ: Tema[] = [
     uci: 'Dijete uči da se svaki broj do 10 može rastaviti na dva manja: 7 je 5 i 2, ali i 4 i 3. Ko to vidi, kasnije lakše sabira i oduzima, jer ne mora svaki put da broji od jedan.',
     program: [
       { naziv: `${RS_NPP}, 1. razred, „Prirodni brojevi do 10 i 0“, str. 16–17` },
-      { naziv: 'Kanton Sarajevo: Kurikulum za matematiku (2024), 1. razred, „rastavom na zbir ili razliku dva broja“, str. 8', url: KS_MATEMATIKA },
+      { naziv: 'Kanton Sarajevo: Kurikulum za matematiku (2025), 1. razred, „rastavom na zbir ili razliku dva broja“, str. 8', url: KS_MATEMATIKA },
     ],
     provjeri: {
       pitanje: 'Stavite na sto 5 dugmadi. Dva poklopite rukom i pitajte: „Bilo ih je pet. Vidiš tri. Koliko ih je pod mojom rukom?“',
@@ -109,7 +109,7 @@ const SADRZAJ: Tema[] = [
     uci: 'Dijete uči da je množenje kraći zapis za sabiranje jednakih brojeva: umjesto 4 + 4 + 4 pišemo 3 · 4. Tablica množenja dolazi poslije, kad mu je ovo jasno.',
     program: [
       { naziv: `${RS_NPP}, 3. razred, „Množenje – zbir jednakih sabiraka“, str. 281` },
-      { naziv: 'Kanton Sarajevo: Kurikulum za matematiku (2024), 3. razred, „Množenje i dijeljenje do 100“, str. 14', url: KS_MATEMATIKA },
+      { naziv: 'Kanton Sarajevo: Kurikulum za matematiku (2025), 3. razred, „Množenje i dijeljenje do 100“, str. 14', url: KS_MATEMATIKA },
     ],
     provjeri: {
       pitanje: 'Pitajte: „Imamo 3 tanjira i na svakom 4 jagode. Kako bi saznao koliko ih je ukupno?“',
@@ -200,7 +200,7 @@ const SADRZAJ: Tema[] = [
     uci: 'Dijete uči šta da radi kad se nešto ne može podijeliti do kraja: 17 keksa na 5 tanjira je po 3, a 2 ostanu. Prije toga treba da zna tablicu množenja.',
     program: [
       { naziv: `${RS_NPP}, „Dijeljenje sa ostatkom“: 3. razred, str. 282, i 4. razred, str. 285` },
-      { naziv: 'Kanton Sarajevo: Kurikulum za matematiku (2024), 4. razred, „demonstrirati dijeljenje s ostatkom“, str. 17', url: KS_MATEMATIKA },
+      { naziv: 'Kanton Sarajevo: Kurikulum za matematiku (2025), 4. razred, „demonstrirati dijeljenje s ostatkom“, str. 18', url: KS_MATEMATIKA },
     ],
     provjeri: {
       pitanje: 'Pitajte: „Koliko je 15 podijeljeno sa 5? A kako znaš?“',

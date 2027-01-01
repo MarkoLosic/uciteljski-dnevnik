@@ -10,7 +10,7 @@ export const en: CoreDictionary = {
   site: {
     tagline: 'Practical support for primary school teachers in everyday classroom work',
     description:
-      'A platform dedicated to primary school teachers and classroom work — 1,617 daily lesson plans for grades 1–5, 3-level differentiated expectations, printable A4 worksheets, educational games, and teaching articles.',
+      'A platform dedicated to primary school teachers and classroom work — 1,626 daily lesson plans for grades 1–5, 3-level differentiated expectations, printable A4 worksheets, educational games, and teaching articles.',
   },
   author: {
     role: 'QA engineer and primary school teacher',
@@ -81,9 +81,9 @@ export const en: CoreDictionary = {
   },
   pripremePromo: {
     eyebrow: 'For Primary Teachers · Grades 1–5 (BiH Curricula)',
-    title: 'Daily Lesson Plans Library (1,617 Lesson Plans)',
+    title: 'Daily Lesson Plans Library (1,626 Lesson Plans)',
     desc: 'Daily lesson plans for key teaching units in grades 1 to 5 in Bosnia and Herzegovina, separate for Republika Srpska (RPZ) and the Federation of BiH (ZJNPP), with one-click e-Dnevnik copy, A4 print, student worksheets, and Word (.docx) export.',
-    ctaAll: 'Browse all 1,617 lesson plans',
+    ctaAll: 'Browse all 1,626 lesson plans',
     gradeLabel: (r: number) => `Grade ${r}`,
   },
   language: {
@@ -134,17 +134,17 @@ export const en: CoreDictionary = {
     heroTitleBefore: 'A place built to help teachers in ',
     heroTitleHighlight: 'everyday school work',
     heroLead:
-      'Every school day calls for thoughtful preparation, patience, and adapting to every child in the classroom. “učiteljskidnevnik.online” is a practical toolkit for primary teachers: from 1,617 ready-to-use daily lesson plans, 3-level differentiated student expectations, and printable A4 worksheets, to ad-free educational games and classroom insights that save hours of paperwork.',
+      'Every school day calls for thoughtful preparation, patience, and adapting to every child in the classroom. “učiteljskidnevnik.online” is a practical toolkit for primary teachers: from 1,626 ready-to-use daily lesson plans, 3-level differentiated student expectations, and printable A4 worksheets, to ad-free educational games and classroom insights that save hours of paperwork.',
     entriesLabel: 'Choose where to start',
     entries: {
       teacher: { title: 'I’m a teacher', text: 'Lesson plans, worksheets and Word files' },
       parent: { title: 'I’m a parent', text: 'Worksheets and coloring for home practice' },
     },
-    ctaPripreme: 'Lesson Plans Library (1,617)',
+    ctaPripreme: 'Lesson Plans Library (1,626)',
     ctaWorksheets: `Coloring & Worksheets (${SHEETS})`,
     stats: [
       {
-        value: '1,617',
+        value: '1,626',
         label: 'Daily Lesson Plans (Grades 1–5)',
         detail: 'Seven subjects for RS and six for FBiH. Digital World is available for RS.',
       },

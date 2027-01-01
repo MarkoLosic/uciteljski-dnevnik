@@ -2,7 +2,7 @@ import type { FIRST_MATH, FIRST_TWO_MATH, SECOND_MATH, THIRD_MATH } from '../ids
 import { Grid, Rule, Txt } from '../sheetParts';
 import { facts, figures, pen, practice, story, type Sections, type Section } from './practiceParts';
 
-type EarlyId = (typeof FIRST_MATH | typeof FIRST_TWO_MATH | typeof SECOND_MATH | typeof THIRD_MATH)[number];
+type EarlyId = 'testMathRS4' | (typeof FIRST_MATH | typeof FIRST_TWO_MATH | typeof SECOND_MATH | typeof THIRD_MATH)[number];
 
 function counters(heading: string, sign: '+' | '−', values: [number, number][]): Section {
   const pairs = facts(sign, ...values);
@@ -48,7 +48,111 @@ function selectShapes(heading: string, names: (keyof typeof shapes)[], target: k
   };
 }
 
+function route(heading: string, answer: string, target = false): Section {
+  return {
+    heading, cols: 1, items: [answer],
+    drawing: <>
+      <Grid x={215} y={5} cols={5} rows={5} cell={34} />
+      <Txt x={300} y={90} anchor="middle" size={17}>A</Txt>
+      {target && <Txt x={368} y={56} anchor="middle" size={17}>B</Txt>}
+    </>,
+  };
+}
+
+function choose(heading: string, marked: number[], underlined?: number[]): Section {
+  const order = ['krug', 'kvadrat', 'krug', 'kvadrat', 'kvadrat', 'krug', 'kvadrat', 'kvadrat', 'krug'] as const;
+  return {
+    heading, cols: 1,
+    items: [marked.join(', ') + (underlined ? ' / ' + underlined.join(', ') : ' (' + marked.length + ')')],
+    drawing: order.map((shape, i) => (
+      <g key={i} transform={`translate(${36 + i * 66} 66)`}>
+        <path {...pen} d={shapes[shape]} transform={[1, 4, 6, 7].includes(i + 1) ? 'scale(1.5)' : 'scale(0.75)'} />
+        <Txt x={0} y={52} anchor="middle" size={14}>{i + 1}</Txt>
+      </g>
+    )),
+  };
+}
+
 export const earlyMath: Record<EarlyId, () => Sections> = {
+  mathDirections: () => [
+    route('Kreni od A. Nacrtaj put → → ↑. Označi cilj.', 'Cilj je jedno polje iznad i dva desno od A.'),
+    route('Od A idi dva polja dolje i jedno lijevo. Ucrtaj i povratak.', '↓ ↓ ←   Primjer povratka: → ↑ ↑'),
+    route('Dođi od A do B na dva načina u tri koraka.', 'Primjeri: → ↑ → i ↑ → →', true),
+  ],
+  mathTwoTraits: () => [
+    choose('Zaokruži samo velike krugove.', [1, 6]),
+    choose('Označi male kvadrate. Koliko ih ima?', [2, 5, 8]),
+    choose('Precrtaj velike kvadrate i podvuci male krugove.', [4, 7], [3, 9]),
+  ],
+  mathSameSum: () => [
+    practice('Izračunaj oba zbira u svakom redu.', 2, facts('+', [18, 7], [20, 5], [29, 14], [30, 13], [36, 24], [40, 20])),
+    practice('Dopuni tako da zbir ostane isti.', 1, [
+      ['27 + 18 = 30 + □', '27 + 18 = 30 + 15 = 45'], ['46 + 25 = □ + 21', '50 + 21 = 71'],
+      ['19 + 39 = 18 + □', '18 + 40 = 58'], ['32 + 48 = □ + 50', '30 + 50 = 80'],
+    ]),
+    story('Koliko je kuglica u obje posude?', ['U jednoj je 38 kuglica, u drugoj 17. Premjesti dvije u prvu.', 'Napiši račun prije i poslije premještanja.'], '38 + 17 = 40 + 15 = 55'),
+  ],
+  mathSameDifference: () => [
+    practice('Izračunaj obje razlike u svakom redu.', 2, facts('−', [43, 19], [44, 20], [62, 31], [61, 30], [56, 28], [58, 30])),
+    practice('Dopuni tako da razlika ostane ista.', 1, [
+      ['45 − 18 = □ − 20', '45 − 18 = 47 − 20 = 27'], ['72 − 32 = 70 − □', '70 − 30 = 40'],
+      ['54 − 27 = □ − 30', '54 − 27 = 57 − 30 = 27'], ['81 − 49 = 82 − □', '81 − 49 = 82 − 50 = 32'],
+    ]),
+    story('Koliki je razmak?', ['Na brojevnoj liniji su označeni brojevi 29 i 65.', 'Pomjeri oba za jedno mjesto udesno. Zapiši obje razlike.'], '65 − 29 = 66 − 30 = 36'),
+  ],
+  mathSubtractSum: () => [
+    practice('Izračunaj prvo zbir pa oduzmi.', 1, [
+      ['(12 + 8) − 6', '(12 + 8) − 6 = 20 − 6 = 14'], ['(25 + 15) − 9', '(25 + 15) − 9 = 40 − 9 = 31'], ['(17 + 13) − 14', '(17 + 13) − 14 = 30 − 14 = 16'],
+    ]),
+    practice('Oduzmi od jednog broja u zagradi pa saberi.', 1, [
+      ['(38 + 15) − 8', '(38 + 15) − 8 = 30 + 15 = 45'], ['(16 + 29) − 9', '(16 + 29) − 9 = 16 + 20 = 36'], ['(17 + 4) − 7', '(17 + 4) − 7 = 10 + 4 = 14'],
+    ]),
+    story('Koliko je krušaka ostalo?', ['U dvije korpe ima 24 i 16 krušaka. Djeca su pojela 6 krušaka.', 'Prikaži račun na dva načina.'], '(24 + 16) − 6 = 40 − 6 = 34 ili 24 + (16 − 6) = 34'),
+  ],
+  mathPathLength: () => [
+    practice('Saberi dužine dijelova svakog puta.', 1, [
+      ['3 cm + 7 cm + 5 cm', '15 cm'], ['8 cm + 9 cm + 6 cm', '23 cm'], ['12 cm + 5 cm + 13 cm', '30 cm'],
+    ]),
+    practice('Odredi dužinu koja nedostaje.', 1, [
+      ['5 cm + □ cm = 12 cm', '7 cm'], ['□ cm + 8 cm + 6 cm = 20 cm', '6 cm'], ['7 cm + □ cm + 4 cm = 25 cm', '14 cm'],
+    ]),
+    story('Nacrtaj izlomljenu liniju od tri dijela.', ['Svaka stranica kvadratića vrijedi 1 cm. Crtaj po mreži.', 'Put treba biti dug 12 cm. Označi dužine svih dijelova.'], 'Primjer: 5 cm →, 2 cm ↑, 5 cm →. Ukupno 12 cm.'),
+  ],
+  mathSameProduct: () => [
+    practice('Izračunaj oba proizvoda u svakom redu.', 2, facts('·', [2, 8], [4, 4], [6, 6], [3, 12], [8, 5], [4, 10])),
+    practice('Dopuni tako da proizvod ostane isti.', 1, [
+      ['4 · 8 = 2 · □', '2 · 16 = 32'], ['6 · 4 = □ · 2', '12 · 2 = 24'],
+      ['5 · 12 = 10 · □', '10 · 6 = 60'], ['8 · 9 = 4 · □', '8 · 9 = 4 · 18 = 72'],
+    ]),
+    story('Koliko je stolica u novom redu?', ['U dvorani je 6 redova po 8 stolica. Sve stolice rasporedi', 'u 3 jednaka reda. Prikaži oba rasporeda množenjem.'], '6 · 8 = 3 · 16 = 48. U redu je 16 stolica.'),
+  ],
+  mathTimes100: () => [
+    practice('Izračunaj svaki dio posebno.', 2, facts('·', [10, 4], [3, 4], [20, 3], [7, 3], [10, 5], [8, 5])),
+    practice('Rastavi prvi broj na desetice i jedinice pa pomnoži.', 1, [
+      ['13 · 4', '40 + 12 = 52'], ['27 · 3', '60 + 21 = 81'], ['18 · 5', '50 + 40 = 90'], ['24 · 4', '24 · 4 = 80 + 16 = 96'],
+    ]),
+    story('Koliko je ostalo praznih mjesta?', ['U 4 reda ima po 22 mjesta. Zauzeto je 75 mjesta.', 'Prvo izračunaj ukupan broj mjesta.'], '22 · 4 = 88, 88 − 75 = 13'),
+  ],
+  mathShare100: () => [
+    practice('Podijeli oba broja u svakom redu.', 2, facts(':', [40, 4], [12, 4], [50, 5], [25, 5], [60, 6], [24, 6])),
+    practice('Rastavi prvi broj tako da oba dijela možeš podijeliti.', 1, [
+      ['52 : 4', '40 : 4 + 12 : 4 = 13'], ['75 : 5', '50 : 5 + 25 : 5 = 15'], ['84 : 6', '60 : 6 + 24 : 6 = 14'],
+    ]),
+    story('Koliko je jabuka u jednoj korpi?', ['U četiri korpe jednako rasporedi 92 jabuke.', 'Provjeri rezultat množenjem.'], '92 : 4 = 80 : 4 + 12 : 4 = 23, 23 · 4 = 92'),
+  ],
+  testMathRS2: () => [
+    practice('I · Izračunaj. Svaki račun nosi 1 bod.', 2, [...facts('+', [6, 3], [12, 5]), ...facts('−', [18, 4], [10, 7])]),
+    practice('II · Pronađi nepoznati broj. Svaki račun nosi 1 bod.', 2, [
+      ['8 + □ = 15', '8 + 7 = 15'], ['□ + 6 = 14', '8 + 6 = 14'], ['16 − □ = 9', '16 − 7 = 9'], ['□ − 7 = 5', '12 − 7 = 5'],
+    ]),
+    story('III · Koliko je knjiga na polici na kraju? (4 boda)', ['Na polici je bilo 13 knjiga. Djeca su uzela 5, pa vratila 3.', 'Zapiši oba računa i odgovor.'], '13 − 5 = 8, 8 + 3 = 11. Na polici je 11 knjiga.'),
+  ],
+  testMathRS4: () => [
+    practice('I · Izračunaj. Svaki račun nosi 1 bod.', 2, [...facts('+', [354, 243], [468, 157]), ...facts('−', [786, 432], [900, 365])]),
+    practice('II · Prikaži postupak. Svaki račun nosi 2 boda.', 2, [...facts('·', [234, 4]), ...facts(':', [896, 4])], true),
+    story('III · Koliki je obim pravougaonika? (4 boda)', ['Dužina je 36 cm, a širina je trećina dužine.', 'Izračunaj širinu pa obim. Uz odgovor napiši mjernu jedinicu.'], '36 : 3 = 12 cm. 2 · (36 + 12) = 96 cm.'),
+  ],
+
   mathPosition: () => [
     {
       heading: 'Oboji krug iznad stola. Precrtaj krug ispod stola.',

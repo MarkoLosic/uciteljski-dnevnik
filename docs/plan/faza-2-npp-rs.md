@@ -4,7 +4,7 @@ Upisano: 30. 12. 2026.
 
 **Izvor:** Pravilnik o Nastavnom planu i programu za osnovno vaspitanje i obrazovanje, Službeni glasnik RS, Publikacija broj 3, 30. 8. 2024. PDF je kod vlasnika (1.256 strana). Član 10 stavlja van snage Pravilnik iz 2023. (broj 74/23). Brojevi strana ispod su strane tog glasnika. Nije provjereno da li je poslije 30. 8. 2024. bilo novih izmjena.
 
-Odnosi se samo na RS (718 priprema). Za Federaciju treba poseban dokument.
+Početni pregled obuhvatio je 718 priprema za RS. Sada ih ima 908. [Pregled za Federaciju BiH](faza-2-fbih.md) vodi se odvojeno.
 
 ## Glavni nalaz
 
@@ -102,13 +102,11 @@ Lektira u pripremama koja nije na spisku tog razreda: 3. razred „Vlak u snijeg
 
 - Dio tekstova sa spiska: npr. „Tužibaba“, „Vrabac Marko“ i „Majka čita knjižicu“ (2), „Vetar sejač“ i „Razbojnik Kađa“ (3), „Vrapčić“ i „Mačak otišao u hajduke“ (4), „Prvi snijeg“ i „Družina Pere Kvržice“ (5). Program dozvoljava zamjenu, pa su postojeći tekstovi ostali.
 
-## Matematika: šta još nedostaje
+## Dopuna matematike od 1. 1. 2027.
 
-- 2. razred: smjerovi kretanja i razvrstavanje predmeta po dvije osobine.
-- 3. razred: stalnost zbira, razlike i proizvoda; oduzimanje broja od zbira; dužina izlomljene linije; množenje i dijeljenje dvocifrenog broja jednocifrenim.
-- Testovi za 2. i 4. razred prate raspored po kojem radi Federacija.
-- Dopuna od 1. 1. 2027. Svih 211 postojećih priprema za matematiku RS ima bar jedan tematski radni list s rješenjima. Od prvog do petog razreda to je redom 29, 35, 34, 43 i 70 priprema. U petom razredu uračunata je i cjelina „Dodatno“. Učitelj još treba pregledati nove materijale.
+- Za drugi razred dodani su smjerovi kretanja na mreži i razvrstavanje predmeta po dvije osobine (1618–1619).
+- Za treći razred dodani su stalnost zbira, razlike i proizvoda, oduzimanje broja od zbira, dužina izlomljene linije te množenje i dijeljenje dvocifrenog broja jednocifrenim do 100 (1620–1626).
+- Svih devet časova ima po šest zadataka na tri nivoa i zaseban list s rješenjima. Od prvog do petog razreda matematika RS ima 29, 37, 41, 43 i 70 priprema. Svih 220 ima najmanje jedan tematski list s rješenjima.
+- Uz kombinovane testove za drugi i četvrti razred dostupne su posebne provjere matematike RS do 20 i do 1.000 (`testMathRS2` i `testMathRS4`). Svaka ima tri nivoa po četiri boda i ključ s uputstvom za bodovanje. U pripremama matematike RS navedena je provjera za odgovarajući razred.
 
-## Dalje
-
-Svi predmeti za RS koje imamo su upoređeni. Federacija čeka dokument. Prije objave svaki završeni razred treba da pregleda učitelj.
+Prije objave ostaje stručni pregled učitelja.

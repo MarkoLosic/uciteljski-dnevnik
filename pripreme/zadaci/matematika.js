@@ -58,6 +58,60 @@
   }
 
   B.dodaj('matematika', [
+    {
+      id: 'm2-smjerovi', r: [2], t: /^smjerovi kretanja na mreži/i,
+      o: ['Nacrtaj strelicu koja pokazuje udesno. [[! →]]', 'Koji je smjer suprotan smjeru gore? [[! dolje]]'],
+      s: ['Od sredine mreže idi dva polja lijevo i jedno desno. Gdje si u odnosu na početak? [[! jedno polje lijevo]]', 'Napiši strelice za put dva polja gore pa jedno desno. [[! ↑ ↑ →]]'],
+      n: ['Prati put → ↑ ↑ ←. Kako se najkraće vraćaš na početak? [[! ↓ ↓]]', 'Napiši dva različita puta od tri koraka do polja dva mjesta desno i jedno dolje. [[! npr. → → ↓ i ↓ → →]]'],
+    },
+    {
+      id: 'm2-razvrstavanje', r: [2], t: /^razvrstavanje predmeta po dvije/i,
+      o: ['Nacrtaj mali krug i veliki krug. Podvuci veliki krug. [[! podvučen je veći krug]]', 'Imaš veliki kvadrat i mali krug. Koji je lik mali i okrugao? [[! mali krug]]'],
+      s: ['Na stolu su 3 mala kruga, 2 velika kruga i 4 mala kvadrata. Koliko je malih krugova? [[! 3]]', 'Nacrtaj po jedan mali i veliki kvadrat i krug. Oboj samo male likove. [[! mali kvadrat i mali krug]]'],
+      n: ['Među 8 velikih dugmadi postoje samo ona sa 2 ili 4 rupice. Tri imaju 2 rupice. Koliko velikih ima 4 rupice? [[= 8 - 3]]', 'Nacrtaj 5 likova tako da su 3 kruga, 2 lika su mala i samo jedan je mali krug. [[! npr. mali krug, dva velika kruga, mali i veliki kvadrat]]'],
+    },
+    {
+      id: 'm3-stalnost-zbira', r: [3], t: /^stalnost zbira/i,
+      o: ['Izračunaj i uporedi rezultate. [[18 + 7]]   [[20 + 5]]', 'Dopuni jednakost. [[29 + 8 = 30 + ___ | 7]]'],
+      s: ['Dopuni do pune desetice. [[47 + 16 = 50 + ___ | 13]]', 'Koji znak nedostaje? [[35 + 19 ? 34 + 20]]'],
+      n: ['Promijeni oba sabirka tako da prvi bude 60. [[56 + 27 = 60 + ___ | 23]]', 'Zašto 39 + 24 nije jednako 40 + 25? [[! Oba sabirka su povećana za jedan pa je zbir veći za dva.]]'],
+    },
+    {
+      id: 'm3-stalnost-razlike', r: [3], t: /^stalnost razlike/i,
+      o: ['Uporedi razlike. [[15 - 8 ? 17 - 10]]', 'Dopuni jednakost. [[34 - 19 = ___ - 20 | 35]]'],
+      s: ['Smanji oba broja. [[68 - 32 = ___ - 30 | 66]]', 'Povećaj oba broja. [[74 - 27 = ___ - 30 | 77]]'],
+      n: ['Oduzmi pomoću pune desetice. [[91 - 48 = ___ - 50 | 93]]', 'Lana je umjesto 61 − 29 napisala 60 − 30. Ispravi prvi broj i objasni. [[! 62 − 30 jer oba broja povećavamo za jedan.]]'],
+    },
+    {
+      id: 'm3-oduzimanje-od-zbira', r: [3], t: /^oduzimanje broja od zbira/i,
+      o: ['Izračunaj. [[(12 + 5) - 2]]', 'Uporedi. [[(8 + 9) - 4 ? 8 + (9 - 4)]]'],
+      s: ['Oduzmi prvo od 28. [[(28 + 17) - 8]]', 'Oduzmi prvo od 16. [[(35 + 16) - 6]]'],
+      n: ['U kutijama je 6 i 42 bojice. Podijeliš 12 bojica. Koliko ih ostane ukupno? [[= 6 + 42 - 12]]', 'Objasni grešku u zapisu (15 + 12) − 5 = (15 − 5) + (12 − 5). [[! Pet je oduzeto dva puta. Tačan rezultat je 22.]]'],
+    },
+    {
+      id: 'm3-izlomljena', r: [3], t: /^dužina izlomljene linije/i,
+      o: ['Dvije duži izlomljene linije mjere 4 cm i 6 cm. Koliko je to ukupno centimetara? [[= 4 + 6]]', 'Koliko duži čini izlomljenu liniju ABCD? [[! tri]]'],
+      s: ['Nacrtaj izlomljenu liniju od duži 2 cm, 3 cm i 4 cm. Odredi dužinu u cm. [[= 2 + 3 + 4]]', 'Linija od dvije duži duga je 14 cm. Prva duž mjeri 6 cm. Koliko cm mjeri druga? [[= 14 - 6]]'],
+      n: ['Izlomljena linija duga je 24 cm. Dvije duži imaju 7 i 9 cm. Koliko cm mjeri treća, posljednja duž? [[= 24 - 7 - 9]]', 'Nacrtaj izlomljenu liniju dugu 12 cm sa tri različite dužine duži. [[! npr. 3 cm, 4 cm i 5 cm]]'],
+    },
+    {
+      id: 'm3-stalnost-proizvoda', r: [3], t: /^stalnost proizvoda/i,
+      o: ['Uporedi. [[4 · 6 ? 8 · 3]]', 'Dopuni jednakost. [[2 · 8 = 4 · ___ | 4]]'],
+      s: ['Prepolovi drugi činilac. [[5 · 8 = ___ · 4 | 10]]', 'Udvostruči drugi činilac. [[8 · 7 = ___ · 14 | 4]]'],
+      n: ['Tri reda imaju po 16 mjesta. Koliko mjesta ima svaki od 6 jednakih redova za isti broj ljudi? [[= 3 · 16 : 6]]', 'Promijeni oba činioca u računu 6 · 8 da proizvod ostane isti. Navedi dva primjera. [[! npr. 3 · 16 i 12 · 4]]'],
+    },
+    {
+      id: 'm3-dvocifreno-mnozenje', r: [3], t: /^množenje dvocifrenog broja jednocifrenim do 100/i,
+      o: ['Izračunaj. [[12 · 3]]   [[21 · 4]]', 'Dopuni. [[14 · 2 = 20 + ___ | 8]]'],
+      s: ['Rastavi prvi činilac pa izračunaj. [[17 · 4]]   [[23 · 3]]', 'U svakoj od 3 kutije ima po 26 kreda. Koliko kreda ima ukupno? [[= 26 · 3]]'],
+      n: ['Na četiri police stanu po 24 knjige. Koliko mjesta ostane poslije slaganja 89 knjiga? [[= 24 · 4 - 89]]', 'Ispravi zapis 18 · 5 = 50 + 8. [[! 50 + 40 = 90 jer i 8 množimo sa 5.]]'],
+    },
+    {
+      id: 'm3-dvocifreno-dijeljenje', r: [3], t: /^dijeljenje dvocifrenog broja jednocifrenim do 100/i,
+      o: ['Izračunaj. [[36 : 3]]   [[48 : 4]]', 'Dopuni jednakost. [[42 : 3 = 10 + ___ | 4]]'],
+      s: ['Rastavi djeljenik na pogodne sabirke. [[68 : 4]]   [[84 : 6]]', 'U 5 kutija jednako rasporedi 85 olovaka. Koliko je u svakoj? [[= 85 : 5]]'],
+      n: ['Od 98 sličica odvoji 8 pa ostale zalijepi jednako na 6 stranica. Koliko ih je na svakoj? [[= (98 - 8) : 6]]', 'Prikaži 96 : 4 na dva načina rastavljanjem broja 96. [[! (80 + 16) : 4 i (60 + 36) : 4 daju 24]]'],
+    },
     // ============================ 1. RAZRED ============================
     {
       id: 'm1-gore-dolje', r: [1], t: /gore\s*[–-]\s*dolje/i,

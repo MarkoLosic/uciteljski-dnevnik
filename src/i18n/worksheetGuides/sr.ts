@@ -50,7 +50,7 @@ export const worksheetGuidesSr: WorksheetGuides = {
     ],
     links:
       'Matematika (brojevi do 100), maternji jezik (imenice, vrste rečenica, veliko slovo) i priroda i društvo (životinje, strane svijeta) u 2. razredu.',
-    related: ['mathAddSub100', 'mathPyramids', 'testLanguageGrammar', 'homeWorkbookMath2'],
+    related: ['testMathRS2', 'mathAddSub100', 'mathPyramids', 'testLanguageGrammar', 'homeWorkbookMath2'],
   },
   testGrade3: {
     learn:
@@ -319,7 +319,7 @@ export const worksheetGuidesSr: WorksheetGuides = {
       'Šta biljke daju ljudima i životinjama?',
     ],
     links: 'Matematika, maternji jezik i priroda i društvo u 4. razredu.',
-    related: ['testGrade3', 'testGrade5', 'testReadingComprehension', 'mathRomanNumerals'],
+    related: ['testMathRS4', 'testGrade3', 'testGrade5', 'testReadingComprehension', 'mathRomanNumerals'],
   },
   testGrade5: {
     learn:

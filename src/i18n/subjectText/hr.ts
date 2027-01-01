@@ -247,6 +247,38 @@ export const subjectTextHr: SubjectText = {
       'Čiji je korak duži? Koliko je koraka više napravila Ana?': 'Čiji je korak dulji? Koliko je koraka više napravila Ana?',
       'Ivanov korak je duži. Ana je napravila 12 − 9 = 3 koraka više.': 'Ivanov je korak dulji. Ana je napravila 12 − 9 = 3 koraka više.',
     },
+    mathSameSum: {
+      'Izračunaj oba zbira u svakom redu.': 'Izračunaj oba zbroja u svakom redu.',
+      'Dopuni tako da zbir ostane isti.': 'Dopuni tako da zbroj ostane isti.',
+    },
+    mathSameDifference: {
+      'Na brojevnoj liniji su označeni brojevi 29 i 65.': 'Na brojevnoj crti označeni su brojevi 29 i 65.',
+      'Pomjeri oba za jedno mjesto udesno. Zapiši obje razlike.': 'Pomakni oba za jedno mjesto udesno. Zapiši obje razlike.',
+    },
+    mathSubtractSum: {
+      'Izračunaj prvo zbir pa oduzmi.': 'Izračunaj prvo zbroj pa oduzmi.',
+      'Oduzmi od jednog broja u zagradi pa saberi.': 'Oduzmi od jednog broja u zagradi pa zbroji.',
+      'U dvije korpe ima 24 i 16 krušaka. Djeca su pojela 6 krušaka.': 'U dvije košare ima 24 i 16 krušaka. Djeca su pojela 6 krušaka.',
+    },
+    mathPathLength: {
+      'Saberi dužine dijelova svakog puta.': 'Zbroji duljine dijelova svakog puta.',
+      'Odredi dužinu koja nedostaje.': 'Odredi duljinu koja nedostaje.',
+      'Nacrtaj izlomljenu liniju od tri dijela.': 'Nacrtaj izlomljenu crtu od tri dijela.',
+      'Put treba biti dug 12 cm. Označi dužine svih dijelova.': 'Put treba biti dug 12 cm. Označi duljine svih dijelova.',
+    },
+    mathSameProduct: {
+      'Izračunaj oba proizvoda u svakom redu.': 'Izračunaj oba umnoška u svakom redu.',
+      'Dopuni tako da proizvod ostane isti.': 'Dopuni tako da umnožak ostane isti.',
+    },
+    mathShare100: {
+      'Koliko je jabuka u jednoj korpi?': 'Koliko je jabuka u jednoj košari?',
+      'U četiri korpe jednako rasporedi 92 jabuke.': 'U četiri košare jednako rasporedi 92 jabuke.',
+    },
+    testMathRS4: {
+      'III · Koliki je obim pravougaonika? (4 boda)': 'III · Koliki je opseg pravokutnika? (4 boda)',
+      'Dužina je 36 cm, a širina je trećina dužine.': 'Duljina je 36 cm, a širina je trećina duljine.',
+      'Izračunaj širinu pa obim. Uz odgovor napiši mjernu jedinicu.': 'Izračunaj širinu pa opseg. Uz odgovor napiši mjernu jedinicu.',
+    },
     mathOrdinals: {
       'Napiši redni broj ciframa i dodaj tačku.': 'Napiši redni broj znamenkama i dodaj točku.',
       'Poredak na trci': 'Poredak na utrci',

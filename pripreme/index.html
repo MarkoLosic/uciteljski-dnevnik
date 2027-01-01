@@ -12,7 +12,7 @@
     />
     <link rel="canonical" href="https://www.xn--uiteljskidnevnik-s7b.online/pripreme" />
     <meta property="og:title" content="Nastavne pripreme i planovi (1–5. razred BiH) — učiteljskidnevnik.online" />
-    <meta property="og:description" content="Biblioteka od 1.617 dnevnih priprema za razrednu nastavu od 1. do 5. razreda (Republika Srpska i Federacija BiH): štampa, Word i zadaci za 3 nivoa." />
+    <meta property="og:description" content="Biblioteka od 1.626 dnevnih priprema za razrednu nastavu od 1. do 5. razreda (Republika Srpska i Federacija BiH): štampa, Word i zadaci za 3 nivoa." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.xn--uiteljskidnevnik-s7b.online/pripreme" />
     <meta property="og:site_name" content="učiteljskidnevnik.online" />
@@ -26,7 +26,7 @@
           {
             "@type": "CollectionPage",
             "name": "Nastavne pripreme i planovi (1–5. razred BiH)",
-            "description": "Biblioteka od 1.617 dnevnih priprema za razrednu nastavu od 1. do 5. razreda osnovne škole u Bosni i Hercegovini (Republika Srpska RPZ i Federacija BiH ZJNPP), sa zadacima za 3 nivoa postignuća, A4 štampom i Word (.docx) izvozom.",
+            "description": "Biblioteka od 1.626 dnevnih priprema za razrednu nastavu od 1. do 5. razreda osnovne škole u Bosni i Hercegovini (Republika Srpska RPZ i Federacija BiH ZJNPP), sa zadacima za 3 nivoa postignuća, A4 štampom i Word (.docx) izvozom.",
             "url": "https://www.xn--uiteljskidnevnik-s7b.online/pripreme",
             "inLanguage": "sr-Latn-BA",
             "isAccessibleForFree": true,
@@ -192,13 +192,13 @@
             </nav>
             <p class="hero-desc">
               Pripreme za RS prate raspored gradiva iz programa za 2024. i čekaju pregled učitelja.
-              Za FBiH provjerite gradivo prema programu svog kantona. Pripremu možete kopirati za <strong>e-Dnevnik</strong>, odštampati
+              Za FBiH možete odabrati program i pregledati pripreme po temama iz odabranog dokumenta. Pripremu možete kopirati za <strong>e-Dnevnik</strong>, odštampati
               na čistom A4 formatu ili preuzeti u <strong>Word (.docx)</strong> formatu.
             </p>
           </div>
           <div class="hero-stats" aria-label="Statistika baze priprema">
             <div class="stat-box">
-              <span class="stat-num" id="statUkupno">1617</span>
+              <span class="stat-num" id="statUkupno">1626</span>
               <span class="stat-label">Priprema u bazi</span>
             </div>
             <div class="stat-box">
@@ -268,6 +268,13 @@
             </div>
           </div>
 
+          <div id="kantoni" hidden>
+            <label for="filterKanton" class="filter-label">Program u Federaciji BiH</label>
+            <select id="filterKanton" class="filter-select">
+              <option value="Svi">Opšta zbirka FBiH</option>
+            </select>
+            <p id="izvoriKantona" aria-live="polite"></p>
+          </div>
           <div class="filters-footer">
             <p class="results-counter" id="brojacRezultata" tabindex="-1" aria-live="polite">
               Prikazano <strong>0</strong> od <strong>0</strong> priprema

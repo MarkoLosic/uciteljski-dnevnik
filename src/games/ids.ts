@@ -55,11 +55,11 @@ export type ThousandId = (typeof THOUSAND_IDS)[number];
 
 export const FIRST_MATH = ['mathPosition', 'mathLinePaths', 'mathFive'] as const;
 export const FIRST_TWO_MATH = ['mathStories10'] as const;
-export const SECOND_MATH = ['mathSegments', 'mathSubsets', 'mathStories20', 'mathWholeTens', 'mathSteps'] as const;
-export const THIRD_MATH = ['mathOrdinals'] as const;
+export const SECOND_MATH = ['mathSegments', 'mathSubsets', 'mathStories20', 'mathWholeTens', 'mathSteps', 'mathDirections', 'mathTwoTraits', 'testMathRS2'] as const;
+export const THIRD_MATH = ['mathOrdinals', 'mathSameSum', 'mathSameDifference', 'mathSubtractSum', 'mathPathLength', 'mathSameProduct', 'mathTimes100', 'mathShare100'] as const;
 export const UPPER_MATH = ['mathLargeSums', 'mathSumRules', 'mathFactorRules', 'mathMultiStep', 'mathReviewLarge'] as const;
 export const FIFTH_MATH = ['mathVariables', 'mathSetOps', 'mathChords', 'mathAnglePairs', 'mathProtractor', 'mathMirror', 'mathTriangleAngles', 'mathQuads', 'mathBridge'] as const;
-export const PRACTICE_IDS = [...FIRST_MATH, ...FIRST_TWO_MATH, ...SECOND_MATH, ...THIRD_MATH, ...UPPER_MATH, ...FIFTH_MATH] as const;
+export const PRACTICE_IDS = [...FIRST_MATH, ...FIRST_TWO_MATH, ...SECOND_MATH, ...THIRD_MATH, 'testMathRS4', ...UPPER_MATH, ...FIFTH_MATH] as const;
 export type PracticeId = (typeof PRACTICE_IDS)[number];
 
 // Prvi i posljednji razred za koji je vježba primjerena.
@@ -780,6 +780,8 @@ export const WORKSHEET_GROUPS = {
   // Priručnici i vježbanke od više strana — posebna grupa, prva na stranici, da se lako nađu.
   books: ['winterBreakPack', 'coloringWildAnimals', 'coloringForestAnimals', 'coloringPuppies', 'coloringBunnies', 'coloringCars', 'coloringFruitVeg', 'coloringLeaves', 'coloringNumbers', 'coloringBasketball', 'coloringSummerDays', 'coloringFamily', 'coloringFathersDay', 'coloringEarth', 'coloringBicycle', 'coloringWeather', 'coloringManners', 'coloringTools', 'coloringFlowers', 'coloringInsects', 'coloringPizza', 'homeWorkbookMath2', 'writingHandbookLatin', 'writingHandbookCyrillic'],
   tests: [
+    'testMathRS2',
+    'testMathRS4',
     'testGrade1',
     'testGrade2',
     'testGrade3',
@@ -890,7 +892,7 @@ export const WORKSHEET_GROUPS = {
     'mathRemainders',
     'mathCoordinates',
     ...THOUSAND_IDS,
-    ...PRACTICE_IDS,
+    ...PRACTICE_IDS.filter(id => id !== 'testMathRS2' && id !== 'testMathRS4'),
     'mathBigNumbers',
     'mathLongMultiply',
     'mathEquations',
