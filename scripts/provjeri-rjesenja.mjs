@@ -24,7 +24,7 @@ const { outputFiles } = await build({
       import { answersFor, groupTitle } from './src/games/answers';
       import { worksheetsFor } from './src/games/ids';
       export { mazes } from './src/games/subjects/digital';
-      export { MUSIC_LAB_IDS, MUSIC_LAB_GRADES, ART_STUDIO_IDS, ART_STUDIO_GRADES, DIGITAL_IDS, DIGITAL_GRADES, WORLD_PRACTICE_IDS, WORLD_GRADES, LANGUAGE_PRACTICE_IDS, LANGUAGE_GRADES, THOUSAND_IDS, PRACTICE_IDS } from './src/games/ids';
+      export { SPORT_IDS, SPORT_GRADES, MUSIC_LAB_IDS, MUSIC_LAB_GRADES, ART_STUDIO_IDS, ART_STUDIO_GRADES, DIGITAL_IDS, DIGITAL_GRADES, WORLD_PRACTICE_IDS, WORLD_GRADES, LANGUAGE_PRACTICE_IDS, LANGUAGE_GRADES, THOUSAND_IDS, PRACTICE_IDS } from './src/games/ids';
       export { WORKSHEET_CATEGORIES } from './src/games/categories';
       export { toCyrillic } from './src/lib/cyrillic';
       export { ucitajPripreme } from './plugins/pripremeStranice';
@@ -144,6 +144,7 @@ checkSubject('Maternji jezik i književnost', m.LANGUAGE_PRACTICE_IDS, m.LANGUAG
 for (const [subject, sheetIds, grades] of [
   ['Likovna kultura', m.ART_STUDIO_IDS, m.ART_STUDIO_GRADES],
   ['Muzička kultura', m.MUSIC_LAB_IDS, m.MUSIC_LAB_GRADES],
+  ['Tjelesni i zdravstveni odgoj', m.SPORT_IDS, m.SPORT_GRADES],
 ]) {
   checkSubject(subject, sheetIds, grades, false);
   const topics = new Map();

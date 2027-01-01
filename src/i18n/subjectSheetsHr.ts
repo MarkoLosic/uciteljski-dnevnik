@@ -1,3 +1,4 @@
+import { sportHr } from './sportTexts';
 import { musicLabHr } from './musicLabTexts';
 import { artStudioHr } from './artStudioTexts';
 import { digitalHr } from './digitalTexts';
@@ -260,6 +261,7 @@ export const subjectSheetsHr = {
     title: 'Hranidbeni lanac',
     text: 'Složi hranidbene lance, razvrstaj živa bića i pronađi njihov dom.',
   },
+  ...sportHr.titles,
   ...musicLabHr.titles,
   ...artStudioHr.titles,
   ...digitalHr.titles,

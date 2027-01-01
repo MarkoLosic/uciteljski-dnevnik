@@ -60,7 +60,7 @@ export default function SiteSearch({ children }: { children: ReactNode }) {
   const { query, setQuery, params, setFilter, clear } = useUrlFilters('vise');
   const parsed = useMemo(() => parseQuery(query), [query]);
   const grade = params.get('razred') === 'svi' ? '' : valid(grades, params.get('razred')) || parsed.grade;
-  const subjects: Subject[] = local ? [...WORKSHEET_GROUP_ORDER, 'sport'] : WORKSHEET_GROUP_ORDER.filter(s => s !== 'digital');
+  const subjects: Subject[] = local ? WORKSHEET_GROUP_ORDER : WORKSHEET_GROUP_ORDER.filter(s => s !== 'digital' && s !== 'sport');
   const subject = valid(subjects, params.get('predmet'));
   const program = local && params.get('sistem') !== 'svi' ? valid(['RS', 'FBiH'], params.get('sistem')) || parsed.program : '';
   const filterCount = [grade, subject, program].filter(Boolean).length;

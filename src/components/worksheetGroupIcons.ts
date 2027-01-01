@@ -1,4 +1,4 @@
-import { BookOpen, Brush, Calculator, Clock, GraduationCap, Languages, Leaf, Monitor, Music, Palette, PenLine, Puzzle, Spline, type LucideIcon } from 'lucide-react';
+import { BookOpen, Brush, Calculator, Clock, Footprints, GraduationCap, Languages, Leaf, Monitor, Music, Palette, PenLine, Puzzle, Spline, type LucideIcon } from 'lucide-react';
 import type { WorksheetGroup } from '../games/ids';
 
 export const GROUP_ICONS: Record<WorksheetGroup, LucideIcon> = {
@@ -13,6 +13,7 @@ export const GROUP_ICONS: Record<WorksheetGroup, LucideIcon> = {
   language: Languages,
   art: Brush,
   music: Music,
+  sport: Footprints,
   world: Leaf,
   digital: Monitor,
 };

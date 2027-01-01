@@ -17,7 +17,18 @@ Verzija prije plana: git oznaka `prije-plana-2026-12-29`.
 
 ## Dopuna radnih listova od 1. 1. 2027.
 
-Muzička kultura dobila je 87 novih listova za 138 priprema (78 RS i 60 FBiH). Od prvog do petog razreda dostupno je redom 13, 16, 18, 20 i 20 listova na srpskom, bosanskom i hrvatskom. Učitelj bira primjer za slušanje i pjevanje. Smjernice za pregled štampaju se odvojeno. Zbirka ukupno ima 519 listova na srpskom i bosanskom i 516 na hrvatskom. Predstoje pregled učitelja i objava.
+Fizičko i zdravstveno vaspitanje dobilo je 92 nova lista uz svih 140 priprema. Za istu temu i razred oba programa koriste zajednički list. Različiti naslovi imaju zasebne zadatke. Svaki list ima tri zadatka i odvojene smjernice. Broj listova u katalogu sada je 611 na srpskom i bosanskom i 608 na hrvatskom. Predstoje pregled učitelja i objava.
+
+| Razred | Pripreme RS | Pripreme FBiH | Zajednički listovi | Ukupno novih listova |
+| --- | ---: | ---: | ---: | ---: |
+| 1. | 16 | 12 | 12 | 16 |
+| 2. | 17 | 12 | 12 | 17 |
+| 3. | 15 | 12 | 9 | 18 |
+| 4. | 17 | 12 | 7 | 22 |
+| 5. | 15 | 12 | 8 | 19 |
+| Ukupno | 80 | 60 | 48 | 92 |
+
+Muzička kultura dobila je 87 novih listova za 138 priprema (78 RS i 60 FBiH). Od prvog do petog razreda dostupno je redom 13, 16, 18, 20 i 20 listova na srpskom, bosanskom i hrvatskom. Učitelj bira primjer za slušanje i pjevanje. Smjernice za pregled štampaju se odvojeno. Prije dodavanja Fizičkog zbirka je imala 519 listova na srpskom i bosanskom i 516 na hrvatskom. Predstoje pregled učitelja i objava.
 
 Likovna kultura dobila je 88 novih predložaka za 142 pripreme (82 RS i 60 FBiH). Istoimeni časovi u istom razredu dijele predložak. Za svaki razred redom dostupno je 13, 17, 16, 21 i 21 novih listova na srpskom, bosanskom i hrvatskom. Smjernice za pregled sadrže kriterij za probnu vježbu, primjer i prijedlog za razgovor. Štampaju se odvojeno od zadataka. Pregled učitelja i objava još predstoje.
 

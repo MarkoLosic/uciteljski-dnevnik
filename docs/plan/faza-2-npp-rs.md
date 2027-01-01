@@ -86,6 +86,8 @@ Lektira u pripremama koja nije na spisku tog razreda: 3. razred „Vlak u snijeg
   - Spisak čas po čas: `faza-2-vjestine-rs.csv`.
   - Dopuna od 1. 1. 2027. Svaka od 82 pripreme za Likovnu kulturu u RS povezana je s novim radnim listom i odvojenim smjernicama za pregled. Za premještene teme predložak se bira prema razredu u kojem se sada obrađuju. Materijali čekaju pregled učitelja.
   - Dopuna od 1. 1. 2027. Svih 78 priprema iz Muzičke kulture u RS ima novi tematski list sa smjernicama. U petom razredu vježbe o a-molu te šesnaestinama i taktu 6/8 označene su u vodiču kao dodatne. Materijali čekaju pregled učitelja.
+  - Dopuna od 1. 1. 2027. Svih 80 priprema za Fizičko i zdravstveno vaspitanje u RS ima list za rad na papiru. Za gimnastiku učenici koriste prikaze i nacrte. Prepoznavanje vratila, razboja i karika ostaje dodatna tema. Za vježbe računanja koriste se izmišljeni rezultati.
+  - Pri izradi zadataka provjerene su preporuke [Američke akademije pedijatara o prekidu aktivnosti kod bola](https://www.healthychildren.org/English/health-issues/injuries-emergencies/sports-injuries/Pages/Sports-Injuries-Treatment.aspx), [NHTSA o biciklističkoj kacigi](https://www.nhtsa.gov/road-safety/bicycle-safety) i [NHLBI o disanju i radu srca pri aktivnosti](https://www.nhlbi.nih.gov/health/heart/physical-activity/types).
 
 ## Šta učitelj treba posebno da pregleda
 

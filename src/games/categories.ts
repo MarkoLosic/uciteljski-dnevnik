@@ -1,11 +1,12 @@
 import type { Locale } from '../i18n/config';
-import { MUSIC_LAB_GRADES, MUSIC_LAB_IDS, ART_STUDIO_GRADES, ART_STUDIO_IDS, DIGITAL_GRADES, DIGITAL_IDS, WORLD_GRADES, WORLD_PRACTICE_IDS, LANGUAGE_GRADES, LANGUAGE_PRACTICE_IDS, THOUSAND_IDS, FIRST_MATH, FIRST_TWO_MATH, SECOND_MATH, THIRD_MATH, UPPER_MATH, FIFTH_MATH, type WorksheetId } from './ids';
+import { SPORT_GRADES, SPORT_IDS, MUSIC_LAB_GRADES, MUSIC_LAB_IDS, ART_STUDIO_GRADES, ART_STUDIO_IDS, DIGITAL_GRADES, DIGITAL_IDS, WORLD_GRADES, WORLD_PRACTICE_IDS, LANGUAGE_GRADES, LANGUAGE_PRACTICE_IDS, THOUSAND_IDS, FIRST_MATH, FIRST_TWO_MATH, SECOND_MATH, THIRD_MATH, UPPER_MATH, FIFTH_MATH, type WorksheetId } from './ids';
 
 const languageFor = (grade: number) => LANGUAGE_PRACTICE_IDS.filter(id => {
   const [first, last] = LANGUAGE_GRADES[id];
   return first <= grade && grade <= last;
 });
 
+const sportFor = (grade: number) => SPORT_IDS.filter(id => SPORT_GRADES[id][0] === grade);
 const labFor = (grade: number) => MUSIC_LAB_IDS.filter(id => MUSIC_LAB_GRADES[id][0] === grade);
 const studioFor = (grade: number) => ART_STUDIO_IDS.filter(id => ART_STUDIO_GRADES[id][0] === grade);
 
@@ -114,6 +115,7 @@ export const WORKSHEET_CATEGORIES = {
     ...worldFor(1),
     ...studioFor(1),
     ...labFor(1),
+    ...sportFor(1),
     'worldSenses',
     'worldBody',
     'worldPlantParts',
@@ -183,6 +185,7 @@ export const WORKSHEET_CATEGORIES = {
     ...worldFor(2),
     ...studioFor(2),
     ...labFor(2),
+    ...sportFor(2),
     ...digitalFor(2),
     'worldSenses',
     'worldBody',
@@ -257,6 +260,7 @@ export const WORKSHEET_CATEGORIES = {
     ...worldFor(3),
     ...studioFor(3),
     ...labFor(3),
+    ...sportFor(3),
     ...digitalFor(3),
     'worldWaterCycle',
     'worldCompass',
@@ -296,6 +300,7 @@ export const WORKSHEET_CATEGORIES = {
     ...worldFor(4),
     ...studioFor(4),
     ...labFor(4),
+    ...sportFor(4),
     ...digitalFor(4),
     'worldRivers',
     'worldFoodChain',
@@ -367,6 +372,7 @@ export const WORKSHEET_CATEGORIES = {
     ...worldFor(5),
     ...studioFor(5),
     ...labFor(5),
+    ...sportFor(5),
     ...digitalFor(5),
     'worldRivers',
     'worldSolarSystem',

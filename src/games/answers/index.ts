@@ -1,7 +1,7 @@
 // Rješenja uz radne listove: koristi ih stranica lista i statični HTML (vite.config.ts), pa ovdje nema koda za browser.
 import { sheetTranslation, translateAnswer, type SheetTranslation } from '../../i18n/subjectText/types';
 import { digitalAnswers } from '../subjects/digital';
-import { MUSIC_LAB_IDS, ART_STUDIO_IDS, DIGITAL_IDS, WORLD_PRACTICE_IDS, LANGUAGE_PRACTICE_IDS, PRACTICE_IDS, THOUSAND_IDS, type WorksheetId } from '../ids';
+import { SPORT_IDS, MUSIC_LAB_IDS, ART_STUDIO_IDS, DIGITAL_IDS, WORLD_PRACTICE_IDS, LANGUAGE_PRACTICE_IDS, PRACTICE_IDS, THOUSAND_IDS, type WorksheetId } from '../ids';
 import { worldPracticeAnswers } from '../subjects/worldPractice';
 import { languagePracticeAnswers } from '../subjects/languagePractice';
 import { practiceAnswers } from '../subjects/mathPractice';
@@ -17,7 +17,7 @@ import { groupTitle, type AnswerGroup, type AnswerSheet, type SheetTexts } from 
 export { groupTitle, type AnswerGroup, type SheetTexts };
 
 const ANSWERS: Partial<Record<WorksheetId, AnswerSheet>> = { ...basicAnswers, ...testAnswers, ...subjectAnswers, ...grades45Answers, ...languageLessonAnswers };
-for (const id of [...ART_STUDIO_IDS, ...MUSIC_LAB_IDS]) {
+for (const id of [...ART_STUDIO_IDS, ...MUSIC_LAB_IDS, ...SPORT_IDS]) {
   ANSWERS[id] = (ws) => {
     const { criterion, example, response } = ws.sheets[id];
     return [criterion, example, response].map((item, i) => ({ task: i + 1, cols: 1, items: [item] }));

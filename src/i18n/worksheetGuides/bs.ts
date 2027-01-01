@@ -1,3 +1,4 @@
+import { sportGuidesBs } from '../sportTexts';
 import { musicLab } from '../musicLabTexts';
 import { artStudio } from '../artStudioTexts';
 import { digital } from '../digitalTexts';
@@ -2546,6 +2547,7 @@ export const worksheetGuidesBs: WorksheetGuides = {
     links: 'Priroda i društvo, 4–5. razred: životne zajednice i lanci ishrane.',
     related: ['worldLivingNature', 'coloringForestAnimals', 'testNatureSociety'],
   },
+  ...sportGuidesBs,
   ...musicLab.guides,
   ...artStudio.guides,
   ...digital.guides,

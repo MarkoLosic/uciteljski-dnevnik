@@ -3,7 +3,7 @@ import type { WorksheetGroup } from '../games/ids';
 
 export const kinds = ['lessons', 'sheets', 'tests', 'games', 'parents', 'reading', 'posts', 'other'] as const;
 export type Kind = (typeof kinds)[number];
-export type Subject = WorksheetGroup | 'sport';
+export type Subject = WorksheetGroup;
 export interface Material {
   title: string;
   path: string;

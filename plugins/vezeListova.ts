@@ -3,7 +3,7 @@
 //   list → pripreme:    stranica radnog lista (/pripreme/listovi/<id>.json i statični HTML)
 // Pravilo važi za naziv časa (ne za cjelinu, jer je ona preširoka) i samo za razrede kojima je list namijenjen.
 import { worksheetTextsSr } from '../src/i18n/worksheetTexts/sr';
-import { MUSIC_LAB_IDS, MUSIC_LAB_GRADES, type MusicLabId, ART_STUDIO_IDS, ART_STUDIO_GRADES, type ArtStudioId, WORKSHEET_IDS, type WorksheetId } from '../src/games/ids';
+import { SPORT_IDS, SPORT_GRADES, type SportId, MUSIC_LAB_IDS, MUSIC_LAB_GRADES, type MusicLabId, ART_STUDIO_IDS, ART_STUDIO_GRADES, type ArtStudioId, WORKSHEET_IDS, type WorksheetId } from '../src/games/ids';
 import type { SheetLessons } from '../src/lib/sheetLessons';
 import type { Priprema } from './pripremeStranice';
 
@@ -30,6 +30,101 @@ const poPismu =
   };
 
 // Posebni predlošci idu uz stvarni razred časa. Ista tema može biti u drugom razredu u drugom programu.
+const SPORTSKE_TEME: Record<SportId, string> = {
+  sportCatch: "Bacanje lopte uvis i hvatanje obema rukama te dodavanje lopte u paru",
+  sportSignals: "Elementarne pokretne i štafetne igre („Dan – noć“, „Lisica i pilići“, „Između dvije vatre“)",
+  sportShapes: "Gimnastika na tlu – Povaljka na leđima, elementi „svijeće“ i mosta, vaga",
+  sportAnimals: "Hodanje na prstima, petama i u polučučnju (imitiranje kretanja životinja)",
+  sportLine: "Hodanje po liniji i niskoj gredi / prevrnutoj švedskoj klupi (održavanje ravnoteže)",
+  sportYard: "Igre na otvorenom – Hvatalice, školica i staza u školskom dvorištu",
+  sportGrow: "Koliko sam porastao – Mjerenje visine i mase i prvi motorički testovi",
+  sportMat: "Kolut naprijed niz kosu ravan na strunjači i poligon prirodnih oblika kretanja",
+  sportRoll: "Kotrljanje lopte po tlu u paru i gađanje postavljenog cilja (čunjeva)",
+  sportLineUp: "Postrojavanje u vrstu i kolonu po visini i pravilno hodanje u koloni po jedan",
+  sportRope: "Preskakanje niske prepreke i kratke/duge vijače",
+  sportTunnel: "Puzanje i provlačenje ispod prepreke i kroz okvir švedskog sanduka",
+  sportRibbon: "Ritmika i ples – Kretanje uz muziku, igra sa trakama i jednostavno kolo",
+  sportJump: "Skok udalj iz mjesta sa sunožnim odrazom i mekim doskokom na strunjaču",
+  sportHoops: "Sunožni i jednonožni poskoci u mjestu i kretanju (skakanje iz obruča u obruč)",
+  sportStop: "Trčanje umjerenim tempom sa promjenom pravca i zaustavljanjem na zvučni znak",
+  sportAim: "Bacanje, hvatanje i gađanje – Bacanje loptice u daljinu i u cilj; dodavanje i hvatanje lopte u paru",
+  sportDribble: "Elementarne igre sa loptom – Vođenje lopte rukom i nogom i igra „Između dvije vatre“",
+  sportRock: "Gimnastika na tlu (parter) – Povaljka na leđima („kolijevka“), kolut naprijed i „svijeća“",
+  sportStar: "Gimnastika na tlu – Most, vaga i premet strance („zvijezda“)",
+  sportCross: "Godišnja sistematizacija – Proljetni kros i sportske igre na školskom igralištu",
+  sportTempo: "Hodanje i trčanje različitim tempom sa promjenom pravca i zaobilaženjem prepreka",
+  sportPark: "Igre na otvorenom – Hvatalice i prirodni poligon u parku ili na livadi",
+  sportProps: "Kompleks vježbi oblikovanja sa rekvizitima (obruči, palice, loptice) i vježbe za pravilno držanje",
+  sportTests: "Mjerenje visine i mase i osam motoričkih testova",
+  sportFootball: "Osnove fudbala – Udarac, primanje i vođenje lopte",
+  sportHandball: "Osnove rukometa – Držanje, dodavanje, hvatanje i vođenje lopte",
+  sportLadder: "Penjanje, puzanje i provlačenje – Penjanje uz švedske ljestve (ripstol) i provlačenje kroz okvir sanduka",
+  sportFolk: "Ritmičke i plesne strukture – Poskoci uz muziku i koraci dječijeg narodnog kola",
+  sportCourse: "Savladavanje poligona prepreka – puzanje, provlačenje, preskakanje i održavanje ravnoteže",
+  sportLeap: "Skakanje – Skok udalj iz mjesta i kratkog zaleta; preskakanje kratke i duge vijače",
+  sportBalance: "Vježbe ravnoteže – Hodanje po prevrnutoj švedskoj klupi i niskoj gredi sa zadacima",
+  sportRelay: "Štafetne i takmičarske igre – Štafete brzine, okretnosti i prenošenja rekvizita",
+  sportTarget: "Atletika – Bacanja: Bacanje loptice od 150 g u daljinu i cilj; bacanje medicinke (1–2 kg)",
+  sportThrow: "Atletika – Bacanja: Bacanje loptice od 150 g u daljinu i cilj; bacanje medicinke (do 1 kg)",
+  sportTwoJumps: "Atletika – Skokovi: Skok udalj iz zaleta (zgrčna tehnika) i skok uvis („makazice“)",
+  sportStart: "Atletika – Trčanje: Niski i visoki start, sprintersko trčanje na 30 m i istrajno trčanje",
+  sportTeams: "Godišnja sistematizacija – Štafetne igre i odjeljenjski turnir u igri „Između dvije vatre“",
+  sportWheels: "Igre na otvorenom – Badminton, bicikl i trotinet: bezbjedna vožnja i igra",
+  sportStations: "Kombinovani poligon prepreka – brzina, okretnost, puzanje, preskakanje i ravnoteža",
+  sportChess: "Osnove šaha – Tabla, figure i prvi potezi (čas za loše vrijeme)",
+  sportSupport: "Penjanje, višenje i upori – Penjanje uz švedske ljestve (ripstol) i koso postavljenu klupu",
+  sportProgress: "Praćenje rasta i razvoja – Mjerenje i motorički testovi, lični karton napretka",
+  sportDance: "Ritmika i narodni ples – Ritmičke vježbe sa vijačom/obručem i narodno kolo iz zavičaja",
+  sportRolls: "Sportska gimnastika (parter) – Kolut naprijed, kolut nazad, „svijeća“ i čeona vaga",
+  sportBeam: "Sportska gimnastika (sprave) – Hodanje po niskoj gredi sa okretom i naskok u čučanj na švedski sanduk",
+  sportBasket: "Sportske igre (Osnove košarke) – Držanje, dodavanje i vođenje lopte i šut na koš sa dvije ruke",
+  sportVolley: "Sportske igre (Osnove odbojke) – Odbijanje lopte prstima i podlakticama, donji servis i igra 1 na 1",
+  sportTwoSports: "Sportske igre (Osnovi minifudbala i odbojke) – Vođenje lopte nogom, udarac na gol i odbijanje lopte prstima",
+  sportTwoGoals: "Sportske igre (Osnovi minirukometa i košarke) – Vođenje lopte, dodavanje, hvatanje i šut na gol/koš",
+  sportPosture: "Vježbe oblikovanja sa rekvizitima (palice, obruči, vijače) i korektivne vježbe za kičmu i stopala",
+  sportRecord: "Antropometrijska mjerenja, praćenje rasta i kompleks vježbi snage, gibljivosti i pravilnog držanja",
+  sportRange: "Atletika – Bacanja: Bacanje loptice (150 g) u daljinu iz zaleta i bacanje medicinke (2 kg)",
+  sportZone: "Atletika – Bacanja: Bacanje loptice (150 g) u daljinu iz zaleta i bacanje medicinke (do 1 kg)",
+  sportBar: "Atletika – Skokovi: Skok udalj iz zaleta zgrčnom tehnikom i skok uvis prekoračnom tehnikom („makazice“)",
+  sportSprint: "Atletika – Trčanje: Niski start, sprint na 40 m, štafetno trčanje sa predajom palice i kros (200–250 m)",
+  sportLap: "Atletika – Trčanje: Niski start, sprint na 40 m, štafetno trčanje sa predajom palice i kros (400 m)",
+  sportAssist: "Gimnastika na tlu – Kolut naprijed iz raskoračnog stava, most i stav na šakama uz pomoć",
+  sportMeet: "Godišnja sistematizacija – Odjeljenjski sportski višeboj i turnir u sportskim igrama 4. razreda",
+  sportHike: "Igre na otvorenom – Izlet, pješačenje i orijentaciona igra u prirodi",
+  sportPattern: "Ritmička gimnastika i narodni ples – Vježba sa vijačom i loptom uz muziku; narodna kola",
+  sportAgility: "Složeni atletsko-gimnastički poligon spretnosti, brzine i koordinacije",
+  sportRoutine: "Sportska gimnastika (greda) – Sastav na niskoj gredi i sunožni naskok na švedski sanduk",
+  sportFloor: "Sportska gimnastika (parter) – Sastav na tlu: kolut naprijed, kolut nazad, „svijeća“, vaga i premet strance (uvod)",
+  sportVault: "Sportska gimnastika (preskok i greda) – Naskok u čučanj i raznoška preko kozlića/sanduka; vježba na niskoj gredi",
+  sportHang: "Sportska gimnastika (vis i upor) – Penjanje uz konopac/motku i švedske ljestve; upori i zgibovi u visu ležećem",
+  sportZigzag: "Sportske igre (Fudbal) – Udarci, primanje i vođenje lopte cik-cak",
+  sportBounce: "Sportske igre (Košarka) – Vođenje lopte sa promjenom pravca, dodavanje sa grudi i od tlo i šut na koš sa dvije ruke",
+  sportSteps: "Sportske igre (Košarka) – Vođenje lopte sa promjenom pravca, dodavanje sa grudi i od tlo, dvokorak i šut na koš",
+  sportService: "Sportske igre (Odbojka) – Odbijanje prstima i čekićem, donji servis i mini-odbojka",
+  sportPass: "Sportske igre (Rukomet) – Držanje, dodavanje, hvatanje i vođenje lopte i šut na gol",
+  sportMix: "Sportske igre (Rukomet, fudbal i odbojka) – Šut sa skokom, vođenje lopte nogom i odbijanje lopte prstima i čekićem",
+  sportDay: "Zdravstveno vaspitanje – Pravilno držanje tijela, lična higijena i ritam dana",
+  sportResults: "Atletika – Bacanja: Bacanje loptice (200 g) u daljinu iz zaleta i bacanje medicinke (2–3 kg) – uvod u bacanje kugle",
+  sportBall: "Atletika – Bacanja: Bacanje loptice (200 g) u daljinu iz zaleta i bacanje medicinke (do 1 kg) – uvod u bacanje kugle",
+  sportHeight: "Atletika – Skokovi: Skok udalj iz zaleta (zgrčna tehnika) i skok uvis („makazice“ i leđna tehnika – uvod)",
+  sportLength: "Atletika – Skokovi: Skok udalj iz zaleta (zgrčna tehnika) i skok uvis („makazice“ i opkoračna tehnika – uvod)",
+  sportLongRelay: "Atletika – Trčanje: Niski start i sprint na 50–60 m, štafetno trčanje 4 x 50 m i istrajno trčanje (kros 500–600 m)",
+  sportShortRelay: "Atletika – Trčanje: Niski start i sprint na 50–60 m, štafetno trčanje 4 x 50 m i kros (250–300 m)",
+  sportFinal: "Godišnja sistematizacija – Završni sportski dan i turnir učenika 5. razreda",
+  sportGrass: "Igre na otvorenom – Sportske igre na travi i poligon u prirodi",
+  sportCompare: "Praćenje rasta i razvoja (testiranje motoričkih sposobnosti) i korektivne vježbe za pravilno držanje u pubertetu",
+  sportChoreo: "Ritmička gimnastika, aerobik i narodni plesovi – Sastav sa rekvizitom uz muziku i narodna kola",
+  sportSequence: "Sportska gimnastika (parter) – Sastav na tlu: kolut naprijed i nazad, „svijeća“, stoj na rukama uz pomoć i premet strance („zvijezda“)",
+  sportCompareVault: "Sportska gimnastika (preskok i greda) – Raznoška i zgrčka preko kozlića/sanduka; vježba ravnoteže na gredi",
+  sportObserve: "Sportska gimnastika (preskok i tlo) – Raznoška preko kozlića i kolut naprijed preko lopte",
+  sportApparatus: "Sportska gimnastika (vis i upor) – Penjanje uz konopac/motku do 3 m i vježbe u visu i uporu na vratilu, razboju i karikama",
+  sportAttack: "Sportske igre (Košarka i rukomet) – Vođenje, dodavanje i hvatanje lopte u kretanju, dvokorak, skok-šut i igra na dva koša/gola",
+  sportCompareGames: "Sportske igre (Odbojka i fudbal) – Odbijanje lopte prstima i podlakticama (čekić), donji servis; vođenje i udarac na gol u fudbalu",
+  sportTiming: "Takmičarski atletsko-gimnastički poligon svestrane fizičke pripremljenosti",
+  sportHelp: "Zdravstveno vaspitanje – Ishrana i vježbanje, postupak kod povrede i štetnost duvana, alkohola i droge",
+  sportBreath: "Zdravstveno vaspitanje – Rad srca i pluća pri vježbanju; kada ne treba vježbati",
+};
+
 const MUZICKE_TEME: Record<MusicLabId, string> = {
   musicLabPercussion: "Brojalica „En, ten, tini“ i upoznavanje dječijih ritmičkih udaraljki (štapići, triangl, zvečke)",
   musicLabConcert: "Mali razredni koncert – pjevanje naučenih pjesama i izvođenje brojalica uz udaraljke",
@@ -634,6 +729,11 @@ function zaRazred(id: WorksheetId, razred: number): boolean {
 function listoviZaTemu(j: Priprema, koristena?: Set<Pravilo>): WorksheetId[] {
   const naziv = j.naziv.toLowerCase();
   const nadjeni = new Set<WorksheetId>();
+  if (j.predmet === 'Tjelesni i zdravstveni odgoj') {
+    for (const id of SPORT_IDS) {
+      if (SPORT_GRADES[id][0] === Number(j.razred) && j.naziv === SPORTSKE_TEME[id]) nadjeni.add(id);
+    }
+  }
   if (j.predmet === 'Muzička kultura') {
     for (const id of MUSIC_LAB_IDS) {
       if (MUSIC_LAB_GRADES[id][0] === Number(j.razred) && j.naziv === MUZICKE_TEME[id]) nadjeni.add(id);

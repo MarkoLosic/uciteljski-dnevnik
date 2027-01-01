@@ -1,3 +1,4 @@
+import { sport } from '../sportTexts';
 import { musicLab } from '../musicLabTexts';
 import { artStudio } from '../artStudioTexts';
 import { digital } from '../digitalTexts';
@@ -788,6 +789,7 @@ export const worksheetAboutBs: WorksheetAbout = {
     age: '4–5. razred',
     text: 'Tri lanca ishrane, podjela na proizvođače, biljojede, mesojede i svaštojede i životne zajednice u kojima žive.',
   },
+  ...sport.about,
   ...musicLab.about,
   ...artStudio.about,
   ...digital.about,

@@ -18,6 +18,7 @@ const { outputFiles } = await build({
     contents: `
       import { createElement, Fragment } from 'react';
       import { renderToStaticMarkup } from 'react-dom/server';
+      import { sportSheets } from './src/games/subjects/sport';
       import { labSheets } from './src/games/subjects/musicLab';
       import { studioSheets } from './src/games/subjects/artStudio';
       import { artSheets } from './src/games/subjects/art';
@@ -35,6 +36,7 @@ const { outputFiles } = await build({
       export { worksheetTextsSr };
       const subjects = { ...mathSheets, ...languageSheets, ...artSheets, ...musicSheets, ...worldSheets, ...digitalSheets, ...grades45Sheets, ...thousandSheets, ...practiceSheets };
       export const subjectSvg = (id) =>
+        id in sportSheets ? renderToStaticMarkup(sportSheets[id]({ ws: worksheetTextsSr })[0]) :
         id in labSheets ? renderToStaticMarkup(labSheets[id]({ ws: worksheetTextsSr })[0]) :
         id in studioSheets ? renderToStaticMarkup(studioSheets[id]({ ws: worksheetTextsSr })[0]) :
         id in subjects ? renderToStaticMarkup(createElement(Fragment, null, subjects[id]()[0])) : null;
@@ -64,6 +66,7 @@ const GROUP_META = {
   math: { label: 'MATEMATIKA · A4 RADNI LIST', accent: '#34d399', soft: '#0f2d25' },
   language: { label: 'SRPSKI JEZIK · A4 RADNI LIST', accent: '#a78bfa', soft: '#261d42' },
   art: { label: 'LIKOVNA KULTURA · A4 LIST', accent: '#f59e0b', soft: '#33240d' },
+  sport: { label: 'FIZIČKO VASPITANJE · A4 LIST', accent: '#38bdf8', soft: '#0f293a' },
   music: { label: 'MUZIČKA KULTURA · A4 LIST', accent: '#fb7185', soft: '#381622' },
   digital: { label: 'DIGITALNI SVIJET · A4 LIST', accent: '#5eead4', soft: '#102f34' },
   world: { label: 'SVIJET OKO NAS · A4 LIST', accent: '#38bdf8', soft: '#0f293a' },
