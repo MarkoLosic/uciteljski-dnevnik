@@ -123,7 +123,7 @@ export const hr: CoreDictionary = {
       {
         value: '1.617',
         label: 'Dnevnih priprema (1.–5. razred)',
-        detail: 'Ključne nastavne jedinice iz 6 predmeta, posebno za FBiH (ZJNPP) i RS (RPZ).',
+        detail: 'Sedam predmeta za RS i šest za FBiH. Digitalni svijet je dostupan za RS.',
       },
       {
         value: '3 razine',
@@ -716,7 +716,7 @@ export const hr: CoreDictionary = {
           'svijetla ili tamna tema i pismo (latinica ili ćirilica) u pripremama;',
           'pripreme koje ste označili zvjezdicom;',
           'nastavni program koji ste odabrali u knjižnici priprema;',
-          'priprema koju pišete u obrascu „Moja priprema“, dok je ne izbrišete;',
+          'nacrti i kopije iz obrasca „Moja priprema“, dok ih ne izbrišete;',
           'naziv škole, ime učitelja i razredni odjel, ako ih upišete u zaglavlje pripreme.',
           'Sve to brišete tako da u pregledniku obrišete podatke o ovoj stranici.',
         ],

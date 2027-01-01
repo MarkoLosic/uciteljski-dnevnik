@@ -40,8 +40,19 @@ const isMulDiv = (op: Operation) => op === 'mul' || op === 'div' || op === 'mulD
 const ADD_MAX: Record<Grade, number[]> = { '1': [10, 20], '2': [20, 50, 100], '3': [100, 1000], '4': [1000, 10000, 1000000], '5': [1000, 10000, 1000000] };
 const MUL_MAX: Record<Grade, number[]> = { '1': [], '2': [25, 100], '3': [100, 1000], '4': [100, 1000, 10000], '5': [1000, 10000, 100000] };
 
-export const operationsFor = (grade: Grade): Operation[] => OPERATIONS.filter((op) => !isMulDiv(op) || MUL_MAX[grade].length > 0);
-export const rangesFor = (grade: Grade, op: Operation): number[] => (isMulDiv(op) ? MUL_MAX : ADD_MAX)[grade];
+// Preporuke prema rasporedu gradiva u docs/plan/faza-2-npp-rs.md.
+// Za FBiH zadržavamo raspone biblioteke dok traje provjera po kantonima.
+export const PROGRAMS = ['Svi', 'RS', 'FBiH'] as const;
+export type Program = (typeof PROGRAMS)[number];
+const RS_ADD: Record<Grade, number[]> = { '1': [10], '2': [10, 20], '3': [20, 50, 100], '4': [100, 1000], '5': ADD_MAX['5'] };
+const RS_MUL: Record<Grade, number[]> = { '1': [], '2': [], '3': [25, 100], '4': [100, 1000], '5': MUL_MAX['5'] };
+
+export function rangesFor(grade: Grade, op: Operation, program: Program = 'Svi'): number[] {
+  if (program === 'RS') return (isMulDiv(op) ? RS_MUL : RS_ADD)[grade];
+  return (isMulDiv(op) ? MUL_MAX : ADD_MAX)[grade];
+}
+export const operationsFor = (grade: Grade, program: Program = 'Svi') =>
+  OPERATIONS.filter((op) => rangesFor(grade, op, program).length > 0);
 export const hasCarry = ({ op, max }: Pick<Settings, 'op' | 'max'>): boolean => !isMulDiv(op) && max > 10;
 export const columnsFor = (max: number): 2 | 3 => (max > 1000 ? 2 : 3);
 export const problemCount = ({ max, density }: Pick<Settings, 'max' | 'density'>): number => columnsFor(max) * (density === 'many' ? 16 : 8);
@@ -51,10 +62,10 @@ const pick = <T extends string>(list: readonly T[], value: string | null | undef
 
 export const PARAMS = { grade: 'razred', op: 'racun', max: 'do', carry: 'prelaz', unknown: 'trazi', density: 'zadataka', versions: 'grupa', seed: 'listic' } as const;
 
-export function settingsFrom(params: URLSearchParams): Settings {
+export function settingsFrom(params: URLSearchParams, program: Program = 'Svi'): Settings {
   const grade = pick(GRADES, params.get(PARAMS.grade), '2');
-  const op = pick(operationsFor(grade), params.get(PARAMS.op), 'addSub');
-  const ranges = rangesFor(grade, op);
+  const op = pick(operationsFor(grade, program), params.get(PARAMS.op), 'addSub');
+  const ranges = rangesFor(grade, op, program);
   const wanted = Number(params.get(PARAMS.max));
   const max = ranges.includes(wanted) ? wanted : ranges[ranges.length - 1 - (ranges.length > 2 ? 1 : 0)];
   return {

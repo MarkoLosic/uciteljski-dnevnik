@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import MathProgram, { programFrom } from '../components/MathProgram';
+import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Dices, Printer } from 'lucide-react';
 import Icon from '../components/Icon';
@@ -27,20 +28,40 @@ export default function MathGenerator() {
   usePageMeta(pageMeta.mathGenerator(t));
   const [params, setParams] = useSearchParams();
   const [firstSeed] = useState(newSeed);
-  const settings = settingsFrom(params);
+  const hasProgram = locale === 'sr' || locale === 'bs' || locale === 'hr';
+  const program = hasProgram ? programFrom(params) : 'Svi';
+  // Veze sa gotovih listova zadržavaju oblast i raspon i kad su u RS u drugom razredu.
+  const initial = new URLSearchParams(params);
+  if (program === 'RS' && !params.has('sistem') && !params.has(PARAMS.seed) && params.has(PARAMS.max)) {
+    const { grade, op, max } = settingsFrom(params);
+    const match = GRADES.find((g) => g >= grade && rangesFor(g, op, program).includes(max));
+    if (match) initial.set(PARAMS.grade, match);
+  }
+  const settings = settingsFrom(initial, program);
   const seed = seedFrom(params.get(PARAMS.seed)) ?? firstSeed;
   const { printingAnswers, printAnswers } = usePrintAnswers();
 
   // Izbor i broj listića su u adresi, pa se isti listić (i njegova rješenja) može ponovo otvoriti.
-  const update = (change: Partial<Settings>, nextSeed = seed) => {
+  const update = (change: Partial<Settings>, nextSeed = seed, nextProgram = program) => {
     const next = { ...settings, ...change };
     const query = new URLSearchParams();
     for (const key of Object.keys(next) as (keyof Settings)[]) query.set(PARAMS[key], String(next[key]));
-    const valid = settingsFrom(query);
+    if (hasProgram) query.set('sistem', nextProgram);
+    const valid = settingsFrom(query, nextProgram);
     for (const key of Object.keys(valid) as (keyof Settings)[]) query.set(PARAMS[key], String(valid[key]));
     query.set(PARAMS.seed, String(nextSeed));
     setParams(query, { replace: true, preventScrollReset: true });
   };
+
+  // I prvi listić mora zadržati isti broj nakon osvježavanja.
+  useEffect(() => {
+    if (seedFrom(params.get(PARAMS.seed)) !== null) return;
+    const query = new URLSearchParams(params);
+    query.set(PARAMS.grade, settings.grade);
+    query.set(PARAMS.seed, String(seed));
+    if (hasProgram) query.set('sistem', program);
+    setParams(query, { replace: true, preventScrollReset: true });
+  }, [params, seed, program, hasProgram, settings.grade, setParams]);
 
   const versions = 'ABCD'.slice(0, Number(settings.versions)).split('');
   const several = versions.length > 1;
@@ -70,9 +91,10 @@ export default function MathGenerator() {
 
         <section className="card mt-8 p-5 sm:p-7" aria-label={g.title}>
           <div className="grid gap-5">
+            {hasProgram && <MathProgram value={program} change={(next) => update({}, seed, next)} />}
             <Choice label={g.grade} options={GRADES} value={settings.grade} name={g.gradeName} onChange={(grade) => update({ grade })} />
-            <Choice label={g.op} options={operationsFor(settings.grade)} value={settings.op} name={(op) => g.ops[op]} onChange={(op) => update({ op })} />
-            <Choice label={g.range} options={rangesFor(settings.grade, settings.op)} value={settings.max} name={rangeLabel} onChange={(max) => update({ max })} />
+            <Choice label={g.op} options={operationsFor(settings.grade, program)} value={settings.op} name={(op) => g.ops[op]} onChange={(op) => update({ op })} />
+            <Choice label={g.range} options={rangesFor(settings.grade, settings.op, program)} value={settings.max} name={rangeLabel} onChange={(max) => update({ max })} />
             {hasCarry(settings) && <Choice label={g.carry} options={CARRIES} value={settings.carry} name={(c) => g.carries[c]} onChange={(carry) => update({ carry })} />}
             <Choice label={g.unknown} options={UNKNOWNS} value={settings.unknown} name={(u) => g.unknowns[u]} onChange={(unknown) => update({ unknown })} />
             <Choice

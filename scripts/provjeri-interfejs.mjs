@@ -1,12 +1,154 @@
 // Poslije npm run build. Za prvo lokalno pokretanje instaliraj Chromium: npx playwright install chromium
 import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 import { preview } from 'vite';
 
 const server = await preview({ configFile: false, preview: { host: '127.0.0.1', port: 0 } });
 const baseURL = server.resolvedUrls.local[0];
+async function provjeriPouzdanost(engine) {
+  const instance = await engine.launch();
+  try {
+    const context = await instance.newContext({ baseURL, hasTouch: true, reducedMotion: 'reduce', viewport: { width: 375, height: 812 } });
+    context.setDefaultTimeout(6000);
+    const errors = [];
+    context.on('page', (tab) => tab.on('pageerror', (error) => errors.push(error.message)));
+    await context.route('**/*', (route) =>
+      route.request().url().startsWith(baseURL) ? route.continue() : route.abort(),
+    );
+    const first = await context.newPage();
+    const second = await context.newPage();
+    const draft = '/pripreme/moja-priprema/index.html';
+    const title = first.locator('#moja-naziv');
+    const read = () => second.evaluate(() => JSON.parse(localStorage.getItem('pripreme_moja')).naziv);
+    await first.goto(draft);
+    await title.fill('Prvi naslov');
+    await first.getByText('Sačuvano na ovom uređaju.', { exact: true }).waitFor();
+    await second.goto(draft);
+    await second.locator('#moja-naziv').fill('Novi naslov');
+    await second.getByText('Sačuvano na ovom uređaju.', { exact: true }).waitFor();
+    await first.goto('/');
+    assert.equal(await read(), 'Novi naslov');
+
+    await first.goto(draft);
+    assert.equal(await title.inputValue(), 'Novi naslov');
+    await second.locator('#moja-naziv').fill('Zadnji naslov');
+    await second.getByText('Sačuvano na ovom uređaju.', { exact: true }).waitFor();
+    await title.fill('Moja kopija');
+    await first.getByText(/sačuvan kao zasebna kopija/).waitFor();
+    assert.equal(await read(), 'Zadnji naslov');
+    await first.reload();
+    assert.equal(await title.inputValue(), 'Zadnji naslov');
+    await first.locator('#nacrti').selectOption({ index: 1 });
+    assert.equal(await title.inputValue(), 'Moja kopija');
+    first.once('dialog', (dialog) => dialog.accept());
+    await first.locator('#mojaObrisi').click();
+    await first.locator('#izborNacrta').waitFor({ state: 'hidden' });
+    assert.equal(await read(), 'Zadnji naslov');
+    await first.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('Nema mjesta'); }; });
+    await title.fill('Nesačuvano');
+    await first.getByText(/Nacrt nije sačuvan/).waitFor();
+
+    await first.goto('/pripreme/index.html');
+    const search = first.locator('#poljePretraga');
+    const slugs = () => first.locator('.lesson-card').evaluateAll((cards) => cards.map((card) => card.dataset.slug));
+    await search.fill('množenje 3. razred RS');
+    const expected = await slugs();
+    assert.ok(expected.length && expected.every((slug) => slug.startsWith('3-razred-rs-')));
+    await search.fill('РС трећи разред множење');
+    assert.deepEqual(await slugs(), expected);
+    await search.fill('mnozenje sa 5');
+    assert.ok((await slugs())[0].includes('mnozenje-i-dijeljenje-brojem-5'));
+    await search.fill('sabiranje do 100');
+    assert.ok((await slugs()).some((slug) => slug.includes('sabiranje') && slug.includes('do-100')));
+    await search.fill('tablica matematika množenje');
+    assert.ok((await slugs()).length);
+    await search.fill('');
+    const system = first.locator('#filterSistem');
+    await system.selectOption('FBiH');
+    assert.ok(await first.locator('#filterPredmet option[value="Digitalni svijet"]').isDisabled());
+    await system.selectOption('RS');
+    await first.locator('#filterPredmet').selectOption('Digitalni svijet');
+    const card = first.locator('.lesson-card').first();
+    await card.press('Enter');
+    await first.locator('#dugmeZatvoriModal').waitFor();
+    await first.keyboard.press('Shift+Tab');
+    assert.ok(await first.evaluate(() => !!document.activeElement.closest('[role=dialog]')));
+    await first.keyboard.press('Escape');
+    await first.waitForURL((url) => !url.hash);
+    assert.ok(await card.evaluate((el) => el === document.activeElement));
+    await first.goBack();
+    assert.ok(!first.url().includes('#priprema='));
+    await first.goto('/pripreme/index.html#priprema=' + expected[0]);
+    await first.locator('#dugmeZatvoriModal').click();
+    await first.waitForURL((url) => !url.hash);
+    assert.ok(first.url().includes('/pripreme/index.html'));
+
+    const generator = '/radni-listovi/generator-matematika';
+    await first.goto(generator);
+    await first.waitForURL((url) => url.searchParams.has('listic'));
+    assert.equal(await first.getByLabel('Nastavni program').inputValue(), 'RS');
+    assert.equal(await first.getByRole('button', { name: 'Množenje', exact: true }).count(), 0);
+    await first.goto(generator + '?razred=2&racun=mul&do=100');
+    await first.waitForURL((url) => url.searchParams.has('listic'));
+    assert.equal(new URL(first.url()).searchParams.get('razred'), '3');
+    await first.goto(generator + '?razred=2&racun=mul&do=100&listic=27');
+    assert.equal(await first.getByLabel('Nastavni program').inputValue(), 'Svi');
+
+    await first.goto('/provjere');
+    const grade = first.getByLabel('Razred');
+    const subject = first.getByLabel('Oblast');
+    await grade.selectOption('2');
+    assert.equal(await subject.locator('option').count(), 3);
+    assert.match(await first.locator('.test-paper').first().innerText(), /do 20/);
+    await grade.selectOption('3');
+    await subject.selectOption('mul');
+    await first.getByLabel('Težina').selectOption('2');
+    await first.getByLabel('Broj grupa').selectOption('4');
+    await first.getByLabel('Broj zadataka').selectOption('20');
+    await first.getByLabel('Trajanje').selectOption('45');
+    await first.getByLabel('Bodova po zadatku').selectOption('3');
+    await first.locator('.toolbox summary').click();
+    await first.getByLabel('Ocjena 2').fill('');
+    await first.getByLabel('Ocjena 2').pressSequentially('45');
+    await first.waitForURL((url) => url.searchParams.get('skala') === '45,65,80,90');
+    const link = first.url();
+    assert.equal(new URL(link).searchParams.get('minuta'), '45');
+    assert.equal(new URL(link).searchParams.get('bodova'), '3');
+    await first.evaluate(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (text) => { window.copied = text; } } });
+    });
+    await first.getByRole('button', { name: 'Kopiraj vezu' }).click();
+    assert.equal(await first.evaluate(() => window.copied), link);
+    const tasks = await first.locator('.test-paper').allTextContents();
+    assert.equal(tasks.length, 4);
+    await first.reload();
+    await first.locator('.test-paper').first().waitFor();
+    assert.deepEqual(await first.locator('.test-paper').allTextContents(), tasks);
+    await second.evaluate(() => localStorage.setItem('pripreme_program', 'FBiH'));
+    await second.goto(link);
+    assert.equal(await second.getByLabel('Nastavni program').inputValue(), 'RS');
+    assert.equal(await second.getByLabel('Ocjena 2').inputValue(), '45');
+    assert.deepEqual(await second.locator('.test-paper').allTextContents(), tasks);
+    await first.getByText('Novi zadaci', { exact: false }).first().click();
+    await first.waitForURL((url) => url.searchParams.get('provjera') !== new URL(link).searchParams.get('provjera'));
+    const number = new URL(first.url()).searchParams.get('provjera');
+    await first.locator('.test-paper p').first().filter({ hasText: 'Br. ' + number }).waitFor();
+    assert.notDeepEqual(await first.locator('.test-paper').allTextContents(), tasks);
+    for (const width of [375, 768, 1024]) {
+      await first.setViewportSize({ width, height: 812 });
+      assert.ok(await first.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    assert.deepEqual(errors, []);
+    console.log(engine.name() + ' — nacrti, pretraga, fokus, programi i ponovno otvaranje provjere rade ispravno.');
+  } finally {
+    await instance.close();
+  }
+}
+
 let browser;
 try {
+  await provjeriPouzdanost(chromium);
+  if (process.env.PROVJERI_WEBKIT) await provjeriPouzdanost(webkit);
   browser = await chromium.launch();
   const page = await browser.newPage({ baseURL, hasTouch: true, reducedMotion: 'reduce' });
   page.setDefaultTimeout(5000);

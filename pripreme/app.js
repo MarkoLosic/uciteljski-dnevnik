@@ -436,59 +436,112 @@
       .replace(/'/g, '&#039;');
   }
 
-  // Tekst pripreme se ne mijenja tokom pretrage. Obradi ga samo pri prvom upitu.
+  // Razdvajanje riječi čuva granice brojeva (5 nije 50), kao i unos „1.000“.
+  function zaPretragu(tekst) {
+    return normalizujTekst(tekst)
+      .replace(/(\d)\.(?=\d{3}\b)/g, '$1')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
   const tekstZaPretragu = new WeakMap();
   function tekstJedinice(jedinica) {
     if (!tekstZaPretragu.has(jedinica)) {
-      const polja = [jedinica.naziv, jedinica.cjelina, jedinica.cilj, jedinica.ishodi, jedinica.predmet];
-      tekstZaPretragu.set(jedinica, normalizujTekst(polja.join(' ')));
+      const naslov = zaPretragu(jedinica.naziv);
+      const predmet = zaPretragu(jedinica.predmet);
+      const dodatno = predmet.includes('maternji') ? (jedinica.sistem.includes('RS') ? 'srpski' : 'bosanski hrvatski')
+        : predmet.includes('tjelesni') ? 'fizicko' : predmet.includes('moja okolina') ? 'pid' : '';
+      const opis = zaPretragu([jedinica.cjelina, jedinica.cilj, jedinica.ishodi, jedinica.tipCasa].join(' '));
+      tekstZaPretragu.set(jedinica, { naslov, tekst: [naslov, predmet, dodatno, opis].join(' ') });
     }
     return tekstZaPretragu.get(jedinica);
   }
 
-  // Filtriranje podataka prema aktivnim filterima
-  function filtrirajJedinice() {
-    if (typeof nastavneJedinice === 'undefined' || !Array.isArray(nastavneJedinice)) {
-      return [];
-    }
+  function procitajUpit(tekst) {
+    const nazivi = ['prvi', 'drugi', 'treci', 'cetvrti', 'peti'];
+    let razred = '';
+    let sistem = '';
+    const pojam = zaPretragu(tekst)
+      .replace(/\b(?:([1-5]|prvi|drugi|treci|cetvrti|peti) razred|razred ([1-5]))\b/g, function (_, prije, poslije) {
+        const oznaka = prije || poslije;
+        razred = nazivi.includes(oznaka) ? String(nazivi.indexOf(oznaka) + 1) : oznaka;
+        return ' ';
+      })
+      .replace(/\b(rs|rpz|fbih|zjnpp)\b/g, function (oznaka) {
+        sistem = oznaka === 'rs' || oznaka === 'rpz' ? 'RS' : 'FBiH';
+        return ' ';
+      }).trim();
+    const rijeci = pojam.split(/ +/).filter(function (r) {
+      return r && !['i', 'u', 'za', 'na', 's', 'sa', 'od', 'do', 'priprema', 'pripreme'].includes(r);
+    });
+    const pojmovi = rijeci.map(function (r) {
+      return r.length > 4 ? r.replace(/[aeiou]$/, '') : r;
+    });
+    return { razred, sistem, pojam, pojmovi };
+  }
 
-    const pojam = normalizujTekst(stanjeFiltera.pretraga.trim());
+  function sadrziPojam(tekst, pojam) {
+    if (/^\d+$/.test(pojam)) return (' ' + tekst + ' ').includes(' ' + pojam + ' ');
+    return pojam.length <= 3 ? (' ' + tekst).includes(' ' + pojam) : tekst.includes(pojam);
+  }
 
-    return nastavneJedinice.filter(function (jedinica) {
+  function filtrirajJedinice(upit) {
+    if (typeof nastavneJedinice === 'undefined' || !Array.isArray(nastavneJedinice)) return [];
+
+    // Prvo cijela fraza, pa sve riječi u naslovu, zatim pogoci u drugim poljima.
+    const grupe = [[], [], []];
+    nastavneJedinice.forEach(function (jedinica) {
+      if (upit.razred && String(jedinica.razred) !== upit.razred) return;
+      if (upit.sistem && !poklapanjeSistema(jedinica.sistem, upit.sistem)) return;
       // 0. Samo sačuvane
       if (stanjeFiltera.samoSacuvane && !jeSacuvana(jedinica.slug)) {
-        return false;
+        return;
       }
 
       // 1. Sistem (RS / FBiH)
       if (!poklapanjeSistema(jedinica.sistem, stanjeFiltera.sistem)) {
-        return false;
+        return;
       }
 
       // 2. Razred
       if (stanjeFiltera.razred !== 'Svi') {
         if (String(jedinica.razred) !== String(stanjeFiltera.razred)) {
-          return false;
+          return;
         }
       }
 
       // 3. Predmet
       if (!poklapanjePredmeta(jedinica.predmet, stanjeFiltera.predmet)) {
-        return false;
+        return;
       }
 
       // 4. Tip časa
       if (stanjeFiltera.tipCasa !== 'Svi') {
         if (normalizujTekst(jedinica.tipCasa) !== normalizujTekst(stanjeFiltera.tipCasa)) {
-          return false;
+          return;
         }
       }
 
-      // 5. Tekstualna pretraga (naziv, cjelina, cilj, ishodi)
-      if (pojam && !tekstJedinice(jedinica).includes(pojam)) return false;
-
-      return true;
+      if (!upit.pojmovi.length) {
+        grupe[0].push(jedinica);
+        return;
+      }
+      const { tekst, naslov } = tekstJedinice(jedinica);
+      if (!upit.pojmovi.every((r) => sadrziPojam(tekst, r))) return;
+      const uNaslovu = upit.pojmovi.every((r) => sadrziPojam(naslov, r));
+      const prioritet = !uNaslovu ? 2 : naslov.includes(upit.pojam) ? 0 : 1;
+      grupe[prioritet].push(jedinica);
     });
+    return grupe.flat();
+  }
+
+  function uskladiPredmet() {
+    const digitalni = elFilterPredmet.querySelector('option[value="Digitalni svijet"]');
+    digitalni.disabled = stanjeFiltera.sistem === 'FBiH';
+    if (digitalni.disabled && stanjeFiltera.predmet === digitalni.value) {
+      stanjeFiltera.predmet = elFilterPredmet.value = 'Svi';
+      prikaziObavjestenje(preslovi('Digitalni svijet je dostupan samo za RS. Prikazani su svi predmeti.'));
+    }
   }
 
   // Iscrtavanje kartica u mreži (sa paginacijom po 36 kartica)
@@ -498,7 +551,9 @@
     const ukupno = typeof nastavneJedinice !== 'undefined' ? nastavneJedinice.length : 0;
     if (elStatUkupno) elStatUkupno.textContent = String(ukupno);
 
-    const filtrirane = filtrirajJedinice();
+    uskladiPredmet();
+    const upit = procitajUpit(stanjeFiltera.pretraga);
+    const filtrirane = filtrirajJedinice(upit);
     const zaPrikaz = filtrirane.slice(0, trenutniLimit);
 
     if (elBrojacRezultata) {
@@ -525,6 +580,12 @@
     }
 
     if (filtrirane.length === 0) {
+      const opis = elPraznoStanje.querySelector('.empty-desc');
+      const drugiRazred = upit.razred && stanjeFiltera.razred !== 'Svi' && stanjeFiltera.razred !== upit.razred;
+      const drugiSistem = upit.sistem && stanjeFiltera.sistem !== 'Svi' && stanjeFiltera.sistem !== upit.sistem;
+      opis.textContent = preslovi(drugiRazred ? 'U pretrazi i filteru su različiti razredi. Izaberite sve razrede.'
+        : drugiSistem ? 'U pretrazi i filteru su različiti programi. Izaberite sve sisteme.'
+        : 'Pokušajte s kraćim pojmom ili promijenite filtere.');
       elMrezaKartica.innerHTML = '';
       if (elKontejnerUcitajJos) elKontejnerUcitajJos.hidden = true;
       if (elPraznoStanje) elPraznoStanje.hidden = false;
@@ -663,6 +724,8 @@
   }
 
   // spisak.js nema tok časa; on stiže iz podaci/<slug>.json kad se priprema prvi put otvori.
+  let povratakFokusa = null;
+  const pozadina = document.querySelectorAll('body > :is(header, main, footer, .tools-bar)');
   let redniBrojOtvaranja = 0; // važi samo posljednji klik, ako prethodna priprema još stiže
   async function otvoriModalPoSlugu(slug, azurirajHash) {
     if (typeof nastavneJedinice === 'undefined') return false;
@@ -780,6 +843,10 @@
 
     azurirajBrojacSacuvanih();
 
+    if (elModalPozadina.hidden) {
+      povratakFokusa = document.activeElement.closest('.lesson-card') ? document.activeElement : null;
+      pozadina.forEach((el) => { el.inert = true; });
+    }
     elModalPozadina.hidden = false;
     elModalPozadina.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -787,7 +854,7 @@
     if (azurirajHash !== false) {
       const noviHash = '#priprema=' + encodeURIComponent(jedinica.slug);
       if (window.location.hash !== noviHash) {
-        history.pushState(null, '', noviHash);
+        history.pushState({ izBiblioteke: true }, '', noviHash);
       }
     }
 
@@ -801,13 +868,21 @@
   function zatvoriModal(ukloniHash) {
     if (!elModalPozadina) return;
     redniBrojOtvaranja++;
+    if (elModalPozadina.hidden) return;
+    const slug = trenutnoOtvorenaJedinica?.slug;
     elModalPozadina.classList.remove('open');
     elModalPozadina.hidden = true;
     document.body.style.overflow = '';
     trenutnoOtvorenaJedinica = null;
 
+    pozadina.forEach((el) => { el.inert = false; });
+    const kartica = elMrezaKartica.querySelector('[data-slug="' + CSS.escape(slug) + '"]');
+    const cilj = povratakFokusa?.isConnected ? povratakFokusa : kartica || elBrojacRezultata;
+    cilj.focus({ preventScroll: true });
+    povratakFokusa = null;
     if (ukloniHash !== false && window.location.hash.startsWith('#priprema=')) {
-      history.pushState(null, '', window.location.pathname + window.location.search);
+      if (history.state?.izBiblioteke) history.back();
+      else history.replaceState(null, '', window.location.pathname + window.location.search);
     }
   }
 
@@ -867,7 +942,7 @@
   function provjeriUrlHash() {
     const hash = window.location.hash || '';
     if (hash.startsWith('#priprema=')) {
-      const slug = decodeURIComponent(hash.replace('#priprema=', '').trim());
+      const slug = new URLSearchParams(hash.slice(1)).get('priprema')?.trim();
       if (slug) {
         otvoriModalPoSlugu(slug, false);
       }
@@ -2113,8 +2188,17 @@
     }
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && elModalPozadina && !elModalPozadina.hidden) {
-        zatvoriModal(true);
+      if (!elModalPozadina || elModalPozadina.hidden) return;
+      if (e.key === 'Escape') zatvoriModal(true);
+      if (e.key !== 'Tab') return;
+      const dostupni = Array.from(elModalPozadina.querySelectorAll(
+        'a[href], button, input, select, textarea, [contenteditable="true"], [tabindex]'
+      )).filter((el) => !el.disabled && el.getAttribute('tabindex') !== '-1' && el.getClientRects().length);
+      const prvi = dostupni[0];
+      const zadnji = dostupni.at(-1);
+      if (document.activeElement === (e.shiftKey ? prvi : zadnji)) {
+        e.preventDefault();
+        (e.shiftKey ? zadnji : prvi).focus();
       }
     });
 
@@ -2247,6 +2331,9 @@
   // Pokretanje pri učitavanju stranice
   if (elMrezaKartica) {
     procitajUrlParametre();
+    if (typeof nastavneJedinice !== 'undefined') {
+      document.getElementById('statPredmeti').textContent = new Set(nastavneJedinice.map((j) => j.predmet)).size;
+    }
     inicijalizujDogadjaje();
     prikaziKartice();
     provjeriUrlHash();

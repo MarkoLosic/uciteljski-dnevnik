@@ -166,6 +166,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── CountryCode.tsx    # dvoslovna oznaka zemlje (umesto emoji zastave)
     │   ├── ResultsTable.tsx   # tabela PISA / TIMSS / PIRLS + prosek OECD-a
     │   ├── SheetPaper.tsx     # jedna A4 strana lista: zaglavlje, QR kod, sadržaj, potpis (list i generator)
+    │   ├── MathProgram.tsx    # izbor programa za listiće i provjere (vidi 10.12)
     │   ├── GeneratorPromo.tsx # poziv na generator u katalogu i na listovima iz računanja
     │   ├── SheetAnswers.tsx   # rješenja uz radni list i njihova strana za štampu (vidi 10.5)
     │   ├── SheetLessons.tsx   # pripreme za čas uz radni list (vidi 10.8)
@@ -180,6 +181,7 @@ Učiteljski_dnevnik/            ← koren projekta (npm ime: uciteljski-dnevnik)
     │   ├── About.tsx          # o sajtu / o autoru
     │   ├── Games.tsx          # lista igara za predškolce
     │   ├── GamePlay.tsx       # jedna igra + ekran „Bravo!“
+    │   ├── Tests.tsx          # ponovljive provjere znanja sa bodovanjem (vidi 10.12)
     │   ├── MathGenerator.tsx  # generator listića iz matematike (vidi 10.12)
     │   ├── Worksheet.tsx      # radni list za štampu (A4)
     │   ├── WorksheetsPage.tsx # katalog radnih listova
@@ -799,7 +801,7 @@ Redosled sekcija (lično predstavljanje pa blog):
 - Biblioteka dnevnih priprema je statična aplikacija u `pripreme/` (`podaci.js` = 1.617 priprema, `app.js` = prikaz); Vite je kopira u `dist/`. Adresa biblioteke je `/pripreme` (ne `/pripreme/index.html`, to preusmjerava `vercel.json`); putanje u njenim HTML fajlovima su apsolutne (`/pripreme/stil.css`), da rade i bez kose crte na kraju.
 - **Radnje na stranici pripreme** (`/pripreme/<slug>`, `pripreme/stranica.js`): Kopiraj, Word, Odštampaj i „Više“ rade na samoj stranici. `app.js` i banka zadataka učitavaju se tek kad zatrebaju (`<template id="skriptePripreme">`, da build označi verziju), a koriste se preko `window.AlatiPripreme`. Isti raspored je u prozoru biblioteke; na telefonu su vidljiva samo četiri dugmeta. Nova radnja ide u „Više“, na oba mjesta.
 - **Program (RS/FBiH) se pamti** u `localStorage.pripreme_program`. Linkovi iz razreda i predmeta nose `?razred=&predmet=<slug predmeta>&sistem=` (`bibliotekaPutanja`).
-- **Moja priprema** (`/pripreme/moja-priprema`, HTML u `pripremeStranice.ts`, logika u `moja-priprema.js`): obrazac za učitelje, od nule ili od gotove pripreme (`?od=<slug>`). Tekst ostaje samo na uređaju (`pripreme_moja`). Učiteljev tekst ne nosi autorski potpis sajta; prilagođena priprema nosi „Prilagođeno prema pripremi sa…“.
+- **Moja priprema** (`/pripreme/moja-priprema`, HTML u `pripremeStranice.ts`, logika u `moja-priprema.js`): obrazac za učitelje, od nule ili od gotove pripreme (`?od=<slug>`). Tekst ostaje samo na uređaju (`pripreme_moja`). Ako je druga kartica izmijenila nacrt, upis se čuva odvojeno pod `pripreme_moja_kopija_…`. Izbor verzije i brisanje odnose se na jedan nacrt. Učiteljev tekst ne nosi autorski potpis sajta; prilagođena priprema nosi „Prilagođeno prema pripremi sa…“.
 - **`admin.html` i `podaci.js` se ne objavljuju** (rade samo uz `npm run dev`); `/pripreme/admin.html` preusmjerava na „Moja priprema“. Javni tekst ne smije pominjati slug ni nazive fajlova.
 - **Podaci biblioteke** (`plugins/podaciPriprema.ts`): stranica `/pripreme` učitava samo `spisak.js` (kartice, filteri, pretraga), a tok časa stiže iz `/pripreme/podaci/<slug>.json` kad se priprema otvori (`otvoriModalPoSlugu` u `app.js`, zato je `async`). Oba pravi build (dev server na zahtjev) iz `podaci.js`, koji ostaje jedini izvor; cijelog ga učitava samo `admin.html`. Novo polje koje treba kartici ili pretrazi dodaje se u `POLJA_SPISKA`.
 - **Verzije skripti priprema** (`plugins/verzijePriprema.ts`): `/pripreme/*.js` i `*.css` keširaju se 24 sata, pa build u HTML-u na njihove adrese dodaje otisak sadržaja (`?v=…`). Bez toga bi stari `app.js` iz keša radio sa novim podacima (priprema bez toka časa). U izvornim fajlovima adrese se pišu bez verzije.
@@ -845,7 +847,11 @@ Redosled sekcija (lično predstavljanje pa blog):
 - **„Prijavi grešku“** je na svakoj stranici pripreme (`prijavaGreske` u `pripremeStranice.ts`) i u prozoru biblioteke (`app.js`): `/kontakt?tema=bug&stranica=/pripreme/<slug>`. `internalPage()` prihvata samo putanju na ovom sajtu; forma je prikazuje i šalje kao `page`, a u mejlu stiže puna adresa.
 - Nova tema: id u `CONTACT_TOPICS`, oznaka u `t.contact.topics` (svih pet rječnika) i u `TOPIC_LABELS` u `api/contact.ts`.
 
-### 10.12. `MathGenerator.tsx` — generator listića iz matematike
+### 10.12. `MathGenerator.tsx` i `Tests.tsx` — listići i provjere iz matematike
+
+- `MathProgram.tsx` čita `sistem` iz veze ili izbor `pripreme_program` iz biblioteke. Program u vezi ima prednost. Starije veze sa brojem listića bez programa zadržavaju prvobitne raspone. Novi izbor u generatoru važi za tu vezu.
+- Za RS se koriste `RS_ADD` i `RS_MUL` prema rasporedu iz `docs/plan/faza-2-npp-rs.md`. FBiH do provjere kantonalnih programa koristi opšte raspone. Izbor programa je vidljiv na sr, bs i hr.
+- Na `/provjere` i `/bs/provjere` veza sadrži verziju generatora, broj provjere, postavke grupa i bodovanja. Pri promjeni algoritma sačuvaj ponašanje starih veza. `PROVJERI_WEBKIT=1 npm run provjeri:interfejs` dodatno provjerava ključne tokove u WebKitu ako je instaliran.
 
 - Učitelj bira razred, račun, raspon brojeva, prelaz preko desetice, šta se traži (rezultat ili nepoznati broj), broj zadataka i grupe (1, A–B ili A–D). „Novi zadaci“ daje nov broj listića (seme, 0–99999).
 - **Zadaci zavise samo od izbora i broja listića** (`makeProblems`), a oboje je u adresi (`PARAMS`), pa se isti listić i njegova rješenja mogu ponovo otvoriti. Izmjena redoslijeda poziva `rnd()` mijenja sve ranije sačuvane listiće — ne dirati bez razloga.

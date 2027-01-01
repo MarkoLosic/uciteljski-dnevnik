@@ -122,7 +122,7 @@ export const de: CoreDictionary = {
       {
         value: '1.617',
         label: 'Tägliche Unterrichtspläne (Kl. 1–5)',
-        detail: 'Zentrale Unterrichtseinheiten in 6 Fächern, getrennt für RS (RPZ) und FBiH (ZJNPP).',
+        detail: 'Sieben Fächer für die RS und sechs für die FBiH. Digitale Welt ist für die RS verfügbar.',
       },
       {
         value: '3 Niveaus',
@@ -719,7 +719,7 @@ export const de: CoreDictionary = {
           'helles oder dunkles Design und die Schrift (Lateinisch oder Kyrillisch) in den Unterrichtsentwürfen;',
           'Entwürfe, die Sie mit einem Stern markiert haben;',
           'der Lehrplan, den Sie in der Bibliothek gewählt haben;',
-          'ein Entwurf, den Sie im Formular „Moja priprema“ schreiben, bis Sie ihn löschen;',
+          'Entwürfe und Kopien aus dem Formular „Moja priprema“, bis Sie sie löschen;',
           'Name der Schule, der Lehrkraft und der Klasse, falls Sie sie in den Kopf eines Entwurfs eintragen.',
           'Sie löschen alles, indem Sie im Browser die Daten dieser Seite löschen.',
         ],

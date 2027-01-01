@@ -122,7 +122,7 @@ export const en: CoreDictionary = {
       {
         value: '1,617',
         label: 'Daily Lesson Plans (Grades 1–5)',
-        detail: 'Key teaching units in 6 subjects, separate for RS (RPZ) and FBiH (ZJNPP).',
+        detail: 'Seven subjects for RS and six for FBiH. Digital World is available for RS.',
       },
       {
         value: '3 Levels',
@@ -717,7 +717,7 @@ export const en: CoreDictionary = {
           'light or dark theme, and the script (Latin or Cyrillic) in the lesson plans;',
           'lesson plans you marked with a star;',
           'the curriculum you chose in the lesson plan library;',
-          'a lesson plan you write in the “Moja priprema” form, until you delete it;',
+          'drafts and copies from the “Moja priprema” form, until you delete them;',
           'school name, teacher name and class, if you type them into a lesson plan header.',
           'To delete all of this, clear the data for this site in your browser.',
         ],

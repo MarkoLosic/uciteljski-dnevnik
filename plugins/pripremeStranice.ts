@@ -644,6 +644,12 @@ function stranicaMojaPriprema(): Stranica {
       </header>
 
       <form id="mojaPriprema" class="form-card" onsubmit="return false">
+        <div id="izborNacrta" class="form-field" hidden>
+          <label for="nacrti">Sačuvane verzije na ovom uređaju</label>
+          <select id="nacrti" class="form-select"></select>
+          <small>Izaberite verziju za uređivanje. Ostale verzije ostaju sačuvane.</small>
+        </div>
+        <p id="stanjeNacrta" class="draft-state" aria-live="polite"></p>
         <details id="gotovaPriprema" class="school-details">
           <summary>Počni od gotove pripreme</summary>
           <div class="form-grid-2">
@@ -688,9 +694,8 @@ function stranicaMojaPriprema(): Stranica {
           <button type="button" id="mojaWord" class="btn btn-primary">⬇ Word<span class="wide-only"> (.docx)</span></button>
           <button type="button" id="mojaStampa" class="btn btn-outline">🖨 Odštampaj</button>
           <button type="button" id="mojaKopiraj" class="btn btn-outline">📋 Kopiraj<span class="wide-only"> za e-Dnevnik</span></button>
-          <button type="button" id="mojaObrisi" class="btn btn-subtle">Obriši sve</button>
+          <button type="button" id="mojaObrisi" class="btn btn-subtle">Obriši ovaj nacrt</button>
         </div>
-        <p id="stanjeNacrta" class="draft-state" aria-live="polite"></p>
       </form>
 
       <div id="stampaPripreme" class="print-only">

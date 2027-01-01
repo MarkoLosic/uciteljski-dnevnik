@@ -26,23 +26,108 @@
   };
 
   // ---- Nacrt na uređaju ----
+  const stanje = document.getElementById('stanjeNacrta');
+  const izbor = document.getElementById('nacrti');
+  const prefiksKopije = KLJUC + '_kopija_';
+  let kljuc = KLJUC;
+  let ucitanaVerzija = '';
+  let izmijenjeno = false;
   let vrijeme = 0;
-  function sacuvajNacrt() {
-    const nacrt = { od: polaznaPriprema };
-    POLJA.forEach(function (ime) {
-      nacrt[ime] = polje(ime).value;
-    });
+
+  function osvjeziVerzije() {
+    const kopije = [];
     try {
-      localStorage.setItem(KLJUC, JSON.stringify(nacrt));
-      document.getElementById('stanjeNacrta').textContent = 'Sačuvano na ovom uređaju.';
+      for (let i = 0; i < localStorage.length; i++) {
+        const ime = localStorage.key(i);
+        if (ime && ime.startsWith(prefiksKopije)) kopije.push(ime);
+      }
     } catch (e) {}
+    izbor.replaceChildren();
+    for (const ime of [KLJUC, ...kopije.sort().reverse()]) {
+      let naziv = '';
+      try {
+        naziv = JSON.parse(citaj(ime))?.naziv || '';
+      } catch (e) {}
+      const opis = ime === KLJUC ? 'Glavni nacrt' : 'Kopija ' + (izbor.options.length);
+      izbor.add(new Option(opis + (naziv ? ' · ' + naziv : ''), ime));
+    }
+    izbor.value = kljuc;
+    document.getElementById('izborNacrta').hidden = !kopije.length;
   }
-  obrazac.addEventListener('input', function () {
+
+  function otvoriNacrt(ime) {
+    kljuc = ime;
+    ucitanaVerzija = citaj(ime);
+    polaznaPriprema = '';
+    pocetneVrijednosti();
+    stanje.textContent = '';
+    try {
+      const nacrt = JSON.parse(ucitanaVerzija || '{}');
+      if (typeof nacrt.od === 'string') polaznaPriprema = nacrt.od;
+      for (const naziv of POLJA) {
+        if (typeof nacrt[naziv] === 'string') polje(naziv).value = nacrt[naziv];
+      }
+    } catch (e) {
+      stanje.textContent = 'Nacrt nije moguće pročitati.';
+    }
+    if (citaj('pripreme_pismo') === 'cir') polje('pismo').value = 'cir';
+    osvjeziVerzije();
+    if (gotova.open) osvjeziCasove();
+  }
+
+  function sacuvajNacrt() {
     clearTimeout(vrijeme);
-    vrijeme = setTimeout(sacuvajNacrt, 400);
+    if (!izmijenjeno) return true;
+    const nacrt = { od: polaznaPriprema };
+    for (const ime of POLJA) nacrt[ime] = polje(ime).value;
+    const upis = JSON.stringify(nacrt);
+    try {
+      // Druga kartica je izmijenila ili obrisala nacrt. Sačuvaj oba rada odvojeno.
+      const sada = localStorage.getItem(kljuc) || '';
+      const sukob = sada !== ucitanaVerzija && sada !== upis;
+      const odrediste = sukob ? prefiksKopije + Date.now() + '_' + Math.random().toString(36).slice(2) : kljuc;
+      localStorage.setItem(odrediste, upis);
+      kljuc = odrediste;
+      ucitanaVerzija = upis;
+      izmijenjeno = false;
+      stanje.textContent = sukob
+        ? 'Druga kartica je promijenila nacrt. Vaš rad je sačuvan kao zasebna kopija.'
+        : kljuc === KLJUC ? 'Sačuvano na ovom uređaju.' : 'Kopija je sačuvana na ovom uređaju.';
+      osvjeziVerzije();
+      return true;
+    } catch (e) {
+      alati.obavijest('Čuvanje nije uspjelo. Preuzmite dokument ili kopirajte tekst.');
+      stanje.textContent = 'Nacrt nije sačuvan. Prije izlaska preuzmite Word dokument ili kopirajte tekst.';
+      return false;
+    }
+  }
+
+  izbor.addEventListener('change', function () {
+    const odabrani = izbor.value;
+    if (sacuvajNacrt()) otvoriNacrt(odabrani);
+    else izbor.value = kljuc;
   });
-  window.addEventListener('pagehide', function () {
-    if (imaTeksta()) sacuvajNacrt();
+  obrazac.addEventListener('input', function (e) {
+    if (!POLJA.includes(e.target.name)) return;
+    izmijenjeno = true;
+    stanje.textContent = 'Čuvanje…';
+    clearTimeout(vrijeme);
+    vrijeme = setTimeout(function () {
+      // Dvije aktivne kartice mogu završiti kucanje u istom trenutku.
+      if (navigator.locks) navigator.locks.request(KLJUC, sacuvajNacrt).catch(sacuvajNacrt);
+      else sacuvajNacrt();
+    }, 400);
+  });
+  window.addEventListener('pagehide', sacuvajNacrt);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) sacuvajNacrt();
+  });
+  window.addEventListener('storage', function (e) {
+    if (e.key && e.key !== KLJUC && !e.key.startsWith(prefiksKopije)) return;
+    if (citaj(kljuc) !== ucitanaVerzija) {
+      stanje.textContent = 'Nacrt je promijenjen u drugoj kartici. Ako nastavite pisati, sačuvaćemo zasebnu kopiju.';
+    }
+    osvjeziVerzije();
   });
 
   const TEKST = ['naziv', 'cjelina', 'cilj', 'ishodi', 'uvodniDio', 'glavniDio', 'zavrsniDio'];
@@ -83,7 +168,6 @@
   }
 
   async function ucitajGotovu(slug) {
-    if (imaTeksta() && !window.confirm('Tekst koji ste već upisali biće zamijenjen. Nastaviti?')) return;
     try {
       const niz = await ucitajSpisak();
       const osnovno = niz.find(function (j) {
@@ -93,11 +177,13 @@
       const odgovor = await fetch('/pripreme/podaci/' + encodeURIComponent(osnovno.slug) + '.json');
       if (!odgovor.ok) throw new Error(String(odgovor.status));
       const j = Object.assign({}, osnovno, await odgovor.json());
+      if (imaTeksta() && !window.confirm('Tekst koji ste već upisali biće zamijenjen. Nastaviti?')) return;
       ['naziv', 'razred', 'predmet', 'cjelina', 'tipCasa', 'metodeOblici', 'korelacija', 'cilj', 'ishodi', 'uvodniDio', 'glavniDio', 'zavrsniDio'].forEach(function (ime) {
         polje(ime).value = j[ime] || '';
       });
       polje('program').value = j.sistem[0];
       polaznaPriprema = osnovno.slug;
+      izmijenjeno = true;
       sacuvajNacrt();
       alati.obavijest('Priprema je učitana. Promijenite šta želite.');
     } catch (e) {
@@ -215,28 +301,25 @@
   });
 
   document.getElementById('mojaObrisi').addEventListener('click', function () {
-    if (imaTeksta() && !window.confirm('Obrisati cijelu pripremu sa ovog uređaja?')) return;
-    clearTimeout(vrijeme);
-    polaznaPriprema = '';
-    pocetneVrijednosti();
+    if (!window.confirm('Obrisati ovaj nacrt sa uređaja?')) return;
+    if (citaj(kljuc) !== ucitanaVerzija) {
+      if (!sacuvajNacrt()) return;
+      stanje.textContent = 'Verzije se razlikuju. Osvježite stranicu i izaberite nacrt za brisanje.';
+      return;
+    }
     try {
-      localStorage.removeItem(KLJUC);
-    } catch (e) {}
-    document.getElementById('stanjeNacrta').textContent = '';
+      localStorage.removeItem(kljuc);
+    } catch (e) {
+      stanje.textContent = 'Brisanje nije uspjelo. Pokušajte ponovo.';
+      return;
+    }
+    clearTimeout(vrijeme);
+    izmijenjeno = false;
+    otvoriNacrt(KLJUC);
   });
 
   // ---- Početak ----
-  pocetneVrijednosti();
-  try {
-    const nacrt = JSON.parse(citaj(KLJUC) || 'null');
-    if (nacrt) {
-      if (typeof nacrt.od === 'string') polaznaPriprema = nacrt.od;
-      POLJA.forEach(function (ime) {
-        if (typeof nacrt[ime] === 'string') polje(ime).value = nacrt[ime];
-      });
-    }
-  } catch (e) {}
-  if (citaj('pripreme_pismo') === 'cir') polje('pismo').value = 'cir';
+  otvoriNacrt(KLJUC);
   const od = new URLSearchParams(window.location.search).get('od');
   if (od) {
     // Adresa se očisti, da osvježavanje stranice ne zamijeni ono što je učitelj u međuvremenu promijenio.

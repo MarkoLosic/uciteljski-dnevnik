@@ -219,12 +219,13 @@ let generated = 0;
 {
   const g = m.generator;
   const count = (list) => new Set(list).size;
-  for (const grade of g.GRADES) for (const op of g.operationsFor(grade)) for (const max of g.rangesFor(grade, op)) {
+  for (const program of g.PROGRAMS) for (const grade of g.GRADES)
+    for (const op of g.operationsFor(grade, program)) for (const max of g.rangesFor(grade, op, program)) {
     for (const carry of g.hasCarry({ op, max }) ? g.CARRIES : ['any']) for (const unknown of g.UNKNOWNS) for (const density of g.DENSITIES) {
       const settings = { grade, op, max, carry, unknown, density, versions: '1' };
-      const where = `generator ${grade}. razred, ${op}, do ${max}, ${carry}, ${unknown}, ${density}`;
+      const where = `generator ${program}, ${grade}. razred, ${op}, do ${max}, ${carry}, ${unknown}, ${density}`;
       const query = new URLSearchParams(Object.entries(settings).map(([k, v]) => [g.PARAMS[k], String(v)]));
-      if (JSON.stringify(g.settingsFrom(query)) !== JSON.stringify(settings)) problems.push(`${where}: adresa ne vraća isti izbor`);
+      if (JSON.stringify(g.settingsFrom(query, program)) !== JSON.stringify(settings)) problems.push(`${where}: adresa ne vraća isti izbor`);
       for (const seed of [0, 1, 777, 48213, 99999, g.versionSeed(5, 3)]) {
         const list = g.makeProblems(settings, seed);
         generated += list.length;
