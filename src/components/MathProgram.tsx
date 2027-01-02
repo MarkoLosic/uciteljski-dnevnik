@@ -14,6 +14,23 @@ export function programFrom(params: URLSearchParams): Program {
   }
 }
 
+export const programNames: Record<Program, string> = {
+  Svi: 'Slobodan izbor',
+  RS: 'Republika Srpska',
+  FBiH: 'Federacija BiH',
+};
+
+export function ProgramNote({ value }: { value: Program }) {
+  if (value === 'Svi') return null;
+  return (
+    <p className="mt-2 text-sm text-muted">
+      {value === 'RS'
+        ? 'Rasponi prema pripremama za RS. Za dodatnu vježbu odaberite slobodan izbor.'
+        : 'Rasponi iz biblioteke FBiH. Provjerite odgovaraju li programu vašeg kantona.'}
+    </p>
+  );
+}
+
 export default function MathProgram({ value, change }: { value: Program; change: (program: Program) => void }) {
   return (
     <div>
@@ -24,18 +41,10 @@ export default function MathProgram({ value, change }: { value: Program; change:
           value={value}
           onChange={(e) => change(e.target.value as Program)}
         >
-          <option value="Svi">Slobodan izbor</option>
-          <option value="RS">Republika Srpska</option>
-          <option value="FBiH">Federacija BiH</option>
+          {PROGRAMS.map((program) => <option key={program} value={program}>{programNames[program]}</option>)}
         </select>
       </label>
-      {value !== 'Svi' && (
-        <p className="mt-2 text-sm text-muted">
-          {value === 'RS'
-            ? 'Rasponi prema pripremama za RS. Za dodatnu vježbu odaberite slobodan izbor.'
-            : 'Rasponi iz biblioteke FBiH. Provjerite odgovaraju li programu vašeg kantona.'}
-        </p>
-      )}
+      <ProgramNote value={value} />
     </div>
   );
 }

@@ -1,13 +1,13 @@
-import MathProgram, { programFrom } from '../components/MathProgram';
+import { programFrom, programNames, ProgramNote } from '../components/MathProgram';
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Dices, Printer } from 'lucide-react';
+import { ChevronDown, Dices, Printer } from 'lucide-react';
 import Icon from '../components/Icon';
 import SheetAnswers, { AnswersPage } from '../components/SheetAnswers';
 import SheetPaper from '../components/SheetPaper';
 import { siteConfig } from '../config/site';
 import {
-  answerText, CARRIES, columnsFor, DENSITIES, formatNumber, formatSign, GRADES, hasCarry, makeProblems, operationsFor, PARAMS, problemCount, rangesFor,
+  answerText, CARRIES, columnsFor, DENSITIES, formatNumber, formatSign, GRADES, hasCarry, makeProblems, operationsFor, PARAMS, problemCount, PROGRAMS, rangesFor,
   SEED_LIMIT, seedFrom, settingsFrom, UNKNOWNS, VERSIONS, versionSeed, type Problem, type Settings,
 } from '../games/mathGenerator';
 import { FONT, GUIDE, INK, Page, W } from '../games/sheetParts';
@@ -76,28 +76,47 @@ export default function MathGenerator() {
     items: problems.map((p, i) => answerText(p, i, locale)),
   }));
   const isTable = settings.op === 'mul' || settings.op === 'div' || settings.op === 'mulDiv';
+  const showCarry = hasCarry(settings);
   const rangeLabel = (max: number) => (isTable && max <= 100 ? g.table(Math.sqrt(max)) : g.upTo(formatNumber(max, locale)));
 
   return (
-    <div className="wrap max-w-[860px] pt-[96px] sm:pt-[130px] print:w-auto print:max-w-none print:p-0">
+    <div className="wrap max-w-[860px] pt-24 sm:pt-28 print:w-auto print:max-w-none print:p-0">
       <div className="print:hidden">
         <Link to={paths.worksheets} className="focus-ring inline-flex items-center gap-2 rounded text-sm font-semibold text-muted transition-colors hover:text-accent">
           <Icon name="back" size={14} />
           {ws.backToWorksheets}
         </Link>
-        <header className="mt-6">
-          <p className="eyebrow">{g.eyebrow}</p>
-          <h1 className="page-title mt-2 mb-4">{g.title}</h1>
-          <p className="text-base leading-relaxed text-muted sm:text-lg">{g.intro}</p>
+        <header className="mt-4">
+          <h1 className="page-title mb-3 text-3xl sm:text-[42px]">{g.title}</h1>
+          <p className="text-base leading-relaxed text-muted">{g.intro}</p>
         </header>
 
-        <section className="card mt-8 p-5 sm:p-7" aria-label={g.title}>
-          <div className="grid gap-5">
-            {hasProgram && <MathProgram value={program} change={(next) => update({}, seed, next)} />}
-            <Choice label={g.grade} options={GRADES} value={settings.grade} name={g.gradeName} onChange={(grade) => update({ grade })} />
-            <Choice label={g.op} options={operationsFor(settings.grade, program)} value={settings.op} name={(op) => g.ops[op]} onChange={(op) => update({ op })} />
-            <Choice label={g.range} options={rangesFor(settings.grade, settings.op, program)} value={settings.max} name={rangeLabel} onChange={(max) => update({ max })} />
-            {hasCarry(settings) && <Choice label={g.carry} options={CARRIES} value={settings.carry} name={(c) => g.carries[c]} onChange={(carry) => update({ carry })} />}
+        <section className="card mt-6 rounded-2xl p-4 sm:p-6" aria-label={g.title}>
+          <div className={hasProgram ? 'grid gap-4 sm:grid-cols-2' : ''}>
+            {hasProgram && (
+              <Choice label="Nastavni program" options={PROGRAMS} value={program}
+                name={(p) => programNames[p]} onChange={(next) => update({}, seed, next)} />
+            )}
+            <fieldset className="min-w-0">
+              <legend className="mb-1.5 text-sm font-semibold">{g.grade}</legend>
+              <div className="grid grid-cols-5 gap-1 rounded-xl border border-line-strong bg-surface-2 p-0.5">
+                {GRADES.map((grade) => (
+                  <label key={grade} className="relative cursor-pointer">
+                    <input type="radio" name="grade" className="peer sr-only" aria-label={g.gradeName(grade)}
+                      checked={grade === settings.grade} onChange={() => update({ grade })} />
+                    <span className="grid h-10 place-items-center rounded-lg font-semibold text-muted transition-colors hover:bg-surface hover:text-ink peer-checked:bg-accent peer-checked:text-accent-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent">
+                      {grade}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+          {hasProgram && <ProgramNote value={program} />}
+          <div className="mt-5 flex flex-wrap gap-4">
+            <Choice wide={!showCarry} label={g.op} options={operationsFor(settings.grade, program)} value={settings.op} name={(op) => g.ops[op]} onChange={(op) => update({ op })} />
+            <Choice wide={!showCarry} label={g.range} options={rangesFor(settings.grade, settings.op, program)} value={settings.max} name={rangeLabel} onChange={(max) => update({ max })} />
+            {showCarry && <Choice label={g.carry} options={CARRIES} value={settings.carry} name={(c) => g.carries[c]} onChange={(carry) => update({ carry })} />}
             <Choice label={g.unknown} options={UNKNOWNS} value={settings.unknown} name={(u) => g.unknowns[u]} onChange={(unknown) => update({ unknown })} />
             <Choice
               label={g.count}
@@ -108,21 +127,21 @@ export default function MathGenerator() {
             />
             <Choice label={g.versions} options={VERSIONS} value={settings.versions} name={(v) => g.versionNames[v]} onChange={(v) => update({ versions: v })} />
           </div>
-          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-line pt-5">
-            <button type="button" onClick={() => update({}, newSeed())} className="btn btn-ghost focus-ring">
+          <div className="mt-5 grid gap-4 border-t border-line pt-5 sm:grid-cols-3">
+            <button type="button" onClick={() => update({}, newSeed())} className="btn btn-ghost focus-ring h-auto min-h-12 justify-center px-3 py-2 text-sm">
               <Dices aria-hidden="true" className="h-[18px] w-[18px]" />
               {g.fresh}
             </button>
-            <button type="button" onClick={() => window.print()} className="btn btn-primary focus-ring">
+            <button type="button" onClick={() => window.print()} className="btn btn-primary focus-ring h-auto min-h-12 justify-center px-3 py-2 text-sm">
               <Printer aria-hidden="true" className="h-[18px] w-[18px]" />
               {g.print}
             </button>
-            <button type="button" onClick={printAnswers} className="btn btn-ghost focus-ring">
+            <button type="button" onClick={printAnswers} className="btn btn-ghost focus-ring h-auto min-h-12 justify-center px-3 py-2 text-sm">
               <Printer aria-hidden="true" className="h-[18px] w-[18px]" />
               {ws.answers.print}
             </button>
           </div>
-          <p className="mt-4 text-sm text-muted">
+          <p className="mt-3 text-sm text-muted">
             <span role="status" className="font-semibold text-ink">
               {number}.
             </span>{' '}
@@ -166,34 +185,29 @@ export default function MathGenerator() {
 
 interface ChoiceProps<T extends string | number> {
   label: string;
+  wide?: boolean;
   options: readonly T[];
   value: T;
   name: (option: T) => string;
   onChange: (option: T) => void;
 }
 
-function Choice<T extends string | number>({ label, options, value, name, onChange }: ChoiceProps<T>) {
+function Choice<T extends string | number>({ label, wide, options, value, name, onChange }: ChoiceProps<T>) {
   return (
-    <div role="group" aria-label={label}>
-      <p aria-hidden="true" className="mb-2 text-sm font-semibold text-muted">
-        {label}
-      </p>
-      <div className="flex flex-wrap gap-2">
-        {options.map((option) => (
-          <button
-            key={option}
-            type="button"
-            aria-pressed={option === value}
-            onClick={() => onChange(option)}
-            className={`focus-ring rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors ${
-              option === value ? 'border-accent bg-accent text-accent-ink' : 'border-line bg-surface text-muted hover:bg-surface-2 hover:text-ink'
-            }`}
-          >
-            {name(option)}
-          </button>
-        ))}
-      </div>
-    </div>
+    <label className={`grid min-w-0 grow basis-64 gap-1.5 text-sm font-semibold ${wide ? 'sm:basis-2/5' : ''}`}>
+      {label}
+      <span className="relative min-w-0">
+        <select
+          value={value}
+          disabled={options.length === 1}
+          onChange={(event) => onChange(options[event.currentTarget.selectedIndex])}
+          className="focus-ring h-[46px] w-full min-w-0 cursor-pointer appearance-none rounded-xl border border-line-strong bg-surface-2 pr-8 pl-3 text-base font-medium text-ink transition-colors hover:border-accent focus-visible:border-accent disabled:cursor-default disabled:border-line disabled:opacity-100 sm:text-[15px] max-[22rem]:px-2 max-[22rem]:pr-7"
+        >
+          {options.map((option) => <option key={option} value={option}>{name(option)}</option>)}
+        </select>
+        {options.length > 1 && <ChevronDown aria-hidden="true" size={16} className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted" />}
+      </span>
+    </label>
   );
 }
 
