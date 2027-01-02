@@ -170,7 +170,7 @@ const opisPripreme = (j: Priprema) =>
 
 const sistemOf = (j: Priprema) => SISTEMI[j.sistem[0]];
 
-// Zaglavlje i skripta teme se uzimaju iz pripreme/index.html, da sve stranice priprema imaju isti meni.
+// Skripta teme se uzima iz pripreme/index.html.
 function izvuci(html: string, re: RegExp, opis: string): string {
   const m = re.exec(html);
   if (!m) throw new Error(`pripreme: u index.html nije nađen ${opis}`);
@@ -182,10 +182,10 @@ interface Okvir {
   temaSkripta: string;
 }
 
-function okvirIz(dir: string): Okvir {
+function okvirIz(dir: string, zaglavlje: string): Okvir {
   const index = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
   return {
-    zaglavlje: izvuci(index, /<header class="site-header">[\s\S]*?<\/header>/, 'header.site-header'),
+    zaglavlje,
     temaSkripta: izvuci(index, /<script>\s*\(function \(\) \{[\s\S]*?localStorage[\s\S]*?<\/script>/, 'inline skripta teme'),
   };
 }
@@ -224,7 +224,7 @@ function stranicaHtml(okvir: Okvir, s: Stranica): string {
   };
 
   return `<!doctype html>
-<html lang="sr-Latn-BA" data-theme="light">
+<html lang="sr-Latn-BA" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -247,6 +247,7 @@ function stranicaHtml(okvir: Okvir, s: Stranica): string {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" /></noscript>
     <link rel="stylesheet" href="/pripreme/stil.css" />
+    <link rel="stylesheet" href="/pripreme/zaglavlje.css" />
     ${jsonLd(mrviceLd)}${s.ld ? `\n    ${jsonLd(s.ld)}` : ''}
   </head>
   <body>
@@ -263,18 +264,7 @@ ${s.sadrzaj}
         <p><a href="${BIBLIOTEKA}">Biblioteka priprema</a> · ${RAZREDI.map((r) => `<a href="${razredPutanja(r)}">${r}. razred</a>`).join(' · ')} · <a href="/privatnost">Privatnost</a></p>
       </div>
     </footer>
-    <script>
-      (function () {
-        var d = document.getElementById('dugmeTema');
-        if (!d) return;
-        d.addEventListener('click', function () {
-          var nova = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-          document.documentElement.dataset.theme = nova;
-          try { localStorage.setItem('theme', nova); } catch (e) {}
-        });
-      })();
-    </script>
-    <script src="/pripreme/zaglavlje.js"></script>${s.skripte ? `\n${s.skripte}` : ''}
+    <script type="module" src="/pripreme/zaglavlje.js"></script>${s.skripte ? `\n${s.skripte}` : ''}
   </body>
 </html>
 `;
@@ -735,9 +725,9 @@ function provjeriPreusmjeravanja(jedinice: Priprema[], slugovi: Set<string>, dir
   }
 }
 
-export function napraviStranicePriprema(dir: string): StranicaPripreme[] {
+export function napraviStranicePriprema(dir: string, zaglavlje: string): StranicaPripreme[] {
   const { jedinice, banka } = ucitajPripreme(dir);
-  const okvir = okvirIz(dir);
+  const okvir = okvirIz(dir, zaglavlje);
   const naslovPoCasu = naslovi(jedinice);
   const stranice: Stranica[] = [stranicaMojaPriprema()];
   const slugovi = new Set(jedinice.map((j) => j.slug));

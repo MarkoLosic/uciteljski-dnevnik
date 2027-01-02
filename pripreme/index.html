@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sr-Latn-BA" data-theme="light">
+<html lang="sr-Latn-BA" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -56,12 +56,12 @@
     </script>
     <script>
       (function () {
-        try {
-          var sacuvanaTema = localStorage.getItem('theme');
-          if (sacuvanaTema === 'dark' || sacuvanaTema === 'light') {
-            document.documentElement.dataset.theme = sacuvanaTema;
-          }
-        } catch (e) {}
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = t;
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -84,61 +84,10 @@
       />
     </noscript>
     <link rel="stylesheet" href="/pripreme/stil.css" />
+    <link rel="stylesheet" href="/pripreme/zaglavlje.css" />
   </head>
   <body>
-    <!-- Zaglavlje: isto kao na ostatku sajta (src/components/Header.tsx) — mijenjati oba zajedno -->
-    <header class="site-header">
-      <a href="/" class="brand-logo">
-        <span class="brand-mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /><path d="M2 6h4M2 10h4M2 14h4M2 18h4" /><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></svg></span>
-        <span>učiteljskidnevnik.online</span>
-      </a>
-      <nav class="header-nav" aria-label="Glavna navigacija">
-        <a href="/" class="nav-link">Početna</a>
-        <a href="/pripreme" class="nav-link active" aria-current="page">Pripreme</a>
-        <a href="/roditelji" class="nav-link">Za roditelje</a>
-        <a href="/radni-listovi" class="nav-link">Bojanke i listovi</a>
-        <a href="/igre" class="nav-link">Edukativne igre</a>
-        <a href="/blog" class="nav-link">Blog</a>
-        <details class="nav-more">
-          <summary class="nav-link">Više ▾</summary>
-          <div>
-            <a href="/radni-listovi/generator-matematika" class="nav-link">Generator listića</a>
-            <a href="/provjere" class="nav-link">Generator provjera</a>
-            <a href="/ucionica" class="nav-link">Interaktivna učionica</a>
-            <a href="/lektire" class="nav-link">Lektire</a>
-            <a href="/skole-u-svetu" class="nav-link">Škole u svijetu</a>
-            <a href="/o-meni" class="nav-link">O meni</a>
-          </div>
-        </details>
-        <a href="/#pretraga" class="nav-link">Pretraga</a>
-      </nav>
-      <div class="header-actions">
-        <span class="lang-badge" title="Pripreme su na srpskom jeziku" aria-label="Jezik: srpski">SR</span>
-        <button type="button" id="dugmeTema" class="theme-btn" aria-label="Promijeni svijetlu ili tamnu temu" title="Promijeni svijetlu ili tamnu temu">
-          <svg class="ikona-sunce" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
-          <svg class="ikona-mjesec" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
-        </button>
-        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobilniMeni" aria-label="Otvori meni">
-          <svg class="ikona-meni" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
-          <svg class="ikona-zatvori" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-        </button>
-      </div>
-      <nav id="mobilniMeni" class="mobile-nav" aria-label="Glavna navigacija">
-        <a href="/#pretraga" class="mobile-link">Pretraži sajt</a>
-        <a href="/" class="mobile-link">Početna</a>
-        <a href="/pripreme" class="mobile-link active">Pripreme</a>
-        <a href="/roditelji" class="mobile-link">Za roditelje</a>
-        <a href="/provjere" class="mobile-link">Generator provjera</a>
-        <a href="/ucionica" class="mobile-link">Interaktivna učionica</a>
-        <a href="/radni-listovi/generator-matematika" class="mobile-link">Generator listića</a>
-        <a href="/lektire" class="mobile-link">Lektire</a>
-        <a href="/radni-listovi" class="mobile-link">Bojanke i listovi</a>
-        <a href="/igre" class="mobile-link">Edukativne igre</a>
-        <a href="/blog" class="mobile-link">Blog</a>
-        <a href="/skole-u-svetu" class="mobile-link">Škole u svijetu</a>
-        <a href="/o-meni" class="mobile-link">O meni</a>
-      </nav>
-    </header>
+    <!-- site-header -->
 
     <!-- Alati biblioteke priprema (nisu dio glavnog menija) -->
     <div class="container tools-bar">
@@ -587,7 +536,7 @@
     </template>
     <script src="/pripreme/veze.js"></script>
     <script src="/pripreme/app.js"></script>
-    <script src="/pripreme/zaglavlje.js"></script>
+    <script type="module" src="/pripreme/zaglavlje.js"></script>
   </body>
 </html>
 

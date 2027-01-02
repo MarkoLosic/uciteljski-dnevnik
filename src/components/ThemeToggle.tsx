@@ -1,36 +1,11 @@
-import { useState } from 'react';
 import Icon from './Icon';
-import { useLocale } from '../i18n/LocaleContext';
+import type { CoreDictionary } from '../i18n/locales/sr';
 
-type Theme = 'dark' | 'light';
-
-function currentTheme(): Theme {
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-}
-
-export default function ThemeToggle() {
-  const { t } = useLocale();
-  const [theme, setTheme] = useState<Theme>(currentTheme);
-
-  function toggle() {
-    const next: Theme = theme === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      // Bez localStorage-a (privatni prozor) tema važi samo do osvežavanja.
-    }
-    setTheme(next);
-  }
-
+export default function ThemeToggle({ t }: { t: CoreDictionary }) {
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={theme === 'dark' ? t.theme.toLight : t.theme.toDark}
-      className="focus-ring inline-grid h-[38px] w-[38px] place-items-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-ink"
-    >
-      <Icon name={theme === 'dark' ? 'moon' : 'sun'} />
+    <button type="button" className="header-btn theme-btn" aria-label={t.theme.toLight}
+      data-light={t.theme.toLight} data-dark={t.theme.toDark}>
+      <Icon name="moon" /><Icon name="sun" />
     </button>
   );
 }

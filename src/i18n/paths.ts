@@ -1,46 +1,15 @@
-import { DEFAULT_LOCALE, localeInfo, type Locale } from './config';
+import { localeInfo, type Locale } from './config';
 import { hasPost } from '../lib/posts';
 import { hasCountry } from '../lib/countries';
 import { isGameId, isWorksheetId, worksheetsFor } from '../games/ids';
 import { LEKTIRE_SLUG, hasLektire } from '../lektire/types';
-import { RODITELJI_SLUG, VECERAS_SLUG, hasRoditelji } from '../roditelji/types';
-import { WORKSHEET_CATEGORY_SLUGS, categoriesFor, categoryFromSlug, type WorksheetCategory } from '../games/categories';
+import { RODITELJI_SLUG, hasRoditelji } from '../roditelji/types';
+import { categoriesFor, categoryFromSlug } from '../games/categories';
+import { localeBase, pathsFor } from './sitePaths';
 
-export function localeBase(locale: Locale): string {
-  return locale === DEFAULT_LOCALE ? '' : `/${locale}`;
-}
-
-export function pathsFor(locale: Locale) {
-  const base = localeBase(locale);
-  return {
-    home: base || '/',
-    blog: `${base}/blog`,
-    post: (slug: string) => `${base}/blog/${slug}`,
-    about: `${base}/${localeInfo[locale].aboutSlug}`,
-    games: `${base}/${localeInfo[locale].gamesSlug}`,
-    game: (id: string) => `${base}/${localeInfo[locale].gamesSlug}/${id}`,
-    worksheets: `${base}/${localeInfo[locale].worksheetSlug}`,
-    mathGenerator: `${base}/${localeInfo[locale].worksheetSlug}/${localeInfo[locale].mathGeneratorSlug}`,
-    worksheet: (id: string) => `${base}/${localeInfo[locale].worksheetSlug}/${id}`,
-    worksheetCategory: (category: WorksheetCategory) =>
-      `${base}/${localeInfo[locale].worksheetSlug}/${WORKSHEET_CATEGORY_SLUGS[locale][category]}`,
-    world: `${base}/${localeInfo[locale].worldSlug}`,
-    country: (id: string) => `${base}/${localeInfo[locale].worldSlug}/${id}`,
-    lektire: `${base}/${LEKTIRE_SLUG}`,
-    tests: `${base}/provjere`,
-    classroom: `${base}/ucionica`,
-    parents: `${base}/${RODITELJI_SLUG}`,
-    parentTopic: (slug: string) => `${base}/${RODITELJI_SLUG}/${slug}`,
-    parentsTonight: `${base}/${RODITELJI_SLUG}/${VECERAS_SLUG}`,
-    copyright: `${base}/${localeInfo[locale].copyrightSlug}`,
-    contact: `${base}/${localeInfo[locale].contactSlug}`,
-    privacy: `${base}/${localeInfo[locale].privacySlug}`,
-  };
-}
+export { localeBase, pathsFor, type Paths } from './sitePaths';
 
 const isParentsPath = (rest: string) => rest === `/${RODITELJI_SLUG}` || rest.startsWith(`/${RODITELJI_SLUG}/`);
-
-export type Paths = ReturnType<typeof pathsFor>;
 
 // Ista stranica na drugom jeziku. Članak bez prevoda vodi na listu članaka tog jezika,
 // a zemlja bez prevoda na stranicu Škole u svetu.

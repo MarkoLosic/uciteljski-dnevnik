@@ -51,8 +51,6 @@
 }
 
 @theme {
-  /* Meni u zaglavlju: ispod ove širine stavke ne staju na svim jezicima (en je najširi). Isto je i u pripreme/stil.css. */
-  --breakpoint-nav: 72.5rem;
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-head: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -1151,29 +1149,6 @@ html.has-motion .statue.is-in {
   position: absolute;
   inset: 0;
   background: radial-gradient(closest-side, var(--glow-a), transparent);
-}
-
-/* Meni u zaglavlju: tekst se „zarola“ nagore u akcentnoj boji */
-.nav-roll {
-  display: grid;
-}
-.nav-roll > span {
-  grid-area: 1 / 1;
-}
-.nav-roll-clip {
-  overflow: hidden;
-}
-.nav-roll-track {
-  display: block;
-  height: 1lh;
-  transition: transform 0.5s cubic-bezier(0.2, 0, 0, 1);
-}
-.nav-roll-track > span {
-  display: block;
-}
-.nav-roll:hover .nav-roll-track,
-.nav-roll:focus-visible .nav-roll-track {
-  transform: translateY(-100%);
 }
 
 /* Veliki potpis u podnožju: slova izlaze redom, preko njih prođe svjetlo */

@@ -639,9 +639,9 @@ Globalno `:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px
 ### 9.2. `Header.tsx`
 
 - Plutajuća pilula: `fixed top-3.5`, centrirana, `rounded-full`, poluprozirna `bg-surface/70` + `backdrop-blur`; posle skrola dobija jaču granicu i senku.
-- Levo: znak (zeleni kvadrat sa ikonom sveske i olovke, `Icon name="logo"`; isti znak je u `favicon.svg` i zaglavlju priprema) + `siteConfig.name` (ime skriveno na < 340px, ostaje za čitače ekrana).
-- Glavne veze vode na početnu, pripreme, listove, igre, roditelje (sr/bs) i blog. „Više“ sadrži alate i dodatne stranice. Pretraga vodi na `#pretraga` na početnoj izabranog jezika. Zaglavlje statičke biblioteke održava se u `pripreme/index.html`, `stil.css` i `zaglavlje.js`.
-- Meni sa svim stavkama se vidi od 1160px (`--breakpoint-nav` u `index.css`, isti prag u `pripreme/stil.css`); ispod toga je hamburger. Nova ili duža stavka → provjeri širinu na svih pet jezika. Ispod 380px ime je sitnije, a ispod 340px ostaje samo znak.
+- Levo: znak (zeleni kvadrat sa ikonom sveske i olovke, `Icon name="logo"`; isti znak je u `favicon.svg` i zaglavlju priprema) + `siteConfig.name` (ime skriveno na < 360px, ostaje za čitače ekrana).
+- Glavne veze vode na početnu, pripreme, listove, igre, roditelje (sr/bs) i blog. „Više“ sadrži alate i dodatne stranice. Pretraga vodi na `#pretraga` na početnoj izabranog jezika. Zajedničko zaglavlje je u `src/components/SiteHeader.tsx`, a stil i ponašanje u `pripreme/zaglavlje.css` i `pripreme/zaglavlje.js`.
+- Meni sa svim stavkama se vidi od 1160px (`72.5rem` u `pripreme/zaglavlje.css` i `zaglavlje.js`); ispod toga je hamburger. Nova ili duža stavka → provjeri širinu na svih pet jezika. Ispod 380px ime je sitnije, a ispod 360px ostaje samo znak.
 
 ### 9.3. `Footer.tsx`
 
@@ -799,7 +799,7 @@ interface EmptyStateProps {
 
 ### 10.8. Pripreme (`pripreme/`) — zadaci za 3 nivoa
 
-- Zaglavlje priprema (`index.html`, `admin.html`, stil u `stil.css`, meni na telefonu u `zaglavlje.js`) je kopija zaglavlja sajta (`Header.tsx`): iste stavke, isti nazivi i iste boje. **Kad se mijenja meni sajta, mijenja se i ovdje.** Alati priprema (LAT/ĆIR, Generator) su u traci ispod zaglavlja, ne u meniju.
+- Vite u `<!-- site-header -->` na stranicama `index.html` i `admin.html` i na generisane stranice priprema upisuje HTML komponente `SiteHeader.tsx`. Sve stavke menija uređuju se u toj komponenti. Alati priprema (LAT/ĆIR, Generator) su u traci ispod zaglavlja, ne u meniju.
 - Biblioteka dnevnih priprema je statična aplikacija u `pripreme/` (`podaci.js` = 1.626 priprema, `app.js` = prikaz); Vite je kopira u `dist/`. Adresa biblioteke je `/pripreme` (ne `/pripreme/index.html`, to preusmjerava `vercel.json`); putanje u njenim HTML fajlovima su apsolutne (`/pripreme/stil.css`), da rade i bez kose crte na kraju.
 - **Radnje na stranici pripreme** (`/pripreme/<slug>`, `pripreme/stranica.js`): Kopiraj, Word, Odštampaj i „Više“ rade na samoj stranici. `app.js` i banka zadataka učitavaju se tek kad zatrebaju (`<template id="skriptePripreme">`, da build označi verziju), a koriste se preko `window.AlatiPripreme`. Isti raspored je u prozoru biblioteke; na telefonu su vidljiva samo četiri dugmeta. Nova radnja ide u „Više“, na oba mjesta.
 - **Kantonalni programi** u `plugins/kantoni.ts` povezuju teme po ID-u i razredu s izvorom. Opšta zbirka ostaje dostupna bez parametra `kanton`. Kopirani link prenosi izabrani kanton. „Moja priprema“ čuva oznaku programa u polju `program` i pri izboru drugog časa koristi njegov raspored. Pri otvaranju starog nacrta prepoznaje i naziv iz polja `kanton`. Nakon dopune pokreni `npm run izvezi:pripreme` da se osvježe obje tabele. Detalji su u `docs/plan/faza-2-fbih.md`.

@@ -38,6 +38,9 @@ import type { PostFrontmatter } from './src/types/post';
 import { COUNTRY_FACTS, PISA_OECD_AVERAGE, type CountryFrontmatter } from './src/types/country';
 import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { StaticRouter } from 'react-router';
+import SiteHeader from './src/components/SiteHeader';
+import { localeBase } from './src/i18n/sitePaths';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { formatDate } from './src/lib/formatDate';
@@ -1342,6 +1345,20 @@ const latest = (dates: (string | undefined)[]): string | undefined =>
 const lessonsForSheets = (jedinice: Priprema[]) =>
   pripremeZaListove(jedinice, { priprema: pripremaPutanja, predmet: predmetPutanja });
 
+// Zaglavlje je dio HTML-a priprema, bez učitavanja React aplikacije u pregledniku.
+function zaglavljePriprema(countries: SourceCountry[]) {
+  return renderToStaticMarkup(
+    createElement(StaticRouter, { location: '/pripreme' },
+      createElement(SiteHeader, {
+        locale: 'sr',
+        t: dictionaries.sr,
+        showCountries: countries.some((country) => country.locale === 'sr'),
+        languagePath: (code) => localeBase(code) || '/pripreme',
+      }),
+    ),
+  );
+}
+
 function seoFiles(): Plugin {
   const placeholder = siteConfig.url.includes('example.');
   let posts: SourcePost[] = [];
@@ -1349,6 +1366,7 @@ function seoFiles(): Plugin {
   let worldSummaries: Partial<Record<Locale, string>> = {};
   let groups: PageGroup[] = [];
   let pripreme: StranicaPripreme[] = [];
+  let zaglavlje = '';
   let jedinice: Priprema[] = [];
   let sheetLessons: RenderContext['sheetLessons'] = {};
   const pripremeSrc = path.resolve(__dirname, 'pripreme');
@@ -1381,7 +1399,8 @@ function seoFiles(): Plugin {
       }
       if (fs.existsSync(pripremeSrc)) {
         jedinice = ucitajPripreme(pripremeSrc).jedinice;
-        pripreme = napraviStranicePriprema(pripremeSrc);
+        zaglavlje = zaglavljePriprema(countries);
+        pripreme = napraviStranicePriprema(pripremeSrc, zaglavlje);
         sheetLessons = lessonsForSheets(jedinice);
       } else {
         jedinice = [];
@@ -1484,8 +1503,10 @@ function seoFiles(): Plugin {
         // admin.html i podaci.js su samo za rad na računaru; javno su spisak.js i podaci/<slug>.json.
         fs.cpSync(pripremeSrc, path.join(options.dir, 'pripreme'), {
           recursive: true,
-          filter: (src) => !['admin.html', 'podaci.js', path.join('fajlovi', 'README.md')].includes(path.relative(pripremeSrc, src)),
+          filter: (src) => !['admin.html', 'zaglavlje.d.ts', 'podaci.js', path.join('fajlovi', 'README.md')].includes(path.relative(pripremeSrc, src)),
         });
+        const index = path.join(options.dir, 'pripreme/index.html');
+        fs.writeFileSync(index, fs.readFileSync(index, 'utf8').replace('<!-- site-header -->', zaglavlje));
         for (const stranica of pripreme) {
           const file = path.join(options.dir, stranica.path, 'index.html');
           fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -1508,6 +1529,20 @@ function seoFiles(): Plugin {
 function pripremeDevRoute(): Plugin {
   return {
     name: 'pripreme-dev-route',
+    // Vite preview inače za /pripreme bez završne kose crte vraća React početnu.
+    configurePreviewServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        if (req.url) {
+          req.url = req.url.replace(/^(\/pripreme(?:\/[a-z0-9-]+){0,2})\/?(?=\?|$)/, '$1/index.html');
+        }
+        next();
+      });
+    },
+    transformIndexHtml(html) {
+      if (html.includes('<!-- site-header -->')) {
+        return html.replace('<!-- site-header -->', zaglavljePriprema(readCountries()));
+      }
+    },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         if (req.url) {
@@ -1558,7 +1593,8 @@ function pripremeDevRoute(): Plugin {
           // Statične stranice priprema (u buildu ih piše seo-files); ovdje se prave na zahtjev.
           else if (pathname && /^\/pripreme\/[a-z0-9-]+(\/[a-z0-9-]+)?\/?$/.test(pathname)) {
             const trazena = pathname.replace(/\/$/, '');
-            const stranica = napraviStranicePriprema(path.resolve(__dirname, 'pripreme')).find((s) => s.path === trazena);
+            const stranice = napraviStranicePriprema(path.resolve(__dirname, 'pripreme'), zaglavljePriprema(readCountries()));
+            const stranica = stranice.find((s) => s.path === trazena);
             if (stranica) {
               res.setHeader('Content-Type', 'text/html; charset=utf-8');
               res.end(stranica.html);

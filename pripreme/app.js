@@ -2146,19 +2146,6 @@
       elAkcijaPismoModal.addEventListener('click', promijeniPismo);
     }
 
-    // Preklopnik teme (svijetla / tamna)
-    const elDugmeTema = document.getElementById('dugmeTema');
-    if (elDugmeTema) {
-      elDugmeTema.addEventListener('click', function () {
-        const trenutna = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-        const nova = trenutna === 'dark' ? 'light' : 'dark';
-        document.documentElement.dataset.theme = nova;
-        try {
-          localStorage.setItem('theme', nova);
-        } catch (e) {}
-      });
-    }
-
     // Čuvanje izmjena zaglavlja škole i učitelja u localStorage
     if (elMetaSkola) {
       elMetaSkola.addEventListener('focus', function () {

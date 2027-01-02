@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chromium, webkit } from 'playwright';
 import { preview } from 'vite';
 
-const server = await preview({ configFile: false, preview: { host: '127.0.0.1', port: 0 } });
+const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
 const baseURL = server.resolvedUrls.local[0];
 async function provjeriPotpisListova(page) {
   for (const id of ['testMathRS2', 'testMathRS4', 'mathDirections', 'mathPathLength', 'sportCatch', 'sportChess', 'sportBreath', 'musicLabPercussion', 'musicLabCompose', 'artRain', 'artWheel12', 'digitalMaze', 'digitalQuiz', 'digitalCheck4', 'worldShadow', 'worldFirstCheck', 'worldReview', 'langMessages', 'mathFive']) {
@@ -511,17 +511,55 @@ try {
     route.request().url().startsWith(baseURL) ? route.continue() : route.abort(),
   );
 
+  await page.setViewportSize({ width: 1160, height: 800 });
+  const header = page.locator('.site-header');
+  const layout = () => header.locator('.header-bar a:visible, .header-bar button:visible, summary:visible')
+    .evaluateAll(items => items.map(item => [item.getAttribute('href'), item.innerText, Math.round(item.getBoundingClientRect().left)]));
+  for (const path of ['/en', '/de', '/bs', '/hr', '/']) {
+    await page.goto(path);
+    await header.locator('.header-nav').waitFor();
+    assert.ok(await header.evaluate(el => el.scrollWidth <= el.clientWidth), 'Širina menija na ' + path);
+  }
+  for (const width of [320, 340, 360, 380]) {
+    await page.setViewportSize({ width, height: 760 });
+    assert.ok(await header.evaluate(el =>
+      el.querySelector('.menu-btn').getBoundingClientRect().right < el.getBoundingClientRect().right,
+    ), 'Dugme izlazi iz zaglavlja na širini ' + width);
+  }
+  await page.setViewportSize({ width: 1160, height: 800 });
+  const homeLayout = await layout();
+  assert.equal(await header.locator('.header-nav [aria-current="page"]').getAttribute('href'), '/');
+  await header.locator('.theme-btn').click();
+  const theme = await page.locator('html').getAttribute('data-theme');
+  await header.locator('.header-nav a[href="/pripreme"]').click();
+  await page.locator('#poljePretraga').waitFor();
+  assert.equal(await header.locator('.header-nav [aria-current="page"]').getAttribute('href'), '/pripreme');
+  assert.deepEqual(await layout(), homeLayout, 'Pomjeranje stavki pri otvaranju Priprema');
+  assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+  await header.locator('.language-btn').click();
+  await header.locator('#language-menu a[href="/bs"]').waitFor();
+  await page.keyboard.press('Escape');
+  await header.locator('summary').click();
+  await header.locator('.nav-more a[href="/provjere"]').click();
+  await header.locator('.nav-more a[aria-current="page"][href="/provjere"]').waitFor({ state: 'attached' });
+  assert.deepEqual(await layout(), homeLayout);
+
   await provjeriPotpisListova(page);
   await page.setViewportSize({ width: 667, height: 375 });
-  for (const [path, id] of [
-    ['/', 'mobile-nav'],
-    ['/pripreme/index.html', 'mobilniMeni'],
-  ]) {
-    await page.goto(path);
-    const toggle = page.locator(`button[aria-controls="${id}"]`);
+  const toggle = page.locator('button[aria-controls="mobile-nav"]');
+  const menu = page.locator('#mobile-nav');
+  const links = () => menu.locator('a').evaluateAll(items => items.map(a => [a.getAttribute('href'), a.textContent]));
+  await page.goto('/');
+  await toggle.tap();
+  const expected = await links();
+  await menu.locator('a[href="/pripreme"]').tap();
+  await page.locator('#poljePretraga').waitFor();
+  for (const path of ['/pripreme', '/pripreme/1-razred', '/', '/pripreme/index.html']) {
+    if (path !== '/pripreme') await page.goto(path);
     await toggle.tap();
-    const menu = page.locator('#' + id);
     await menu.waitFor();
+    assert.deepEqual(await links(), expected, 'Redoslijed mobilnog menija na ' + path);
+    assert.equal(await menu.locator('[aria-current="page"]').getAttribute('href'), path === '/' ? '/' : '/pripreme');
     const box = await menu.boundingBox();
     assert.ok(box.y + box.height <= 375, 'Meni izlazi iz ekrana na ' + path);
     const last = menu.locator('a').last();
